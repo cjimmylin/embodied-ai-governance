@@ -1,4 +1,4 @@
-# Tier 1 codebook (pilot, 4 December 2026)
+# Tier 1 codebook, version 2 (pilot, 4 December 2026)
 
 [Project hub](https://cjimmylin.github.io/embodied-ai-governance/docs/index.html)
 
@@ -12,6 +12,8 @@ This codebook is for one pass of a language model over every source in the AI-go
 
 Fields in Tiers 0, 2 and 3 are not coded here.
 
+**Version 2** follows the first pilot. It adds definitions and examples for the four physical AI relevance levels, every principle and every governance tool. It ties the system types to relevance, and tightens the quote rule. Version 1 is kept as [`codebook_tier1_v1.md`](codebook_tier1_v1.md).
+
 ## How to code
 
 You read one document: a law, regulation, strategy, guideline, standard, report, research paper, news item or web page. You return one JSON object that follows the schema.
@@ -20,7 +22,9 @@ You read one document: a law, regulation, strategy, guideline, standard, report,
 - If the text does not say, use the "not stated" or "unknown" value. Never guess a date.
 - **Key fields** carry a `quote` and a `confidence`:
   - `is_governance_document`, `legal_force`, `status`, `physical_ai`, `governance_tools`, and principles coded 2.
-  - The quote is copied word for word from the text, in the text's own language, at most 40 words. It is the passage that best supports the value.
+  - The quote is copied character for character from the text, in the text's own language, at most 40 words. It is the passage that best supports the value.
+  - Do not shorten, join, reorder or add words. If you must skip words inside the passage, mark the gap with "...".
+  - Prefer a passage that states the point itself, such as an obligation or a definition, over a title or a heading.
   - Leave the quote empty only when the value is "not stated" or "not applicable".
   - Confidence is `high`, `medium` or `low`.
 - If the page is a landing page, an error page or a blocked page, code `page_quality` and what you can see (title, issuer, form). Set the content fields to their empty or "not stated" values.
@@ -102,7 +106,8 @@ You read one document: a law, regulation, strategy, guideline, standard, report,
 
 - **`physical_ai`** (key field), with:
   - **`system_types`**: physical AI systems the document substantively covers, from: `industrial_arm`, `cobot`, `warehouse_robot`, `delivery_robot`, `service_robot`, `household_robot`, `companion_robot`, `care_robot`, `surgical_robot`, `exoskeleton_or_prosthetic`, `humanoid`, `road_vehicle`, `drone`, `maritime_or_rail`, `farm_robot`, `space_or_extreme`, `autonomous_weapon`, `police_robot`, `other`.
-    - Code from substantive treatment, not one incidental word. A general AI law that defines robots but has no robot provisions gets an empty list.
+    - List system types only when `physical_ai_relevance` is `relevant` or `central`. For `passing` and `irrelevant`, leave the list empty and set `main_type` to `none`.
+    - A general AI law that defines robots but has no robot provisions gets an empty list.
     - Autonomous or remotely piloted vehicles, aircraft and weapons count even when the text does not say "AI".
   - **`main_type`**: the most central one, or `none`.
   - **`quote`** and **`confidence`**.
@@ -111,11 +116,12 @@ You read one document: a law, regulation, strategy, guideline, standard, report,
   - `software_only`: trading bots, RPA, robo-advisors and chatbots called "robots".
   - `mixed`
   - `none`
-- **`physical_ai_relevance`**:
-  - `central`: mainly about governing physical AI.
-  - `relevant`: physical AI is a substantial theme.
-  - `passing`: mentioned briefly.
-  - `irrelevant`
+- **`physical_ai_relevance`**: how much of the document is about physical AI. Physical AI means robots, autonomous or automated vehicles, drones and unmanned aircraft, autonomous vessels, autonomous weapons, exoskeletons and other machines that sense and act in the physical world. Software called a "robot" (chatbots, RPA, trading bots, robo-advisors) is not physical AI.
+  - `central`: physical AI is the document's main subject. Most of the text is about it. Examples: a drone regulation; ISO 13482 on personal care robots; a paper on the ethics of care robots; an autonomous-vehicle law.
+  - `relevant`: physical AI is one of several substantial themes. It has a dedicated section, chapter or article, several provisions, or at least a full paragraph of discussion. Examples: a national AI strategy with a section on robotics or autonomous vehicles; an AI act with articles on machinery or vehicles; a report on AI and work with a section on industrial robots.
+  - `passing`: physical AI appears only as an example, in a list, or in one or two sentences, and is not discussed. Examples: an AI ethics paper that mentions self-driving cars as an example of risk; a strategy that lists "robotics" among priority technologies without saying more.
+  - `irrelevant`: no physical AI at all, or only software "robots".
+  - **Test:** delete every passage about physical AI. If the document is still essentially the same, choose `passing` or `irrelevant`. If a section or a main argument is gone, choose `relevant`. If little is left, choose `central`.
 - **`ai_scope`**:
   - `physical_ai_specific`: about robots, autonomous vehicles, drones and so on.
   - `general_ai_with_physical_provisions`: a general AI instrument with specific provisions on physical systems.
@@ -130,16 +136,70 @@ You read one document: a law, regulation, strategy, guideline, standard, report,
 
 ### What it does
 
-- **`governance_tools`** (key field, governance documents only): each tool the document uses or requires, with a quote. Leave the list empty if none.
-  - Values: `risk_tiers`, `ban`, `licensing_or_registration`, `certification`, `standard_referenced`, `liability_rule`, `insurance`, `human_oversight`, `disclosure_or_labelling`, `data_rules`, `testing_permit_or_sandbox`, `incident_reporting`, `audit_or_impact_assessment`, `new_oversight_body`, `funding`, `training`, `international_cooperation`, `self_regulation_code`, `operating_limits`, `procurement`, `penalties_or_sanctions`.
-  - Code a tool only if the document itself sets it up, requires it or commits to it. A paper recommending a tool does not count.
+- **`governance_tools`** (key field, governance documents only): each tool the document itself sets up, requires or commits to, with a quote. Leave the list empty if none, and leave it empty for papers, reports and news.
+  - A strategy counts when it commits ("we will establish a sandbox"), not when it only considers or recommends ("a sandbox could be explored").
+  - A law that refers to a tool set up elsewhere counts only if it attaches a duty to it here.
+
+  | Tool | Code it when the document... | Example |
+  |---|---|---|
+  | `risk_tiers` | sorts systems or uses into risk levels with different rules for each | "high-risk AI systems shall..." |
+  | `ban` | prohibits a system, use or practice | "lethal autonomous weapons shall not be deployed" |
+  | `licensing_or_registration` | requires a permit, licence, registration or notification before operating or selling | drone registration; an AV operator licence |
+  | `certification` | requires testing, conformity assessment, type approval or certification before the market or deployment | CE marking; type approval of an automated vehicle |
+  | `standard_referenced` | names specific technical standards to follow, or gives them legal effect | "in accordance with ISO 10218" |
+  | `liability_rule` | allocates legal liability for damage or harm | "the operator is liable for damage caused by the vehicle" |
+  | `insurance` | requires or sets up insurance | compulsory third-party cover for drones |
+  | `human_oversight` | requires a person to supervise, control, intervene in or override the system | a safety driver; "a human must review the decision" |
+  | `disclosure_or_labelling` | requires informing people, labelling AI or its content, or publishing information about a system | "users shall be informed they are interacting with AI" |
+  | `data_rules` | sets rules on collecting, recording, protecting or sharing data from or for the system | event data recorders in vehicles |
+  | `testing_permit_or_sandbox` | sets up a regulatory sandbox, trial permits or test zones | AV trial permits; a drone test corridor |
+  | `incident_reporting` | requires reporting accidents, incidents or malfunctions | "report any serious incident within 15 days" |
+  | `audit_or_impact_assessment` | requires an audit, evaluation, risk assessment or impact assessment | an algorithmic impact assessment |
+  | `new_oversight_body` | creates or designates an authority, office, council or committee | "a National AI Office is established" |
+  | `funding` | commits money: grants, budgets, tax incentives, investment programmes | "€100 million for robotics research" |
+  | `training` | sets up or requires training, education, skills or awareness programmes | "operators must complete a certified course" |
+  | `international_cooperation` | commits to cooperation, harmonisation or mutual recognition with other states or bodies | "align with UNECE regulations" |
+  | `self_regulation_code` | sets up or invites voluntary codes of conduct or industry commitments | a voluntary code of practice |
+  | `operating_limits` | restricts where, when or how the system may operate | altitude limits; no-fly zones; speed limits; line of sight |
+  | `procurement` | sets rules for public bodies buying or using AI or robots | "agencies shall assess AI tools before purchase" |
+  | `penalties_or_sanctions` | sets fines or other sanctions for breaking its rules | "a fine of up to 6% of turnover" |
 - **`sectors`**: sectors the document substantively addresses, several allowed: `healthcare`, `elder_care`, `manufacturing`, `transport`, `agriculture`, `defence`, `public_administration`, `education`, `finance`, `retail`, `construction`, `energy`, `home`, `research`, `cross_sector`.
 
 ### Values and aims
 
-- **`principles`**: for each principle give 0 (absent), 1 (mentioned in passing) or 2 (a required element, a dedicated section, or a central argument).
-  - Core principles, following Jobin et al. (2019) and the OECD AI Principles: `transparency`, `justice_fairness`, `non_maleficence`, `responsibility_accountability`, `privacy`, `beneficence`, `freedom_autonomy`, `trust`, `sustainability`, `dignity`, `solidarity`, `human_oversight`, `robustness_security`, `inclusive_growth`.
-  - Physical AI extensions: `physical_safety`, `human_robot_proximity`, `liability_for_physical_damage`, `autonomy_level_control`, `conformity_assessment_certification`, `dual_use_military`.
+- **`principles`**: for each principle give 0, 1 or 2.
+  - **2** (substantive): the principle is an obligation, a dedicated article or section, a principle in the document's own list that is then explained, or a central argument of a paper.
+  - **1** (in passing): the principle is named, for example in a list without explanation, or discussed in a sentence or two.
+  - **0**: absent.
+  - Code the principle the text expresses, whatever words it uses. Code each passage under the most specific principle that fits. A passage may support two principles only when it clearly makes both points.
+  - Core principles (Jobin et al. 2019; OECD AI Principles):
+
+    | Principle | What it covers | Not this (code instead) |
+    |---|---|---|
+    | `transparency` | explainability, openness about how a system works or is used, disclosure to the people affected | a duty to disclose under a tool (code the tool too) |
+    | `justice_fairness` | non-discrimination, bias, equality, equal access, fair outcomes | |
+    | `non_maleficence` | avoiding harm in general: preventing misuse, precaution, "do no harm" | bodily harm from machines (`physical_safety`); cyber attack (`robustness_security`) |
+    | `responsibility_accountability` | who is answerable for a system and its decisions: assigned roles, accountability, redress | paying for physical damage (`liability_for_physical_damage`) |
+    | `privacy` | personal data protection, consent to data use, limits on surveillance | |
+    | `beneficence` | AI should benefit people and society: well-being, the common good, social good | economic growth and jobs (`inclusive_growth`) |
+    | `freedom_autonomy` | people's self-determination: free choice, informed consent, freedom of expression, the right to refuse AI | the machine's own autonomy (`autonomy_level_control`) |
+    | `trust` | building trust in AI or trustworthy AI as an aim, public acceptance | |
+    | `sustainability` | environment, energy use, climate, resource use | |
+    | `dignity` | human dignity, respect, not treating people as objects or means | |
+    | `solidarity` | social cohesion and shared burdens: safety nets for displaced workers, protecting vulnerable groups through collective measures, sharing AI's benefits across society | individual equality (`justice_fairness`) |
+    | `human_oversight` | people supervising, controlling, intervening in or overriding AI decisions | the autonomy level of a physical machine (`autonomy_level_control`) |
+    | `robustness_security` | technical reliability, accuracy, resilience, cybersecurity | |
+    | `inclusive_growth` | economic development and shared prosperity from AI: productivity, jobs, skills for the workforce, digital inclusion | |
+  - Physical AI extensions:
+
+    | Principle | What it covers |
+    |---|---|
+    | `physical_safety` | preventing bodily injury or property damage from machines: safe design, collision avoidance, emergency stops, safety standards |
+    | `human_robot_proximity` | people and machines sharing space or touching: cobots, care robots, robots in homes or public spaces, social interaction with robots |
+    | `liability_for_physical_damage` | who pays when a machine injures someone or damages property: product liability, operator liability, accident insurance |
+    | `autonomy_level_control` | how autonomous a physical system is and how people keep control of it: SAE levels, human in, on or out of the loop, meaningful human control, remote operation |
+    | `conformity_assessment_certification` | testing, type approval, certification or conformity marking before market or deployment |
+    | `dual_use_military` | military use, weapons, dual-use concerns, export controls |
 - **`principle_quotes`**: one quote for each principle coded 2.
 - **`governance_topics`**: what the document substantively addresses beyond the principles and tools above, several allowed: `ethics_general`, `civil_liability`, `criminal_liability`, `robot_personhood_or_rights`, `labour_and_employment`, `human_robot_interaction_social_effects`, `military_use`, `intellectual_property`, `consumer_protection`, `industrial_policy_and_innovation`, `research_ethics`, `children_and_vulnerable_groups`, `education_and_skills`, `tax_and_economic_policy`, `other`.
   - Privacy, transparency, fairness, human oversight, safety, dignity, trust, sustainability and security are coded as principles. Certification, standards and risk tiers are coded as tools.

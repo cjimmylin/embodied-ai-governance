@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Tier 1 pilot: annotate the sources in pilot_tier1/sample.csv with the Tier 1 codebook and schema through the Claude Code CLI.
-Usage: python3 -I annotate.py <drive_dir> [--model claude-sonnet-5-5] [--workers 8] [--out pilot_tier1/annotations]
+Usage: python3 -I annotate.py <drive_dir> [--model claude-sonnet-5-5] [--workers 8] [--out pilot_tier1/annotations_v2] [--codebook pilot_tier1/codebook_tier1.md]
 Text cleaning and the excerpt policy are the same as the earlier study's (scripts/04_annotate.py, policy v2, blind,
 head 100000, mid 6000, tail 4000). Model inputs are stored under <out>/_inputs/, which git ignores."""
 import os, re, sys, csv, json, time, gzip, hashlib, argparse, subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ap = argparse.ArgumentParser(); ap.add_argument("drive_dir"); ap.add_argument("--model", default="claude-sonnet-5-5")
-ap.add_argument("--workers", type=int, default=8); ap.add_argument("--out", default="pilot_tier1/annotations")
+ap.add_argument("--workers", type=int, default=8); ap.add_argument("--out", default="pilot_tier1/annotations_v2"); ap.add_argument("--codebook", default="pilot_tier1/codebook_tier1.md")
 ap.add_argument("--head", type=int, default=100000); ap.add_argument("--mid", type=int, default=6000); ap.add_argument("--tail", type=int, default=4000)
 a = ap.parse_args()
 OUT = os.path.join(REPO, a.out); INP = os.path.join(OUT, "_inputs"); os.makedirs(INP, exist_ok=True)
-codebook = open(os.path.join(REPO, "pilot_tier1/codebook_tier1.md")).read()
+codebook = open(os.path.join(REPO, a.codebook)).read()
 schema = open(os.path.join(REPO, "pilot_tier1/schema_tier1.json")).read()
 SYSTEM = ("You are an expert annotator for a research database on the governance of AI and physical AI (robots, autonomous vehicles, drones), "
           "combining AI-governance, legal and data-science expertise. Follow the codebook exactly. Output only the JSON object required by the schema.\n\n" + codebook)
@@ -71,7 +71,7 @@ def work(row):
         try: so, log = call(inp)
         except subprocess.TimeoutExpired: so, log = None, {"error": "timeout"}
         if so:
-            json.dump({"pilot_id": row["pilot_id"], "dataset_id": row["dataset_id"], "model": a.model, "prompt_hash": prompt_hash, "policy": policy,
+            json.dump({"pilot_id": row["pilot_id"], "dataset_id": row["dataset_id"], "model": a.model, "codebook": os.path.basename(a.codebook), "prompt_hash": prompt_hash, "policy": policy,
                        "annotated_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "full_text_chars": n, "excerpt_is_truncated": trunc, "encoding_repaired": excerpt.fixed, "usage": log, "annotation": so},
                       open(path, "w"), ensure_ascii=False, indent=1)
             with gzip.open(os.path.join(INP, row["pilot_id"] + ".txt.gz"), "wt", encoding="utf8") as gz: gz.write(inp)

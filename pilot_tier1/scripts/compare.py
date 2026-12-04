@@ -2,15 +2,15 @@
 """Tier 1 pilot: check the annotations and compare them with (1) this repository's earlier labels (group A),
 (2) the CEI team's labels in the 21 Nov dataset (groups A and B), and (3) look at the rejected drone/vehicle/robot sources (group C).
 Also checks that every quote is copied word for word from the text the model read, and estimates the cost of the full run.
-Usage: python3 -I compare.py <drive_dir>   (reads pilot_tier1/sample.csv and pilot_tier1/annotations/, writes pilot_tier1/results/)"""
+Usage: python3 -I compare.py <drive_dir> [annotations_v2]   (reads pilot_tier1/sample.csv and pilot_tier1/<annotations dir>/, writes pilot_tier1/results/<version>/)"""
 import os, re, sys, csv, json, gzip, glob, collections, unicodedata, statistics
 csv.field_size_limit(10**9)
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-D = sys.argv[1]
-P = os.path.join(REPO, "pilot_tier1"); RES = os.path.join(P, "results"); os.makedirs(RES, exist_ok=True)
+D = sys.argv[1]; ANN = sys.argv[2] if len(sys.argv) > 2 else "annotations_v2"; TAG = ANN.replace("annotations_", "")
+P = os.path.join(REPO, "pilot_tier1"); RES = os.path.join(P, "results", TAG); os.makedirs(RES, exist_ok=True)
 sample = {r["pilot_id"]: r for r in csv.DictReader(open(os.path.join(P, "sample.csv"), encoding="utf-8"))}
 ann = {}
-for f in glob.glob(os.path.join(P, "annotations", "P*.json")):
+for f in glob.glob(os.path.join(P, ANN, "P*.json")):
     d = json.load(open(f)); ann[d["pilot_id"]] = d
 old = {r["doc_id"]: r for r in csv.DictReader(open(os.path.join(REPO, "data/master_table.csv"), encoding="utf-8-sig"))}
 out = []  # markdown lines
@@ -66,7 +66,7 @@ def fmt(k, n, po): return f"{po*100:.0f}% (n={n})" + (f", kappa {k:.2f}" if k is
 # ---------- 1. run summary ----------
 costs = [d["usage"]["cost_usd"] for d in ann.values() if d["usage"].get("cost_usd")]
 chars = [d["full_text_chars"] for d in ann.values()]
-fails = [l for l in open(os.path.join(P, "annotations", "_failures.jsonl"))] if os.path.exists(os.path.join(P, "annotations", "_failures.jsonl")) else []
+fails = [l for l in open(os.path.join(P, ANN, "_failures.jsonl"))] if os.path.exists(os.path.join(P, ANN, "_failures.jsonl")) else []
 ms = [d["usage"].get("api_ms") or 0 for d in ann.values()]
 say("## 1. The run")
 say(f"- Sources annotated: {len(ann)} of {len(sample)}; failures: {len(fails)}.")
@@ -86,7 +86,7 @@ def quotes(a):
     for t in a["governance_tools"]: yield "tool:" + t["tool"], t["quote"]
     for p in a["principle_quotes"]: yield "principle:" + p["principle"], p["quote"]
 for pid, d in sorted(ann.items()):
-    inp = os.path.join(P, "annotations", "_inputs", pid + ".txt.gz")
+    inp = os.path.join(P, ANN, "_inputs", pid + ".txt.gz")
     text = nrm(gzip.open(inp, "rt", encoding="utf8").read()) if os.path.exists(inp) else ""
     textw = re.sub(r"\W", "", text)
     for k, q in quotes(d["annotation"]):
