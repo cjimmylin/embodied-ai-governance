@@ -1,0 +1,160 @@
+{
+ "pilot_id": "P41",
+ "dataset_id": "CAN-MS-M2247",
+ "model": "claude-sonnet-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:49",
+ "full_text_chars": 10211,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.0427231,
+  "in": 2,
+  "out": 2155,
+  "cache_read": 11611,
+  "cache_create": 5002,
+  "api_ms": 10490
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "L’IA est là, et BAC est prêt",
+  "title_en": "AI is here, and LAC is ready",
+  "language": "fr",
+  "issuers": [
+   {
+    "name": "Bibliothèque et Archives Canada",
+    "role": "lead",
+    "country": "CA"
+   }
+  ],
+  "issuer_type": "government_executive",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [
+   "CA"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "guideline",
+  "is_governance_document": {
+   "value": true,
+   "quote": "Le présent énoncé de position décrit l’orientation stratégique de BAC pour intégrer l’IA à ses activités et à ses services.",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "voluntary",
+   "quote": "Le présent énoncé de position décrit l’orientation stratégique de BAC pour intégrer l’IA à ses activités et à ses services.",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "in_force",
+   "quote": "Nos principes directeurs sont les suivants :",
+   "confidence": "low"
+  },
+  "date_issued": "",
+  "date_precision": "unknown",
+  "date_basis": "unknown",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [
+   {
+    "tool": "training",
+    "quote": "en créant des ressources éducatives pour évaluer la crédibilité des sources en collaborant avec du personnel enseignant pour développer des compétences en recherche à partir de sources fiables",
+    "confidence": "medium"
+   },
+   {
+    "tool": "disclosure_or_labelling",
+    "quote": "Nous mesurerons, évaluerons et communiquerons les résultats de nos activités en matière d’IA",
+    "confidence": "medium"
+   },
+   {
+    "tool": "human_oversight",
+    "quote": "Le jugement humain, la mise en contexte et la révision demeurent au cœur de toutes les décisions qui touchent l’accès et l’interprétation.",
+    "confidence": "medium"
+   }
+  ],
+  "sectors": [
+   "public_administration",
+   "research",
+   "education"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 2,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 1,
+   "beneficence": 1,
+   "freedom_autonomy": 0,
+   "trust": 2,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 2,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "Nous nous engageons à faire preuve de transparence dans l’utilisation des outils d’IA."
+   },
+   {
+    "principle": "justice_fairness",
+    "quote": "Notre approche comprend des stratégies délibérées pour cerner et atténuer les biais en matière de description et d’accès"
+   },
+   {
+    "principle": "trust",
+    "quote": "En tant qu’institution publique, nous savons que la confiance se gagne par des actions réfléchies."
+   },
+   {
+    "principle": "human_oversight",
+    "quote": "Les outils d’IA sont conçus pour soutenir l’expertise professionnelle, et non pour la remplacer."
+   }
+  ],
+  "governance_topics": [
+   "education_and_skills",
+   "ethics_general",
+   "intellectual_property"
+  ],
+  "primary_topic": "ethics_general",
+  "stated_aims": [
+   "public_service_improvement",
+   "protecting_rights"
+  ],
+  "instruments_cited": [
+   "Ambition numérique du Canada",
+   "Politique sur les services et le numérique",
+   "Stratégie en matière d’intelligence artificielle pour la fonction publique fédérale",
+   "Directive sur la prise de décisions automatisée"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Position statement by Library and Archives Canada on integrating AI into its operations. It sets four guiding principles (transparency, fairness, human involvement, trust) and three pillars: accessible collections, trust in information, and partnerships. Aligned with federal digital and AI policies. Copyright is excluded.",
+  "key_provisions": [
+   "Four principles: transparency, fairness, human involvement, trust",
+   "Pillar 1: improve metadata to make collections more accessible",
+   "Pillar 2: build trust in information and counter disinformation through education",
+   "Pillar 3: partnerships to foster innovation in libraries and archives",
+   "Aligned with federal Directive on Automated Decision-Making"
+  ]
+ }
+}

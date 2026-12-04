@@ -1,0 +1,237 @@
+{
+ "pilot_id": "P32",
+ "dataset_id": "AFR-C06117",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:04:30",
+ "full_text_chars": 53701,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.2375062,
+  "in": 2,
+  "out": 4616,
+  "cache_read": 11611,
+  "cache_create": 17857,
+  "api_ms": 32593
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Guidelines on Responsible AI in Social Protection and Welfare Systems in Africa",
+  "title_en": "Guidelines on Responsible AI in Social Protection and Welfare Systems in Africa",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "African Union Development Agency (AUDA-NEPAD)",
+    "role": "lead",
+    "country": "INT"
+   },
+   {
+    "name": "African Union High-Level Panel on Emerging Technologies (APET)",
+    "role": "co_issuer",
+    "country": "INT"
+   }
+  ],
+  "issuer_type": "international_body",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [
+   "AU"
+  ],
+  "countries_discussed": [
+   "KE"
+  ],
+  "jurisdiction_level": "regional",
+  "document_form": "guideline",
+  "is_governance_document": {
+   "value": true,
+   "quote": "These Guidelines provide a continental reference for the responsible adoption of AI in social protection and welfare systems in Africa.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "voluntary",
+   "quote": "The Guidelines are normative and voluntary. Member States are encouraged to adopt, adapt, and implement them through national legislation, regulations, policies, programme operations",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "proposal_or_draft",
+   "quote": "A consolidated reference list will accompany the published version of these Guidelines.",
+   "confidence": "medium"
+  },
+  "date_issued": "2026",
+  "date_precision": "year",
+  "date_basis": "inferred",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "image-based household asset assessment using satellite or drone data",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "passing",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "automated_decision_systems",
+   "biometrics_and_surveillance"
+  ],
+  "approach": "sectoral",
+  "governance_tools": [
+   {
+    "tool": "human_oversight",
+    "quote": "AI applications used to determine eligibility, targeting or benefit levels are urged to be subject to mandatory human review. They are urged not to make final decisions affecting access to benefits.",
+    "confidence": "high"
+   },
+   {
+    "tool": "audit_or_impact_assessment",
+    "quote": "Member States are urged to require data protection impact assessments (DPIAs) for AI in social protection projects that involve large-scale processing of beneficiary data",
+    "confidence": "high"
+   },
+   {
+    "tool": "disclosure_or_labelling",
+    "quote": "AI used to communicate with beneficiaries (including chatbots and translation tools) are urged to make their non-human nature clear and are urged not to impersonate human staff.",
+    "confidence": "high"
+   },
+   {
+    "tool": "data_rules",
+    "quote": "are urged to be subject to enhanced safeguards, including stricter limits on retention and prohibitions on profiling for non-welfare purposes.",
+    "confidence": "medium"
+   },
+   {
+    "tool": "testing_permit_or_sandbox",
+    "quote": "Member States are urged to provide regulatory sandboxes and other safe testing environments for AI applications in social protection",
+    "confidence": "medium"
+   },
+   {
+    "tool": "new_oversight_body",
+    "quote": "Member States are urged to designate or establish institutional responsibility within the ministry of social protection, social welfare or labour, or a comparable authority, for the oversight of AI in social protection systems.",
+    "confidence": "medium"
+   },
+   {
+    "tool": "training",
+    "quote": "Member States are urged to develop and implement continuous professional development programmes for social protection workers and key stakeholders, covering the responsible use of AI",
+    "confidence": "high"
+   },
+   {
+    "tool": "procurement",
+    "quote": "Programme implementers are urged to evaluate AI tools before acquisition and continuously during use, against criteria including fairness, transparency, accessibility, security, value for money",
+    "confidence": "medium"
+   },
+   {
+    "tool": "risk_tiers",
+    "quote": "Member States may provide proportionate exemptions for low-risk uses of AI — such as administrative document processing or aggregate analytics — provided that core principles of data protection, transparency and human oversight are maintained.",
+    "confidence": "medium"
+   },
+   {
+    "tool": "international_cooperation",
+    "quote": "Regional Economic Communities are encouraged to support harmonisation of national approaches to AI in social protection within their regions",
+    "confidence": "medium"
+   }
+  ],
+  "sectors": [
+   "public_administration"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 2,
+   "non_maleficence": 2,
+   "responsibility_accountability": 2,
+   "privacy": 2,
+   "beneficence": 1,
+   "freedom_autonomy": 1,
+   "trust": 1,
+   "sustainability": 2,
+   "dignity": 2,
+   "solidarity": 2,
+   "human_oversight": 2,
+   "robustness_security": 2,
+   "inclusive_growth": 1,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "Where AI contributes to decisions that affect access to benefits, the decision-making process must be explainable to those affected."
+   },
+   {
+    "principle": "justice_fairness",
+    "quote": "AI in social protection must be designed and deployed to reduce, not widen, existing inequalities of access, gender, age, disability, geography, language, ethnicity and migration status."
+   },
+   {
+    "principle": "non_maleficence",
+    "quote": "Risk assessments and procedures to preclude harm to beneficiaries, communities and the broader social compact must precede deployment."
+   },
+   {
+    "principle": "responsibility_accountability",
+    "quote": "Clear lines of resp onsibility must be established for the procurement, deployment, monitoring and decommissioning of AI in social protection, with mechanisms for redress when harms occur."
+   },
+   {
+    "principle": "privacy",
+    "quote": "It must be processed in compliance with applicable national data protection law and the principles of lawfulness, purpose limitation, data minimisation, accuracy, storage limitation, integrity, confidentiality and accountability."
+   },
+   {
+    "principle": "sustainability",
+    "quote": "The environmental footprint of AI in social protection — including the energy demands of training, inference and data centre operation — must be considered in procurement and deployment."
+   },
+   {
+    "principle": "dignity",
+    "quote": "AI in social protection must respect the inherent dignity, rights and freedoms of beneficiaries, applicants and the public, with particular attention to the poorest and most vulnerable."
+   },
+   {
+    "principle": "solidarity",
+    "quote": "Member States and programme implementers must adopt active strategies to identify a nd serve the unregistered, and must ensure that automation does not become a barrier to access."
+   },
+   {
+    "principle": "human_oversight",
+    "quote": "Final responsibility for decisions affecting access to social protection must rest with humans."
+   },
+   {
+    "principle": "robustness_security",
+    "quote": "Robust cybersecurity measures must protect social registries and beneficiary data systems against unauthorised access, breaches, and exploitation"
+   }
+  ],
+  "governance_topics": [
+   "children_and_vulnerable_groups",
+   "education_and_skills",
+   "ethics_general",
+   "consumer_protection"
+  ],
+  "primary_topic": "children_and_vulnerable_groups",
+  "stated_aims": [
+   "protecting_rights",
+   "managing_risk",
+   "public_service_improvement"
+  ],
+  "instruments_cited": [
+   "AU Continental Artificial Intelligence Strategy (2024)",
+   "Agenda 2063",
+   "AU Data Policy Framework (2022)",
+   "AU Digital Transformation Strategy for Africa (2020-2030)",
+   "Malabo Convention",
+   "Africa Declaration on Artificial Intelligence",
+   "African Charter on Human and Peoples' Rights",
+   "Maputo Protocol on the Rights of Women in Africa",
+   "African Charter on the Rights and Welfare of the Child",
+   "Protocol on the Rights of Persons with Disabilities in Africa",
+   "UNESCO Recommendation on the Ethics of Artificial Intelligence",
+   "OECD AI Principles",
+   "Science, Technology and Innovation Strategy for Africa",
+   "AU Social Agenda"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Draft voluntary sector-specific guidelines from AUDA-NEPAD/APET for African Union Member States on responsible AI in social protection and welfare. They set seven cross-cutting principles plus proportionality and dynamic inclusion, and recommend mandatory human review of eligibility decisions, DPIAs, fairness audits, AI disclosure, sandboxes, institutional oversight, training and redress mechanisms.",
+  "key_provisions": [
+   "AI should not make final decisions to enrol, exclude, suspend or sanction beneficiaries; mandatory human review for high-stakes uses",
+   "Member States urged to require DPIAs, fairness audits and regular independent audits of high-stakes AI",
+   "Right not to be subject to wholly automated decisions, with rights to explanation, contest and redress",
+   "Chatbots must disclose non-human nature; fraud flags alone should not trigger benefit suspension",
+   "Enhanced safeguards for vulnerable groups' data; proportionate exemptions for low-risk uses; periodic reporting via AUDA-NEPAD/APET"
+  ]
+ }
+}

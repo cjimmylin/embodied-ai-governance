@@ -1,0 +1,163 @@
+{
+ "pilot_id": "P02",
+ "dataset_id": "EUR-J01582",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:02:50",
+ "full_text_chars": 26528,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.13735819999999999,
+  "in": 2,
+  "out": 3035,
+  "cache_read": 11611,
+  "cache_create": 9291,
+  "api_ms": 22270
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Opinion of the European Committee of the Regions – Challenges and opportunities of artificial intelligence in the public sector: defining the role of regional and local authorities",
+  "title_en": "Opinion of the European Committee of the Regions – Challenges and opportunities of artificial intelligence in the public sector: defining the role of regional and local authorities",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "European Committee of the Regions",
+    "role": "lead",
+    "country": "EU"
+   }
+  ],
+  "issuer_type": "international_body",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [
+   "EU"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "regional",
+  "document_form": "ethical_framework",
+  "is_governance_document": {
+   "value": true,
+   "quote": "encourages the development of specific ethical guidelines and governance frameworks for the use of AI in the public sector at local and regional level, which can be shared and adopted across the EU",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "voluntary",
+   "quote": "POLICY RECOMMENDATIONS THE EUROPEAN COMMITTEE OF THE REGIONS (CoR),",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "in_force",
+   "quote": "Brussels, 21 November 2024. The President of the European Committee of the Regions Vasco ALVES CORDEIRO",
+   "confidence": "medium"
+  },
+  "date_issued": "2024-11-21",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general",
+   "automated_decision_systems"
+  ],
+  "approach": "ai_wide",
+  "governance_tools": [],
+  "sectors": [
+   "public_administration",
+   "cross_sector"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 2,
+   "non_maleficence": 1,
+   "responsibility_accountability": 1,
+   "privacy": 2,
+   "beneficence": 2,
+   "freedom_autonomy": 1,
+   "trust": 1,
+   "sustainability": 1,
+   "dignity": 0,
+   "solidarity": 1,
+   "human_oversight": 2,
+   "robustness_security": 2,
+   "inclusive_growth": 2,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 1,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "stresses the importance of ensuring transparency and public participation in AI-related decision-making processes by providing clear and accessible information on ongoing initiatives"
+   },
+   {
+    "principle": "justice_fairness",
+    "quote": "Local and regional authorities must act to ensure the ethical use of AI for public services at local level and ensure that the adoption of AI does not reinforce existing inequalities or exclude marginalised communities"
+   },
+   {
+    "principle": "privacy",
+    "quote": "underlines the complexities surrounding the deployment of AI systems in key sectors that handle particularly sensitive personal data, such as law enforcement agencies"
+   },
+   {
+    "principle": "beneficence",
+    "quote": "believes that AI will offer real opportunities for progress and well-being provided it is used for that purpose, and in a transparent, traceable and neutral manner"
+   },
+   {
+    "principle": "human_oversight",
+    "quote": "recognises that, although AI can streamline processes, it cannot replace human judgment, especially in areas where ethical evaluation, creativity, and complex decision-making are essential"
+   },
+   {
+    "principle": "robustness_security",
+    "quote": "recommends that the more widespread deployment of AI systems be matched by an increased presence of IT control systems and proper training of operators, so as to enhance protection against cyberattacks, manipulation and interference by state and non-state actors"
+   },
+   {
+    "principle": "inclusive_growth",
+    "quote": "highlights the need to avoid an ‘AI gap’ between public administrations that are able to understand, master and make full use of these technologies and those that are not"
+   }
+  ],
+  "governance_topics": [
+   "education_and_skills",
+   "industrial_policy_and_innovation",
+   "ethics_general",
+   "other"
+  ],
+  "primary_topic": "other",
+  "stated_aims": [
+   "public_service_improvement",
+   "protecting_rights",
+   "competitiveness",
+   "managing_risk"
+  ],
+  "instruments_cited": [
+   "EU AI Act",
+   "Charter of Fundamental Rights of the European Union",
+   "Data Governance Act",
+   "European Health Data Space",
+   "European data strategy",
+   "Digital Europe Programme",
+   "Horizon Europe",
+   "Recovery and Resilience Facility"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Opinion of the European Committee of the Regions (rapporteur Alberto Cirio) on AI in the public sector. It sets out the role of local and regional authorities in adopting AI. It welcomes the AI Act and calls for implementation guidelines, regulatory sandboxes, training for civil servants, data spaces, EU funding and a European conformity certification system for public-sector AI.",
+  "key_provisions": [
+   "Calls for guidelines for regional and local governments on implementing the AI Act, plus awareness and training programmes",
+   "Promotes EU-level regulatory sandboxes with easy access for SMEs",
+   "Proposes an 'Erasmus+ AI' programme for civil servants, and multilingual public procurement guidelines for AI",
+   "Urges human supervision, transparency, non-discrimination and cybersecurity in public-sector AI",
+   "Suggests a European conformity certification system for public-administration AI tools, coordinated with the AI Office"
+  ]
+ }
+}

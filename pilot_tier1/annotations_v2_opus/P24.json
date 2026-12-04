@@ -1,0 +1,110 @@
+{
+ "pilot_id": "P24",
+ "dataset_id": "LAT-C01085",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:46",
+ "full_text_chars": 4923,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.0624262,
+  "in": 2,
+  "out": 1702,
+  "cache_read": 11611,
+  "cache_create": 3257,
+  "api_ms": 12098
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "1st CTU Caribbean Artificial Intelligence Forum (CAIF 2026) – Delegate Information and Provisional Agenda",
+  "title_en": "1st CTU Caribbean Artificial Intelligence Forum (CAIF 2026) – Delegate Information and Provisional Agenda",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Caribbean Telecommunications Union (CTU)",
+    "role": "lead",
+    "country": "INT"
+   }
+  ],
+  "issuer_type": "international_body",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [],
+  "countries_discussed": [
+   "TT"
+  ],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "other",
+  "is_governance_document": {
+   "value": false,
+   "quote": "Opening Ceremony, keynote and feature addresses, high -level panels, AI policy discussions, youth debate, women in AI, roundtables and networking receptions.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2026",
+  "date_precision": "year",
+  "date_basis": "inferred",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 1,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 1,
+   "inclusive_growth": 1,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [],
+  "primary_topic": "none",
+  "stated_aims": [],
+  "instruments_cited": [],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Logistics information and provisional agenda for the first Caribbean Telecommunications Union AI Forum (23–24 July 2026, UWI St. Augustine, Trinidad and Tobago). Sessions cover regional harmonisation through the Caribbean AI Task Force, ethical AI, data sovereignty, IP, AI literacy, climate resilience and economic transformation. The document contains no governance provisions and does not mention physical AI.",
+  "key_provisions": [
+   "Forum to be held 23–24 July 2026 at UWI St. Augustine, Trinidad and Tobago",
+   "Agenda includes launch of the Caribbean AI Task Force final report",
+   "Panels on regional harmonisation, rights-based AI, data sovereignty, cybersecurity and IP",
+   "Sessions on AI literacy, the future workforce, climate resilience and economic growth in SIDS"
+  ]
+ }
+}

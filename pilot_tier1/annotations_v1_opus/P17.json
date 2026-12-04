@@ -1,0 +1,137 @@
+{
+ "pilot_id": "P17",
+ "dataset_id": "USA-C01997",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1_v1.md",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:23",
+ "full_text_chars": 11825,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.07501200000000001,
+  "in": 2,
+  "out": 1784,
+  "cache_read": 9100,
+  "cache_create": 4688,
+  "api_ms": 12457
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Chapter 12 Ethics in AI and Robotics: A Strategic Challenge",
+  "title_en": "Chapter 12 Ethics in AI and Robotics: A Strategic Challenge",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Springer (SpringerBriefs in Ethics; Bartneck et al.)",
+    "role": "lead",
+    "country": "CH"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [
+   "CA",
+   "MX",
+   "JP",
+   "IN",
+   "SG",
+   "FI",
+   "CN",
+   "DE",
+   "FR",
+   "NZ"
+  ],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "In this book we have given preliminary answers to many of these issues",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2021",
+  "date_precision": "year",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "Such autonomous systems—or more speciﬁcally intelligent autonomous systems—act; they do things.",
+   "confidence": "medium"
+  },
+  "embodiment": "mixed",
+  "physical_ai_relevance": "passing",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general",
+   "robotics_and_autonomous_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "cross_sector"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 1,
+   "responsibility_accountability": 0,
+   "privacy": 1,
+   "beneficence": 1,
+   "freedom_autonomy": 1,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 1,
+   "inclusive_growth": 1,
+   "physical_safety": 1,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 1
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "ethics_general",
+   "industrial_policy_and_innovation",
+   "labour_and_employment",
+   "military_use",
+   "other"
+  ],
+  "primary_topic": "ethics_general",
+  "stated_aims": [],
+  "instruments_cited": [
+   "Pan-Canadian AI Strategy",
+   "European Commission Communication on Artificial Intelligence (2018)",
+   "EU Coordinated Plan on AI (2018)",
+   "German AI Strategy",
+   "French AI Strategy",
+   "New Zealand AI Strategy (AI Forum)",
+   "GDPR"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Concluding book chapter from 'An Introduction to Ethics in Robotics and AI' (Springer 2021) reviewing national and supranational AI strategies, arguing that ethics is central at design, societal and policy levels, and that AI and robotics governance needs international cooperation on privacy, labour, warfare and development.",
+  "key_provisions": [
+   "Governments worldwide have issued AI strategies driven by competitiveness and fears of societal harm",
+   "Public discourse focuses on labour impacts, autonomy, privacy and safety",
+   "Ethics matters at engineering design, societal and policy levels",
+   "Industry wants clear rules; legal uncertainty may deter AI deployment",
+   "International cooperation is needed on data protection, labour, AI warfare and development benefits"
+  ]
+ }
+}

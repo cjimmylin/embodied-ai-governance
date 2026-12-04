@@ -1,0 +1,139 @@
+{
+ "pilot_id": "P13",
+ "dataset_id": "ASI-C06981",
+ "model": "claude-sonnet-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:02:57",
+ "full_text_chars": 5800,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.033679100000000003,
+  "in": 2,
+  "out": 1987,
+  "cache_read": 11611,
+  "cache_create": 3161,
+  "api_ms": 9641
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "National AI Impact Programme: Empowering Enterprises and Workers to Transform with AI (Factsheet)",
+  "title_en": "National AI Impact Programme: Empowering Enterprises and Workers to Transform with AI (Factsheet)",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Ministry of Digital Development and Information",
+    "role": "lead",
+    "country": "SG"
+   }
+  ],
+  "issuer_type": "government_executive",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [
+   "SG"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "news",
+  "is_governance_document": {
+   "value": true,
+   "quote": "the new NAIIP will support 10,000 enterprises over the next three years to advance their AI adoption journey.",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "voluntary",
+   "quote": "the new NAIIP will support 10,000 enterprises over the next three years to advance their AI adoption journey.",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "in_force",
+   "quote": "MDDI announced the launch of the National AI Impact Programme (NAIIP), to strengthen Singapore's AI capabilities across enterprises and workers.",
+   "confidence": "medium"
+  },
+  "date_issued": "2026-03-02",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general"
+  ],
+  "approach": "ai_wide",
+  "governance_tools": [
+   {
+    "tool": "funding",
+    "quote": "IMDA, with EnterpriseSG, has curated and pre-approved market proven cost-effective solutions from reputable vendors, available with grant support to reduce barriers for SME adoption.",
+    "confidence": "medium"
+   },
+   {
+    "tool": "training",
+    "quote": "IMDA will expand the TeSA 2 initiative to help non-tech workers develop practical AI capabilities, enabling them to leverage AI to transform domain-specific workflows and boost productivity.",
+    "confidence": "high"
+   }
+  ],
+  "sectors": [
+   "cross_sector",
+   "finance"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 1,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 0,
+   "beneficence": 1,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 2,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "inclusive_growth",
+    "quote": "We will support 100,000 workers to become AI Bilingual, by deepening their AI fluency and applying AI to their domain, to be pathfinders to apply AI in their workflows and processes."
+   }
+  ],
+  "governance_topics": [
+   "industrial_policy_and_innovation",
+   "education_and_skills",
+   "labour_and_employment"
+  ],
+  "primary_topic": "industrial_policy_and_innovation",
+  "stated_aims": [
+   "promoting_industry",
+   "competitiveness"
+  ],
+  "instruments_cited": [
+   "National AI Strategy 2.0"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Singapore MDDI factsheet announcing the National AI Impact Programme, which will support 10,000 enterprises and 100,000 workers in AI adoption through a leaders' bootcamp, grant-supported pre-approved AI solutions, and AI fluency training starting with accountancy, legal and tech workers.",
+  "key_provisions": [
+   "Support 10,000 enterprises over three years in AI adoption",
+   "Train 100,000 workers to become AI Bilingual",
+   "Digital Leaders Accelerator Bootcamp launched by IMDA",
+   "Raise AI-enabled share of pre-approved grant-supported solutions from 30% to 50%",
+   "Expanded TeSA programme starting with accountancy and legal professionals"
+  ]
+ }
+}

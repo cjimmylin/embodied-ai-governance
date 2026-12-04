@@ -1,0 +1,148 @@
+{
+ "pilot_id": "P27",
+ "dataset_id": "LAT-C01302",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:04:03",
+ "full_text_chars": 27453,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.13379420000000003,
+  "in": 2,
+  "out": 2412,
+  "cache_read": 11611,
+  "cache_create": 10403,
+  "api_ms": 17830
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Inteligencia Artificial y Derechos Humanos: Protección de la privacidad y los datos",
+  "title_en": "Artificial Intelligence and Human Rights: Protection of privacy and personal data",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Universidad de La Costa, Department of Law and Political Sciences",
+    "role": "lead",
+    "country": "CO"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [
+   "INT",
+   "EU"
+  ],
+  "countries_discussed": [
+   "DE",
+   "ES"
+  ],
+  "jurisdiction_level": "international",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "From the bibliographic review, the purpose is to analyze the evolution of the law in protecting privacy and personal data from a global perspective",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2025-06-16",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "new technological trends such as robotics, augmented reality, blockchains, sustainable technology, and artificial intelligence are directed",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "passing",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general",
+   "biometrics_and_surveillance",
+   "automated_decision_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "cross_sector",
+   "public_administration"
+  ],
+  "principles": {
+   "transparency": 1,
+   "justice_fairness": 1,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 2,
+   "beneficence": 1,
+   "freedom_autonomy": 2,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 2,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "privacy",
+    "quote": "the fundamental right to data protection seeks to guarantee the individual the power to control any type of personal data, its use, and destination, with the aim of preventing illicit trafficking and damage to the dignity and rights affected."
+   },
+   {
+    "principle": "freedom_autonomy",
+    "quote": "a new right called informational self-determination. This right recognizes the ability of individuals to decide on the processing of their personal data"
+   },
+   {
+    "principle": "dignity",
+    "quote": "the defined and sustainable recognition of human dignity must be more present than ever in technological development and in the way in which regulation is configured around this postulate."
+   }
+  ],
+  "governance_topics": [
+   "ethics_general",
+   "other"
+  ],
+  "primary_topic": "other",
+  "stated_aims": [],
+  "instruments_cited": [
+   "Universal Declaration of Human Rights",
+   "International Covenant on Civil and Political Rights",
+   "Convention on the Rights of the Child",
+   "International Convention on the Protection of the Rights of All Migrant Workers",
+   "OECD Privacy Guidelines",
+   "Directive 95/46/EC",
+   "GDPR",
+   "Coordinated Plan on AI",
+   "WSIS Declaration of Principles",
+   "German Census judgment 1983",
+   "CJEU Google Spain (Costeja)"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "A bibliographic review by Colombian legal scholars of how the law protecting privacy and personal data has developed in human rights systems and in EU law. It considers the challenges AI raises, such as facial recognition. It argues that ethics, human dignity and national and transnational legal safeguards must govern AI's use of personal data.",
+  "key_provisions": [
+   "Data protection is a fundamental right separate from, but linked to, privacy, and it rests on human dignity.",
+   "Informational self-determination (German Census judgment, 1983) and the right to be forgotten (Costeja case, GDPR Art. 17) are key milestones.",
+   "State facial recognition AI makes it hard to exercise ARCO rights (access, rectification, cancellation and opposition) and may amount to prior censorship that violates freedom of expression.",
+   "AI's automated processing calls for new ways of exercising data protection rights, including to prevent discrimination.",
+   "A new way of interpreting the law is needed that puts human dignity at the centre of technological systems."
+  ]
+ }
+}

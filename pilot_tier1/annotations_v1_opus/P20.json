@@ -1,0 +1,120 @@
+{
+ "pilot_id": "P20",
+ "dataset_id": "USA-C01974",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1_v1.md",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:32",
+ "full_text_chars": 833,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.054912,
+  "in": 2,
+  "out": 1941,
+  "cache_read": 9100,
+  "cache_create": 1783,
+  "api_ms": 15681
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "§708.7 Harassment",
+  "title_en": "§708.7 Harassment (Iowa Code)",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Iowa General Assembly (Iowa Code)",
+    "role": "lead",
+    "country": "US"
+   }
+  ],
+  "issuer_type": "legislature",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [
+   "US"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "subnational",
+  "document_form": "statute",
+  "is_governance_document": {
+   "value": true,
+   "quote": "708.7 Harassment.",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "binding",
+   "quote": "§708.7 708.7 Harassment.",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "in_force",
+   "quote": "2025, 708.7",
+   "confidence": "low"
+  },
+  "date_issued": "2024",
+  "date_precision": "year",
+  "date_basis": "inferred",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "not_ai",
+  "wider_ai_categories": [],
+  "approach": "not_applicable",
+  "governance_tools": [
+   {
+    "tool": "penalties_or_sanctions",
+    "quote": "b. person. 2. a. following:",
+    "confidence": "low"
+   }
+  ],
+  "sectors": [],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "criminal_liability"
+  ],
+  "primary_topic": "criminal_liability",
+  "stated_aims": [],
+  "instruments_cited": [
+   "47 U.S.C. §230",
+   "Iowa Code chapter 692A",
+   "Iowa Code §728.1"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Garbled extract of Iowa Code §708.7 (Harassment), a criminal statute that defines harassment offences and their degrees, refers to sex offender registry provisions (ch. 692A) and to 47 U.S.C. §230. The readable text does not address AI or robots.",
+  "key_provisions": [
+   "Defines the criminal offence of harassment, including conduct involving posting or dissemination",
+   "Grades harassment into degrees with corresponding penalties",
+   "Links certain violations to sex offender registry requirements under chapter 692A",
+   "References 47 U.S.C. §230 regarding online service provider liability"
+  ]
+ }
+}

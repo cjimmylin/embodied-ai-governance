@@ -1,0 +1,225 @@
+{
+ "pilot_id": "P05",
+ "dataset_id": "EUR-C00190",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:02:58",
+ "full_text_chars": 94821,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": true,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.505968,
+  "in": 2,
+  "out": 4260,
+  "cache_read": 0,
+  "cache_create": 52595,
+  "api_ms": 30281
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "Bozza di linee guida per l’adozione di Intelligenza Artificiale nella pubblica amministrazione",
+  "title_en": "Draft Guidelines for the Adoption of Artificial Intelligence in Public Administration",
+  "language": "it",
+  "issuers": [
+   {
+    "name": "AgID - Agenzia per l'Italia Digitale",
+    "role": "lead",
+    "country": "IT"
+   },
+   {
+    "name": "ACN - Agenzia per la Cybersicurezza Nazionale",
+    "role": "co_issuer",
+    "country": "IT"
+   },
+   {
+    "name": "Dipartimento per la Trasformazione Digitale, Presidenza del Consiglio dei Ministri",
+    "role": "co_issuer",
+    "country": "IT"
+   }
+  ],
+  "issuer_type": "regulator",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [
+   "IT"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "guideline",
+  "is_governance_document": {
+   "value": true,
+   "quote": "Le presenti Linee Guida concernono le modalità di adozione dei sistemi di Intelligenza Artificiale con particolare riferimento agli aspetti di conformità normativa e di impatto organizzativo.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "draft_or_consultation",
+   "quote": "Versione 1.0 del 14.02.2025 – Consultazione pubblica",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "consultation",
+   "quote": "Versione 1.0 del 14.02.2025 – Consultazione pubblica",
+   "confidence": "high"
+  },
+  "date_issued": "2025-02-14",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general",
+   "automated_decision_systems",
+   "foundation_models_and_generative_ai"
+  ],
+  "approach": "ai_wide",
+  "governance_tools": [
+   {
+    "tool": "risk_tiers",
+    "quote": "Le PA DEVONO tenere in considerazione la classificazione dei sistemi di IA in base ai livelli di rischio delineati dall’AI Act",
+    "confidence": "high"
+   },
+   {
+    "tool": "human_oversight",
+    "quote": "la PA deployer DEVE adottare procedure e strumenti per assicurare il monitoraggio, l’interpretazione e, se necessario, l’intervento umano sulle decisioni generate dall’IA.",
+    "confidence": "high"
+   },
+   {
+    "tool": "disclosure_or_labelling",
+    "quote": "Le PA che adottano sistemi di IA DEVONO implementare misure di trasparenza finalizzate a garantire che gli utenti siano consapevoli del loro utilizzo",
+    "confidence": "high"
+   },
+   {
+    "tool": "audit_or_impact_assessment",
+    "quote": "le PA, nel ruolo di deployer, DEVONO effettuare, nei casi previsti dall’art. 27 dell’AI Act, una valutazione dell’impatto sui diritti fondamentali (FRIA), prima dell’utilizzo del sistema.",
+    "confidence": "high"
+   },
+   {
+    "tool": "data_rules",
+    "quote": "le PA adottano sistemi di IA dotati di adeguati meccanismi di registrazione necessari a tracciare e conservare nel tempo le operazioni svolte.",
+    "confidence": "medium"
+   },
+   {
+    "tool": "training",
+    "quote": "Le PA DEVONO garantire che tali persone acquisiscano le competenze necessarie  tramite formazione, istruzione o esperienza",
+    "confidence": "high"
+   },
+   {
+    "tool": "self_regulation_code",
+    "quote": "le PA DEVONO adottare un codice etico per l’IA. Tale codice DEVE divenire uno strumento di governance vincolante",
+    "confidence": "high"
+   },
+   {
+    "tool": "standard_referenced",
+    "quote": "Nell’attesa della definizione delle specifiche norme tecniche armonizzate (cfr. par. 4.4), la PA PUÒ fare riferimento alle norme tecniche UNI ISO 3100024 e alla ISO/IEC 2389425.",
+    "confidence": "medium"
+   },
+   {
+    "tool": "procurement",
+    "quote": "Le PA deployer di sistemi di IA ad alto rischio DEVONO verificare, preliminarmente alla loro adozione, che i sistemi siano conformi ai requisiti previsti dell’IA Act",
+    "confidence": "high"
+   },
+   {
+    "tool": "new_oversight_body",
+    "quote": "la responsabilità della gestione dell’IA nelle PA deve essere affidata al RTD e al suo ufficio (UTD). Gli organi direttivi DEVONO garantire questa assegnazione",
+    "confidence": "medium"
+   }
+  ],
+  "sectors": [
+   "public_administration"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 2,
+   "non_maleficence": 1,
+   "responsibility_accountability": 2,
+   "privacy": 2,
+   "beneficence": 1,
+   "freedom_autonomy": 1,
+   "trust": 1,
+   "sustainability": 1,
+   "dignity": 0,
+   "solidarity": 1,
+   "human_oversight": 2,
+   "robustness_security": 2,
+   "inclusive_growth": 1,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 1,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "le PA adottano sistemi di AI garantendo la trasparenza e comprensibilità delle loro decisioni e del funzionamento. Le PA garantiscono una adeguata spiegabilità dei risultati"
+   },
+   {
+    "principle": "justice_fairness",
+    "quote": "Le PA assicurano un trattamento equo per tutti i soggetti e gruppi coinvolti nell’adozione dell’IA, promuovendo la parità di accesso, l'uguaglianza di genere e la diversità culturale."
+   },
+   {
+    "principle": "responsibility_accountability",
+    "quote": "la responsabilità ultima delle decisioni adottate, in modo automatico o supervisionato, dai sistemi di IA rimane in capo alla PA."
+   },
+   {
+    "principle": "privacy",
+    "quote": "Le PA adottano i sistemi di IA nel rispetto delle norme unionali e nazionali vigenti in materia di protezione dei dati personali"
+   },
+   {
+    "principle": "human_oversight",
+    "quote": "Le PA garantiscono un livello adeguato di supervisione umana dei sistemi di IA."
+   },
+   {
+    "principle": "robustness_security",
+    "quote": "Le PA assicurano la robustezza dei sistemi di IA, garantendo che essi siano in grado di operare correttamente anche in condizioni avverse o in presenza di guasti."
+   }
+  ],
+  "governance_topics": [
+   "ethics_general",
+   "education_and_skills",
+   "consumer_protection"
+  ],
+  "primary_topic": "other",
+  "stated_aims": [
+   "public_service_improvement",
+   "managing_risk",
+   "protecting_rights"
+  ],
+  "instruments_cited": [
+   "EU AI Act",
+   "GDPR",
+   "Data Act",
+   "Data Governance Act",
+   "NIS2 Directive",
+   "Open Data Directive",
+   "Product Liability Directive 2024/2853",
+   "Charter of Fundamental Rights of the EU",
+   "Codice dell'amministrazione digitale (CAD)",
+   "Piano triennale per l'informatica nella PA 2024-2026",
+   "HLEG Ethics Guidelines for Trustworthy AI",
+   "ISO/IEC 42001",
+   "ISO/IEC 23894",
+   "OECD AI Principles",
+   "UNESCO Recommendation on the Ethics of AI"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Public-consultation draft (v1.0, Feb 2025) of Italian AgID guidelines under the CAD and the Three-Year IT Plan on how public administrations adopt AI. It sets mandatory requirements aligned with the EU AI Act: risk classification, an AI strategy, governance under the digital transition officer, impact assessments, human oversight, transparency, ethics codes, training, data quality and cybersecurity.",
+  "key_provisions": [
+   "Public administrations must classify AI systems by AI Act risk level and identify their role as provider or deployer.",
+   "Each administration must adopt an AI strategy coordinated by the Digital Transition Officer (RTD) and its office.",
+   "Deployers of high-risk AI must carry out a fundamental rights impact assessment (FRIA) and check that suppliers comply with the AI Act.",
+   "Human oversight and transparency are required, including telling users when they interact with AI and explaining automated decisions.",
+   "Staff must be trained, and administrations must adopt and periodically review ethics codes."
+  ]
+ }
+}

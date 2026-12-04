@@ -1,0 +1,125 @@
+{
+ "pilot_id": "P06",
+ "dataset_id": "EUR-MS-M1084",
+ "model": "claude-sonnet-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:02:37",
+ "full_text_chars": 9849,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.06349679999999999,
+  "in": 2,
+  "out": 1659,
+  "cache_read": 4468,
+  "cache_create": 11614,
+  "api_ms": 8722
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "DESNZ: Warm Homes: Local Grant",
+  "title_en": "DESNZ: Warm Homes: Local Grant",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Department for Energy Security and Net Zero",
+    "role": "lead",
+    "country": "GB"
+   },
+   {
+    "name": "Cabinet Office",
+    "role": "co_issuer",
+    "country": "GB"
+   },
+   {
+    "name": "Government Digital Service",
+    "role": "co_issuer",
+    "country": "GB"
+   }
+  ],
+  "issuer_type": "government_executive",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [
+   "GB"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "web_page",
+  "is_governance_document": {
+   "value": false,
+   "quote": "The Warm Homes: Local Grant (WH:LG) service provides users with guidance on whether they are eligible for the Warm Homes: Local Grant",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "date_issued": "2026-03-30",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "The WH:LG Eligibility Checker does not use machine learning or AI-based models. Instead, it operates on a rule-based decision engine",
+   "confidence": "high"
+  },
+  "embodiment": "software_only",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "not_ai",
+  "wider_ai_categories": [],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "public_administration",
+   "home",
+   "energy"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [],
+  "primary_topic": "none",
+  "stated_aims": [],
+  "instruments_cited": [
+   "GDPR"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "UK Algorithmic Transparency Recording Standard (ATRS) record for DESNZ's Warm Homes: Local Grant eligibility checker. It is a rule-based, non-AI online tool that checks eligibility and refers households to local authorities. The record describes the supplier, human review, appeals and architecture.",
+  "key_provisions": [
+   "Tool uses deterministic rules, not machine learning or AI",
+   "Eligible users are referred to their local authority",
+   "Local authorities review submissions and ineligibility disputes",
+   "Supplier Softwire built and maintains the tool under G-Cloud 14",
+   "No formal appeal for tool advice; scheme appeals follow scheme routes"
+  ]
+ }
+}

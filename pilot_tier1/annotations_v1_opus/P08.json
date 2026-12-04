@@ -1,0 +1,131 @@
+{
+ "pilot_id": "P08",
+ "dataset_id": "EUR-MS-M1794",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1_v1.md",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:02:58",
+ "full_text_chars": 10383,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.08138000000000001,
+  "in": 2,
+  "out": 2030,
+  "cache_read": 9100,
+  "cache_create": 4869,
+  "api_ms": 14804
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "UK Export Finance: PRISM (Portfolio Risk Simulation Model)",
+  "title_en": "UK Export Finance: PRISM (Portfolio Risk Simulation Model)",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "UK Export Finance",
+    "role": "lead",
+    "country": "GB"
+   },
+   {
+    "name": "Department for Science, Innovation and Technology",
+    "role": "co_issuer",
+    "country": "GB"
+   },
+   {
+    "name": "Cabinet Office / Government Digital Service",
+    "role": "co_issuer",
+    "country": "GB"
+   }
+  ],
+  "issuer_type": "government_executive",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [
+   "GB"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "report",
+  "is_governance_document": {
+   "value": false,
+   "quote": "An Economic Capital simulation model used to calculate and analyse the risk for a UK Government portfolio of loans, guarantees and insurance products supporting UK exports.",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "date_issued": "2025-12-16",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "automated_decision_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "finance",
+   "public_administration"
+  ],
+  "principles": {
+   "transparency": 1,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 1,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 1,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "other"
+  ],
+  "primary_topic": "other",
+  "stated_aims": [],
+  "instruments_cited": [
+   "Algorithmic Transparency Recording Standard (ATRS) v4.0",
+   "IFRS",
+   "Public Contracts Regulations",
+   "CCS Framework RM6098"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "This is a GOV.UK Algorithmic Transparency Recording Standard record for PRISM. UK Export Finance uses this Monte Carlo credit-risk simulation model to estimate expected and unexpected losses on its export loan, guarantee and insurance portfolio. The model also supports deal pricing, stress testing and checks against the Risk Appetite Limit agreed with HM Treasury. The record sets out ownership, third parties, procurement and assurance.",
+  "key_provisions": [
+   "PRISM estimates portfolio Expected Loss and Unexpected Loss each month using Monte Carlo simulation based on the CreditMetrics approach.",
+   "It is used to price large deals, run stress tests and monitor compliance with the HM Treasury Risk Appetite Limit.",
+   "The model was developed in-house by the Operational Research and Analysis team; GAD quality-assured it and the NAO, Deloitte and Grant Thornton audit it.",
+   "Only credit risk professionals in the Operational Research and Analysis team may use it.",
+   "Third-party data comes from S&P, Bloomberg and AVACS; the simulation engine is @Risk software."
+  ]
+ }
+}

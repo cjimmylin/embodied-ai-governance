@@ -1,0 +1,146 @@
+{
+ "pilot_id": "P22",
+ "dataset_id": "USA-C00742",
+ "model": "claude-sonnet-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:17",
+ "full_text_chars": 19999,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.0525211,
+  "in": 2,
+  "out": 1992,
+  "cache_read": 11611,
+  "cache_create": 7859,
+  "api_ms": 10060
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Bridging the Gap: Early Education on Robot and AI Ethics through the Robot Theater Platform in an Informal Learning Environment",
+  "title_en": "Bridging the Gap: Early Education on Robot and AI Ethics through the Robot Theater Platform in an Informal Learning Environment",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Virginia Tech",
+    "role": "lead",
+    "country": "US"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [
+   "US"
+  ],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "Our research explored the potential of a child -robot theater afterschool program in introducing and discussing robot and AI ethics with elementary school children.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2024-03",
+  "date_precision": "month",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [
+    "humanoid",
+    "companion_robot",
+    "service_robot"
+   ],
+   "main_type": "humanoid",
+   "quote": "Humanoid robots: NAO, Pepper, Moxie, Milo Non-humanoid robots: Aibo, Quincy",
+   "confidence": "medium"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "central",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems",
+   "foundation_models_and_generative_ai"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "education",
+   "research"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 2,
+   "non_maleficence": 0,
+   "responsibility_accountability": 2,
+   "privacy": 2,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 1,
+   "physical_safety": 0,
+   "human_robot_proximity": 2,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "Should AI/robots explain why they make certain choices?"
+   },
+   {
+    "principle": "justice_fairness",
+    "quote": "Two-thirds of students (N = 12) expressed that robots and AI should help all people equally."
+   },
+   {
+    "principle": "responsibility_accountability",
+    "quote": "Students’ responses varied greatly on whether the robot or AI developer, company, user, government, or robot/AI itself should be responsible"
+   },
+   {
+    "principle": "privacy",
+    "quote": "Which of the things companies that made AI/robots should be able to use? (your name, your address, your picture, your speech, your search history"
+   },
+   {
+    "principle": "human_robot_proximity",
+    "quote": "enabling students not only to physically interact with the technology but also to embody and grapple with the ethical considerations."
+   }
+  ],
+  "governance_topics": [
+   "ethics_general",
+   "education_and_skills",
+   "children_and_vulnerable_groups",
+   "human_robot_interaction_social_effects",
+   "research_ethics"
+  ],
+  "primary_topic": "education_and_skills",
+  "stated_aims": [],
+  "instruments_cited": [],
+  "faith_or_religious_perspective": false,
+  "summary_en": "HRI'24 companion paper reporting a nine-session child-robot theater afterschool program with 30 elementary students in a rural US school. It teaches robot and AI ethics (bias, transparency, privacy, responsibility, use) and finds preliminary evidence that children engage in meaningful ethical discussion.",
+  "key_provisions": [
+   "Child-robot theater program blends STEM and arts to teach robot and AI ethics",
+   "Video ethical-dilemma scenarios and a final theatrical performance prompt discussion",
+   "Children favoured equal help from robots but disagreed on transparency and responsibility",
+   "Preliminary findings suggest the approach engages children in ethical discussion",
+   "Existing educational tools target older students and rarely cover ethics"
+  ]
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "pilot_id": "P29",
+ "dataset_id": "MID-C02114",
+ "model": "claude-sonnet-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:27",
+ "full_text_chars": 89472,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.1430731,
+  "in": 2,
+  "out": 1850,
+  "cache_read": 11611,
+  "cache_create": 30852,
+  "api_ms": 10327
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Adoption of artificial intelligence and productivity growth in Kuwait's private sector: Enterprise perspectives and evidence",
+  "title_en": "Adoption of artificial intelligence and productivity growth in Kuwait's private sector: Enterprise perspectives and evidence",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "International Labour Organization (ILO Bureau for Employers' Activities)",
+    "role": "lead",
+    "country": "INT"
+   },
+   {
+    "name": "Kuwait Chamber of Commerce and Industry",
+    "role": "co_issuer",
+    "country": "KW"
+   }
+  ],
+  "issuer_type": "international_body",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [
+   "KW"
+  ],
+  "countries_discussed": [
+   "KW",
+   "QA",
+   "SA",
+   "AE",
+   "US"
+  ],
+  "jurisdiction_level": "national",
+  "document_form": "report",
+  "is_governance_document": {
+   "value": false,
+   "quote": "The findings should be read as indicative practice-based patterns among participating organizations rather than statistically representative estimates for the full private sector.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2026-02",
+  "date_precision": "month",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "software_only",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "foundation_models_and_generative_ai",
+   "ai_in_general"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "cross_sector",
+   "finance"
+  ],
+  "principles": {
+   "transparency": 1,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 1,
+   "privacy": 1,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 1,
+   "inclusive_growth": 2,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "inclusive_growth",
+    "quote": "A core risk is that uneven readiness, e.g. between large firms and SMEs, could translate into a widening productivity gap."
+   }
+  ],
+  "governance_topics": [
+   "industrial_policy_and_innovation",
+   "education_and_skills",
+   "labour_and_employment"
+  ],
+  "primary_topic": "industrial_policy_and_innovation",
+  "stated_aims": [],
+  "instruments_cited": [
+   "Kuwait National AI Strategy 2025–2028",
+   "Vision 2035"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "ILO and Kuwait Chamber of Commerce report based on 34 enterprise interviews and a validation session. It finds AI adoption uneven between large firms and SMEs, productivity gains mostly unverified, and data maturity and governance as binding constraints. It suggests policy priorities on data, skills, measurement and reducing regulatory frictions.",
+  "key_provisions": [
+   "Only 26% of reported productivity impacts are verified; SMEs reported none",
+   "Large firms are more likely than SMEs to have AI policies (45% vs 14%) and training (65% vs 29%)",
+   "Data maturity is the binding constraint on adoption and measurement",
+   "Constraints shift from internal capability gaps to external ones (data residency, vendor dependence) as firms mature",
+   "Policy priorities: data foundations, skills, measurement templates, reduced regulatory frictions"
+  ]
+ }
+}

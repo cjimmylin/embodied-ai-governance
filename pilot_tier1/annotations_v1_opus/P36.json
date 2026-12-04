@@ -1,0 +1,172 @@
+{
+ "pilot_id": "P36",
+ "dataset_id": "OCE-C02436",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1_v1.md",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:04:22",
+ "full_text_chars": 94352,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.283852,
+  "in": 2,
+  "out": 2498,
+  "cache_read": 9100,
+  "cache_create": 29008,
+  "api_ms": 16986
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Guidance on privacy and the use of commercially available AI products",
+  "title_en": "Guidance on privacy and the use of commercially available AI products",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Office of the Australian Information Commissioner (OAIC)",
+    "role": "lead",
+    "country": "AU"
+   }
+  ],
+  "issuer_type": "regulator",
+  "ai_body_or_sector_regulator": "sector_regulator",
+  "jurisdictions": [
+   "AU"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "guideline",
+  "is_governance_document": {
+   "value": true,
+   "quote": "This guidance is intended to assist organisations to comply with their privacy obligations when using commercially available AI products, and to assist with selection of an appropriate product.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "voluntary",
+   "quote": "It does not cover all privacy issues and obligations in relation to the use of AI, and should be considered together with the Privacy Act 1988 (Privacy Act) and the Australian Privacy Principles guidelines .",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "in_force",
+   "quote": "Published: 21 October 2024 Updated: 17 January 2025",
+   "confidence": "high"
+  },
+  "date_issued": "2024-10-21",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "software_only",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "foundation_models_and_generative_ai",
+   "automated_decision_systems",
+   "ai_in_general"
+  ],
+  "approach": "sectoral",
+  "governance_tools": [
+   {
+    "tool": "audit_or_impact_assessment",
+    "quote": "Organisations considering the use of AI products should take a 'privacy by design' approach, which includes conducting a Privacy Impact Assessment.",
+    "confidence": "high"
+   },
+   {
+    "tool": "disclosure_or_labelling",
+    "quote": "ensuring that any public facing AI tools (such as chatbots) are clearly identified as such to users",
+    "confidence": "high"
+   },
+   {
+    "tool": "human_oversight",
+    "quote": "Establishing processes to ensure there is appropriate human oversight of AI outputs, which treat the outputs as statistically informed guesses.",
+    "confidence": "high"
+   },
+   {
+    "tool": "data_rules",
+    "quote": "If AI systems are used to generate or infer personal information, this is a collection of personal information and must comply with APP 3.",
+    "confidence": "high"
+   },
+   {
+    "tool": "training",
+    "quote": "Training staff to understand the design and limitations of an AI system and to anticipate when it may be misleading and why.",
+    "confidence": "medium"
+   }
+  ],
+  "sectors": [
+   "cross_sector"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 1,
+   "non_maleficence": 1,
+   "responsibility_accountability": 1,
+   "privacy": 2,
+   "beneficence": 1,
+   "freedom_autonomy": 1,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 2,
+   "robustness_security": 2,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "Your organisation must be transparent about its handling of personal information in relation to AI systems."
+   },
+   {
+    "principle": "privacy",
+    "quote": "The Privacy Act 1988 and the Australian Privacy Principles (APPs) apply to all uses of AI involving personal information, including where information is used to train, test or use an AI system."
+   },
+   {
+    "principle": "human_oversight",
+    "quote": "It is important that a human user should be responsible for verifying the accuracy of any personal information obtained through AI, and can overturn decisions made."
+   },
+   {
+    "principle": "robustness_security",
+    "quote": "You should take active steps to ensure that the use of an AI system will not expose your organisation's personal information holdings to additional security risks."
+   }
+  ],
+  "governance_topics": [
+   "consumer_protection",
+   "children_and_vulnerable_groups",
+   "labour_and_employment"
+  ],
+  "primary_topic": "consumer_protection",
+  "stated_aims": [
+   "managing_risk",
+   "protecting_rights"
+  ],
+  "instruments_cited": [
+   "Privacy Act 1988 (Cth)",
+   "Australian Privacy Principles",
+   "Australian Privacy Principles guidelines",
+   "Voluntary AI Safety Standard",
+   "DISR Proposals paper for introducing mandatory guardrails for AI in high-risk settings",
+   "OAIC Guidance on privacy and developing and training generative AI models"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "OAIC guidance for organisations deploying commercially available AI products, especially generative AI. It explains how the Australian Privacy Principles apply to AI inputs and outputs. It recommends due diligence when choosing a product, Privacy Impact Assessments, transparency notices, human oversight, accuracy controls and staff training, and advises against entering personal information into public chatbots.",
+  "key_provisions": [
+   "Privacy obligations apply to personal information put into AI systems and to AI outputs, including hallucinations and deepfakes.",
+   "AI-generated or inferred personal information counts as a collection under APP 3; sensitive information needs consent.",
+   "Secondary use of personal information under APP 6 needs consent or reasonable expectation; the OAIC recommends not entering personal information into public generative AI tools.",
+   "Organisations must take reasonable accuracy steps under APP 10, including human oversight and marking AI outputs as probabilistic.",
+   "Organisations should update privacy policies and notices, identify chatbots as AI, audit regularly and train staff."
+  ]
+ }
+}

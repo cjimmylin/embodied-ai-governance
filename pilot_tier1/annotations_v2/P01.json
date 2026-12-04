@@ -1,0 +1,145 @@
+{
+ "pilot_id": "P01",
+ "dataset_id": "EUR-C02944",
+ "model": "claude-sonnet-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:02:38",
+ "full_text_chars": 4706,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.0604648,
+  "in": 2,
+  "out": 2035,
+  "cache_read": 4468,
+  "cache_create": 9916,
+  "api_ms": 10502
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "The General-Purpose AI Code of Practice",
+  "title_en": "The General-Purpose AI Code of Practice",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "European Commission (AI Office)",
+    "role": "lead",
+    "country": "EU"
+   }
+  ],
+  "issuer_type": "international_body",
+  "ai_body_or_sector_regulator": "horizontal_ai_body",
+  "jurisdictions": [
+   "EU"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "regional",
+  "document_form": "web_page",
+  "is_governance_document": {
+   "value": true,
+   "quote": "The General-Purpose AI (GPAI) code of practice is a voluntary tool, prepared by independent experts in a multi-stakeholder process, designed to help industry comply with the AI Act's obligations",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "voluntary",
+   "quote": "The General-Purpose AI (GPAI) code of practice is a voluntary tool, prepared by independent experts in a multi-stakeholder process",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "in_force",
+   "quote": "The code was published on July 10, 2025 .",
+   "confidence": "medium"
+  },
+  "date_issued": "2025-07-10",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "foundation_models_and_generative_ai"
+  ],
+  "approach": "ai_wide",
+  "governance_tools": [
+   {
+    "tool": "self_regulation_code",
+    "quote": "The General-Purpose AI (GPAI) code of practice is a voluntary tool, prepared by independent experts in a multi-stakeholder process",
+    "confidence": "high"
+   },
+   {
+    "tool": "disclosure_or_labelling",
+    "quote": "offers a user-friendly Model Documentation Form (DOCX) which allows providers to easily document the information necessary to comply with the AI Act obligation",
+    "confidence": "medium"
+   },
+   {
+    "tool": "new_oversight_body",
+    "quote": "Signatories of the Code have established the Signatory Taskforce , chaired by the AI Office, to facilitate a coherent application of the Code.",
+    "confidence": "medium"
+   },
+   {
+    "tool": "risk_tiers",
+    "quote": "those that are subject to the AI Act's obligations for providers of general-purpose AI models with systemic risk under Article 55 AI Act",
+    "confidence": "medium"
+   }
+  ],
+  "sectors": [
+   "cross_sector"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 1,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "offers a user-friendly Model Documentation Form (DOCX) which allows providers to easily document the information necessary to comply with the AI Act obligation to on model providers to ensure sufficient transparency."
+   }
+  ],
+  "governance_topics": [
+   "intellectual_property"
+  ],
+  "primary_topic": "intellectual_property",
+  "stated_aims": [
+   "managing_risk"
+  ],
+  "instruments_cited": [
+   "EU AI Act"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "European Commission web page presenting the voluntary General-Purpose AI Code of Practice (published 10 July 2025), with Transparency, Copyright, and Safety and Security chapters, helping GPAI model providers demonstrate compliance with AI Act Articles 53 and 55. Lists signatories and the Signatory Taskforce.",
+  "key_provisions": [
+   "Voluntary code helps GPAI providers demonstrate AI Act compliance",
+   "Transparency chapter with Model Documentation Form",
+   "Copyright chapter on policy to comply with EU copyright law",
+   "Safety and Security chapter for systemic-risk models under Article 55",
+   "Signatory Taskforce chaired by the AI Office"
+  ]
+ }
+}

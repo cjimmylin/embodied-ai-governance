@@ -1,0 +1,120 @@
+{
+ "pilot_id": "P30",
+ "dataset_id": "MID-C02424",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1_v1.md",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:56",
+ "full_text_chars": 14676,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.08726800000000001,
+  "in": 2,
+  "out": 1784,
+  "cache_read": 9100,
+  "cache_create": 6220,
+  "api_ms": 12412
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Review of Ethics of Medical AI",
+  "title_en": "Review of Ethics of Medical AI",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Prince Sultan University",
+    "role": "lead",
+    "country": "SA"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "In Ethics of Medical AI, Professor Giovanni Rubeis encourages professionals to think about the ethical and moral implications of adopting medical AI (MAI).",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2026-03-24",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "A few examples include, robots performing complex surgeries, machines diagnosing cancer and detecting irregularities in X-ray images",
+   "confidence": "high"
+  },
+  "embodiment": "mixed",
+  "physical_ai_relevance": "passing",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "healthcare"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 1,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 2,
+   "beneficence": 1,
+   "freedom_autonomy": 0,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 1,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 1,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "privacy",
+    "quote": "Confidentiality and data privacy are big concerns in medicine and healthcare. Many patients are concerned about their personal data, how it is collected, stored, and distributed."
+   }
+  ],
+  "governance_topics": [
+   "ethics_general",
+   "education_and_skills",
+   "labour_and_employment"
+  ],
+  "primary_topic": "ethics_general",
+  "stated_aims": [],
+  "instruments_cited": [],
+  "faith_or_religious_perspective": false,
+  "summary_en": "A book review in the Journal of Ethics and Emerging Technologies of Giovanni Rubeis's \"Ethics of Medical AI\" (2024). It summarises the book's points on evidence-based medicine, datafication, privacy, upskilling and learning healthcare systems. It criticises the book for leaving out economic dimensions, developing-country contexts and science communication.",
+  "key_provisions": [
+   "Medical AI should be humanised to respect patients' individual values rather than reducing them to data.",
+   "Healthcare professionals need technical and ethical upskilling to use AI tools.",
+   "Managing personal data is more a regulation and policy issue than a technical one.",
+   "The book overlooks implementation challenges in underfunded developing-country health systems.",
+   "Future editions should address the economics of medical AI and the role of science communication."
+  ]
+ }
+}

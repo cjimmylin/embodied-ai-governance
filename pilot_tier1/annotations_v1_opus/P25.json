@@ -1,0 +1,211 @@
+{
+ "pilot_id": "P25",
+ "dataset_id": "LAT-C00594",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1_v1.md",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:53",
+ "full_text_chars": 14513,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.130544,
+  "in": 2,
+  "out": 3431,
+  "cache_read": 9100,
+  "cache_create": 7512,
+  "api_ms": 23227
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "PROJETO DE LEI Nº 391/2026 – Dispõe sobre a regulamentação da posse, do uso e da atualização de robôs humanoides, altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), e a Lei nº 8.078, de 11 de setembro de 1990 (Código de Defesa do Consumidor), e dá outras providências",
+  "title_en": "Bill No. 391/2026 – Regulating the possession, use and updating of humanoid robots, amending the Penal Code and the Consumer Protection Code",
+  "language": "pt",
+  "issuers": [
+   {
+    "name": "Câmara dos Deputados (Dep. Lincoln Portela)",
+    "role": "lead",
+    "country": "BR"
+   }
+  ],
+  "issuer_type": "legislature",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [
+   "BR"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "bill",
+  "is_governance_document": {
+   "value": true,
+   "quote": "Art. 1º Esta Lei regulamenta a fabricação, a importação, a comercialização, a cessão, a posse, o uso, a operação e a atualização de robôs humanoides no território nacional",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "draft_or_consultation",
+   "quote": "PL n.391/2026 Apresentação: 09/02/2026 12:16:43.663 - Mesa",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "proposal_or_draft",
+   "quote": "Por tais razões, entende-se que a aprovação deste Projeto de Lei representa medida necessária",
+   "confidence": "high"
+  },
+  "date_issued": "2026-02-09",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [
+    "humanoid"
+   ],
+   "main_type": "humanoid",
+   "quote": "Robô humanoide: sistema eletromecânico dotado de inteligência artificial, com forma, locomoção ou interação inspiradas no corpo humano, capaz de executar tarefas de maneira autônoma ou semiautônoma",
+   "confidence": "high"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "central",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems"
+  ],
+  "approach": "sectoral",
+  "governance_tools": [
+   {
+    "tool": "ban",
+    "quote": "É expressamente vedada a venda, a cessão, o aluguel, o empréstimo ou qualquer forma de disponibilização de robôs humanoides a: I - pessoas menores de 18 (dezoito) anos",
+    "confidence": "high"
+   },
+   {
+    "tool": "audit_or_impact_assessment",
+    "quote": "assegurar que a programação seja passível de auditoria contínua por órgão federal competente",
+    "confidence": "high"
+   },
+   {
+    "tool": "disclosure_or_labelling",
+    "quote": "disponibilizar ao Poder Público, em formato auditável, a descrição técnica completa da programação funcional do robô",
+    "confidence": "high"
+   },
+   {
+    "tool": "human_oversight",
+    "quote": "mecanismo físico e lógico de desligamento de emergência, acessível e imediato",
+    "confidence": "high"
+   },
+   {
+    "tool": "licensing_or_registration",
+    "quote": "número de série único, exclusivo e inviolável, destinado à sua identificação e individualização",
+    "confidence": "medium"
+   },
+   {
+    "tool": "training",
+    "quote": "A aquisição de robô humanoide fica condicionada à conclusão prévia, pelo adquirente, de curso obrigatório de capacitação técnica e ética",
+    "confidence": "high"
+   },
+   {
+    "tool": "certification",
+    "quote": "O certificado de capacitação será requisito indispensável para a transferência da propriedade.",
+    "confidence": "medium"
+   },
+   {
+    "tool": "operating_limits",
+    "quote": "Qualquer atualização de software, modificação de programação, ampliação de funcionalidades ou alteração das configurações originais de robôs humanoides dependerá de prévia autorização do órgão federal competente",
+    "confidence": "high"
+   },
+   {
+    "tool": "liability_rule",
+    "quote": "O proprietário do robô humanoide responde objetiva e solidariamente pelos danos civis e penais causados pelo equipamento, salvo quando comprovado defeito de fabricação ou programação.",
+    "confidence": "high"
+   },
+   {
+    "tool": "penalties_or_sanctions",
+    "quote": "Permitir, facilitar ou operar robô humanoide em desacordo com a legislação, expondo a perigo a vida, a integridade física ou a segurança pública: Pena - reclusão, de 4 (quatro) a 12 (doze) anos, e multa.",
+    "confidence": "high"
+   },
+   {
+    "tool": "data_rules",
+    "quote": "registro imutável de eventos e comandos executados, com armazenamento mínimo definido em regulamento",
+    "confidence": "medium"
+   }
+  ],
+  "sectors": [
+   "cross_sector",
+   "home"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 0,
+   "non_maleficence": 1,
+   "responsibility_accountability": 2,
+   "privacy": 0,
+   "beneficence": 1,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 1,
+   "solidarity": 0,
+   "human_oversight": 2,
+   "robustness_security": 1,
+   "inclusive_growth": 0,
+   "physical_safety": 2,
+   "human_robot_proximity": 1,
+   "liability_for_physical_damage": 2,
+   "autonomy_level_control": 2,
+   "conformity_assessment_certification": 1,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "A fabricação e a comercialização de robôs humanoides ficam condicionadas à plena transparência de suas funções"
+   },
+   {
+    "principle": "responsibility_accountability",
+    "quote": "O fabricante responderá civil e penalmente quando demonstrado que o ilícito decorreu de: I - defeito de projeto, fabricação ou programação"
+   },
+   {
+    "principle": "human_oversight",
+    "quote": "mecanismo físico e lógico de desligamento de emergência, acessível e imediato"
+   },
+   {
+    "principle": "physical_safety",
+    "quote": "dispositivos que interrompam automaticamente suas atividades em caso de pane, comportamento anômalo ou risco à integridade física, psicológica ou moral de pessoas"
+   },
+   {
+    "principle": "liability_for_physical_damage",
+    "quote": "O proprietário do robô humanoide responde objetiva e solidariamente pelos danos civis e penais causados pelo equipamento"
+   },
+   {
+    "principle": "autonomy_level_control",
+    "quote": "É vedada a existência de funções ocultas, autônomas não declaradas ou mecanismos de autoaprendizado não supervisionáveis."
+   }
+  ],
+  "governance_topics": [
+   "civil_liability",
+   "criminal_liability",
+   "consumer_protection",
+   "children_and_vulnerable_groups",
+   "education_and_skills"
+  ],
+  "primary_topic": "civil_liability",
+  "stated_aims": [
+   "managing_risk",
+   "protecting_rights",
+   "national_security"
+  ],
+  "instruments_cited": [
+   "Brazilian Penal Code (Decreto-Lei nº 2.848/1940)",
+   "Brazilian Consumer Defence Code (Lei nº 8.078/1990)",
+   "Constitution of Brazil"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Brazilian Chamber of Deputies bill (PL 391/2026) regulating the manufacture, sale, possession, use and updating of AI humanoid robots. It requires auditable programming, emergency shutdown, immutable logs and unique serial numbers. It bans supply to minors and incapable persons, mandates buyer training, requires prior approval for software updates, sets strict owner liability and creates a new crime in the Penal Code.",
+  "key_provisions": [
+   "Manufacturers must give the government auditable programming documentation; hidden or unsupervisable self-learning functions are banned",
+   "Mandatory emergency stop, containment systems, immutable event logs and a unique inviolable serial number",
+   "Ban on supplying humanoid robots to minors and to civilly incapable or criminally non-imputable persons",
+   "Mandatory technical and ethical training before purchase; software updates need prior federal approval",
+   "Strict joint liability of owners, manufacturer liability for defects, and a new Penal Code offence with 4–12 years' imprisonment"
+  ]
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "pilot_id": "P28",
+ "dataset_id": "MID-C00473",
+ "model": "claude-sonnet-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:28",
+ "full_text_chars": 23412,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.08346110000000001,
+  "in": 2,
+  "out": 2694,
+  "cache_read": 11611,
+  "cache_create": 13839,
+  "api_ms": 12871
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Yapay Zeka Kanun Teklifi",
+  "title_en": "Artificial Intelligence Bill",
+  "language": "tr",
+  "issuers": [
+   {
+    "name": "Eşitlik ve Demokrasi Partisi Grup Başkanlığı (member of Grand National Assembly)",
+    "role": "lead",
+    "country": "TR"
+   }
+  ],
+  "issuer_type": "legislature",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [
+   "TR"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "bill",
+  "is_governance_document": {
+   "value": true,
+   "quote": "Bu Kanunun amacı, yapay zeka teknolojilerinin güvenli, etik ve adil bir şekilde kullanılmasını sağlamak",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "draft_or_consultation",
+   "quote": "Yapay Zeka Kanun Teklifim gerekçesi ile birlikte ilişikte sunulmuştur.",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "proposal_or_draft",
+   "quote": "Yapay Zeka Kanun Teklifim gerekçesi ile birlikte ilişikte sunulmuştur.",
+   "confidence": "high"
+  },
+  "date_issued": "2024-06-25",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "özerk araçlar, tıbbi teşhis sistemleri veya adalet sistemlerinde kullanılan yapay zeka uygulamaları gibi yüksek riskli sistemler",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "passing",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general"
+  ],
+  "approach": "ai_wide",
+  "governance_tools": [
+   {
+    "tool": "risk_tiers",
+    "quote": "Yüksek risk içeren yapay zeka sistemleri, ilgili denetim makamlarına kayıt ettirilerek uygunluk değerlendirmesine tabi tutulmalıdır.",
+    "confidence": "medium"
+   },
+   {
+    "tool": "licensing_or_registration",
+    "quote": "Yüksek risk içeren yapay zeka sistemleri, ilgili denetim makamlarına kayıt ettirilerek uygunluk değerlendirmesine tabi tutulmalıdır.",
+    "confidence": "high"
+   },
+   {
+    "tool": "certification",
+    "quote": "Yüksek risk içeren yapay zeka sistemleri, ilgili denetim makamlarına kayıt ettirilerek uygunluk değerlendirmesine tabi tutulmalıdır.",
+    "confidence": "medium"
+   },
+   {
+    "tool": "audit_or_impact_assessment",
+    "quote": "Yapay zeka sistemlerinin geliştirilmesi ve kullanımı sırasında risk değerlendirmesi yapılmalı ve yüksek risk içeren sistemler için özel önlemler alınmalıdır.",
+    "confidence": "high"
+   },
+   {
+    "tool": "penalties_or_sanctions",
+    "quote": "Yasaklanan yapay zeka uygulamaları için 35 milyon TL veya yıllık cironun %7'sine kadar para cezası.",
+    "confidence": "high"
+   },
+   {
+    "tool": "ban",
+    "quote": "Yasaklanan yapay zeka uygulamaları için 35 milyon TL veya yıllık cironun %7'sine kadar para cezası.",
+    "confidence": "low"
+   }
+  ],
+  "sectors": [
+   "cross_sector"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 2,
+   "non_maleficence": 1,
+   "responsibility_accountability": 2,
+   "privacy": 2,
+   "beneficence": 1,
+   "freedom_autonomy": 0,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 1,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 1,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "Şeffaflık: Yapay zeka sistemlerinin nasıl çalıştığına dair açık ve anlaşılır bilgiler sağlanmalıdır."
+   },
+   {
+    "principle": "justice_fairness",
+    "quote": "Adillik: Yapay zeka sistemlerinin ayrımcılık yapmaması ve adil kararlar vermesi sağlanmalıdır."
+   },
+   {
+    "principle": "responsibility_accountability",
+    "quote": "Hesap Verebilirlik: Yapay zeka sistemlerinin kullanımından doğan sonuçlardan sorumlu olan taraflar belirlenmeli ve hesap verebilir olmalıdır."
+   },
+   {
+    "principle": "privacy",
+    "quote": "Gizlilik: Yapay zeka sistemlerinin kişisel verilerin korunması ve gizliliğin sağlanması için gerekli tedbirler alınmalıdır."
+   }
+  ],
+  "governance_topics": [
+   "ethics_general",
+   "consumer_protection"
+  ],
+  "primary_topic": "ethics_general",
+  "stated_aims": [
+   "managing_risk",
+   "protecting_rights",
+   "competitiveness"
+  ],
+  "instruments_cited": [],
+  "faith_or_religious_perspective": false,
+  "summary_en": "A short Turkish private member's bill, submitted to the Grand National Assembly on 25 June 2024. It sets a general AI framework with five principles (safety, transparency, fairness, accountability, privacy). It requires risk assessment and registration of high-risk systems, gives supervisory authorities powers, and sets fines up to 35 million TL or 7% of turnover.",
+  "key_provisions": [
+   "Five mandatory principles: safety, transparency, fairness, accountability, privacy",
+   "Risk assessment; high-risk systems must be registered and undergo conformity assessment",
+   "Operators must comply with the law and regulations; supervisory authorities may inspect and sanction",
+   "Fines: up to 35m TL/7% turnover for prohibited applications, 15m TL/3% for breaches, 7.5m TL/1.5% for false information",
+   "Covers providers, deployers, users, importers and distributors"
+  ]
+ }
+}

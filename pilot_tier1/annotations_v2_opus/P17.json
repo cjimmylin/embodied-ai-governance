@@ -1,0 +1,135 @@
+{
+ "pilot_id": "P17",
+ "dataset_id": "USA-C01997",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:33",
+ "full_text_chars": 11825,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.08557420000000002,
+  "in": 2,
+  "out": 2287,
+  "cache_read": 11611,
+  "cache_create": 4688,
+  "api_ms": 17334
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Chapter 12 Ethics in AI and Robotics: A Strategic Challenge",
+  "title_en": "Chapter 12 Ethics in AI and Robotics: A Strategic Challenge",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Springer (SpringerBriefs in Ethics; C. Bartneck et al.)",
+    "role": "lead",
+    "country": "CH"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [
+   "CA",
+   "MX",
+   "JP",
+   "IN",
+   "DE",
+   "FR",
+   "NZ",
+   "EU",
+   "SG",
+   "CN"
+  ],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "In this book we have given preliminary answers to many of these issues",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2021",
+  "date_precision": "year",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "There are two main streams that present one or another version of AI—and often robotics—dystopia.",
+   "confidence": "medium"
+  },
+  "embodiment": "mixed",
+  "physical_ai_relevance": "passing",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "cross_sector"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 1,
+   "non_maleficence": 1,
+   "responsibility_accountability": 0,
+   "privacy": 1,
+   "beneficence": 1,
+   "freedom_autonomy": 1,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 1,
+   "human_oversight": 0,
+   "robustness_security": 1,
+   "inclusive_growth": 1,
+   "physical_safety": 1,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 1
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "ethics_general",
+   "industrial_policy_and_innovation",
+   "labour_and_employment",
+   "military_use"
+  ],
+  "primary_topic": "industrial_policy_and_innovation",
+  "stated_aims": [],
+  "instruments_cited": [
+   "Pan-Canadian AI Strategy",
+   "European Commission Communication on Artificial Intelligence (2018)",
+   "EU Coordinated Plan on AI (2018)",
+   "German AI Strategy",
+   "French AI Strategy",
+   "New Zealand AI Strategy",
+   "GDPR"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Concluding book chapter surveying national and supranational AI strategies (Canada, Japan, Germany, France, EU, New Zealand), arguing that ethics is a strategic challenge across design, society and policy, and that AI and robotics governance, covering privacy, labour, warfare and development, requires international cooperation.",
+  "key_provisions": [
+   "AI strategies worldwide follow a common model focused on competitiveness, research, training and regulation.",
+   "Public debate centres on harms of AI such as job losses, privacy and autonomy loss.",
+   "Industry needs clear rules; ethics matters at design, societal and policy levels.",
+   "International cooperation is needed on data protection, labour and AI in warfare, as shown by GDPR's global influence.",
+   "AI should also benefit developing countries, not only industrialised leaders."
+  ]
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "pilot_id": "P31",
+ "dataset_id": "MID-C02602",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:04:08",
+ "full_text_chars": 73191,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.3609102,
+  "in": 2,
+  "out": 2243,
+  "cache_read": 11611,
+  "cache_create": 39215,
+  "api_ms": 15778
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Etiğin Dijital Etiğe Dönüşümü Üzerine",
+  "title_en": "On the Transformation of Ethics to Digital Ethics",
+  "language": "tr",
+  "issuers": [
+   {
+    "name": "ISophos: International Journal of Information, Technology and Philosophy",
+    "role": "lead",
+    "country": "TR"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "Bu makalenin amacı, dijital etik tartışmalarını “yan etkiler yaklaşımı” açısından tasvir etmektir.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2019",
+  "date_precision": "year",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "Herhangi bir insanın yaptığı gündelik yaşam pratiklerini yerine getirmeyi başaran robotların davranışlarının da etik bir düzleme oturtulması gerekecektir.",
+   "confidence": "medium"
+  },
+  "embodiment": "mixed",
+  "physical_ai_relevance": "passing",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general",
+   "biometrics_and_surveillance"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "cross_sector"
+  ],
+  "principles": {
+   "transparency": 1,
+   "justice_fairness": 1,
+   "non_maleficence": 1,
+   "responsibility_accountability": 1,
+   "privacy": 2,
+   "beneficence": 1,
+   "freedom_autonomy": 2,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 1,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 1,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "privacy",
+    "quote": "Bireysel verilerin toplanmasının ve saklanmasının, gizlilik ihlaline yol açabileceğini söylemek yanlış olmayacaktır"
+   },
+   {
+    "principle": "freedom_autonomy",
+    "quote": "Dışarı adım atar atmaz kameraların kaydettiği bütün hareketleri, çalıştığı ofise giriş çıkışının her gün hatta her anının verileştirildiği bir durumda insan özgür kalamayacaktır ve dolayısıyla kararları ve davranışları da bu derecede özgür ve etik olmayacaktır."
+   }
+  ],
+  "governance_topics": [
+   "ethics_general"
+  ],
+  "primary_topic": "ethics_general",
+  "stated_aims": [],
+  "instruments_cited": [
+   "Right to be forgotten (CJEU, 13 May 2014)",
+   "EU Data Protection Directive 95/46/EC"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Turkish philosophy paper arguing that traditional ethics must be transformed into a digital ethics to guide online behaviour. Drawing on Kant, Mill, Rousseau, Nietzsche and Hume, it discusses surveillance and free will, privacy, self-disclosure, big data, voyeurism culture and the right to be forgotten. It mentions robot ethics only briefly.",
+  "key_provisions": [
+   "Traditional ethical theories cannot keep up with digital life; a new digital ethics terminology is needed.",
+   "Constant digital surveillance undermines free will and therefore ethical choice.",
+   "Privacy, big data and self-disclosure on social media raise unresolved ethical dilemmas.",
+   "The right to be forgotten must balance individual privacy against the public's right to know.",
+   "Universal digital ethical principles and 'ethical minds' should be developed to anticipate technological change."
+  ]
+ }
+}

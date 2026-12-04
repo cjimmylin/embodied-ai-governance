@@ -1,0 +1,120 @@
+{
+ "pilot_id": "P03",
+ "dataset_id": "EUR-C04322",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1_v1.md",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:02:43",
+ "full_text_chars": 49946,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.294156,
+  "in": 2,
+  "out": 2111,
+  "cache_read": 0,
+  "cache_create": 31491,
+  "api_ms": 15810
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "THE ROBOTS ASSERT THEIR RIGHTS",
+  "title_en": "The Robots Assert Their Rights",
+  "language": "ru",
+  "issuers": [
+   {
+    "name": "Vladivostok State University of Economics and Service",
+    "role": "lead",
+    "country": "RU"
+   },
+   {
+    "name": "Publishing Center RIOR",
+    "role": "co_issuer",
+    "country": "RU"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [
+   "RU"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "The monograph was prepared based on the results of the I far Eastern international forum",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2020-03-10",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "Robots claim their rights: doctrinal and legal foundations and moral and ethical standards for the use of Autonomous robotic technologies and devices",
+   "confidence": "medium"
+  },
+  "embodiment": "mixed",
+  "physical_ai_relevance": "relevant",
+  "ai_scope": "general_ai_with_physical_provisions",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems",
+   "ai_in_general"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "cross_sector"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "robot_personhood_or_rights",
+   "ethics_general"
+  ],
+  "primary_topic": "robot_personhood_or_rights",
+  "stated_aims": [],
+  "instruments_cited": [],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Publisher catalogue page for a 2020 Russian-language collective monograph (RIOR) from the First Far Eastern International Forum \"Robots claim their rights\". It covers the doctrinal, legal, moral and ethical foundations for using autonomous robotic technologies and the digital transformation of society, law and the state. Only the abstract and reference list are available.",
+  "key_provisions": [
+   "Discusses doctrinal and legal foundations for autonomous robotic technologies and devices",
+   "Addresses moral and ethical standards for robot use",
+   "Examines digital transformation of society, public power, law and the state"
+  ]
+ }
+}

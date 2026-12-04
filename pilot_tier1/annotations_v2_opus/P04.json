@@ -1,0 +1,122 @@
+{
+ "pilot_id": "P04",
+ "dataset_id": "EUR-C04360",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:02:43",
+ "full_text_chars": 2517,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.05891420000000001,
+  "in": 2,
+  "out": 2024,
+  "cache_read": 11611,
+  "cache_create": 2013,
+  "api_ms": 15029
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "Active Inference for Ethical Decision-Making in Socially Assistive Robotics",
+  "title_en": "Active Inference for Ethical Decision-Making in Socially Assistive Robotics",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "IOS Press (Frontiers in Artificial Intelligence and Applications)",
+    "role": "lead",
+    "country": "NL"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "The aim of this contribution is to present the ethical aspects of decision making (DM) in socially assistive robotics (SAR) and discuss the model of active inference (AIF) within this context.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2025",
+  "date_precision": "year",
+  "date_basis": "inferred",
+  "physical_ai": {
+   "system_types": [
+    "care_robot",
+    "companion_robot"
+   ],
+   "main_type": "care_robot",
+   "quote": "This contribution tries to provide an encompassing account of the ethical implications of DM for SAR, by focusing on the often overlooked issue of the ethics of technical implementation.",
+   "confidence": "high"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "central",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "healthcare",
+   "elder_care"
+  ],
+  "principles": {
+   "transparency": 1,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 1,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 2,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "human_robot_proximity",
+    "quote": "AIF is particularly effective for complex tasks where the dynamics of the robot are uncertain, as these occur in human-robot interaction, and especially in SAR."
+   }
+  ],
+  "governance_topics": [
+   "ethics_general",
+   "human_robot_interaction_social_effects"
+  ],
+  "primary_topic": "ethics_general",
+  "stated_aims": [],
+  "instruments_cited": [],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Abstract of a conference paper in IOS Press's Frontiers in AI and Applications, vol. 397. It examines the ethics of decision-making in socially assistive robots and asks whether active inference models, which are seen as promising for explainable AI, could be used to build ethically sound robot decision-making.",
+  "key_provisions": [
+   "The ethics of how decision-making is technically built into socially assistive robots is often overlooked.",
+   "Trust and justification of robot choices toward users are key ethical issues in socially assistive robotics.",
+   "Active inference models are promising for explainable AI decision-making where robot dynamics are uncertain.",
+   "The paper asks whether active inference could serve as a model for ethically sound decision-making in socially assistive robots."
+  ]
+ }
+}

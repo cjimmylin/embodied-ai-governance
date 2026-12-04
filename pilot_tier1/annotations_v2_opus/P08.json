@@ -1,0 +1,131 @@
+{
+ "pilot_id": "P08",
+ "dataset_id": "EUR-MS-M1794",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:02",
+ "full_text_chars": 10383,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.0838022,
+  "in": 2,
+  "out": 2126,
+  "cache_read": 11611,
+  "cache_create": 4869,
+  "api_ms": 15411
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "UK Export Finance: PRISM (Portfolio Risk Simulation Model)",
+  "title_en": "UK Export Finance: PRISM (Portfolio Risk Simulation Model)",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "UK Export Finance",
+    "role": "lead",
+    "country": "GB"
+   },
+   {
+    "name": "Department for Science, Innovation and Technology",
+    "role": "co_issuer",
+    "country": "GB"
+   },
+   {
+    "name": "Cabinet Office / Government Digital Service",
+    "role": "co_issuer",
+    "country": "GB"
+   }
+  ],
+  "issuer_type": "government_executive",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [
+   "GB"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "report",
+  "is_governance_document": {
+   "value": false,
+   "quote": "An Economic Capital simulation model used to calculate and analyse the risk for a UK Government portfolio of loans, guarantees and insurance products supporting UK exports.",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "date_issued": "2025-12-16",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "automated_decision_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "finance",
+   "public_administration"
+  ],
+  "principles": {
+   "transparency": 1,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 1,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 1,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "other"
+  ],
+  "primary_topic": "other",
+  "stated_aims": [],
+  "instruments_cited": [
+   "Algorithmic Transparency Recording Standard (ATRS) v4.0",
+   "IFRS",
+   "Public Contracts Regulations",
+   "CCS Framework RM6098"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "An Algorithmic Transparency Recording Standard record published on GOV.UK. It describes PRISM, UK Export Finance's Monte Carlo credit-portfolio risk simulation model. The record covers its purpose (pricing, expected and unexpected loss, stress testing), ownership, third-party suppliers, procurement, quality assurance and audits, and the alternative models considered. The model involves no physical AI.",
+  "key_provisions": [
+   "PRISM estimates expected and unexpected losses on UKEF's portfolio of loans, guarantees and insurance products",
+   "Outputs are measured against a Risk Appetite Limit agreed with HM Treasury",
+   "Model was developed in-house; quality assured by the Government Actuary's Department and audited by the NAO and external auditors",
+   "Only credit risk professionals in the ORA team use the model",
+   "Alternatives such as CreditRisk+ and KMV were considered and rejected"
+  ]
+ }
+}

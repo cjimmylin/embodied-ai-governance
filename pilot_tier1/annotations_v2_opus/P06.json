@@ -1,0 +1,125 @@
+{
+ "pilot_id": "P06",
+ "dataset_id": "EUR-MS-M1084",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:02:45",
+ "full_text_chars": 9849,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.176476,
+  "in": 2,
+  "out": 2393,
+  "cache_read": 0,
+  "cache_create": 16076,
+  "api_ms": 17853
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "DESNZ: Warm Homes: Local Grant",
+  "title_en": "DESNZ: Warm Homes: Local Grant (Algorithmic Transparency Record)",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Department for Energy Security and Net Zero",
+    "role": "lead",
+    "country": "GB"
+   }
+  ],
+  "issuer_type": "government_executive",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [
+   "GB"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "web_page",
+  "is_governance_document": {
+   "value": false,
+   "quote": "The Warm Homes:Local Grant Eligibility Checker is an online tool that enables members of the public to quickly assess whether they meet the eligibility criteria for the scheme.",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "date_issued": "2026-03-30",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "not_ai",
+  "wider_ai_categories": [
+   "automated_decision_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "public_administration",
+   "energy"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 1,
+   "privacy": 1,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 1,
+   "robustness_security": 1,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "The tool uses deterministic logic to assess whether a user may be eligible for the grant. There are no predictive, statistical, or foundation models involved. All decisions are transparent and based on predefined conditions rather than probabilistic outputs."
+   }
+  ],
+  "governance_topics": [
+   "other"
+  ],
+  "primary_topic": "other",
+  "stated_aims": [],
+  "instruments_cited": [
+   "Algorithmic Transparency Recording Standard (ATRS) v4.0",
+   "GDPR",
+   "G-Cloud 14 framework"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "An Algorithmic Transparency Recording Standard (ATRS) record from the UK Department for Energy Security and Net Zero. It describes the Warm Homes: Local Grant eligibility checker. The checker is a rule-based tool, not AI, that assesses whether people are eligible and refers them to their local authorities. The record covers ownership, the third-party supplier, human review, appeals, system architecture and inputs.",
+  "key_provisions": [
+   "The eligibility checker uses deterministic rules based on scheme policy, with no machine learning or AI models.",
+   "Eligible users are referred automatically to their local authority, which processes the application.",
+   "Local authorities review the referrals, and users found ineligible can ask their local authority to review the result.",
+   "Softwire, a third-party supplier engaged through G-Cloud 14, builds and maintains the tool and acts as Data Processor under GDPR obligations.",
+   "There is no formal appeal against the service advice, and scheme decisions follow the scheme administrator's complaints route."
+  ]
+ }
+}

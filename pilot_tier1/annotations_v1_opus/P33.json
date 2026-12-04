@@ -1,0 +1,157 @@
+{
+ "pilot_id": "P33",
+ "dataset_id": "AFR-C06641",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1_v1.md",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:04:12",
+ "full_text_chars": 38310,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.16509200000000002,
+  "in": 2,
+  "out": 2600,
+  "cache_read": 9100,
+  "cache_create": 13908,
+  "api_ms": 18005
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Towards A Rights-Respecting Artificial Intelligence Policy for Nigeria",
+  "title_en": "Towards A Rights-Respecting Artificial Intelligence Policy for Nigeria",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Paradigm Initiative",
+    "role": "lead",
+    "country": "NG"
+   }
+  ],
+  "issuer_type": "ngo",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [
+   "NG"
+  ],
+  "countries_discussed": [
+   "NG"
+  ],
+  "jurisdiction_level": "national",
+  "document_form": "report",
+  "is_governance_document": {
+   "value": false,
+   "quote": "Paradigm Initiative is engaging key stakeholders in this area on the need for a rights-respecting AI policy for Nigeria.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "There is currently no national policy specifically dedicated to regulating AI in Nigeria.",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2021-11",
+  "date_precision": "month",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "Nigeria's Federal Ministry of Aviation acquired two robots with AI features for use in improving passenger safety.",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "passing",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general",
+   "automated_decision_systems",
+   "biometrics_and_surveillance"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "public_administration",
+   "cross_sector"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 2,
+   "non_maleficence": 1,
+   "responsibility_accountability": 2,
+   "privacy": 2,
+   "beneficence": 1,
+   "freedom_autonomy": 1,
+   "trust": 1,
+   "sustainability": 1,
+   "dignity": 1,
+   "solidarity": 0,
+   "human_oversight": 1,
+   "robustness_security": 0,
+   "inclusive_growth": 1,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "The procurement process should focus on mechanisms of algorithmic accountability and of transparency norms, with the opportunity for local knowledge transfer and long-term risk valuation."
+   },
+   {
+    "principle": "justice_fairness",
+    "quote": "By using historic and current crime data (including social media posts, communications data etc.), this can largely perpetuate racial and ethnic bias, discrimination, and inequality."
+   },
+   {
+    "principle": "responsibility_accountability",
+    "quote": "The policy should maintain standards of algorithmic accountability, data protection, explainability of decision-making by machine-learning models, and the protection of the citizens' human rights from infringements."
+   },
+   {
+    "principle": "privacy",
+    "quote": "there is need for a comprehensive legislation that enforces a rights-centric data protection obligation for the benefit of Nigerians. Because the government is currently the largest data processor, Nigeria also needs an independent data ombudsman."
+   }
+  ],
+  "governance_topics": [
+   "other",
+   "labour_and_employment",
+   "education_and_skills",
+   "children_and_vulnerable_groups",
+   "industrial_policy_and_innovation"
+  ],
+  "primary_topic": "other",
+  "stated_aims": [],
+  "instruments_cited": [
+   "Nigeria Data Protection Regulation (NDPR)",
+   "NITDA Guidelines for the Management of Personal Data by Public Institutions",
+   "GDPR",
+   "NITDA Act 2007",
+   "National Digital Economy Policy and Strategy 2020-2030",
+   "Constitution of the Federal Republic of Nigeria 1999",
+   "ACHPR Resolution 473",
+   "OHCHR Report A/HRC/48/31",
+   "UNICEF Policy Guidance on AI for Children",
+   "UN Guiding Principles on Business and Human Rights",
+   "Nigeria Data Protection Bill 2020",
+   "Universal Declaration of Human Rights",
+   "ICCPR",
+   "ICESCR",
+   "NOTAP Act"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "A November 2021 policy brief by the Nigerian NGO Paradigm Initiative. It calls for Nigeria's coming national AI policy to respect human rights. It recommends aligning with UN and African human rights norms and limiting AI in policing and security. It also calls for comprehensive data protection law, transparent procurement with human rights impact assessments, and workforce upskilling.",
+  "key_provisions": [
+   "Nigeria's AI policy should rest on constitutional rights to privacy, non-discrimination, free expression and dignity.",
+   "It should align with the OHCHR's 2021 report and ACHPR Resolution 473 on AI and human rights.",
+   "AI use in law enforcement, criminal justice, immigration and national security should be limited or justified; predictive policing is cautioned against.",
+   "Nigeria needs comprehensive data protection law and an independent data ombudsman, with special protections for children's data.",
+   "Procure AI transparently, carry out human rights impact assessments, promote local AI and expand upskilling and reskilling."
+  ]
+ }
+}

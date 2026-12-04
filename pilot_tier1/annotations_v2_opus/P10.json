@@ -1,0 +1,186 @@
+{
+ "pilot_id": "P10",
+ "dataset_id": "ASI-C01073",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:07",
+ "full_text_chars": 78939,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.2766702,
+  "in": 2,
+  "out": 2623,
+  "cache_read": 11611,
+  "cache_create": 27735,
+  "api_ms": 18321
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "The Role of Robotics in Ethical Surgical Practices",
+  "title_en": "The Role of Robotics in Ethical Surgical Practices",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Caucasus International University, Faculty of Medicine",
+    "role": "lead",
+    "country": "GE"
+   },
+   {
+    "name": "Dayanand Medical College & Hospital",
+    "role": "co_issuer",
+    "country": "IN"
+   },
+   {
+    "name": "International Academic Publishing House",
+    "role": "co_issuer",
+    "country": "IN"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [
+   "US",
+   "EU"
+  ],
+  "countries_discussed": [
+   "US",
+   "IN",
+   "FR"
+  ],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "The legal ramifications of causing harm to a patient during robotic surgery are covered in the sections that follow.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2025-09-12",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [
+    "surgical_robot"
+   ],
+   "main_type": "surgical_robot",
+   "quote": "Surgical robot systems are classified according to the kind of surgery they help with, their functions, and their degree of automation.",
+   "confidence": "high"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "central",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems",
+   "automated_decision_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "healthcare"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 2,
+   "non_maleficence": 1,
+   "responsibility_accountability": 2,
+   "privacy": 1,
+   "beneficence": 1,
+   "freedom_autonomy": 2,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 1,
+   "solidarity": 0,
+   "human_oversight": 2,
+   "robustness_security": 2,
+   "inclusive_growth": 1,
+   "physical_safety": 2,
+   "human_robot_proximity": 1,
+   "liability_for_physical_damage": 2,
+   "autonomy_level_control": 2,
+   "conformity_assessment_certification": 2,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "Another major issue is transparency. Lots of AI models work as \"black boxes,\" which suggests that surgeons may not have a complete understanding of the process by which they make their recommendations."
+   },
+   {
+    "principle": "justice_fairness",
+    "quote": "the growing use of robotic surgery may increase healthcare inequalities. Lower -income healthcare facilities that cannot afford these technologies may find it difficult to offer high-quality surgical care"
+   },
+   {
+    "principle": "responsibility_accountability",
+    "quote": "the involvement of AI affects the process of determining who is responsible for  errors—the surgeon, the hospital, the manufacturer, or the AI developer."
+   },
+   {
+    "principle": "freedom_autonomy",
+    "quote": "Gaining  informed consent requires that patients have clear, unbiased information about AI’s role in their treatment."
+   },
+   {
+    "principle": "human_oversight",
+    "quote": "AI must be used as a decision-support tool, not a decision-maker, and the surgeon must have the final control."
+   },
+   {
+    "principle": "robustness_security",
+    "quote": "A cyberattack targeting a surgical robot during an  The Role of Robotics in Ethical Surgical Practices"
+   },
+   {
+    "principle": "physical_safety",
+    "quote": "Unintentional tissue damage can occur when excessive force is used during tissue manipulation due to inadequate touch sensation input."
+   },
+   {
+    "principle": "liability_for_physical_damage",
+    "quote": "the manufacturer may be held legally responsible under product liability laws."
+   },
+   {
+    "principle": "autonomy_level_control",
+    "quote": "The \"Levels of Autonomy in Surgical Robotics (LASR)\" hierarchy is designed to encapsulate technological and regulatory advancements related to automation and robotic autonomy."
+   },
+   {
+    "principle": "conformity_assessment_certification",
+    "quote": "The FDA evaluates the majority of surgical robots under the 510(k) Premarket Notification procedure, necessitating proof of substantial analogy to  legally marketed products or \"predicates\" via non -clinical studies."
+   }
+  ],
+  "governance_topics": [
+   "ethics_general",
+   "civil_liability",
+   "education_and_skills",
+   "labour_and_employment",
+   "human_robot_interaction_social_effects"
+  ],
+  "primary_topic": "ethics_general",
+  "stated_aims": [],
+  "instruments_cited": [
+   "FDA 510(k) Premarket Notification",
+   "FDA De Novo pathway",
+   "FDA Premarket Approval (PMA)",
+   "EU Medical Devices Directive",
+   "Asimov's Three Laws of Robotics",
+   "Levels of Autonomy in Surgical Robotics (LASR)",
+   "AMA Code of Medical Ethics"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Book chapter reviewing the history, types and ethics of surgical robots, covering patient safety, informed consent, transparency, bias, liability allocation among surgeons, hospitals and manufacturers, training and deskilling, equitable access and telesurgery, FDA/EU device regulation, and levels of surgical autonomy. It argues that AI should support decisions while the surgeon keeps final control.",
+  "key_provisions": [
+   "AI in robotic surgery should be a decision-support tool, with the surgeon keeping final control.",
+   "Liability for robotic surgical harm may fall on surgeons, hospitals or manufacturers (under product liability), and new legal norms are needed.",
+   "FDA classes surgical robots as Class II devices cleared via 510(k), while the EU lacks a definitive framework for robot-assisted surgery devices.",
+   "High costs risk widening inequities in access, and telesurgery may help but raises cross-border accountability issues.",
+   "Balanced training is needed to prevent surgeons losing skills, along with informed consent that explains the robot's role."
+  ]
+ }
+}

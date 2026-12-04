@@ -1,0 +1,130 @@
+{
+ "pilot_id": "P44",
+ "dataset_id": "ASI-C00952",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1_v1.md",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:04:39",
+ "full_text_chars": 10782,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.076396,
+  "in": 2,
+  "out": 1882,
+  "cache_read": 9100,
+  "cache_create": 4616,
+  "api_ms": 13021
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Ethical Issues and Response Strategies of Intelligent Robot",
+  "title_en": "Ethical Issues and Response Strategies of Intelligent Robot",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Zibo Vocational Institute",
+    "role": "lead",
+    "country": "CN"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "this paper first analyzes the ethical issues that have arisen in the development of intelligent robot technology from three aspects",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2023",
+  "date_precision": "year",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [
+    "service_robot",
+    "drone",
+    "police_robot"
+   ],
+   "main_type": "other",
+   "quote": "Police drones, as the wings of intelligent policing, greatly enhance the scope of policing monitoring and improve its efficiency with their seamless, full coverage monitoring",
+   "confidence": "medium"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "central",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems",
+   "biometrics_and_surveillance"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "cross_sector"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 1,
+   "non_maleficence": 1,
+   "responsibility_accountability": 1,
+   "privacy": 2,
+   "beneficence": 1,
+   "freedom_autonomy": 2,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 1,
+   "solidarity": 0,
+   "human_oversight": 1,
+   "robustness_security": 1,
+   "inclusive_growth": 0,
+   "physical_safety": 1,
+   "human_robot_proximity": 1,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "privacy",
+    "quote": "The application of intelligent robot technology poses risks such as infringing on human information privacy and physical privacy."
+   },
+   {
+    "principle": "freedom_autonomy",
+    "quote": "the uncontrollability of safety hazards in intelligent robots poses a threat to human autonomy in controlling their personal freedom and physical and mental health."
+   }
+  ],
+  "governance_topics": [
+   "ethics_general",
+   "human_robot_interaction_social_effects",
+   "research_ethics",
+   "education_and_skills"
+  ],
+  "primary_topic": "ethics_general",
+  "stated_aims": [],
+  "instruments_cited": [],
+  "faith_or_religious_perspective": false,
+  "summary_en": "A short Chinese vocational-institute paper on the ethics of intelligent robots. It names three problems: weaker human subjectivity, less human creativity and threats to privacy, illustrated by police drones. It proposes technical, institutional and moral responses, including legislation, a dedicated government department for ethical review and ethics education for R&D staff.",
+  "key_provisions": [
+   "Relying on intelligent robots weakens human subjectivity and autonomy; failures of service robots can harm users.",
+   "Over-reliance on robots suppresses human creativity, so the robots' 'instrumental' boundaries should be kept.",
+   "Police drone surveillance raises the risk of privacy infringement.",
+   "Recommends legislation and a specialised government department to carry out ethical review of intelligent robots.",
+   "Recommends ethics and legal education for R&D personnel, and building ethical principles into robot programming."
+  ]
+ }
+}

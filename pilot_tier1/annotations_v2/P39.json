@@ -1,0 +1,142 @@
+{
+ "pilot_id": "P39",
+ "dataset_id": "CAN-C01022",
+ "model": "claude-sonnet-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:48",
+ "full_text_chars": 53260,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.0995211,
+  "in": 2,
+  "out": 1918,
+  "cache_read": 11611,
+  "cache_create": 19794,
+  "api_ms": 9723
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "The Ethical Dimensions of Public Opinion on Smart Robots",
+  "title_en": "The Ethical Dimensions of Public Opinion on Smart Robots",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Carleton University (Mika Westerlund); Technology Innovation Management Review",
+    "role": "lead",
+    "country": "CA"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "This article investigates public opinion about smart robots, with special focus on the ethical dimension.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2020",
+  "date_precision": "year",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [
+    "service_robot",
+    "household_robot",
+    "companion_robot",
+    "care_robot",
+    "autonomous_weapon",
+    "industrial_arm"
+   ],
+   "main_type": "service_robot",
+   "quote": "smart robots are “autonomous artificial intelligence (AI)-driven systems that can collaborate with humans and are capable to learn from their operating environment",
+   "confidence": "high"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "central",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "home",
+   "elder_care",
+   "defence",
+   "manufacturing",
+   "cross_sector"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 1,
+   "non_maleficence": 1,
+   "responsibility_accountability": 1,
+   "privacy": 1,
+   "beneficence": 1,
+   "freedom_autonomy": 0,
+   "trust": 1,
+   "sustainability": 1,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 1,
+   "inclusive_growth": 2,
+   "physical_safety": 1,
+   "human_robot_proximity": 2,
+   "liability_for_physical_damage": 1,
+   "autonomy_level_control": 1,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 1
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "robotics manufacturers need to increase the transparency of their design processes, especially in regard to robots’ learning and decision- making algorithms"
+   },
+   {
+    "principle": "inclusive_growth",
+    "quote": "the replacement of human labour by smart robots will lead to deepening the socio-economic gap, and concentrating power and wealth in the hands of even fewer people."
+   },
+   {
+    "principle": "human_robot_proximity",
+    "quote": "As smart robots are starting to come equipped with AI and various levels of functional autonomy, HMI thus becomes increasingly complex, and raises a host of ethical questions"
+   }
+  ],
+  "governance_topics": [
+   "ethics_general",
+   "labour_and_employment",
+   "human_robot_interaction_social_effects",
+   "robot_personhood_or_rights",
+   "civil_liability",
+   "military_use"
+  ],
+  "primary_topic": "ethics_general",
+  "stated_aims": [],
+  "instruments_cited": [],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Research paper applying thematic content analysis to 320 reader comments on four news articles about smart robots. Public opinion is largely negative, centred on apocalyptic fears, job loss, wealth concentration and liability. It recommends greater transparency and user inclusion in robot design to foster adoption.",
+  "key_provisions": [
+   "Public opinion on smart robots is fairly negative, with many 'apocalyptical' comments.",
+   "Most comments concern social and economic impacts, plus liability issues.",
+   "Public discussion pays little attention to robot rights or environmental effects.",
+   "Manufacturers should increase transparency of design and learning algorithms.",
+   "Target users such as elderly people and patients should be involved in robot design."
+  ]
+ }
+}

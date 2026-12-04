@@ -1,0 +1,123 @@
+{
+ "pilot_id": "P38",
+ "dataset_id": "OCE-C02439",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1_v1.md",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:04:25",
+ "full_text_chars": 4826,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.06220400000000001,
+  "in": 2,
+  "out": 1912,
+  "cache_read": 9100,
+  "cache_create": 2767,
+  "api_ms": 13363
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "AFP ordered to strengthen privacy governance",
+  "title_en": "AFP ordered to strengthen privacy governance",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Office of the Australian Information Commissioner (OAIC)",
+    "role": "lead",
+    "country": "AU"
+   }
+  ],
+  "issuer_type": "regulator",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [
+   "AU"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "news",
+  "is_governance_document": {
+   "value": false,
+   "quote": "The full determination can be found on the OAIC website .",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "date_issued": "2021-12-16",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "biometrics_and_surveillance"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "public_administration"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 1,
+   "responsibility_accountability": 1,
+   "privacy": 2,
+   "beneficence": 1,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 1,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "privacy",
+    "quote": "the Australian Federal Police (AFP) failed to comply with its privacy obligations in using the Clearview AI facial recognition tool."
+   }
+  ],
+  "governance_topics": [
+   "other"
+  ],
+  "primary_topic": "other",
+  "stated_aims": [],
+  "instruments_cited": [
+   "Australian Government Agencies Privacy Code",
+   "Australian Privacy Principles (Privacy Act 1988)"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "OAIC press release announcing the Information Commissioner's determination that the Australian Federal Police breached privacy obligations by using Clearview AI facial recognition without a privacy impact assessment, and directing the AFP to commission an independent review of its privacy practices and update staff privacy training.",
+  "key_provisions": [
+   "AFP breached clause 12 of the Australian Government Agencies Privacy Code by not conducting a PIA before using Clearview AI",
+   "AFP breached APP 1.2 by lacking practices and systems to ensure compliance",
+   "ACCCE members uploaded facial images of Australians during free trials in 2019-2020",
+   "AFP directed to engage an independent assessor to report to the OAIC on residual deficiencies",
+   "AFP personnel must complete updated privacy training"
+  ]
+ }
+}

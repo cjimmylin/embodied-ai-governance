@@ -1,0 +1,125 @@
+{
+ "pilot_id": "P01",
+ "dataset_id": "EUR-C02944",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1_v1.md",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:02:45",
+ "full_text_chars": 4706,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.141424,
+  "in": 2,
+  "out": 2324,
+  "cache_read": 0,
+  "cache_create": 11867,
+  "api_ms": 17244
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "The General-Purpose AI Code of Practice",
+  "title_en": "The General-Purpose AI Code of Practice",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "European Commission (AI Office)",
+    "role": "lead",
+    "country": "EU"
+   }
+  ],
+  "issuer_type": "international_body",
+  "ai_body_or_sector_regulator": "horizontal_ai_body",
+  "jurisdictions": [
+   "EU"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "regional",
+  "document_form": "web_page",
+  "is_governance_document": {
+   "value": false,
+   "quote": "Below you can download the code, consisting of three separately authored chapters: Transparency, Copyright, and Safety and Security.",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "date_issued": "2026-10-07",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "foundation_models_and_generative_ai"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "cross_sector"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 1,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 1,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "The Transparency chapter (PDF) offers a user-friendly Model Documentation Form (DOCX) which allows providers to easily document the information necessary to comply with the AI Act obligation to on model providers to ensure sufficient transparency."
+   }
+  ],
+  "governance_topics": [
+   "intellectual_property",
+   "other"
+  ],
+  "primary_topic": "other",
+  "stated_aims": [],
+  "instruments_cited": [
+   "EU AI Act",
+   "General-Purpose AI Code of Practice",
+   "EU copyright law"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "European Commission web page presenting the voluntary General-Purpose AI Code of Practice (published 10 July 2025). The Commission and AI Board have endorsed it as an adequate way for GPAI model providers to show compliance with AI Act Articles 53 and 55. The page outlines its Transparency, Copyright and Safety and Security chapters and lists the signatories.",
+  "key_provisions": [
+   "The Code is a voluntary tool, drafted by independent experts, to help GPAI providers comply with AI Act obligations",
+   "Signatories who adhere to the Code can demonstrate AI Act compliance with less administrative burden and more legal certainty",
+   "Transparency and Copyright chapters address Article 53 obligations; the Safety and Security chapter addresses Article 55 obligations for models with systemic risk",
+   "A Signatory Taskforce chaired by the AI Office supports coherent application of the Code",
+   "Signatories listed include Amazon, Anthropic, Google, Microsoft, Mistral AI and OpenAI; xAI signed only the Safety and Security chapter"
+  ]
+ }
+}

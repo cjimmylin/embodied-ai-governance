@@ -79,7 +79,7 @@ def nrm(s):
     s = unicodedata.normalize("NFKC", s).lower()
     s = re.sub(r"[‘’“”\"'`]", "", s)
     return re.sub(r"\s+", " ", s).strip()
-qtot = qok = qfmt = qempty = 0; bad = []
+qtot = qok = qfmt = qlost = qempty = 0; bad = []
 def quotes(a):
     for k in ["is_governance_document", "legal_force", "status", "physical_ai"]:
         yield k, a[k]["quote"]
@@ -95,10 +95,12 @@ for pid, d in sorted(ann.items()):
         parts = [p.strip() for p in re.split(r"\.\.\.|…|\[\.\.\.\]", qq) if len(p.strip()) > 3]
         if parts and all(p in text for p in parts): qok += 1
         elif parts and all(re.sub(r"\W", "", p) in textw for p in parts): qfmt += 1   # same words; only punctuation, hyphenation or list marks differ
+        elif "\ufffd" in text and parts and all(re.search("".join(f"(?:{re.escape(ch)}|\ufffd[\ufffd ]?)" for ch in re.sub(r"\s", "", p)), re.sub(r"\s", "", text)) for p in parts): qlost += 1   # text had characters lost in an encoding repair; the model restored them
         else: bad.append((pid, k, q[:160]))
 say("\n## 2. Are the quotes real?")
 say(f"- {qtot} non-empty quotes. {qok} ({qok/qtot*100:.0f}%) are found word for word in the text the model read (ignoring case, spacing, quote marks and '...' gaps).")
 say(f"- {qfmt} more have the same words but differ in punctuation, hyphenation across a line break or list marks (the PDF-to-text conversion), so they are faithful too.")
+if qlost: say(f"- {qlost} more match the text except where the saved text had lost characters in an encoding fault (one repaired Chinese page), which the model filled in.")
 say(f"- {len(bad)} ({len(bad)/qtot*100:.0f}%) were edited by the model: words added, dropped or changed. {qempty} quote slots were left empty.")
 if bad:
     say("- The edited quotes:")

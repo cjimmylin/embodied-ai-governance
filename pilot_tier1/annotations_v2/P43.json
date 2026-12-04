@@ -1,0 +1,123 @@
+{
+ "pilot_id": "P43",
+ "dataset_id": "GLO-J00687",
+ "model": "claude-sonnet-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:52",
+ "full_text_chars": 3786,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.028281100000000003,
+  "in": 2,
+  "out": 1754,
+  "cache_read": 11611,
+  "cache_create": 2394,
+  "api_ms": 8695
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "The Interpretation and Application of International Humanitarian Law in Relation to Lethal Autonomous Weapon Systems",
+  "title_en": "The Interpretation and Application of International Humanitarian Law in Relation to Lethal Autonomous Weapon Systems",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "UNIDIR (United Nations Institute for Disarmament Research)",
+    "role": "lead",
+    "country": "INT"
+   }
+  ],
+  "issuer_type": "international_body",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [],
+  "countries_discussed": [],
+  "jurisdiction_level": "international",
+  "document_form": "report",
+  "is_governance_document": {
+   "value": false,
+   "quote": "This background paper summarizes publicly available views expressed by States, scholars and other experts participating in multilateral discussions on the applicability and interpretation of IHL",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2025-03-06",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [
+    "autonomous_weapon"
+   ],
+   "main_type": "autonomous_weapon",
+   "quote": "how international humanitarian law (IHL) should be interpreted and applied to the development and use of these systems",
+   "confidence": "high"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "central",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "defence_and_security_ai",
+   "robotics_and_autonomous_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "defence"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 1,
+   "responsibility_accountability": 1,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 2
+  },
+  "principle_quotes": [
+   {
+    "principle": "dual_use_military",
+    "quote": "Many contributions have examined the limits that IHL places on the development and use of LAWS, as well as the practical measures that could ensure their use in compliance with these rules."
+   }
+  ],
+  "governance_topics": [
+   "military_use"
+  ],
+  "primary_topic": "military_use",
+  "stated_aims": [],
+  "instruments_cited": [
+   "International Humanitarian Law"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "UNIDIR background paper (36 pages) summarising publicly available State, scholarly and expert views on how international humanitarian law applies to lethal autonomous weapon systems. It finds a shared starting point that IHL applies, but persistent divergences, underexamined rules and unclear legal basis for civilian-harm mitigation measures.",
+  "key_provisions": [
+   "All contributions agree IHL applies to development and use of LAWS",
+   "Views diverge in form and content and are hard to compare",
+   "Some IHL rules governing LAWS remain underexamined",
+   "Civilian-harm mitigation measures often not tied to a specific IHL rule",
+   "Measures before and after attacks matter for preventing violations and ensuring accountability"
+  ]
+ }
+}

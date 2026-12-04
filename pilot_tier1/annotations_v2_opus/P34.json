@@ -1,0 +1,195 @@
+{
+ "pilot_id": "P34",
+ "dataset_id": "AFR-C00424",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:04:34",
+ "full_text_chars": 138274,
+ "excerpt_is_truncated": true,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.3881462,
+  "in": 2,
+  "out": 3922,
+  "cache_read": 11611,
+  "cache_create": 38422,
+  "api_ms": 28043
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Egypt National Artificial Intelligence Strategy Second Edition (2025-2030)",
+  "title_en": "Egypt National Artificial Intelligence Strategy Second Edition (2025-2030)",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "National Council for Artificial Intelligence (NCAI), Egypt",
+    "role": "lead",
+    "country": "EG"
+   }
+  ],
+  "issuer_type": "government_executive",
+  "ai_body_or_sector_regulator": "horizontal_ai_body",
+  "jurisdictions": [
+   "EG"
+  ],
+  "countries_discussed": [
+   "BR",
+   "CN",
+   "KR",
+   "SA",
+   "TR",
+   "AE"
+  ],
+  "jurisdiction_level": "national",
+  "document_form": "strategy",
+  "is_governance_document": {
+   "value": true,
+   "quote": "This document sets out Egypt’s strategic intent at a level intended to guide action over the next five years, recognizing that AI is a fast-moving and dynamic area.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "voluntary",
+   "quote": "This document sets out Egypt’s strategic intent at a level intended to guide action over the next five years",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "in_force",
+   "quote": "I am proud to launch the Second Edition of the National Artificial Intelligence Strategy 2025-2030.",
+   "confidence": "medium"
+  },
+  "date_issued": "2025",
+  "date_precision": "year",
+  "date_basis": "inferred",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "AI-driven sectors such as autonomous vehicles, robotics, and smart technologies are witnessing significant growth and innovation.",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "passing",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general",
+   "foundation_models_and_generative_ai"
+  ],
+  "approach": "ai_wide",
+  "governance_tools": [
+   {
+    "tool": "new_oversight_body",
+    "quote": "To maintain the safe and responsible growth of AI, it is imperative to establish a thorough regulatory structure, construct a thorough ethical framework, and create a distinct regulatory body.",
+    "confidence": "high"
+   },
+   {
+    "tool": "funding",
+    "quote": "To attract more talent to devote themselves to AI research, the Egyptian government intends to establish an AI research fund.",
+    "confidence": "high"
+   },
+   {
+    "tool": "training",
+    "quote": "Develop training programs on responsible AI for government officials, industry professionals, and the public",
+    "confidence": "high"
+   },
+   {
+    "tool": "international_cooperation",
+    "quote": "Egypt will actively engage in international dialogues in different fora, including UNGA, G20, BRICS, AU, UNESCO, ITU, and OECD.",
+    "confidence": "high"
+   },
+   {
+    "tool": "data_rules",
+    "quote": "Robust data governance frameworks and standards will be developed to govern the collection, storage, and use of data in AI applications.",
+    "confidence": "medium"
+   },
+   {
+    "tool": "risk_tiers",
+    "quote": "Develop guidelines and standards for classifying AI system risks",
+    "confidence": "low"
+   }
+  ],
+  "sectors": [
+   "cross_sector",
+   "healthcare",
+   "agriculture",
+   "education",
+   "public_administration",
+   "energy",
+   "research"
+  ],
+  "principles": {
+   "transparency": 1,
+   "justice_fairness": 1,
+   "non_maleficence": 1,
+   "responsibility_accountability": 1,
+   "privacy": 2,
+   "beneficence": 1,
+   "freedom_autonomy": 0,
+   "trust": 1,
+   "sustainability": 2,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 1,
+   "robustness_security": 1,
+   "inclusive_growth": 2,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "privacy",
+    "quote": "Optimize the existing personal data protection law according to global leading practices to enable effective protection of personal data privacy in Egypt’s AI."
+   },
+   {
+    "principle": "sustainability",
+    "quote": "Egypt has shown insight and determination in constructing green AI infrastructure."
+   },
+   {
+    "principle": "inclusive_growth",
+    "quote": "Inclusive AI to foster Digital Egypt, promoting social and economic development and benefiting all Egyptians."
+   }
+  ],
+  "governance_topics": [
+   "industrial_policy_and_innovation",
+   "education_and_skills",
+   "intellectual_property",
+   "ethics_general"
+  ],
+  "primary_topic": "industrial_policy_and_innovation",
+  "stated_aims": [
+   "promoting_industry",
+   "competitiveness",
+   "managing_risk",
+   "protecting_rights",
+   "public_service_improvement"
+  ],
+  "instruments_cited": [
+   "Egypt National AI Strategy (2021)",
+   "Egyptian Charter for Responsible AI",
+   "OECD AI Principles",
+   "UNESCO Recommendation on the Ethics of AI",
+   "Egypt Personal Data Protection Law No. 151 of 2020",
+   "Egypt Anti-Cyber and Information Technology Crimes Law No. 175 of 2018",
+   "Egypt Consumer Protection Law No. 181 of 2018",
+   "Egypt Telecommunication Regulation Law No. 10 of 2003",
+   "Egypt Fintech Law 2022",
+   "Egypt E-signature Law 2004",
+   "Egypt Intellectual Property Law",
+   "Egypt Data Centers Regulatory Framework 2021"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Second edition of Egypt's National AI Strategy (2025-2030) by the National Council for AI. It sets six pillars (governance, technology, data, infrastructure, ecosystem, talent) and 21 initiatives, including an AI law and regulatory body, a Center for Responsible AI, a national Arabic foundation model, data governance, green data centres, startup funds and talent programmes.",
+  "key_provisions": [
+   "Establish an Egypt National AI Regulatory System: AI law, bylaws, regulatory body and Center for Responsible AI",
+   "Develop a national Arabic foundation/large language model for priority sectors",
+   "Build data governance frameworks, open data platforms and strengthen personal data protection",
+   "Fund AI research grants, a startup fund, incubators and tax incentives",
+   "Expand AI talent to 30,000 experts by 2030 and engage in regional and global AI governance dialogues"
+  ]
+ }
+}

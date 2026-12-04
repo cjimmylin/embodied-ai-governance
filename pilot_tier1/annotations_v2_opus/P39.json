@@ -1,0 +1,133 @@
+{
+ "pilot_id": "P39",
+ "dataset_id": "CAN-C01022",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:04:41",
+ "full_text_chars": 53260,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.21049420000000002,
+  "in": 2,
+  "out": 2493,
+  "cache_read": 11611,
+  "cache_create": 19788,
+  "api_ms": 19446
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "The Ethical Dimensions of Public Opinion on Smart Robots",
+  "title_en": "The Ethical Dimensions of Public Opinion on Smart Robots",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Carleton University",
+    "role": "lead",
+    "country": "CA"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "This article investigates public opinion about smart robots, with special focus on the ethical dimension.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2020",
+  "date_precision": "year",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [
+    "companion_robot",
+    "care_robot",
+    "household_robot",
+    "autonomous_weapon",
+    "industrial_arm"
+   ],
+   "main_type": "other",
+   "quote": "Smart robots undoubtedly have the potential to cause damage and financial loss, human injury or loss of life, either intentionally or accidentally",
+   "confidence": "high"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "central",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "home",
+   "elder_care",
+   "defence",
+   "manufacturing"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 1,
+   "non_maleficence": 1,
+   "responsibility_accountability": 1,
+   "privacy": 1,
+   "beneficence": 1,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 1,
+   "dignity": 0,
+   "solidarity": 1,
+   "human_oversight": 0,
+   "robustness_security": 1,
+   "inclusive_growth": 1,
+   "physical_safety": 1,
+   "human_robot_proximity": 1,
+   "liability_for_physical_damage": 1,
+   "autonomy_level_control": 1,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 1
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "This suggests that robotics manufacturers need\nto increase the transparency of their design processes,"
+   }
+  ],
+  "governance_topics": [
+   "ethics_general",
+   "human_robot_interaction_social_effects",
+   "labour_and_employment",
+   "civil_liability",
+   "robot_personhood_or_rights",
+   "military_use",
+   "children_and_vulnerable_groups"
+  ],
+  "primary_topic": "human_robot_interaction_social_effects",
+  "stated_aims": [],
+  "instruments_cited": [],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Academic paper (Technology Innovation Management Review, 2020) by Mika Westerlund of Carleton University. It content-analyses 320 reader comments on four news articles about smart robots, using a four-perspective roboethics framework. It finds that public opinion is mostly negative, centred on social, economic and liability impacts, and recommends that manufacturers be more transparent and inclusive in robot design.",
+  "key_provisions": [
+   "Of the 117 relevant comments, 70% view smart robots as ethical impact-makers in society (social, economic and environmental impacts).",
+   "The largest theme is apocalyptic fear of robots taking over, followed by killer robots and job loss.",
+   "Commenters raise liability questions over robot accidents, and over autonomous weapons malfunctioning.",
+   "Little public attention goes to robot rights or the environmental effects of robots.",
+   "Manufacturers should increase transparency about robots' learning and decision-making, and involve target users in design."
+  ]
+ }
+}

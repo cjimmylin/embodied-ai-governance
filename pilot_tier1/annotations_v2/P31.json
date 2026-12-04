@@ -1,0 +1,118 @@
+{
+ "pilot_id": "P31",
+ "dataset_id": "MID-C02602",
+ "model": "claude-sonnet-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:28",
+ "full_text_chars": 73191,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.1752791,
+  "in": 2,
+  "out": 1723,
+  "cache_read": 11611,
+  "cache_create": 39221,
+  "api_ms": 9587
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Etiğin Dijital Etiğe Dönüşümü Üzerine",
+  "title_en": "On the Transformation of Ethics to Digital Ethics",
+  "language": "tr",
+  "issuers": [
+   {
+    "name": "ISophos: International Journal of Information, Technology and Philosophy",
+    "role": "lead",
+    "country": "TR"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "Bu makalenin amacı, dijital etik tartışmalarını “yan etkiler yaklaşımı” açısından tasvir etmektir.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2019",
+  "date_precision": "year",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "passing",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 1,
+   "privacy": 2,
+   "beneficence": 0,
+   "freedom_autonomy": 2,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 1,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "privacy",
+    "quote": "Gözetim olgusu, teknoloji ile birlikte ileri boyutlara ulaşmıştır. Artık kişinin adli kaydı, sağlık-adres bilgileri, kimlik bilgileri gibi pek çok önemli bilgi çevrimiçi"
+   },
+   {
+    "principle": "freedom_autonomy",
+    "quote": "İnsan bu denli bir gözetim altında etiğin en temel doğası olan özgür karar verebilme yetisini ne derecede kullanabilmektedir?"
+   }
+  ],
+  "governance_topics": [
+   "ethics_general",
+   "other"
+  ],
+  "primary_topic": "ethics_general",
+  "stated_aims": [],
+  "instruments_cited": [],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Turkish philosophy paper arguing that traditional ethics must be transformed into digital ethics for online life. It discusses digitalization, surveillance, privacy, big data and the right to be forgotten, and mentions robot ethics only briefly. It proposes no concrete governance instruments.",
+  "key_provisions": [
+   "Traditional ethics cannot cover online behaviour, so new digital ethical terms and norms are needed.",
+   "Constant digital surveillance undermines free will and ethical choice.",
+   "The right to be forgotten must be balanced against the public's right to know.",
+   "Robot ethics should be part of digital ethics."
+  ]
+ }
+}

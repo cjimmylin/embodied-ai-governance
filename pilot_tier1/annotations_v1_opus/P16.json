@@ -1,0 +1,130 @@
+{
+ "pilot_id": "P16",
+ "dataset_id": "ASI-C04314",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1_v1.md",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:23",
+ "full_text_chars": 19301,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.098168,
+  "in": 2,
+  "out": 1991,
+  "cache_read": 9100,
+  "cache_create": 7065,
+  "api_ms": 14071
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Research on the Four Key Principles Governing Enterprise Data Rights in the Age of AI",
+  "title_en": "Research on the Four Key Principles Governing Enterprise Data Rights in the Age of AI",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Southwest University of Political Science and Law",
+    "role": "lead",
+    "country": "CN"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [
+   "CN"
+  ],
+  "countries_discussed": [
+   "EU"
+  ],
+  "jurisdiction_level": "national",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "This paper aims to address the fundamental issues related to enterprise data rights and proposes preliminary solutions.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2025",
+  "date_precision": "year",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "The study proposes a hybrid control architecture for industrial robots that incorporates deep neural networks for adaptive tuning",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "cross_sector"
+  ],
+  "principles": {
+   "transparency": 1,
+   "justice_fairness": 1,
+   "non_maleficence": 0,
+   "responsibility_accountability": 1,
+   "privacy": 2,
+   "beneficence": 0,
+   "freedom_autonomy": 1,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "privacy",
+    "quote": "The user has the right to revoke their consent at any time without justification and request the enterprise to release them from control and delete their data."
+   }
+  ],
+  "governance_topics": [
+   "intellectual_property",
+   "consumer_protection",
+   "tax_and_economic_policy"
+  ],
+  "primary_topic": "intellectual_property",
+  "stated_aims": [],
+  "instruments_cited": [
+   "GDPR",
+   "Civil Code of the People's Republic of China (Article 311)",
+   "Company Law of the People's Republic of China (Article 19)",
+   "Anti-Unfair Competition Law of the People's Republic of China",
+   "Opinions of the CPC Central Committee and State Council on Constructing a Data-Based System"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Chinese conference paper arguing that enterprise data rights are a special, shorter-term form of intellectual property. It proposes four principles: data disclosure and registration, user privacy protection, good faith, and reasonable acquisition and use of data rights. Its abstract, which describes industrial robot control, does not match the body of the paper.",
+  "key_provisions": [
+   "Enterprise data rights should be treated as intangible intellectual property with a shorter protection period",
+   "Enterprise data rights should be registered with national agencies",
+   "Users should keep rights to consent, withdraw consent, deletion and notification",
+   "Good-faith acquisition, by analogy with Civil Code Art. 311, should govern data transactions",
+   "Market entry for data trading should depend on enterprise qualifications and credit status"
+  ]
+ }
+}

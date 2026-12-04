@@ -1,0 +1,132 @@
+{
+ "pilot_id": "P15",
+ "dataset_id": "ASI-C01318",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1_v1.md",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:21",
+ "full_text_chars": 48465,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.359816,
+  "in": 2,
+  "out": 2313,
+  "cache_read": 9100,
+  "cache_create": 38966,
+  "api_ms": 17936
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "유아의 인공지능 리터러시와 윤리 인식의 형성과정에 관한 질적 탐색",
+  "title_en": "Emerging Understanding of AI Literacy and Ethics in Young Children: A Qualitative Exploration",
+  "language": "ko",
+  "issuers": [
+   {
+    "name": "Daegu University",
+    "role": "lead",
+    "country": "KR"
+   },
+   {
+    "name": "Seoul National University",
+    "role": "co_issuer",
+    "country": "KR"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [
+   "KR"
+  ],
+  "countries_discussed": [
+   "KR"
+  ],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "This study qualitatively explores how young children develop an emerging understanding of AI literacy and ethical awareness through play-based interactions with AI robots.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2026",
+  "date_precision": "year",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [
+    "companion_robot",
+    "humanoid"
+   ],
+   "main_type": "companion_robot",
+   "quote": "활동에는 UBTECH 회사에서 개발한 교육용 인공지능 로봇 알파미니 (Alpha Mini)를 활용하였다.",
+   "confidence": "medium"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "relevant",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems",
+   "ai_in_general"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "education"
+  ],
+  "principles": {
+   "transparency": 1,
+   "justice_fairness": 1,
+   "non_maleficence": 1,
+   "responsibility_accountability": 1,
+   "privacy": 1,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 1,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "education_and_skills",
+   "children_and_vulnerable_groups",
+   "human_robot_interaction_social_effects",
+   "ethics_general",
+   "research_ethics"
+  ],
+  "primary_topic": "education_and_skills",
+  "stated_aims": [],
+  "instruments_cited": [
+   "Korean Ministry of Education AI-era education policy directions (2020)"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Qualitative study of 103 Korean kindergarten children (aged 4-5) taking part in 10 play-based sessions with the Alpha Mini AI robot. The children came to understand how AI works and where it falls short, changed how they spoke to get past its errors, and showed relational ethics of care and responsibility. The authors argue early AI education should treat robot errors as chances to learn.",
+  "key_provisions": [
+   "Children understood AI robots as non-autonomous systems that must be taught information to work",
+   "Robot errors helped children see AI's limits without rejecting the robot, and they formed emotional bonds with it",
+   "Children adjusted their speech and gave step-by-step instructions to overcome technical limits",
+   "Children showed ethical responsibility for giving accurate information and having good intentions, and practised relational care",
+   "Recommends early AI literacy curricula that use errors as learning opportunities, with teachers scaffolding reflection"
+  ]
+ }
+}

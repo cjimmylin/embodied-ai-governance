@@ -1,0 +1,117 @@
+{
+ "pilot_id": "P14",
+ "dataset_id": "ASI-C05532",
+ "model": "claude-sonnet-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:02:55",
+ "full_text_chars": 5078,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.0273831,
+  "in": 2,
+  "out": 1495,
+  "cache_read": 11611,
+  "cache_create": 2817,
+  "api_ms": 7512
+ },
+ "annotation": {
+  "page_quality": "landing_page",
+  "title_original": "Artificial intelligence",
+  "title_en": "Artificial intelligence (ILO topic portal)",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "International Labour Organization",
+    "role": "lead",
+    "country": "INT"
+   }
+  ],
+  "issuer_type": "international_body",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [
+   "CN"
+  ],
+  "jurisdiction_level": "international",
+  "document_form": "web_page",
+  "is_governance_document": {
+   "value": false,
+   "quote": "In the world of work, there are two distinct types of application of AI technology in the workplace.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2026-09",
+  "date_precision": "month",
+  "date_basis": "inferred",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general",
+   "automated_decision_systems",
+   "foundation_models_and_generative_ai"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "cross_sector"
+  ],
+  "principles": {
+   "transparency": 1,
+   "justice_fairness": 1,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 1,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 1,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "labour_and_employment",
+   "education_and_skills"
+  ],
+  "primary_topic": "labour_and_employment",
+  "stated_aims": [],
+  "instruments_cited": [],
+  "faith_or_religious_perspective": false,
+  "summary_en": "ILO topic portal on AI in the world of work. It outlines task automation versus algorithmic management, skills needs, productivity divides and invisible data-work labour, and links to ILO publications and news. It is not itself a governance instrument.",
+  "key_provisions": [
+   "AI can automate tasks or managerial functions (algorithmic management)",
+   "Automation versus augmentation depends on task centrality and management choices",
+   "Unequal access to AI may widen productivity divides",
+   "Invisible data-labelling workers need fair labour practices"
+  ]
+ }
+}

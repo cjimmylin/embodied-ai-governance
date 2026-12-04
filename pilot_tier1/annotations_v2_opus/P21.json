@@ -1,0 +1,127 @@
+{
+ "pilot_id": "P21",
+ "dataset_id": "USA-C01698",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:47",
+ "full_text_chars": 20000,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.10565820000000001,
+  "in": 2,
+  "out": 2328,
+  "cache_read": 11611,
+  "cache_create": 7096,
+  "api_ms": 17569
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "Perceptions of robotics emulation of human ethics in educational settings: a content analysis",
+  "title_en": "Perceptions of robotics emulation of human ethics in educational settings: a content analysis",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "University of Phoenix, School of Advanced Study",
+    "role": "lead",
+    "country": "US"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "The design for this study was a qualitative summative content analysis.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2018",
+  "date_precision": "year",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [
+    "other",
+    "humanoid"
+   ],
+   "main_type": "other",
+   "quote": "The purpose of this paper is to examine how robotics program developers perceived the role of emulation of human ethics when programming robots for use in educational settings.",
+   "confidence": "medium"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "central",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "education"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 1,
+   "non_maleficence": 1,
+   "responsibility_accountability": 1,
+   "privacy": 0,
+   "beneficence": 1,
+   "freedom_autonomy": 1,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 1,
+   "physical_safety": 0,
+   "human_robot_proximity": 2,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 1,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "human_robot_proximity",
+    "quote": "Robots potentially allow course and training designers to provide the addition of a humanoid embodiment along with tools for social interaction to the learning context beyond a PC-based computer program."
+   }
+  ],
+  "governance_topics": [
+   "ethics_general",
+   "education_and_skills",
+   "human_robot_interaction_social_effects",
+   "children_and_vulnerable_groups"
+  ],
+  "primary_topic": "ethics_general",
+  "stated_aims": [],
+  "instruments_cited": [
+   "Asimov's Three Laws of Robotics",
+   "Kitchener (1984) moral principles framework"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Qualitative content analysis of 32 online articles by robotics program developers on whether and how robots used in education should emulate human ethics. Finds developers stress situational ethics and flexibility, doubt that educational robots emulate human ethics, and calls for global debate, research and professional development for educators on robot ethics.",
+  "key_provisions": [
+   "Robotics program developers value situational interpretation of human ethics and program robots to draw on ethics research and case studies.",
+   "Developers argue educational robots are not designed to emulate human ethics.",
+   "Concerns exist about flexible robot ethical accountability levels in classrooms.",
+   "Calls for a renewed global initiative and professional development for educators on ethics and programming robots.",
+   "Humanoid robots offer social-interaction advantages in classrooms but raise questions of nudging and trust."
+  ]
+ }
+}

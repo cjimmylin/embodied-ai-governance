@@ -1,0 +1,122 @@
+{
+ "pilot_id": "P45",
+ "dataset_id": "MID-C02322",
+ "model": "claude-opus-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:04:57",
+ "full_text_chars": 4677,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.0648662,
+  "in": 2,
+  "out": 2034,
+  "cache_read": 11611,
+  "cache_create": 2732,
+  "api_ms": 15485
+ },
+ "annotation": {
+  "page_quality": "landing_page",
+  "title_original": "ISO - Robotics",
+  "title_en": "ISO - Robotics",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "International Organization for Standardization (ISO)",
+    "role": "lead",
+    "country": "INT"
+   }
+  ],
+  "issuer_type": "standards_body",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "web_page",
+  "is_governance_document": {
+   "value": false,
+   "quote": "Standards advance safety, precision, and innovation in robotics, supporting seamless integration and safe human-robot interactions across industries.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2026",
+  "date_precision": "year",
+  "date_basis": "inferred",
+  "physical_ai": {
+   "system_types": [
+    "industrial_arm",
+    "cobot",
+    "service_robot",
+    "care_robot"
+   ],
+   "main_type": "industrial_arm",
+   "quote": "ISO 10218-1 Robotics — Safety requirements Part 1: Industrial robots Published in 2025",
+   "confidence": "medium"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "central",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "manufacturing"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 1,
+   "human_robot_proximity": 1,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [],
+  "primary_topic": "none",
+  "stated_aims": [],
+  "instruments_cited": [
+   "ISO/TS 15066",
+   "ISO 10218-1",
+   "ISO 10218-2",
+   "ISO 18646-5",
+   "ISO/TS 25213",
+   "ISO 9283",
+   "ISO 13482"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "ISO sector landing page for robotics that lists its main robotics standards for sale: collaborative robots (ISO/TS 15066), industrial robot safety (ISO 10218-1/-2), service robot performance, robot energy consumption, manipulator performance (ISO 9283) and personal care robot safety (ISO 13482). It is a catalogue page and does not reproduce the text of any standard.",
+  "key_provisions": [
+   "Lists the main ISO robotics standards with publication years and prices",
+   "Covers safety of collaborative robots, industrial robots and personal care robots",
+   "Includes performance and test-method standards for industrial and service robots"
+  ]
+ }
+}

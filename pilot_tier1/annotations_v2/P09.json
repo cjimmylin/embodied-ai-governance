@@ -1,0 +1,152 @@
+{
+ "pilot_id": "P09",
+ "dataset_id": "EUR-C08502",
+ "model": "claude-sonnet-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:02:48",
+ "full_text_chars": 28744,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.0624791,
+  "in": 2,
+  "out": 1793,
+  "cache_read": 11611,
+  "cache_create": 10846,
+  "api_ms": 9273
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "Data (Use and Access) Act 2025",
+  "title_en": "Data (Use and Access) Act 2025",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "UK Parliament",
+    "role": "lead",
+    "country": "GB"
+   }
+  ],
+  "issuer_type": "legislature",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [
+   "GB"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "statute",
+  "is_governance_document": {
+   "value": true,
+   "quote": "Automated decision-making",
+   "confidence": "low"
+  },
+  "legal_force": {
+   "value": "binding",
+   "quote": "UK Public General Acts 2025 c. 18",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "in_force",
+   "quote": "There are currently no known outstanding effects for the Data (Use and Access) Act 2025.",
+   "confidence": "low"
+  },
+  "date_issued": "2025",
+  "date_precision": "year",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "automated_decision_systems",
+   "foundation_models_and_generative_ai",
+   "biometrics_and_surveillance"
+  ],
+  "approach": "sectoral",
+  "governance_tools": [
+   {
+    "tool": "new_oversight_body",
+    "quote": "The Information Commission",
+    "confidence": "medium"
+   },
+   {
+    "tool": "penalties_or_sanctions",
+    "quote": "Penalty notices",
+    "confidence": "medium"
+   },
+   {
+    "tool": "audit_or_impact_assessment",
+    "quote": "Economic impact assessment",
+    "confidence": "medium"
+   },
+   {
+    "tool": "licensing_or_registration",
+    "quote": "Registration in the DVS register",
+    "confidence": "medium"
+   }
+  ],
+  "sectors": [
+   "cross_sector",
+   "healthcare",
+   "public_administration",
+   "finance",
+   "energy"
+  ],
+  "principles": {
+   "transparency": 1,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 1,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "intellectual_property",
+   "consumer_protection",
+   "other"
+  ],
+  "primary_topic": "other",
+  "stated_aims": [
+   "public_service_improvement",
+   "protecting_rights"
+  ],
+  "instruments_cited": [
+   "UK GDPR",
+   "Data Protection Act 2018",
+   "eIDAS Regulation",
+   "Energy Act 2008"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Table of contents of the UK Data (Use and Access) Act 2025 (c. 18) from legislation.gov.uk. It covers customer and business data schemes, digital verification services, data protection reform including automated decision-making, the Information Commission, and a report on copyright and AI. The full operative text is not shown.",
+  "key_provisions": [
+   "Part 1 enables regulations on customer and business data access",
+   "Part 2 creates a digital verification services trust framework and register",
+   "Section 80 reforms automated decision-making under UK GDPR",
+   "Part 6 replaces the Information Commissioner with the Information Commission",
+   "Sections 135-137 require an economic impact assessment and report on copyright works and AI"
+  ]
+ }
+}

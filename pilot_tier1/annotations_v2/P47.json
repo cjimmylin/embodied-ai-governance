@@ -1,0 +1,117 @@
+{
+ "pilot_id": "P47",
+ "dataset_id": "",
+ "model": "claude-sonnet-5-5",
+ "codebook": "codebook_tier1.md",
+ "prompt_hash": "d2fd382f596d",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T23:03:58",
+ "full_text_chars": 1745,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.0249491,
+  "in": 2,
+  "out": 1662,
+  "cache_read": 11611,
+  "cache_create": 1791,
+  "api_ms": 8165
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "I applied for a Section 333 exemption, an exemption under the Special Authority for Certain Unmanned Systems (U.S.C. 44807), or have a pending request for amendment. What do I do?",
+  "title_en": "I applied for a Section 333 exemption, an exemption under the Special Authority for Certain Unmanned Systems (U.S.C. 44807), or have a pending request for amendment. What do I do?",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Federal Aviation Administration",
+    "role": "lead",
+    "country": "US"
+   }
+  ],
+  "issuer_type": "regulator",
+  "ai_body_or_sector_regulator": "sector_regulator",
+  "jurisdictions": [
+   "US"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "web_page",
+  "is_governance_document": {
+   "value": false,
+   "quote": "The FAA has posted a letter to your docket folder on www.regulations.gov .",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "date_issued": "",
+  "date_precision": "unknown",
+  "date_basis": "unknown",
+  "physical_ai": {
+   "system_types": [
+    "drone"
+   ],
+   "main_type": "drone",
+   "quote": "If your operation can be conducted under the Small UAS Rule (Part 107), your petition will be closed out.",
+   "confidence": "high"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "central",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "transport"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [],
+  "primary_topic": "none",
+  "stated_aims": [],
+  "instruments_cited": [
+   "14 CFR Part 107",
+   "49 U.S.C. 44807",
+   "FAA Modernization and Reform Act of 2012 Section 333"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "FAA FAQ answer telling applicants with pending Section 333 or 44807 drone exemption petitions that a letter is in their docket. Petitions for operations possible under Part 107 are closed out; others needing waivers or outside the rule will be contacted by the FAA.",
+  "key_provisions": [
+   "Pending Section 333/44807 petitions are addressed by a letter posted to the regulations.gov docket",
+   "Petitions for operations that fit Part 107 will be closed out",
+   "Operations needing a Part 107 waiver or outside the rule will be contacted by the FAA"
+  ]
+ }
+}
