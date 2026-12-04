@@ -1,0 +1,145 @@
+{
+ "pilot_id": "P49",
+ "dataset_id": "",
+ "model": "claude-sonnet-5-5",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T22:55:31",
+ "full_text_chars": 3981,
+ "excerpt_is_truncated": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.031902,
+  "in": 2,
+  "out": 1982,
+  "cache_read": 9100,
+  "cache_create": 2792,
+  "api_ms": 9653
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "ISO 13482:2014 Robots and robotic devices — Safety requirements for personal care robots",
+  "title_en": "ISO 13482:2014 Robots and robotic devices — Safety requirements for personal care robots",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "ISO/TC 299 (International Organization for Standardization)",
+    "role": "lead",
+    "country": "INT"
+   }
+  ],
+  "issuer_type": "standards_body",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [
+   "INT"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "international",
+  "document_form": "standard",
+  "is_governance_document": {
+   "value": true,
+   "quote": "ISO 13482:2014 specifies requirements and guidelines for the inherently safe design, protective measures, and information for use of personal care robots",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "voluntary",
+   "quote": "ISO 13482:2014 specifies requirements and guidelines for the inherently safe design, protective measures, and information for use of personal care robots",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "in_force",
+   "quote": "This publication was last reviewed and confirmed in 2020. Therefore this version remains current.",
+   "confidence": "high"
+  },
+  "date_issued": "2014-02",
+  "date_precision": "month",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [
+    "service_robot",
+    "care_robot",
+    "exoskeleton_or_prosthetic",
+    "household_robot"
+   ],
+   "main_type": "care_robot",
+   "quote": "personal care robots, in particular the following three types of personal care robots: mobile servant robot; physical assistant robot; person carrier robot.",
+   "confidence": "high"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "central",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems"
+  ],
+  "approach": "sectoral",
+  "governance_tools": [
+   {
+    "tool": "standard_referenced",
+    "quote": "ISO 13482:2014 specifies requirements and guidelines for the inherently safe design, protective measures, and information for use of personal care robots",
+    "confidence": "high"
+   },
+   {
+    "tool": "operating_limits",
+    "quote": "ISO 13482:2014 does not apply to: robots travelling faster than 20 km/h",
+    "confidence": "low"
+   }
+  ],
+  "sectors": [
+   "home",
+   "elder_care",
+   "healthcare"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 1,
+   "responsibility_accountability": 0,
+   "privacy": 0,
+   "beneficence": 1,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 2,
+   "human_robot_proximity": 2,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 1
+  },
+  "principle_quotes": [
+   {
+    "principle": "physical_safety",
+    "quote": "requirements for the inherently safe design, protective measures, and information for use of personal care robots"
+   },
+   {
+    "principle": "human_robot_proximity",
+    "quote": "ISO 13482:2014 covers human-robot physical contact applications."
+   }
+  ],
+  "governance_topics": [
+   "industrial_policy_and_innovation"
+  ],
+  "primary_topic": "other",
+  "stated_aims": [
+   "managing_risk"
+  ],
+  "instruments_cited": [
+   "ISO 10218",
+   "ISO 13482"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "ISO 13482:2014 is the international safety standard for personal care robots (mobile servant, physical assistant, person carrier). It sets requirements for inherently safe design, protective measures and use information, covers human-robot physical contact, excludes toys, medical, military, flying and industrial robots, and is due for revision.",
+  "key_provisions": [
+   "Safety requirements for three personal care robot types",
+   "Hazard descriptions and risk reduction requirements",
+   "Covers human-robot physical contact",
+   "Excludes robots over 20 km/h, toys, medical, military, flying and water-borne robots",
+   "Reviewed 2020; to be replaced by ISO/FDIS 13482"
+  ]
+ }
+}

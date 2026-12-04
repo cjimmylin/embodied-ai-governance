@@ -1,0 +1,113 @@
+{
+ "pilot_id": "P48",
+ "dataset_id": "",
+ "model": "claude-sonnet-5-5",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T22:55:24",
+ "full_text_chars": 2698,
+ "excerpt_is_truncated": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.025626000000000003,
+  "in": 2,
+  "out": 1608,
+  "cache_read": 9100,
+  "cache_create": 2158,
+  "api_ms": 7807
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "CAAS Proposes Enhancements to Unmanned Aircraft Regulations",
+  "title_en": "CAAS Proposes Enhancements to Unmanned Aircraft Regulations",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Civil Aviation Authority of Singapore",
+    "role": "lead",
+    "country": "SG"
+   }
+  ],
+  "issuer_type": "regulator",
+  "ai_body_or_sector_regulator": "sector_regulator",
+  "jurisdictions": [
+   "SG"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "news",
+  "is_governance_document": {
+   "value": false,
+   "quote": "The Civil Aviation Authority of Singapore (CAAS) intends to introduce enhancements to the unmanned aircraft (UA) regulatory framework and is seeking feedback from members of the public.",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "date_issued": "2018-04-30",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [
+    "drone"
+   ],
+   "main_type": "drone",
+   "quote": "enhancements to the unmanned aircraft (UA) regulatory framework",
+   "confidence": "high"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "central",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "transport"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 1,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "industrial_policy_and_innovation"
+  ],
+  "primary_topic": "industrial_policy_and_innovation",
+  "stated_aims": [],
+  "instruments_cited": [],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Media release announcing a CAAS public consultation (29 April to 31 May 2018) on enhancing Singapore's unmanned aircraft regulatory framework, covering operating guidelines, pilot competency and requirements for aircraft over 25 kg, balancing industry growth with aviation and public safety.",
+  "key_provisions": [
+   "Public consultation on UA regulatory enhancements open until 31 May 2018",
+   "Review covers UA operating guidelines, pilot competency and UA over 25 kg",
+   "Review based on three years of implementation, international benchmarking and user feedback"
+  ]
+ }
+}

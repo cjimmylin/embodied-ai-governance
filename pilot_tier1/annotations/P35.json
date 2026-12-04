@@ -1,0 +1,133 @@
+{
+ "pilot_id": "P35",
+ "dataset_id": "AFR-C08738",
+ "model": "claude-sonnet-5-5",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T22:55:12",
+ "full_text_chars": 39188,
+ "excerpt_is_truncated": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.078694,
+  "in": 2,
+  "out": 1816,
+  "cache_read": 9100,
+  "cache_create": 14905,
+  "api_ms": 9079
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "AI-powered GRC: Enhancing regulatory compliance and risk resilience in evolving cyber threat landscapes",
+  "title_en": "AI-powered GRC: Enhancing regulatory compliance and risk resilience in evolving cyber threat landscapes",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Covenant University",
+    "role": "lead",
+    "country": "NG"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [
+   "US"
+  ],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "This paper studies how Artificial Intelligence (AI) could transform GRC frameworks to help the organization engage in proactive risk management, continuous Compliance, and greater operational resilience.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2024-09-13",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "software_only",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general",
+   "foundation_models_and_generative_ai",
+   "automated_decision_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "cross_sector",
+   "finance"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 1,
+   "non_maleficence": 0,
+   "responsibility_accountability": 2,
+   "privacy": 1,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 1,
+   "sustainability": 1,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 1,
+   "robustness_security": 1,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "For ethical AI use in GRC, transparency becomes essential since any AI-generated decision, like risk scores, should be explainable and justifiable in audits or court cases"
+   },
+   {
+    "principle": "responsibility_accountability",
+    "quote": "Modern governance frameworks should incorporate AI ethics boards and override mechanisms to grant actual responsibility"
+   }
+  ],
+  "governance_topics": [
+   "industrial_policy_and_innovation",
+   "education_and_skills"
+  ],
+  "primary_topic": "none",
+  "stated_aims": [],
+  "instruments_cited": [
+   "GDPR",
+   "CCPA",
+   "HIPAA",
+   "PCI-DSS",
+   "SOX",
+   "DORA",
+   "CMMC"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Research paper on how AI (machine learning, NLP, robotic process automation) can transform corporate governance, risk and compliance functions for cybersecurity and regulatory compliance. It covers policy mapping, continuous monitoring and incident response, and notes challenges: privacy, bias, legacy systems, skills gaps and the need for explainability.",
+  "key_provisions": [
+   "AI can automate regulatory policy mapping and continuous compliance monitoring",
+   "AI enables predictive risk analytics, anomaly detection and automated incident response",
+   "Challenges include data privacy, algorithmic bias, legacy integration and skills gaps",
+   "AI decisions should be explainable, with ethics boards and override mechanisms"
+  ]
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "pilot_id": "P02",
+ "dataset_id": "EUR-J01582",
+ "model": "claude-sonnet-5-5",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T22:54:30",
+ "full_text_chars": 26528,
+ "excerpt_is_truncated": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.06284200000000001,
+  "in": 2,
+  "out": 2474,
+  "cache_read": 9100,
+  "cache_create": 9297,
+  "api_ms": 12000
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Opinion of the European Committee of the Regions – Challenges and opportunities of artificial intelligence in the public sector: defining the role of regional and local authorities",
+  "title_en": "Opinion of the European Committee of the Regions – Challenges and opportunities of artificial intelligence in the public sector: defining the role of regional and local authorities",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "European Committee of the Regions",
+    "role": "lead",
+    "country": "EU"
+   }
+  ],
+  "issuer_type": "international_body",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [
+   "EU"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "regional",
+  "document_form": "ethical_framework",
+  "is_governance_document": {
+   "value": true,
+   "quote": "suggests creating a European conformity certification system for AI tools used in the various public administrations of the Member States",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "voluntary",
+   "quote": "THE EUROPEAN COMMITTEE OF THE REGIONS (CoR), 1. points out that the preamble to the Charter of Fundamental Rights",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "in_force",
+   "quote": "Brussels, 21 November 2024. The President of the European Committee of the Regions Vasco ALVES CORDEIRO",
+   "confidence": "medium"
+  },
+  "date_issued": "2024-11-21",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general",
+   "automated_decision_systems",
+   "foundation_models_and_generative_ai"
+  ],
+  "approach": "ai_wide",
+  "governance_tools": [
+   {
+    "tool": "testing_permit_or_sandbox",
+    "quote": "promotes the creation of dedicated legal spaces or regulatory sandboxes at EU level to allow suppliers to conduct comprehensive testing of their AI systems",
+    "confidence": "medium"
+   },
+   {
+    "tool": "certification",
+    "quote": "suggests creating a European conformity certification system for AI tools used in the various public administrations of the Member States",
+    "confidence": "medium"
+   },
+   {
+    "tool": "training",
+    "quote": "stresses the importance of targeted training for civil servants in order to enhance with new technical skills",
+    "confidence": "medium"
+   },
+   {
+    "tool": "human_oversight",
+    "quote": "looks forward to the creation of control systems, together with human intervention, to correct any errors in AI systems",
+    "confidence": "medium"
+   },
+   {
+    "tool": "funding",
+    "quote": "encourages local and regional governments to activate the available EU funding for AI adoption",
+    "confidence": "medium"
+   },
+   {
+    "tool": "procurement",
+    "quote": "promoting the development and updating of multilingual guidelines, criteria and contractual elements for public procurement for AI solutions",
+    "confidence": "medium"
+   },
+   {
+    "tool": "international_cooperation",
+    "quote": "encourages the creation of local, regional, cross-border, interregional and transnational AI ecosystems",
+    "confidence": "low"
+   }
+  ],
+  "sectors": [
+   "public_administration",
+   "cross_sector",
+   "education",
+   "healthcare",
+   "transport",
+   "energy"
+  ],
+  "principles": {
+   "transparency": 2,
+   "justice_fairness": 1,
+   "non_maleficence": 1,
+   "responsibility_accountability": 1,
+   "privacy": 1,
+   "beneficence": 2,
+   "freedom_autonomy": 0,
+   "trust": 1,
+   "sustainability": 1,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 2,
+   "robustness_security": 1,
+   "inclusive_growth": 2,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 1,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "transparency",
+    "quote": "stresses the importance of ensuring transparency and public participation in AI-related decision-making processes"
+   },
+   {
+    "principle": "beneficence",
+    "quote": "stresses the importance of adopting an approach that aims to maximise the benefits of AI for citizens and administrations, rather than focusing exclusively on risk prevention"
+   },
+   {
+    "principle": "human_oversight",
+    "quote": "recognises that, although AI can streamline processes, it cannot replace human judgment"
+   },
+   {
+    "principle": "inclusive_growth",
+    "quote": "artificial intelligence systems should be drivers of greater inclusiveness rather than new sources of exclusion"
+   }
+  ],
+  "governance_topics": [
+   "industrial_policy_and_innovation",
+   "education_and_skills",
+   "ethics_general"
+  ],
+  "primary_topic": "industrial_policy_and_innovation",
+  "stated_aims": [
+   "public_service_improvement",
+   "competitiveness",
+   "managing_risk",
+   "protecting_rights"
+  ],
+  "instruments_cited": [
+   "EU AI Act",
+   "Charter of Fundamental Rights of the European Union",
+   "Data Governance Act"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Opinion of the EU Committee of the Regions on AI in the public sector. It welcomes the AI Act and sets out recommendations for local and regional authorities. These cover guidance, sandboxes, training, procurement, data spaces, funding, ethical guidelines and a European conformity certification system for public-sector AI.",
+  "key_provisions": [
+   "Calls for AI Act implementation guidelines for regional and local governments",
+   "Promotes EU-level regulatory sandboxes accessible to SMEs and startups",
+   "Suggests a European conformity certification system for public-administration AI, managed with the AI Office",
+   "Calls for civil servant training and an 'Erasmus+ AI' programme",
+   "Encourages ethical guidelines, human intervention controls and common European data spaces"
+  ]
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "pilot_id": "P18",
+ "dataset_id": "USA-J01098",
+ "model": "claude-sonnet-5-5",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T22:54:47",
+ "full_text_chars": 1933,
+ "excerpt_is_truncated": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.026464,
+  "in": 2,
+  "out": 1811,
+  "cache_read": 9100,
+  "cache_create": 1860,
+  "api_ms": 8910
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "Artificial Intelligence-Enabled Device Software Functions: Lifecycle Management and Marketing Submission Recommendations",
+  "title_en": "Artificial Intelligence-Enabled Device Software Functions: Lifecycle Management and Marketing Submission Recommendations",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "U.S. Food and Drug Administration (CDRH, CBER, CDER)",
+    "role": "lead",
+    "country": "US"
+   }
+  ],
+  "issuer_type": "regulator",
+  "ai_body_or_sector_regulator": "sector_regulator",
+  "jurisdictions": [
+   "US"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "guideline",
+  "is_governance_document": {
+   "value": true,
+   "quote": "This draft guidance document provides recommendations regarding the contents of marketing submissions for devices that include artificial intelligence (AI)-enabled device software functions",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "draft_or_consultation",
+   "quote": "This draft guidance document provides recommendations regarding the contents of marketing submissions",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "proposal_or_draft",
+   "quote": "This draft guidance document provides recommendations",
+   "confidence": "high"
+  },
+  "date_issued": "2025-01-07",
+  "date_precision": "day",
+  "date_basis": "inferred",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "devices that include artificial intelligence (AI)-enabled device software functions",
+   "confidence": "medium"
+  },
+  "embodiment": "software_only",
+  "physical_ai_relevance": "passing",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general"
+  ],
+  "approach": "sectoral",
+  "governance_tools": [
+   {
+    "tool": "certification",
+    "quote": "recommendations regarding the contents of marketing submissions for devices that include artificial intelligence (AI)-enabled device software functions",
+    "confidence": "medium"
+   },
+   {
+    "tool": "audit_or_impact_assessment",
+    "quote": "a comprehensive approach to the management of risk throughout the device total product life cycle (TPLC)",
+    "confidence": "low"
+   }
+  ],
+  "sectors": [
+   "healthcare"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 1,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 1,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "consumer_protection"
+  ],
+  "primary_topic": "consumer_protection",
+  "stated_aims": [
+   "managing_risk"
+  ],
+  "instruments_cited": [
+   "21 CFR 10.115"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "FDA draft guidance page giving recommendations on marketing submission contents for medical devices with AI-enabled software functions, and on design, development and implementation across the total product life cycle, to support FDA's safety and effectiveness evaluation. Open for public comment (docket FDA-2024-D-4488).",
+  "key_provisions": [
+   "Recommends marketing submission documentation for AI-enabled device software functions",
+   "Takes a total product life cycle approach to risk management",
+   "Proposes design, development and implementation recommendations for AI-enabled devices",
+   "Open for comments under docket FDA-2024-D-4488"
+  ]
+ }
+}

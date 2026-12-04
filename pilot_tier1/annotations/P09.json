@@ -1,0 +1,173 @@
+{
+ "pilot_id": "P09",
+ "dataset_id": "EUR-C08502",
+ "model": "claude-sonnet-5-5",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T22:54:37",
+ "full_text_chars": 28744,
+ "excerpt_is_truncated": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.064628,
+  "in": 2,
+  "out": 2033,
+  "cache_read": 9100,
+  "cache_create": 10846,
+  "api_ms": 10162
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "Data (Use and Access) Act 2025",
+  "title_en": "Data (Use and Access) Act 2025",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "UK Parliament",
+    "role": "lead",
+    "country": "GB"
+   }
+  ],
+  "issuer_type": "legislature",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [
+   "GB"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "statute",
+  "is_governance_document": {
+   "value": true,
+   "quote": "Data (Use and Access) Act 2025 You are here: UK Public General Acts 2025 c. 18",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "binding",
+   "quote": "UK Public General Acts 2025 c. 18",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "in_force",
+   "quote": "There are currently no known outstanding effects for the Data (Use and Access) Act 2025.",
+   "confidence": "medium"
+  },
+  "date_issued": "2025",
+  "date_precision": "year",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "automated_decision_systems",
+   "foundation_models_and_generative_ai",
+   "biometrics_and_surveillance"
+  ],
+  "approach": "sectoral",
+  "governance_tools": [
+   {
+    "tool": "data_rules",
+    "quote": "Part 5 Data protection and privacy Chapter 1 Data protection",
+    "confidence": "high"
+   },
+   {
+    "tool": "new_oversight_body",
+    "quote": "117. The Information Commission",
+    "confidence": "high"
+   },
+   {
+    "tool": "penalties_or_sanctions",
+    "quote": "101. Penalty notices",
+    "confidence": "high"
+   },
+   {
+    "tool": "audit_or_impact_assessment",
+    "quote": "136. Report on the use of copyright works in the development of AI systems",
+    "confidence": "medium"
+   },
+   {
+    "tool": "standard_referenced",
+    "quote": "121. Information standards for health and adult social care in England",
+    "confidence": "medium"
+   },
+   {
+    "tool": "licensing_or_registration",
+    "quote": "32. DVS register",
+    "confidence": "medium"
+   },
+   {
+    "tool": "self_regulation_code",
+    "quote": "83. General processing and codes of conduct",
+    "confidence": "medium"
+   }
+  ],
+  "sectors": [
+   "cross_sector",
+   "healthcare",
+   "finance",
+   "energy",
+   "public_administration"
+  ],
+  "principles": {
+   "transparency": 1,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 1,
+   "privacy": 2,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 1,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "privacy",
+    "quote": "Part 5 Data protection and privacy Chapter 1 Data protection"
+   }
+  ],
+  "governance_topics": [
+   "intellectual_property",
+   "consumer_protection",
+   "industrial_policy_and_innovation",
+   "children_and_vulnerable_groups"
+  ],
+  "primary_topic": "other",
+  "stated_aims": [
+   "protecting_rights",
+   "promoting_industry",
+   "public_service_improvement"
+  ],
+  "instruments_cited": [
+   "UK GDPR",
+   "Data Protection Act 2018",
+   "eIDAS Regulation",
+   "Energy Act 2008",
+   "Births and Deaths Registration Act 1953"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "UK Act (2025 c. 18), shown as a table of contents only. It covers customer and business data access, digital verification services, data protection reform including automated decision-making, a new Information Commission, and a report on copyright works and AI. It has no physical AI provisions.",
+  "key_provisions": [
+   "Smart data schemes for customer and business data (Part 1)",
+   "Digital verification services trust framework and register (Part 2)",
+   "Reform of UK GDPR including automated decision-making (s.80)",
+   "Information Commission replaces Information Commissioner (Part 6)",
+   "Economic impact assessment and report on copyright works and AI systems (ss.135-137)"
+  ]
+ }
+}

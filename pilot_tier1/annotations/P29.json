@@ -1,0 +1,134 @@
+{
+ "pilot_id": "P29",
+ "dataset_id": "MID-C02114",
+ "model": "claude-sonnet-5-5",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T22:55:02",
+ "full_text_chars": 89472,
+ "excerpt_is_truncated": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.142642,
+  "in": 2,
+  "out": 1832,
+  "cache_read": 9100,
+  "cache_create": 30852,
+  "api_ms": 10297
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Adoption of Artificial Intelligence and Productivity Growth in Kuwait's Private Sector: Enterprise perspectives and evidence",
+  "title_en": "Adoption of Artificial Intelligence and Productivity Growth in Kuwait's Private Sector: Enterprise perspectives and evidence",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "International Labour Organization (ILO Bureau for Employers' Activities)",
+    "role": "lead",
+    "country": "INT"
+   },
+   {
+    "name": "Kuwait Chamber of Commerce and Industry",
+    "role": "co_issuer",
+    "country": "KW"
+   }
+  ],
+  "issuer_type": "international_body",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [
+   "KW"
+  ],
+  "countries_discussed": [
+   "KW",
+   "QA",
+   "SA",
+   "AE",
+   "US"
+  ],
+  "jurisdiction_level": "national",
+  "document_form": "report",
+  "is_governance_document": {
+   "value": false,
+   "quote": "The findings should be read as indicative practice-based patterns among participating organizations rather than statistically representative estimates for the full private sector.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2026-02",
+  "date_precision": "month",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "software_only",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "foundation_models_and_generative_ai",
+   "ai_in_general"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "finance",
+   "cross_sector",
+   "manufacturing",
+   "retail",
+   "education"
+  ],
+  "principles": {
+   "transparency": 1,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 1,
+   "privacy": 1,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 1,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "industrial_policy_and_innovation",
+   "education_and_skills",
+   "labour_and_employment"
+  ],
+  "primary_topic": "industrial_policy_and_innovation",
+  "stated_aims": [],
+  "instruments_cited": [
+   "Kuwait National AI Strategy 2025–2028",
+   "Vision 2035"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "ILO and Kuwait Chamber of Commerce report based on 34 enterprise interviews and a validation session on AI adoption and productivity in Kuwait's private sector. It finds uneven, two-speed adoption, mostly unverified productivity claims, and data maturity and governance as binding constraints. It offers policy priorities on data, skills, measurement and regulatory clarity.",
+  "key_provisions": [
+   "Only 26% of reported productivity effects are verified; SMEs report none.",
+   "Large firms far more likely than SMEs to have AI policies (45% vs 14%) and training (65% vs 29%).",
+   "Data maturity is the binding constraint; constraints shift to external issues as firms mature.",
+   "Policy priorities: data foundations, practical skills, measurement templates, reducing regulatory and ecosystem frictions.",
+   "Firms want regulatory clarity, time-bound testing environments and supplier accountability."
+  ]
+ }
+}

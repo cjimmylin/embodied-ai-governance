@@ -1,0 +1,168 @@
+{
+ "pilot_id": "P11",
+ "dataset_id": "ASI-J00336",
+ "model": "claude-sonnet-5-5",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T22:57:15",
+ "full_text_chars": 13169,
+ "excerpt_is_truncated": false,
+ "encoding_repaired": true,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.081212,
+  "in": 2,
+  "out": 2251,
+  "cache_read": 9100,
+  "cache_create": 14447,
+  "api_ms": 11474
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "交通运输部关于加快智慧港口和智慧航道建设的意见",
+  "title_en": "Opinions of the Ministry of Transport on Accelerating the Construction of Smart Ports and Smart Waterways",
+  "language": "zh",
+  "issuers": [
+   {
+    "name": "交通运输部 (Ministry of Transport)",
+    "role": "lead",
+    "country": "CN"
+   }
+  ],
+  "issuer_type": "government_executive",
+  "ai_body_or_sector_regulator": "sector_regulator",
+  "jurisdictions": [
+   "CN"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "guideline",
+  "is_governance_document": {
+   "value": true,
+   "quote": "推动智慧港口和智慧航道建设发展，加快建设交通强国水运篇，提出以下意见。",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "voluntary",
+   "quote": "提出以下意见。",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "in_force",
+   "quote": "到2027年，我国港口和航道基础设施数字化、生产运营管理和对外服务智能化水平全面提升",
+   "confidence": "medium"
+  },
+  "date_issued": "2023-11-24",
+  "date_precision": "day",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [
+    "warehouse_robot",
+    "road_vehicle",
+    "maritime_or_rail",
+    "drone"
+   ],
+   "main_type": "warehouse_robot",
+   "quote": "推进新一代自动导引车（AGV）、无人集卡等智能化水平运输设备规模化应用。",
+   "confidence": "medium"
+  },
+  "embodiment": "mixed",
+  "physical_ai_relevance": "relevant",
+  "ai_scope": "general_ai_with_physical_provisions",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems",
+   "ai_in_general"
+  ],
+  "approach": "sectoral",
+  "governance_tools": [
+   {
+    "tool": "funding",
+    "quote": "推动建立多元化资金保障机制。",
+    "confidence": "medium"
+   },
+   {
+    "tool": "standard_referenced",
+    "quote": "制修订出台智慧港口和智慧航道建设相关技术指南和标准规范。",
+    "confidence": "high"
+   },
+   {
+    "tool": "testing_permit_or_sandbox",
+    "quote": "继续支持开展港口集装箱水平运输和集疏运自动驾驶试点。",
+    "confidence": "high"
+   },
+   {
+    "tool": "data_rules",
+    "quote": "推动建立公共数据、企业数据、个人数据的分类分级确权授权制度。",
+    "confidence": "medium"
+   },
+   {
+    "tool": "international_cooperation",
+    "quote": "开展智慧港口和智慧航道的国际交流，推动我国相关技术和标准“走出去”。",
+    "confidence": "high"
+   },
+   {
+    "tool": "training",
+    "quote": "加强人才保障，推进智慧港口和智慧航道规划、咨询、设计、施工、运营以及网络安全等各类人才队伍建设。",
+    "confidence": "medium"
+   }
+  ],
+  "sectors": [
+   "transport"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 1,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 1,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 2,
+   "inclusive_growth": 0,
+   "physical_safety": 1,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [
+   {
+    "principle": "robustness_security",
+    "quote": "强化港口和航道关键信息基础设施的网络安全防护能力建设。"
+   }
+  ],
+  "governance_topics": [
+   "industrial_policy_and_innovation",
+   "education_and_skills"
+  ],
+  "primary_topic": "industrial_policy_and_innovation",
+  "stated_aims": [
+   "promoting_industry",
+   "competitiveness",
+   "managing_risk"
+  ],
+  "instruments_cited": [
+   "交通强国建设纲要",
+   "国家综合立体交通网规划纲要",
+   "数字中国建设整体布局规划",
+   "加快建设交通强国五年行动计划（2023—2027年）",
+   "水运“十四五”发展规划",
+   "信息安全等级保护制度"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Ministry of Transport opinions (2023) on accelerating smart ports and smart waterways in China by 2027. They promote digital infrastructure, automated container and bulk terminals, AGVs and unmanned trucks, drones for waterway inspection, data and cybersecurity, standards, pilots and talent.",
+  "key_provisions": [
+   "By 2027, build world-class smart ports and waterways with sensing networks and automated terminals",
+   "Promote automated container terminals, AGVs and unmanned container trucks",
+   "Use drones, unmanned boats and underwater robots for waterway inspection",
+   "Strengthen cybersecurity, data classification and cross-border data security assessment",
+   "Develop standards, pilot autonomous-driving projects, and support talent and funding"
+  ]
+ }
+}

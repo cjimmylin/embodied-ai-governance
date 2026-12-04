@@ -1,0 +1,781 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "page_quality": {
+   "type": "string",
+   "enum": [
+    "full_document",
+    "partial_or_excerpt",
+    "landing_page",
+    "error_or_blocked",
+    "scanned_image"
+   ]
+  },
+  "title_original": {
+   "type": "string"
+  },
+  "title_en": {
+   "type": "string"
+  },
+  "language": {
+   "type": "string"
+  },
+  "issuers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "lead",
+       "co_issuer"
+      ]
+     },
+     "country": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "role",
+     "country"
+    ]
+   },
+   "maxItems": 3
+  },
+  "issuer_type": {
+   "type": "string",
+   "enum": [
+    "government_executive",
+    "legislature",
+    "regulator",
+    "court",
+    "subnational_government",
+    "international_body",
+    "standards_body",
+    "company",
+    "industry_association",
+    "academic",
+    "ngo",
+    "think_tank",
+    "news_media",
+    "professional_body",
+    "other",
+    "unknown"
+   ]
+  },
+  "ai_body_or_sector_regulator": {
+   "type": "string",
+   "enum": [
+    "horizontal_ai_body",
+    "sector_regulator",
+    "neither",
+    "not_applicable"
+   ]
+  },
+  "jurisdictions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "maxItems": 30
+  },
+  "countries_discussed": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "maxItems": 10
+  },
+  "jurisdiction_level": {
+   "type": "string",
+   "enum": [
+    "international",
+    "regional",
+    "national",
+    "subnational",
+    "not_applicable"
+   ]
+  },
+  "document_form": {
+   "type": "string",
+   "enum": [
+    "statute",
+    "regulation",
+    "treaty",
+    "court_decision",
+    "bill",
+    "consultation",
+    "strategy",
+    "guideline",
+    "ethical_framework",
+    "standard",
+    "report",
+    "paper",
+    "news",
+    "web_page",
+    "other"
+   ]
+  },
+  "is_governance_document": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "boolean"
+    },
+    "quote": {
+     "type": "string"
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "quote",
+    "confidence"
+   ]
+  },
+  "legal_force": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "binding",
+      "voluntary",
+      "draft_or_consultation",
+      "not_applicable"
+     ]
+    },
+    "quote": {
+     "type": "string"
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "quote",
+    "confidence"
+   ]
+  },
+  "status": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "proposal_or_draft",
+      "consultation",
+      "adopted_not_in_force",
+      "in_force",
+      "superseded_or_repealed",
+      "withdrawn",
+      "not_stated",
+      "not_applicable"
+     ]
+    },
+    "quote": {
+     "type": "string"
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "quote",
+    "confidence"
+   ]
+  },
+  "date_issued": {
+   "type": "string"
+  },
+  "date_precision": {
+   "type": "string",
+   "enum": [
+    "day",
+    "month",
+    "year",
+    "unknown"
+   ]
+  },
+  "date_basis": {
+   "type": "string",
+   "enum": [
+    "stated",
+    "inferred",
+    "unknown"
+   ]
+  },
+  "physical_ai": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "system_types": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "industrial_arm",
+       "cobot",
+       "warehouse_robot",
+       "delivery_robot",
+       "service_robot",
+       "household_robot",
+       "companion_robot",
+       "care_robot",
+       "surgical_robot",
+       "exoskeleton_or_prosthetic",
+       "humanoid",
+       "road_vehicle",
+       "drone",
+       "maritime_or_rail",
+       "farm_robot",
+       "space_or_extreme",
+       "autonomous_weapon",
+       "police_robot",
+       "other"
+      ]
+     }
+    },
+    "main_type": {
+     "type": "string",
+     "enum": [
+      "industrial_arm",
+      "cobot",
+      "warehouse_robot",
+      "delivery_robot",
+      "service_robot",
+      "household_robot",
+      "companion_robot",
+      "care_robot",
+      "surgical_robot",
+      "exoskeleton_or_prosthetic",
+      "humanoid",
+      "road_vehicle",
+      "drone",
+      "maritime_or_rail",
+      "farm_robot",
+      "space_or_extreme",
+      "autonomous_weapon",
+      "police_robot",
+      "other",
+      "none"
+     ]
+    },
+    "quote": {
+     "type": "string"
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    }
+   },
+   "required": [
+    "system_types",
+    "main_type",
+    "quote",
+    "confidence"
+   ]
+  },
+  "embodiment": {
+   "type": "string",
+   "enum": [
+    "physical",
+    "software_only",
+    "mixed",
+    "none"
+   ]
+  },
+  "physical_ai_relevance": {
+   "type": "string",
+   "enum": [
+    "central",
+    "relevant",
+    "passing",
+    "irrelevant"
+   ]
+  },
+  "ai_scope": {
+   "type": "string",
+   "enum": [
+    "physical_ai_specific",
+    "general_ai_with_physical_provisions",
+    "general_ai_only",
+    "not_ai"
+   ]
+  },
+  "wider_ai_categories": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "enum": [
+     "robotics_and_autonomous_systems",
+     "foundation_models_and_generative_ai",
+     "automated_decision_systems",
+     "biometrics_and_surveillance",
+     "defence_and_security_ai",
+     "ai_in_general"
+    ]
+   }
+  },
+  "approach": {
+   "type": "string",
+   "enum": [
+    "ai_wide",
+    "sectoral",
+    "both",
+    "not_applicable"
+   ]
+  },
+  "governance_tools": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "tool": {
+      "type": "string",
+      "enum": [
+       "risk_tiers",
+       "ban",
+       "licensing_or_registration",
+       "certification",
+       "standard_referenced",
+       "liability_rule",
+       "insurance",
+       "human_oversight",
+       "disclosure_or_labelling",
+       "data_rules",
+       "testing_permit_or_sandbox",
+       "incident_reporting",
+       "audit_or_impact_assessment",
+       "new_oversight_body",
+       "funding",
+       "training",
+       "international_cooperation",
+       "self_regulation_code",
+       "operating_limits",
+       "procurement",
+       "penalties_or_sanctions"
+      ]
+     },
+     "quote": {
+      "type": "string"
+     },
+     "confidence": {
+      "type": "string",
+      "enum": [
+       "high",
+       "medium",
+       "low"
+      ]
+     }
+    },
+    "required": [
+     "tool",
+     "quote",
+     "confidence"
+    ]
+   }
+  },
+  "sectors": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "enum": [
+     "healthcare",
+     "elder_care",
+     "manufacturing",
+     "transport",
+     "agriculture",
+     "defence",
+     "public_administration",
+     "education",
+     "finance",
+     "retail",
+     "construction",
+     "energy",
+     "home",
+     "research",
+     "cross_sector"
+    ]
+   }
+  },
+  "principles": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "transparency": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "justice_fairness": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "non_maleficence": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "responsibility_accountability": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "privacy": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "beneficence": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "freedom_autonomy": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "trust": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "sustainability": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "dignity": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "solidarity": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "human_oversight": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "robustness_security": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "inclusive_growth": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "physical_safety": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "human_robot_proximity": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "liability_for_physical_damage": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "autonomy_level_control": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "conformity_assessment_certification": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "dual_use_military": {
+     "type": "integer",
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    }
+   },
+   "required": [
+    "transparency",
+    "justice_fairness",
+    "non_maleficence",
+    "responsibility_accountability",
+    "privacy",
+    "beneficence",
+    "freedom_autonomy",
+    "trust",
+    "sustainability",
+    "dignity",
+    "solidarity",
+    "human_oversight",
+    "robustness_security",
+    "inclusive_growth",
+    "physical_safety",
+    "human_robot_proximity",
+    "liability_for_physical_damage",
+    "autonomy_level_control",
+    "conformity_assessment_certification",
+    "dual_use_military"
+   ]
+  },
+  "principle_quotes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "principle": {
+      "type": "string",
+      "enum": [
+       "transparency",
+       "justice_fairness",
+       "non_maleficence",
+       "responsibility_accountability",
+       "privacy",
+       "beneficence",
+       "freedom_autonomy",
+       "trust",
+       "sustainability",
+       "dignity",
+       "solidarity",
+       "human_oversight",
+       "robustness_security",
+       "inclusive_growth",
+       "physical_safety",
+       "human_robot_proximity",
+       "liability_for_physical_damage",
+       "autonomy_level_control",
+       "conformity_assessment_certification",
+       "dual_use_military"
+      ]
+     },
+     "quote": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "principle",
+     "quote"
+    ]
+   }
+  },
+  "governance_topics": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "enum": [
+     "ethics_general",
+     "civil_liability",
+     "criminal_liability",
+     "robot_personhood_or_rights",
+     "labour_and_employment",
+     "human_robot_interaction_social_effects",
+     "military_use",
+     "intellectual_property",
+     "consumer_protection",
+     "industrial_policy_and_innovation",
+     "research_ethics",
+     "children_and_vulnerable_groups",
+     "education_and_skills",
+     "tax_and_economic_policy",
+     "other"
+    ]
+   }
+  },
+  "primary_topic": {
+   "type": "string",
+   "enum": [
+    "ethics_general",
+    "civil_liability",
+    "criminal_liability",
+    "robot_personhood_or_rights",
+    "labour_and_employment",
+    "human_robot_interaction_social_effects",
+    "military_use",
+    "intellectual_property",
+    "consumer_protection",
+    "industrial_policy_and_innovation",
+    "research_ethics",
+    "children_and_vulnerable_groups",
+    "education_and_skills",
+    "tax_and_economic_policy",
+    "other",
+    "none"
+   ]
+  },
+  "stated_aims": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "enum": [
+     "promoting_industry",
+     "managing_risk",
+     "protecting_rights",
+     "national_security",
+     "competitiveness",
+     "public_service_improvement",
+     "other"
+    ]
+   }
+  },
+  "instruments_cited": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "maxItems": 15
+  },
+  "faith_or_religious_perspective": {
+   "type": "boolean"
+  },
+  "summary_en": {
+   "type": "string"
+  },
+  "key_provisions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "maxItems": 5
+  }
+ },
+ "required": [
+  "page_quality",
+  "title_original",
+  "title_en",
+  "language",
+  "issuers",
+  "issuer_type",
+  "ai_body_or_sector_regulator",
+  "jurisdictions",
+  "countries_discussed",
+  "jurisdiction_level",
+  "document_form",
+  "is_governance_document",
+  "legal_force",
+  "status",
+  "date_issued",
+  "date_precision",
+  "date_basis",
+  "physical_ai",
+  "embodiment",
+  "physical_ai_relevance",
+  "ai_scope",
+  "wider_ai_categories",
+  "approach",
+  "governance_tools",
+  "sectors",
+  "principles",
+  "principle_quotes",
+  "governance_topics",
+  "primary_topic",
+  "stated_aims",
+  "instruments_cited",
+  "faith_or_religious_perspective",
+  "summary_en",
+  "key_provisions"
+ ]
+}

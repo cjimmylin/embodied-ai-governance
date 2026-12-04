@@ -1,0 +1,123 @@
+{
+ "pilot_id": "P15",
+ "dataset_id": "ASI-C01318",
+ "model": "claude-sonnet-5-5",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T22:54:40",
+ "full_text_chars": 48465,
+ "excerpt_is_truncated": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.174312,
+  "in": 2,
+  "out": 1751,
+  "cache_read": 9100,
+  "cache_create": 38972,
+  "api_ms": 9553
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "유아의 인공지능 리터러시와 윤리 인식의 형성과정에 관한 질적 탐색",
+  "title_en": "Emerging Understanding of AI Literacy and Ethics in Young Children: A Qualitative Exploration",
+  "language": "ko",
+  "issuers": [
+   {
+    "name": "Seoul National University / Daegu University (Bae & Lee), Korean Journal of Child Studies",
+    "role": "lead",
+    "country": "KR"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [
+   "KR"
+  ],
+  "countries_discussed": [
+   "KR"
+  ],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "This study qualitatively explores how young children develop an emerging understanding of AI literacy and ethical awareness through play-based interactions with AI robots.",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2026",
+  "date_precision": "year",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [
+    "companion_robot",
+    "service_robot"
+   ],
+   "main_type": "companion_robot",
+   "quote": "Ten sessions of play-based activities, centered on understanding, applying, evaluating, and ethical awareness were conducted using an Alpha Mini robot (NAVER CLOVA).",
+   "confidence": "medium"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "relevant",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "education",
+   "research"
+  ],
+  "principles": {
+   "transparency": 1,
+   "justice_fairness": 1,
+   "non_maleficence": 0,
+   "responsibility_accountability": 1,
+   "privacy": 1,
+   "beneficence": 0,
+   "freedom_autonomy": 1,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "children_and_vulnerable_groups",
+   "education_and_skills",
+   "human_robot_interaction_social_effects",
+   "ethics_general",
+   "research_ethics"
+  ],
+  "primary_topic": "education_and_skills",
+  "stated_aims": [],
+  "instruments_cited": [],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Qualitative study of 103 Korean kindergarteners (ages 4-5) in ten play-based sessions with an Alpha Mini AI robot. Children understood AI limits, adapted their speech, and showed relational ethics of care and responsibility. Teachers acted as mediators. It argues for early-childhood AI literacy curricula that integrate ethics.",
+  "key_provisions": [
+   "Children grasped that the robot must be taught and has no real emotions",
+   "Children adapted their speech and vocabulary to overcome robot errors",
+   "Children showed relational care and responsibility toward the robot",
+   "Teachers act as scaffolding mediators",
+   "Recommends treating errors as learning opportunities and extending care into ethical responsibility"
+  ]
+ }
+}

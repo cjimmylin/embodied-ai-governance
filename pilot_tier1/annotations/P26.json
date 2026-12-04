@@ -1,0 +1,116 @@
+{
+ "pilot_id": "P26",
+ "dataset_id": "LAT-MS-M1920",
+ "model": "claude-sonnet-5-5",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T22:54:55",
+ "full_text_chars": 3530,
+ "excerpt_is_truncated": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.027498,
+  "in": 2,
+  "out": 1604,
+  "cache_read": 9100,
+  "cache_create": 2636,
+  "api_ms": 7898
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Diplomatura Universitaria en Protección de Datos e Inteligencia Artificial en el Plan Federal de Formación 2024 del CFT",
+  "title_en": "University Diploma in Data Protection and Artificial Intelligence in the CFT 2024 Federal Training Plan",
+  "language": "es",
+  "issuers": [
+   {
+    "name": "Agencia de Acceso a la Información Pública (AAIP)",
+    "role": "lead",
+    "country": "AR"
+   }
+  ],
+  "issuer_type": "regulator",
+  "ai_body_or_sector_regulator": "neither",
+  "jurisdictions": [
+   "AR"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "national",
+  "document_form": "news",
+  "is_governance_document": {
+   "value": false,
+   "quote": "La AAIP presentó el Plan Federal de Formación para la Transparencia 2024 desarrollado en el marco del Consejo Federal para la Transparencia (CFT)",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2023-11",
+  "date_precision": "month",
+  "date_basis": "inferred",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "high"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "automated_decision_systems",
+   "ai_in_general"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "public_administration",
+   "education"
+  ],
+  "principles": {
+   "transparency": 1,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 1,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 1,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "education_and_skills"
+  ],
+  "primary_topic": "education_and_skills",
+  "stated_aims": [],
+  "instruments_cited": [
+   "Ley 25.326"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "News item from Argentina's AAIP on the 2024 Federal Transparency Training Plan of the Federal Transparency Council, including a first university diploma in personal data protection and AI, developed with Universidad Nacional del Sur, plus public-sector training courses.",
+  "key_provisions": [
+   "Plan trains provincial and CABA authorities on transparency, data protection and citizen participation",
+   "First University Diploma in Data Protection and AI planned for second semester 2024",
+   "Six public-sector training courses planned",
+   "Plan approved unanimously at the CFT General Assembly"
+  ]
+ }
+}

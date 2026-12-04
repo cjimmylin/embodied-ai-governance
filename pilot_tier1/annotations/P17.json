@@ -1,0 +1,131 @@
+{
+ "pilot_id": "P17",
+ "dataset_id": "USA-C01997",
+ "model": "claude-sonnet-5-5",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T22:54:45",
+ "full_text_chars": 11825,
+ "excerpt_is_truncated": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.03669,
+  "in": 2,
+  "out": 1700,
+  "cache_read": 9100,
+  "cache_create": 4694,
+  "api_ms": 8570
+ },
+ "annotation": {
+  "page_quality": "full_document",
+  "title_original": "Chapter 12 Ethics in AI and Robotics: A Strategic Challenge",
+  "title_en": "Chapter 12 Ethics in AI and Robotics: A Strategic Challenge",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "Bartneck et al. (SpringerBriefs in Ethics)",
+    "role": "lead",
+    "country": "NZ"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [
+   "CA",
+   "JP",
+   "DE",
+   "FR",
+   "NZ",
+   "US",
+   "SG",
+   "FI",
+   "CN",
+   "IN"
+  ],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "AI strategies around the world mostly follow a general model that addresses the actors in the AI and robotics environment",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2021",
+  "date_precision": "year",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "AI strategies around the world mostly follow a general model that addresses the actors in the AI and robotics environment",
+   "confidence": "medium"
+  },
+  "embodiment": "mixed",
+  "physical_ai_relevance": "passing",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [
+   "cross_sector"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 1,
+   "beneficence": 1,
+   "freedom_autonomy": 1,
+   "trust": 1,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 1,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 1
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "ethics_general",
+   "industrial_policy_and_innovation",
+   "labour_and_employment"
+  ],
+  "primary_topic": "ethics_general",
+  "stated_aims": [],
+  "instruments_cited": [
+   "GDPR",
+   "EU AI Action Plan",
+   "German AI strategy",
+   "French AI strategy",
+   "New Zealand AI strategy",
+   "Pan-Canadian AI Strategy"
+  ],
+  "faith_or_religious_perspective": false,
+  "summary_en": "Book chapter surveying national, regional and supranational AI strategies, arguing that ethics is a strategic issue spanning system design, regulation and policy. It discusses job-loss fears, the EU's ethical AI ambition, the need for clear rules, and international cooperation on data protection, labour, warfare and development.",
+  "key_provisions": [
+   "AI strategies mix competitiveness aims with societal-impact concerns",
+   "Ethics underpins design choices as well as regulation",
+   "Industry wants clear rules to avoid legal uncertainty",
+   "International cooperation needed on data protection, labour, warfare and development",
+   "The EU aims to lead on ethical, trusted AI"
+  ]
+ }
+}

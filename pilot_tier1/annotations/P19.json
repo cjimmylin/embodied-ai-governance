@@ -1,0 +1,108 @@
+{
+ "pilot_id": "P19",
+ "dataset_id": "USA-C01636",
+ "model": "claude-sonnet-5-5",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T22:54:46",
+ "full_text_chars": 2676,
+ "excerpt_is_truncated": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.025518000000000002,
+  "in": 2,
+  "out": 1566,
+  "cache_read": 9100,
+  "cache_create": 2236,
+  "api_ms": 7821
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "Can Robots go to Heaven? Artificial Intelligence & Moral Standing in Christian Ethics",
+  "title_en": "Can Robots go to Heaven? Artificial Intelligence & Moral Standing in Christian Ethics",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "University of Chicago, MA Program in the Social Sciences (MAPSS)",
+    "role": "lead",
+    "country": "US"
+   }
+  ],
+  "issuer_type": "academic",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [],
+  "countries_discussed": [],
+  "jurisdiction_level": "not_applicable",
+  "document_form": "paper",
+  "is_governance_document": {
+   "value": false,
+   "quote": "Taylor examines the various underlying philosophical perspectives that shape the responses of Christian theologians, ethicists, and activists to AI",
+   "confidence": "high"
+  },
+  "legal_force": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "status": {
+   "value": "not_applicable",
+   "quote": "",
+   "confidence": "high"
+  },
+  "date_issued": "2021-08",
+  "date_precision": "month",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [],
+   "main_type": "none",
+   "quote": "",
+   "confidence": "medium"
+  },
+  "embodiment": "none",
+  "physical_ai_relevance": "irrelevant",
+  "ai_scope": "general_ai_only",
+  "wider_ai_categories": [
+   "ai_in_general"
+  ],
+  "approach": "not_applicable",
+  "governance_tools": [],
+  "sectors": [],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 1,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "ethics_general",
+   "robot_personhood_or_rights"
+  ],
+  "primary_topic": "robot_personhood_or_rights",
+  "stated_aims": [],
+  "instruments_cited": [],
+  "faith_or_religious_perspective": true,
+  "summary_en": "University of Chicago MA thesis (2021) analysing how Christian theologians and ethicists view AI, especially whether AI merits moral standing relative to humans and God. It reads Christian scholarship on human exceptionalism and the \"intelligence explosion\". Only the repository record is available, not the full thesis.",
+  "key_provisions": [
+   "Examines philosophical assumptions behind Christian responses to AI",
+   "Explores human exceptionalism in Christian theology",
+   "Compares scholars' receptivity to AI as beings with moral standing"
+  ]
+ }
+}

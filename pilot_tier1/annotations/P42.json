@@ -1,0 +1,116 @@
+{
+ "pilot_id": "P42",
+ "dataset_id": "GLO-J00979",
+ "model": "claude-sonnet-5-5",
+ "prompt_hash": "5693bd229f99",
+ "policy": "tier1-pilot|v2-clean|head=100000|mid=6000|tail=4000|blind=True",
+ "annotated_at": "2026-12-04T22:54:12",
+ "full_text_chars": 6003,
+ "excerpt_is_truncated": false,
+ "usage": {
+  "is_error": false,
+  "cost_usd": 0.067014,
+  "in": 2,
+  "out": 1713,
+  "cache_read": 0,
+  "cache_create": 12470,
+  "api_ms": 8594
+ },
+ "annotation": {
+  "page_quality": "partial_or_excerpt",
+  "title_original": "ISO/TS 5255-1:2022 - Intelligent transport systems — Low-speed automated driving system (LSADS) service — Part 1: Role and functional model",
+  "title_en": "ISO/TS 5255-1:2022 - Intelligent transport systems — Low-speed automated driving system (LSADS) service — Part 1: Role and functional model",
+  "language": "en",
+  "issuers": [
+   {
+    "name": "ISO/TC 204 (International Organization for Standardization)",
+    "role": "lead",
+    "country": "INT"
+   }
+  ],
+  "issuer_type": "standards_body",
+  "ai_body_or_sector_regulator": "not_applicable",
+  "jurisdictions": [
+   "INT"
+  ],
+  "countries_discussed": [],
+  "jurisdiction_level": "international",
+  "document_form": "standard",
+  "is_governance_document": {
+   "value": true,
+   "quote": "This document defines the requirements of the basic role and functional model of service applications for the introduction of low-speed automated driving system (LSADS) services",
+   "confidence": "medium"
+  },
+  "legal_force": {
+   "value": "voluntary",
+   "quote": "Technical Specification ISO/TS 5255-1:2022",
+   "confidence": "medium"
+  },
+  "status": {
+   "value": "in_force",
+   "quote": "Published (Edition 1, 2022)",
+   "confidence": "medium"
+  },
+  "date_issued": "2022-03",
+  "date_precision": "month",
+  "date_basis": "stated",
+  "physical_ai": {
+   "system_types": [
+    "road_vehicle"
+   ],
+   "main_type": "road_vehicle",
+   "quote": "services using LSADS-equipped vehicles only; in-vehicle control systems are outside the scope",
+   "confidence": "high"
+  },
+  "embodiment": "physical",
+  "physical_ai_relevance": "central",
+  "ai_scope": "physical_ai_specific",
+  "wider_ai_categories": [
+   "robotics_and_autonomous_systems"
+  ],
+  "approach": "sectoral",
+  "governance_tools": [],
+  "sectors": [
+   "transport"
+  ],
+  "principles": {
+   "transparency": 0,
+   "justice_fairness": 0,
+   "non_maleficence": 0,
+   "responsibility_accountability": 0,
+   "privacy": 0,
+   "beneficence": 0,
+   "freedom_autonomy": 0,
+   "trust": 0,
+   "sustainability": 0,
+   "dignity": 0,
+   "solidarity": 0,
+   "human_oversight": 0,
+   "robustness_security": 0,
+   "inclusive_growth": 0,
+   "physical_safety": 0,
+   "human_robot_proximity": 0,
+   "liability_for_physical_damage": 0,
+   "autonomy_level_control": 0,
+   "conformity_assessment_certification": 0,
+   "dual_use_military": 0
+  },
+  "principle_quotes": [],
+  "governance_topics": [
+   "industrial_policy_and_innovation"
+  ],
+  "primary_topic": "industrial_policy_and_innovation",
+  "stated_aims": [
+   "other"
+  ],
+  "instruments_cited": [],
+  "faith_or_religious_perspective": false,
+  "summary_en": "ISO catalogue page for ISO/TS 5255-1:2022, a technical specification defining the role and functional model for low-speed automated driving system (LSADS) services, including supporting infrastructure platforms for urban and rural mobility. In-vehicle control systems are out of scope. Only the abstract and lifecycle data are visible.",
+  "key_provisions": [
+   "Defines basic role and functional model for LSADS service applications",
+   "Covers infrastructure such as monitoring, emergency response, operation management and user service platforms",
+   "Applies to services using LSADS-equipped vehicles only",
+   "In-vehicle control systems excluded from scope"
+  ]
+ }
+}
