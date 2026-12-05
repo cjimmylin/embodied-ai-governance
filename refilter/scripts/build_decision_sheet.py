@@ -5,9 +5,12 @@ its dataset).
 
 Usage: python3 -I build_decision_sheet.py <All_Collected.xlsx> <AI_Governance_Sources.xlsx>
                                           <jev_link_results_with_recovery.xlsx> <out.xlsx>
+                                          [<classify.jsonl>]
+The optional classify.jsonl (from jev_classify.py) adds the governance-document and
+about-AI columns.
 The output lists the team's sources: keep it out of the public repository.
 """
-import hashlib, re, sys
+import hashlib, json, re, sys
 from collections import Counter
 
 import pandas as pd
@@ -88,6 +91,7 @@ def decide(r):
 
 def main():
     allx, srcx, resx, out = sys.argv[1:5]
+    cls_path = sys.argv[5] if len(sys.argv) > 5 else None
     A = pd.read_excel(allx, "All collected")
     A.insert(0, "Row in team's sheet", range(2, len(A) + 2))
     A["key"] = A.Link.map(key)
@@ -116,6 +120,27 @@ def main():
     E = pd.concat([dec, R[list(keep_cols)].rename(columns=keep_cols)], axis=1)
     E.insert(4, "Passes filter 1: accurate link", E["Jev: link matches"].eq("yes"))
     E.insert(5, "Passes filter 2: full text", E["Jev: link matches"].eq("yes") & E["Jev: full text"].eq("full"))
+    cls_cols = []
+    if cls_path:
+        K = {}
+        with open(cls_path) as f:
+            for l in f:
+                x = json.loads(l)
+                if "answer" in x:
+                    K[x["key"]] = x
+        get = lambda f: E.index.map(lambda k: (K.get(k) or {}).get("answer", {}).get(f, ""))
+        cls = {"Jev: governance document": get("governance_document"),
+               "Jev: kind of document": get("governance_kind"),
+               "Jev: about AI": get("about_ai"),
+               "Jev: about robots, drones or automated vehicles": get("autonomous_systems"),
+               "Jev: why (governance)": get("governance_reason"),
+               "Jev: why (AI)": get("ai_reason"),
+               "Jev: confidence (these four)": get("confidence"),
+               "Basis for these four": E.index.map(lambda k: (K.get(k) or {}).get("basis", "")),
+               "Jev model (these four)": E.index.map(lambda k: (K.get(k) or {}).get("model", ""))}
+        for i, (c, v) in enumerate(cls.items()):
+            E.insert(6 + i, c, list(v))
+        cls_cols = list(cls)
     n_rows = A.groupby("key").size()
     E["Rows with this link"] = n_rows
 
@@ -129,7 +154,8 @@ def main():
     T.insert(1, "Your notes", "")
 
     lead = ["Your decision", "Your notes", "Recommended decision", "Why", "Next step",
-            "Passes filter 1: accurate link", "Passes filter 2: full text", "Text the verdict is based on",
+            "Passes filter 1: accurate link", "Passes filter 2: full text"] + cls_cols + [
+            "Text the verdict is based on",
             "Jev: link matches", "Jev: full text"] + list(keep_cols.values()) + \
            ["Rows with this link", "First row for this link"]
     team = ["Row in team's sheet"] + [c for c in A.columns if c not in ("key", "Row in team's sheet")]
@@ -141,6 +167,11 @@ def main():
     CL = pd.crosstab(T.loc[T["First row for this link"], "Stage"],
                      T.loc[T["First row for this link"], "Recommended decision"], margins=True, margins_name="All")
     W = T.groupby(["Recommended decision", "Why"]).size().rename("Rows").reset_index()
+    G = None
+    if cls_cols:
+        F = T[T["First row for this link"]]
+        G = pd.crosstab([F["Recommended decision"], F["Jev: governance document"]], F["Jev: about AI"],
+                        margins=True, margins_name="All")
 
     readme = [
         ["Decision sheet: every collected source, with the link and full-text checks", ""],
@@ -157,6 +188,13 @@ def main():
          "team's saved copy). Check: the right document may be reachable, but needs a person or another fetch "
          "(see 'Next step'). Drop: the link leads to a different page, a hub page with no document, or is dead "
          "with no saved copy. The decision is about the link and text only; it says nothing about relevance."],
+        ["Governance document and about AI", "Four further Jev columns: is the source a governance document "
+         "(it itself governs or prescribes: a law, regulation, bill, strategy, guideline, principles, standard, court "
+         "decision; not a paper, report or news story about one), what kind, is AI a topic (yes = a main topic, "
+         "partly = discussed substantively, no = absent or in passing), and is it substantively about robots, drones "
+         "or automated vehicles (whether or not it calls them AI; the team's rubric rejected many such rules as not "
+         "about AI). 'Basis for these four' says whether Jev read the page text, the team's saved copy, or only the "
+         "listing (title, issuer, type) when no usable text exists; listing-only answers are less certain."],
         ["Your decision", "Blank, with a Keep / Check / Drop list, for the team's own call."],
         ["Repeated links", "A link listed in several regions appears on several rows with the same findings. "
          "'First row for this link' is TRUE once per link; filter on it to count distinct sources."],
@@ -186,6 +224,14 @@ def main():
         "Team's saved copy: words": "Length of the team's saved copy; its crawler cut texts at 20,000 characters.",
         "In this repository's corpus (doc_id)": "The document's ID in this repository's own corpus, when the "
                                                 "link failed and the corpus holds its text.",
+        "Jev: governance document": "yes / no / unclear: does the source itself govern or prescribe?",
+        "Jev: kind of document": "law_or_regulation, bill_or_draft, treaty_or_international, strategy_or_policy, "
+                                 "guideline_code_or_principles, standard, court_decision, consultation, "
+                                 "other_instrument, not_governance, unclear.",
+        "Jev: about AI": "yes (a main topic) / partly (discussed substantively) / no (absent or in passing).",
+        "Jev: about robots, drones or automated vehicles": "yes if substantively about machines that sense and act "
+                                                           "in the physical world, whether or not called AI.",
+        "Basis for these four": "page text, team's saved copy, or listing only (title, issuer and type).",
         "Rows with this link": "How many rows of the team's sheet share this link.",
         "First row for this link": "TRUE on the first row of each distinct link.",
         "Row in team's sheet": "Row number in the team's 'All collected' sheet.",
@@ -200,6 +246,8 @@ def main():
         C.to_excel(w, sheet_name="Counts", startrow=1)
         CL.to_excel(w, sheet_name="Counts", startrow=len(C) + 5)
         W.to_excel(w, sheet_name="Reasons", index=False)
+        if G is not None:
+            G.to_excel(w, sheet_name="Counts", startrow=len(C) + len(CL) + 9)
         CE.to_excel(w, sheet_name="Columns explained", index=False)
 
     wb = load_workbook(out)
@@ -227,6 +275,9 @@ def main():
             c.fill = PatternFill("solid", fgColor=col[c.value])
     wb["Counts"].cell(1, 1, "Rows of the team's sheet, by stage and recommended decision").font = Font(bold=True)
     wb["Counts"].cell(len(C) + 5, 1, "Distinct links, by stage and recommended decision").font = Font(bold=True)
+    if G is not None:
+        wb["Counts"].cell(len(C) + len(CL) + 9, 1, "Distinct links: recommended decision and governance document "
+                          "(rows) by about AI (columns)").font = Font(bold=True)
     rm = wb["Read me"]
     rm.column_dimensions["A"].width = 26
     rm.column_dimensions["B"].width = 120
@@ -244,6 +295,8 @@ def main():
     print(CL.to_markdown())
     print()
     print(W.to_markdown(index=False))
+    if G is not None:
+        print(); print(G.to_markdown())
 
 if __name__ == "__main__":
     main()
