@@ -11,7 +11,7 @@ Basis for each link:
 
 Usage: python3 -I jev_classify.py <All_Collected.xlsx> <jev_link_results_with_recovery.xlsx>
                                   <fetch_dir> [--workers 16] [--limit N] [--sample-seed S]
-                                  [--max-usd 40] [--out classify.jsonl]
+                                  [--max-usd 40] [--out classify.jsonl] [--only-passing]
 Reads texts from <fetch_dir>/texts/ and <fetch_dir>/saved/; appends to
 <fetch_dir>/<out>, so a rerun resumes.
 """
@@ -109,6 +109,9 @@ def main():
     ap.add_argument("--max-usd", type=float, default=40.0)
     ap.add_argument("--model", default="typesafe/jev-router")
     ap.add_argument("--out", default="classify.jsonl")
+    ap.add_argument("--only-passing", action="store_true",
+                    help="only sources that pass both filters (accurate link and full text, "
+                         "counting the team's saved copies)")
     a = ap.parse_args()
     headers = {"Content-Type": "application/json",
                "Authorization": "Bearer " + os.environ.get("OPENROUTER_API_KEY", "proxy-adds-key")}
@@ -119,6 +122,8 @@ def main():
     R = pd.read_excel(a.results)
     ok = ("yes", "partial", "unsure")
     items = []
+    if a.only_passing:
+        R = R[R["Passes filter 2, with recovery"].astype(bool)]
     for _, r in R.iterrows():
         k = key(r.Link)
         fetched_ok = (r["Fetch result"] == "opened: readable text" and r["Jev page kind"] != "error_or_blocked"

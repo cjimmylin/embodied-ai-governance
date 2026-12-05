@@ -138,8 +138,9 @@ def main():
                "Jev: confidence (these four)": get("confidence"),
                "Basis for these four": E.index.map(lambda k: (K.get(k) or {}).get("basis", "")),
                "Jev model (these four)": E.index.map(lambda k: (K.get(k) or {}).get("model", ""))}
-        for i, (c, v) in enumerate(cls.items()):
-            E.insert(6 + i, c, list(v))
+        passing = E["Passes filter 2: full text"].values
+        for i, (c, v) in enumerate(cls.items()):  # only for sources that pass both filters
+            E.insert(6 + i, c, [x if ok else "" for x, ok in zip(v, passing)])
         cls_cols = list(cls)
     n_rows = A.groupby("key").size()
     E["Rows with this link"] = n_rows
@@ -169,9 +170,9 @@ def main():
     W = T.groupby(["Recommended decision", "Why"]).size().rename("Rows").reset_index()
     G = None
     if cls_cols:
-        F = T[T["First row for this link"]]
-        G = pd.crosstab([F["Recommended decision"], F["Jev: governance document"]], F["Jev: about AI"],
-                        margins=True, margins_name="All")
+        F = T[T["First row for this link"] & T["Passes filter 2: full text"]]
+        G = pd.crosstab([F["Jev: governance document"], F["Jev: about robots, drones or automated vehicles"]],
+                        F["Jev: about AI"], margins=True, margins_name="All")
 
     readme = [
         ["Decision sheet: every collected source, with the link and full-text checks", ""],
@@ -193,8 +194,8 @@ def main():
          "decision; not a paper, report or news story about one), what kind, is AI a topic (yes = a main topic, "
          "partly = discussed substantively, no = absent or in passing), and is it substantively about robots, drones "
          "or automated vehicles (whether or not it calls them AI; the team's rubric rejected many such rules as not "
-         "about AI). 'Basis for these four' says whether Jev read the page text, the team's saved copy, or only the "
-         "listing (title, issuer, type) when no usable text exists; listing-only answers are less certain."],
+         "about AI). They are filled only for sources that pass both filters (accurate link and full text); "
+         "'Basis for these four' says whether Jev read the page text or the team's saved copy."],
         ["Your decision", "Blank, with a Keep / Check / Drop list, for the team's own call."],
         ["Repeated links", "A link listed in several regions appears on several rows with the same findings. "
          "'First row for this link' is TRUE once per link; filter on it to count distinct sources."],
@@ -231,7 +232,8 @@ def main():
         "Jev: about AI": "yes (a main topic) / partly (discussed substantively) / no (absent or in passing).",
         "Jev: about robots, drones or automated vehicles": "yes if substantively about machines that sense and act "
                                                            "in the physical world, whether or not called AI.",
-        "Basis for these four": "page text, team's saved copy, or listing only (title, issuer and type).",
+        "Basis for these four": "page text, or the team's saved copy when the link fails now. Blank for sources "
+                                "that do not pass both filters.",
         "Rows with this link": "How many rows of the team's sheet share this link.",
         "First row for this link": "TRUE on the first row of each distinct link.",
         "Row in team's sheet": "Row number in the team's 'All collected' sheet.",
@@ -276,8 +278,8 @@ def main():
     wb["Counts"].cell(1, 1, "Rows of the team's sheet, by stage and recommended decision").font = Font(bold=True)
     wb["Counts"].cell(len(C) + 5, 1, "Distinct links, by stage and recommended decision").font = Font(bold=True)
     if G is not None:
-        wb["Counts"].cell(len(C) + len(CL) + 9, 1, "Distinct links: recommended decision and governance document "
-                          "(rows) by about AI (columns)").font = Font(bold=True)
+        wb["Counts"].cell(len(C) + len(CL) + 9, 1, "Sources passing both filters (distinct links): governance "
+                          "document and about robots, drones or vehicles (rows) by about AI (columns)").font = Font(bold=True)
     rm = wb["Read me"]
     rm.column_dimensions["A"].width = 26
     rm.column_dimensions["B"].width = 120
