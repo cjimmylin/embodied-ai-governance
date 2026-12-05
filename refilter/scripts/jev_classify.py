@@ -137,7 +137,10 @@ def main():
     if os.path.exists(out_path):
         with open(out_path) as f:
             for l in f:
-                x = json.loads(l)
+                try:
+                    x = json.loads(l)
+                except json.JSONDecodeError:  # a line cut off when a run was stopped
+                    continue
                 if "answer" in x:
                     done.add(x["key"])
                 spent += x.get("cost") or 0.0
