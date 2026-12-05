@@ -34,4 +34,4 @@ These are rules of thumb. The model check (the Jev model on OpenRouter) still ha
 | Short page or short PDF | 3,815 |
 | Near empty | 10 |
 
-So, by these rules, **about 5,300 sources are left after both filters, and about 9,200 if medium-length pages count**. About 3,500 of the 9,200 come from sources that already passed the rubric. About 2,900 come from sources the keyword filter dropped before the rubric was applied.
+So, by these rules, **about 5,300 sources are left after both filters, and about 9,200 if medium-length pages count**. About 2,700 of the 9,200 already passed the rubric; about 2,400 were dropped by the keyword filter before the rubric, about 2,050 were rejected by the rubric and about 970 were left unresolved by it.
