@@ -196,3 +196,29 @@ November, the 18 November paper screen, the 19 November sitemap side channel, th
 physical-AI trial). They are not link-shared, so a cloud session cannot download them. The regional
 rubric runs that judged most of the 14,831 rubric sources, with their own crawl texts and any
 Firecrawl fetches, would be in those archives.
+
+## Governance document and about AI (5 December 2026)
+
+For the 8,981 sources that pass both filters (counting the team's saved copies), Jev Router read the
+text again (`scripts/jev_classify.py`, prompt `jev-classify-v1`; 8,503 from the page, 478 from the
+team's saved copy; $6.78) and answered: is it a governance document (does it itself govern or
+prescribe, as in the Tier 1 codebook), is AI a topic (yes / partly / no), and is it substantively about
+robots, drones or automated vehicles, whether or not it calls them AI.
+
+| Team stage | Sources | Governance document | ... and about AI (yes or partly) | ... about robots, drones or vehicles but not AI |
+|---|---|---|---|---|
+| 1. Could not be opened | 291 | 207 | 117 | 14 |
+| 2. Dropped by the filter | 2,279 | 286 | 173 | 21 |
+| 2b. Passed the filter, not sent to the rubric | 57 | 46 | 42 | 1 |
+| 2c. Set aside (ministry menu pages) | 89 | 18 | 1 | 0 |
+| 3. Rubric: Rejected | 1,494 | 836 | 128 | 134 |
+| 3. Rubric: Unresolved | 957 | 460 | 313 | 55 |
+| 3c. Rejected by Claude's first read | 936 | 224 | 122 | 19 |
+| 4. Passed: in the dataset | 2,863 | 1,036 | 960 | 67 |
+| 4b. Passed: same document already in the dataset | 15 | 10 | 10 | 0 |
+| **All** | **8,981** | **3,123** | **1,866** | **311** |
+
+About AI across the 8,981: yes 5,513, partly 766, no 2,702. Kinds of governance document: law or
+regulation 840, strategy or policy 703, guideline, code or principles 668, other instrument 465, bill
+or draft 225, consultation 91, treaty or international 57, court decision 37, standard 37. Jev gave
+high confidence for 8,250. GPT-6 Luna answered 93% of requests.
