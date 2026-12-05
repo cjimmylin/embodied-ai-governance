@@ -131,7 +131,11 @@ def main():
     fetched = {}
     with open(os.path.join(a.fetch_dir, "fetch.jsonl")) as f:
         for l in f:
-            r = json.loads(l); fetched[r["key"]] = r
+            try:
+                r = json.loads(l)
+            except json.JSONDecodeError:  # a line still being written
+                continue
+            fetched[r["key"]] = r
     out_path = os.path.join(a.fetch_dir, "jev.jsonl")
     done = set()
     spent = 0.0
