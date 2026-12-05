@@ -54,6 +54,12 @@ def main():
     df = pd.read_excel(xlsx, "All collected")
     df["norm"] = df.Link.map(norm)
     first = df.drop_duplicates("norm").set_index("norm")
+    # a link listed in several regions can sit at several stages: keep the furthest
+    order = ["4. Passed", "4b.", "3. Rubric: Unresolved", "3. Rubric: Rejected", "3c.", "2c.",
+             "2b.", "2. Dropped", "1. Could"]
+    rank = lambda st: next((i for i, o in enumerate(order) if str(st).startswith(o)), len(order))
+    df["rank"] = df.Stage.map(rank)
+    stage = df.sort_values("rank").drop_duplicates("norm").set_index("norm").Stage
 
     rows = []
     for _, L in links.iterrows():
@@ -69,7 +75,7 @@ def main():
         rows.append({
             "Link": L.link, "Title": first.at[n, "Title"], "Country or body": first.at[n, "Country or body"],
             "Type": first.at[n, "Type"], "Region": first.at[n, "Region"], "Found by": first.at[n, "Found by"],
-            "Team stage": L.best_stage, "Spreadsheet rows": L.rows, "Rows": L.n_rows,
+            "Team stage": stage.get(n, L.best_stage), "Spreadsheet rows": L.rows, "Rows": L.n_rows,
             "Fetch result": fo, "HTTP status": r.get("status"), "Final address": r.get("final_url"),
             "Format": r.get("kind"), "Words of text": r.get("text_words"), "Page title": r.get("title"),
             "Jev page kind": a.get("page_kind", ""), "Jev: link matches": lm,
