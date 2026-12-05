@@ -143,3 +143,56 @@ Listed title's words found on the page: median 100%; at least half of them in 13
 ### Blocked or failed links on research-paper sites
 
 3,552 of the 8,037 links that did not open are on publisher or DOI sites.
+
+## Recovery from texts already obtained (5 December 2026)
+
+For the 9,466 links that failed on re-fetch (7,819 did not open; 1,647 opened but returned a block or
+error page), `scripts/match_saved_texts.py` looked for a text the team had already saved, in the
+team's raw-data archives of 21 November (core and Michelle's sitemap run). The saved texts were then
+put through the same Jev check (`scripts/jev_check.py`, same prompt; 1,093 requests, $0.94).
+
+| | Links |
+|---|---|
+| Failed on re-fetch | 9,466 |
+| The team saved a text for it | 1,093 (1,035 of them in the team's dataset) |
+| ... of which retrieved by Firecrawl scrape | 72 |
+| Saved text passes filter 1 (accurate link) | 712 |
+| Saved text passes filter 2 (full text) | **478** (38 of them from Firecrawl) |
+| Accurate link, but the saved text is cut short | 178 |
+
+The team's crawler cut saved texts at 20,000 characters (about 3,000 words); 255 of its saved files
+stop at exactly that length. Most of the 178 "cut short" verdicts are this cap, not a wrong link.
+
+| Step | Re-fetch only | With the team's saved texts |
+|---|---|---|
+| Filter 1: accurate link | 9,893 | 10,605 |
+| Filter 2: full text | 8,503 | 8,981 |
+
+| Team stage                                               |   Filter 2 (re-fetch) |   Recovered |   Filter 2 (with recovery) |
+|:---------------------------------------------------------|----------------------:|------------:|---------------------------:|
+| 1. Could not be opened                                   |                   287 |           0 |                        287 |
+| 2. Dropped by the filter                                 |                  2277 |           0 |                       2277 |
+| 2b. Passed the filter, not sent to the rubric            |                    59 |           0 |                         59 |
+| 2c. Set aside (ministry menu pages)                      |                    89 |           0 |                         89 |
+| 3. Rubric: Rejected                                      |                  1494 |           0 |                       1494 |
+| 3. Rubric: Unresolved                                    |                   942 |           1 |                        943 |
+| 3c. Rejected by Claude's first read (not sent to Gemini) |                   890 |          46 |                        936 |
+| 4. Passed: in the dataset                                |                  2450 |         431 |                       2881 |
+| 4b. Passed: same document already in the dataset         |                    15 |           0 |                         15 |
+| All                                                      |                  8503 |         478 |                       8981 |
+
+The team kept texts mainly for sources that passed its rubric: every one of the 1,035 dataset links
+that failed on re-fetch has a saved text, but rejected, unresolved and filtered-out sources almost
+never do. Firecrawl appears as the retrieval method for 94 sources in the team's prefilter tables;
+Michelle's three rubric runs fetched every page directly.
+
+A further 305 failed links (none of them in the team's dataset: 141 rejected by the rubric, 109 that
+the team could not open, 40 unresolved, 15 others) have usable text in this repository's own corpus,
+from the files the regional teams downloaded in round 1. Those files sit in Google Drive with private
+sharing, so they were not re-checked by Jev here.
+
+Not searched: the team's core archive of 3 December (166 MB) and the earlier archives (3, 14 and 18
+November, the 18 November paper screen, the 19 November sitemap side channel, the 17 November USA
+physical-AI trial). They are not link-shared, so a cloud session cannot download them. The regional
+rubric runs that judged most of the 14,831 rubric sources, with their own crawl texts and any
+Firecrawl fetches, would be in those archives.
