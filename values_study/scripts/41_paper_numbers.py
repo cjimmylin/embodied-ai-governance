@@ -127,7 +127,8 @@ def main():
     is_supp = pm.key.map(lambda k: D.set.get(k) == "supplement")
     N.update(N_PASS2_MAIN=n((~is_supp).sum()), N_PASS2_SUPP=n(is_supp.sum() + int(((D.also_in_set == "supplement") & D.index.isin(pm.key)).sum())),
              N_PASS2_NOTCODABLE=n(pm.not_codable.astype(str).str.lower().eq("true").sum()), N_PASS2_QUOTES=n(len(q)),
-             PASS2_QUOTE_RATE=f"{100 * q.quote_ok.astype(str).str.lower().eq('true').mean():.1f}%")
+             PASS2_QUOTE_RATE=f"{100 * q.quote_ok.astype(str).str.lower().eq('true').mean():.1f}%",
+             PASS2_QUOTE_MISS=f"{100 * (1 - q.quote_ok.astype(str).str.lower().eq('true').mean()):.1f}%")
     # run-to-run consistency
     A1, A2 = readings(os.path.join(a.work, "pass2/haiku"), S.ids), readings(os.path.join(a.work, "pass2/haiku_retest"), S.ids)
     keys = sorted(set(A1) & set(A2))
