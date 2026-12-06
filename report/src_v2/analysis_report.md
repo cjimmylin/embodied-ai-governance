@@ -1,7 +1,7 @@
 ---
 title: "Governing machines that act in the world: analysis report (v2)"
 subtitle: "How embodied AI and robotics are governed, from 1,656 documents in eight world regions, after six independent adversarial reviews"
-author: "Prepared with Claude Code for Jimmy Lin, Centre for Enterprise Innovation (CEI) AI Robotics project"
+author: "Prepared with Claude Code for Jimmy Lin, Center for Ethical Intelligence (CEI) AI Robotics project"
 date: "31 October 2026"
 ---
 

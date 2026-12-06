@@ -4,7 +4,7 @@
 
 The CEI Data Science Team built a second, larger collection of AI-governance sources in November 2026. This guide says what it contains, how it was chosen, how it relates to the corpus in this repository, and what to watch for before building on it. It was written on 4 December 2026 from the team's spreadsheets and raw-data archives. The files themselves live in the team's shared Google Drive and are **not** copied into this public repository. Ask the project lead for the folder links.
 
-CEI here is the **Center for Ethical Intelligence** (its site is aigov.ethical-intel.org), as the team's own files say. The project hub and talks in this repository expand CEI as "Centre for Enterprise Innovation", which looks like an error to fix.
+CEI here is the **Center for Ethical Intelligence** (its site is aigov.ethical-intel.org), as the team's own files say. Earlier versions of the project hub, reports and talks in this repository expanded CEI as "Centre for Enterprise Innovation". That was an error; the project lead confirmed the name on 6 December 2026 and the text and HTML files were corrected. PDFs built before that date still show the old name on their title pages.
 
 ## 1. What the shared folders hold
 

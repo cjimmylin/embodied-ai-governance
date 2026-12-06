@@ -1,7 +1,7 @@
 ---
 title: "Document discovery and inclusion: methods"
 subtitle: "How the second collection round found, verified, de-duplicated, acquired and admitted governance instruments, and how the instruments are counted"
-author: "Centre for Enterprise Innovation (CEI) AI Robotics project, with Claude Code"
+author: "Center for Ethical Intelligence (CEI) AI Robotics project, with Claude Code"
 date: "31 October 2026"
 ---
 
