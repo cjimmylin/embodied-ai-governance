@@ -1,6 +1,8 @@
 # 3 Data and methods
 
-This section describes how the corpus was assembled, how each source was read, how the codebook of principles was built and how far the coding can be trusted. Supplement A gives the full technical account, every agreement table and the list of known data-quality problems. Two points shape everything below. The reading and coding were done by language models, not by people. And every agreement figure we report compares one model with another: such figures show how consistent the coding is, not that it is correct. Human validation has not yet been done (Section 3.7). Section 8 sets out the limitations.
+This section describes how the corpus was assembled, how each source was read, how the codebook of principles was built and how far the coding can be trusted; Figure 1 gives the outline. Supplement A gives the full technical account, every agreement table and the list of known data-quality problems. Two points shape everything below. The reading and coding were done by language models, not by people. And every agreement figure we report compares one model with another: such figures show how consistent the coding is, not that it is correct. Human validation has not yet been done (Section 3.7). Section 8 sets out the limitations.
+
+![**Figure 1.** The study in outline. Sources are screened into a main corpus and a general-AI baseline, a purposive supplement of thin voices is added, and every source is read twice: an open reading from which the codebook is built, and a closed reading that codes every source against every principle.](figures/fig12_pipeline.png)
 
 ## 3.1 Corpus
 
