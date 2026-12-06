@@ -17,24 +17,24 @@ link-level data and stay out of the repository.
 
 | List | What it holds | Links | Documents |
 |---|---|---:|---:|
-| A. Verified | Read in full; specific governance content on physical AI; quotes checked | 1,494 | 1,392 |
-| B. Full text not open | On topic, but only an abstract, catalogue record or landing page could be read | 1,021 | 992 |
-| C. Relevant but general | Read in full; physical-AI governance only in general terms | 766 | 747 |
-| D. Could not be read | The listing points to physical-AI governance; no text could be obtained | 626 | 626 |
+| A. Verified | Read in full; specific governance content on physical AI; quotes checked | 1,535 | 1,433 |
+| B. Full text not open | On topic, but only an abstract, catalogue record or landing page could be read | 1,028 | 999 |
+| C. Relevant but general | Read in full; physical-AI governance only in general terms | 799 | 779 |
+| D. Could not be read | The listing points to physical-AI governance; no text could be obtained | 526 | 526 |
 | E. Framework instruments | Instruments that at least three list-A sources cite, held in the collection | | 111 |
 | F. Cited but not held | The same, not in the collection | | 73 |
-| X. Excluded | Everything else, each with a reason | 20,125 | |
+| X. Excluded | Everything else, each with a reason | 20,144 | |
 
 These are the figures after the second pass (below). Before it: A 1,449 links, B 953,
 C 763, D 784.
 
-List A by perspective: 532 instruments (laws, regulations, standards, treaty texts),
-528 governance analyses, 189 pieces of official guidance, 143 stakeholder positions.
-It covers 113 jurisdictions. By system (a document can cover several): drones 488,
-road vehicles 422, robots in general 415, autonomous weapons 290, service robots 172,
-industrial robots 164, care and companion robots 132, surgical and medical robots 125,
-humanoids 65, vessels and rail 60, embodied AI 56, exoskeletons 49, farm robots 30,
-police and security robots 27.
+List A by perspective: 550 instruments (laws, regulations, standards, treaty texts),
+543 governance analyses, 193 pieces of official guidance, 147 stakeholder positions.
+It covers 114 jurisdictions. By system (a document can cover several): drones 492,
+road vehicles 443, robots in general 428, autonomous weapons 300, service robots 177,
+industrial robots 167, care and companion robots 135, surgical and medical robots 127,
+humanoids 65, vessels and rail 60, embodied AI 58, exoskeletons 49, farm robots 30,
+police and security robots 28.
 
 Of the 73 instruments on list F, 19 are specifically about physical AI. An official
 address was found for 70 of the 73, and each address was fetched and read like any
@@ -45,7 +45,7 @@ and say little that is specific to physical AI, 11 gave only a landing page or s
 18 refuse automated readers or are sold, and 3 have no address. Two of the 12 turned
 out to be in the collection under another address.
 
-No link on list A is dead: 15 dead links were replaced by a working copy or a new
+No link on list A is dead: 17 dead links were replaced by a working copy or a new
 address, and the remaining links that an automated reader cannot open were read from
 another copy that the list names.
 
@@ -56,7 +56,7 @@ another copy that the list names.
 | 0 | `s0_fetch.py`, `s0_reextract.py` | Fetches every link with a crawler that says what it is; keeps text and HTML. 15,379 links gave readable text. |
 | 1 | `s1_triage.py`, `s2_features.py` | Screens every listing (title, issuer, type) for physical AI, so a link that does not open still counts. Counts physical-AI terms in each text (about 40 languages). Routes each link: 6,390 texts to the readers; 8,989 opened but show no sign of physical AI; 2,360 have no text but a listing that may matter, and go to repair; 6,293 have no text and nothing in the listing that points to physical-AI governance. |
 | 2 | `s2_repair.py`, `s2_render.py`, `s2_follow.py` | Looks for another copy, only for links that matter (2,479 tried): official mirrors (EU Publications Office, UN documents, govinfo, Federal Register, Japan e-Gov) 112; open-access copies 110; abstracts 611; ISO catalogue records 183; Internet Archive copies located 457; pages built by script rendered 173 of 321; landing pages followed to their document 309 of 520. A web search for 130 dead links found a working new address for 31. |
-| 2, second pass | `s2_repair.py` (new routes), `s2_papers.py` | For what was still unread: official open-data services asked for the document directly (European Parliament open data by document number, EU Publications Office by title, govinfo for parts of the US Code of Federal Regulations), and open scholarly indexes (Europe PMC, Semantic Scholar, Crossref) asked for an open copy or an abstract of each closed paper. See "Second pass". |
+| 2, second pass | `s2_repair.py` (new routes), `s2_papers.py` | For what was still unread: official open-data services asked for the document directly (European Parliament open data by document number, EU Publications Office by title, govinfo for parts of the US Code of Federal Regulations), open scholarly indexes (Europe PMC, Semantic Scholar, Crossref) asked for an open copy or an abstract of each closed paper, and the team's own saved copies. See "Second pass". |
 | 3 | `s3_read.py` | Two readers from different model families read each text and must quote it. The script checks every quote against the text. |
 | 4 | `s4_decide.py` | Agreement of the two settles a source. A third reader breaks ties. A stronger reader, shown more of the text, has the final word wherever a 2-to-1 vote put a source on the list, or kept it off against a vote in favour (493 sources). |
 | 5 | `s5_assemble.py`, `cite_cluster.py`, `cite_match.py` | Merges links to the same document, builds the lists, and mines the instruments that list-A sources cite (lists E and F). |
@@ -79,11 +79,21 @@ quote check.
 
 | Route | Links | Outcome |
 |---|---:|---|
-| Another official address, found by web search | 23 | 20 to list A, 1 to B, 2 to C |
+| The team's saved copies | 230 | 41 to list A, 33 to B, 33 to C, 123 excluded as off topic |
+| Another official address, found by web search | 22 | 20 to list A, 2 to C |
 | A republication or repository copy, found by web search | 17 | 17 to list A; the list names the copy |
 | Official open-data services | 6 | 5 to list A, 1 excluded |
 | Open full text of a paper (Europe PMC) | 5 | 3 to list A, 1 to C, 1 excluded |
-| Abstract of a closed paper (Crossref 51, Semantic Scholar 48, Europe PMC 10) | 109 | 69 to list B, 40 excluded as off topic |
+| Abstract of a closed paper (Crossref, Semantic Scholar, Europe PMC) | 108 | 68 to list B, 40 excluded as off topic |
+
+The table counts each link under the text that decided it.
+
+The team's saved copies were read for 348 links: the 234 on lists D and B that have
+one, and 114 excluded links that had given no text and whose saved copy mentions
+physical AI by the same term screen as stage 1. Many saved copies are cut at 20,000
+characters. A saved copy replaced an earlier read of an abstract only when it was the
+document itself. Six documents verified in a saved copy have a link that did not
+answer and no other copy; they are on list B and say so.
 
 The web search covered 261 list-D links whose listing pointed most strongly to a
 governance document: 49 had another copy, 56 turned out to be news items, FAQs or
@@ -97,8 +107,10 @@ The open indexes were asked about 649 papers (284 with no text, 365 with an abst
 only): 5 open full texts and 109 new abstracts. CORE was tried too, but without a key
 it answers about ten searches in ten minutes, so it was left out.
 
-The stronger reader also read every one of the 45 links the second pass added to list
-A and agreed on each.
+The stronger reader also read every one of the 86 links the second pass added to list
+A. It agreed on all 45 found by the routes other than the saved copies. On the saved
+copies it overruled 3 of 41 verdicts the two readers had agreed on (2 only general, 1
+off topic), and its verdict was used.
 
 Each second-pass set lives in `<work>/second/<name>/` (`items.jsonl`, `info.csv` with
 key, kind of text, address and route, the readers' answers and `dec.pkl`), and
@@ -121,13 +133,13 @@ A stronger reader re-read random samples (`results/audit.json`).
 
 The earlier pass ended with 8,691 sources (8,981 in its first version) that passed its
 link filters, on every AI-governance topic, of which 825 were labelled a governance
-document about physical AI by either of its two readers. Of those 825, 559 are on list
-A here, 113 on list C, 31 on lists B and D, and 122 are excluded, 95 of them because
+document about physical AI by either of its two readers. Of those 825, 574 are on list
+A here, 113 on list C, 16 on lists B and D, and 122 are excluded, 95 of them because
 physical AI is mentioned only in passing.
 
-List A has 935 links the earlier pass did not select. 482 never reached its readers
-because the link failed an access filter. 453 were read and judged about physical AI
-but not a governance document: mostly scholarly analyses (323) and stakeholder
+List A has 961 links the earlier pass did not select. 503 never reached its readers
+because the link failed an access filter. 458 were read and judged about physical AI
+but not a governance document: mostly scholarly analyses (327) and stakeholder
 positions (89). This list keeps them, marked by perspective, so they can be filtered
 out.
 
@@ -136,20 +148,22 @@ out.
 - The Internet Archive's page host cannot be reached from the build environment, so
   archived copies are located but not read: such entries are on list D with their
   archive address. Reading another public web archive was not permitted there either.
-- 378 list-D links should open in a browser but refuse automated readers or answer
-  with nothing (20 of them at a candidate new address); 172 are papers with no open
-  copy or abstract; 68 are dead with no copy found; 8 have only an archived copy. Each
+- 295 list-D links should open in a browser but refuse automated readers or answer
+  with nothing (17 of them at a candidate new address); 166 are papers with no open
+  copy or abstract; 58 are dead with no copy found; 7 have only an archived copy. Each
   row says what would unlock it and how strongly the listing points to a governance
-  document (65 high, 373 medium, 188 lower).
-- The second-pass web search stopped at the search tool's limit. 151 links still on
+  document (19 high, 371 medium, 136 lower).
+- The second-pass web search stopped at the search tool's limit. 122 links still on
   list D are marked as searched without success, some of them only lightly.
 - A paper that moved to list B on its abstract is on topic, but its full text is
   still unread.
 - A text read from a republication or repository can differ from the official version
   (an older consolidation, a provisional edition). The list names the copy; check the
   official text before citing.
-- The team keeps its own saved text for 96 list-D and 113 list-B links; reading those
-  would settle them. They were not available to this build.
+- Where a saved copy is cut at 20,000 characters, a long document was read only in
+  its first part.
+- 208 texts from the earlier pass's fetch of 5 December were not used: that fetch
+  presented itself as a browser, which this pass does not do.
 - "No answer" from a site is not proof the link is dead: some sites drop connections
   from data-centre networks.
 - For long texts the readers see the start and passages around physical-AI terms
@@ -163,9 +177,9 @@ out.
 
 ## Cost
 
-About 40 US dollars of model calls through OpenRouter: listing screen 3.30, two first
+About 42 US dollars of model calls through OpenRouter: listing screen 3.30, two first
 readers 13.59, third reader 2.60, stronger reader 10.99, audits 5.77, citation mining
-1.01, pilots and the recovered addresses 0.48, and under 2 for the second pass and
+1.01, pilots and the recovered addresses 0.48, and about 4 for the second pass and
 the reading of list F.
 
 ## Reproduce

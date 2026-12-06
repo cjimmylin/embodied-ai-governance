@@ -12,8 +12,8 @@ open, official, elsewhere, saved (full texts) or abstract.
 were fetched and read (map.pkl, dec.pkl): the verdicts are added to list F.
 
 --saved names a table (Link, saved text, saved words) of links for which the team keeps
-its own saved text; lists B and D then say where such a text exists, since reading it
-would settle the entry.
+its own saved text; lists B and D then show where such a text exists. The saved copies
+themselves are read as a second-pass set of the kind "saved".
 
 <work_dir> holds what the earlier stages wrote: run3/features.pkl, read/main.pkl,
 read/alt.pkl, run2/items_alt.jsonl, repair/repair.jsonl, render/render.jsonl,
@@ -146,7 +146,9 @@ def main():
                 continue
             new = (dec.loc[i.key].to_dict(), i.cls, i.url, i.via)
             old = second.get(i.key)
-            better = lambda x: (x[0]["verdict"] == "IN" and x[1] in FULL, x[1] in FULL)  # noqa: E731
+            better = lambda x: (x[0]["verdict"] == "IN" and x[1] in FULL,  # noqa: E731
+                                x[1] in FULL and x[0].get("text_kind") == "document",
+                                x[0].get("text_kind") in ("document", "summary_or_abstract"))
             if not old or better(new) > better(old):
                 second[i.key] = new
 
@@ -159,9 +161,12 @@ def main():
         if k in SDec.index and not (al and al["verdict"] == "IN"):  # the text at a new address found by web search
             al, cls_alt = SDec.loc[k].to_dict(), "found"
         sec = second.get(k)
+        real = ("document", "summary_or_abstract")  # the text read is the source, not an error or menu page
         if sec and not (m and m["verdict"] == "IN") and not (al and al["verdict"] == "IN" and cls_alt in FULL) \
-                and (sec[1] in FULL or not al or al.get("text_kind") not in ("document", "summary_or_abstract")):
-            # a full text replaces an abstract; an abstract fills a gap (nothing read, or only an error or menu page)
+                and (not al or al.get("text_kind") not in real
+                     or (sec[1] in FULL and sec[0].get("text_kind") == "document")):
+            # a full text replaces an abstract; an abstract, or a copy that turns out to be a summary, an error
+            # page or a menu, only fills a gap (nothing read before, or only an error or menu page)
             al, cls_alt = sec[0], sec[1]
         else:
             sec = None
@@ -234,6 +239,10 @@ def main():
             best, repair_note = rp["archive_url"], "dead link replaced by the Internet Archive copy (not read here)"
         else:
             best, repair_note = "", "dead link, no working copy found"
+        if lst == "A" and cls_alt == "saved" and use is al and not best:
+            lst = "B"  # verified in the team's saved copy, but there is no working address to give
+        if sec and not (use is al or (use is None and lst == "X" and not m)):
+            sec = None  # the second-pass text did not decide this link
         row = {"key": k, "list": lst, "reason_excluded": reason,
                "title_listed": r.title, "link": r.link, "link_to_use": best, "link_status": status,
                "opened_on_5_dec": opened_5dec, "link_repair": repair_note,
@@ -432,13 +441,15 @@ def main():
         ["o", "jurisdictions", "year", "title"]).drop(columns="o")
     SB = prim[prim.list == "B"].copy()
     SB["why_not_in_A"] = [
+        "Verified in the team's saved copy, but the link did not answer and no other copy was found: check it in a browser"
+        if (vd == "IN" and not ltu and "saved copy" in str(rf)) else
         "Standard sold by ISO: only its catalogue record is open" if "catalogue" in str(rf).lower() else
         "Paper behind a paywall: only its abstract is open" if "abstract" in str(rf).lower() else
         "Only a summary, abstract or record of the document could be read; the document itself was not found"
         if tk == "summary_or_abstract" else
         "The link opens a landing page; the document itself was not found" if tk == "landing_or_menu" else
         "No quote could be verified in the text" if tk == "document" else "Only part of the document could be read"
-        for rf, tk in zip(SB.read_from, SB.text_kind)]
+        for rf, tk, vd, ltu in zip(SB.read_from, SB.text_kind, SB.verdict, SB.link_to_use)]
     SB = SB.assign(o=lambda d: d.role.map(role_order)).sort_values(["o", "why_not_in_A", "jurisdictions", "year"])
     SC = prim[prim.list == "C"].assign(o=lambda d: d.role.map(role_order)).sort_values(["o", "jurisdictions", "year"])
     SD = R[R.list == "D"].copy()
@@ -572,6 +583,8 @@ def main():
                     "document was looked for by web search (official hosts first), through more official "
                     "open-data services (European Parliament, EU Publications Office, US Code of Federal "
                     "Regulations) and through open scholarly indexes (Europe PMC, Semantic Scholar, Crossref). "
+                    "The team's own saved copies (many cut at 20,000 characters) were read too, where a link was still "
+                    "unread or read only in an abstract, or had no text and the saved copy mentions physical AI. "
                     "Every text found was read in the same way. The column 'Second pass' names the route. "
                     "The cited instruments on sheet F were fetched from their official address and read too."],
               [""], ["Sheet", "What it holds", "Rows"]]
