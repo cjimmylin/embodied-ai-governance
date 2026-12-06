@@ -30,9 +30,9 @@ The sources are candid about what is missing, up to a point. The gap they name m
 
 ## 6.4 What each voice can contribute
 
-Table 6 turns the comparison into a working list. For each voice it gives what our evidence shows the voice brings to the governance of physical AI and the settings in which that contribution is most needed. It is not a ranking, and it does not suggest that a voice is confined to its row.
+Table 7 turns the comparison into a working list. For each voice it gives what our evidence shows the voice brings to the governance of physical AI and the settings in which that contribution is most needed. It is not a ranking, and it does not suggest that a voice is confined to its row.
 
-**Table 6.** What each voice brings to the governance of physical AI, and where it could be heard. Based on Sections 4.3 and 5.
+**Table 7.** What each voice brings to the governance of physical AI, and where it could be heard. Based on Sections 4.3 and 5.
 
 | Voice | What it brings | Where it is most needed |
 |---|---|---|
@@ -86,7 +86,7 @@ The recommendations follow from the map and from the documents. They concern pro
 17. *Build links between movements.* Labor, disability, older people's, faith, Indigenous and Global South organizations hold complementary parts of the picture and seldom cite one another.
 18. *Translate and publish.* Many of the documents we found are hard to find, available in one language, or behind sites that refuse automated access. Stable, open publication would let these voices be counted.
 
-For anyone convening a process on physical AI, Tables 5 and 6 can serve as a checklist: for each thread, is someone in the room who carries it?
+For anyone convening a process on physical AI, Tables 6 and 7 can serve as a checklist: for each thread, is someone in the room who carries it?
 
 ## 6.6 What the method offers
 

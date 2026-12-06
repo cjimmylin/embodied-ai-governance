@@ -206,6 +206,16 @@ def main():
         for r in Tz.itertuples(): N[f"WV_SHARE_{r.type}"] = pct(r.share)
         Ms = rd("31_model_selection.csv"); c = Ms[Ms.chosen.astype(str).str.lower() == "true"].iloc[0]
         N["WV_STABILITY"], N["WV_SILHOUETTE"] = f"{c.stability_ari:.2f}", f"{c.silhouette:.2f}"
+        for r in Tz.itertuples(): N[f"WV_N_{r.type}"] = n(r.n_sources); N[f"WV_MEANP_{r.type}"] = f"{r.mean_principles:.1f}"
+        N["WV_N_FIT"] = n(Tz.n_sources.sum())
+        for r in rd("31_composition_tests.csv").itertuples(): N[f"WV_V_{mkcode(r.variable)}"] = f"{r.cramers_v:.2f}"
+        t = txt("31_worldviews_summary.md"); find(t, r"agrees with the codebook families with ARI ([0-9.]+)", "WV_FAMILY_ARI")
+        find(t, r"Mean phi within families ([0-9.]+)", "WV_PHI_WITHIN"); find(t, r"within families [0-9.]+, between ([0-9.]+)", "WV_PHI_BETWEEN")
+        C = rd("31_composition.csv")
+        for r in C[C.variable == "physical_or_general"].itertuples(): N[f"WV_{mkcode(r.group)}_{r.type}"] = pct(r.share_of_group)
+        Tv = rd("31_thin_voice_types.csv")
+        for r in Tv.itertuples():
+            if r.voice in VOICE_CODE and pd.notna(r.share): N[f"WVV_{VOICE_CODE[r.voice]}_{r.type}"] = pct(r.share)
 
     def force():
         mech = [i for i in S.ids if S.family[i] == "F16"]; anym = B[mech].max(axis=1)

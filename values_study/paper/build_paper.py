@@ -91,9 +91,9 @@ def brief(fill):
     summary = front.split("# Summary for decision-makers", 1)[1].strip()
     summary = summary.replace("Section 6.5 gives eighteen recommendations. The five that matter most:", "The five recommendations that matter most (all eighteen follow below):")
     voices = disc.split("## 6.4 What each voice can contribute", 1)[1].split("## 6.5 Recommendations", 1)[0].strip()
-    voices = voices.replace("Table 6 turns the comparison into a working list.", "The table turns the comparison into a working list.").replace("**Table 6.**", "**Table.**")
+    voices = voices.replace("Table 7 turns the comparison into a working list.", "The table turns the comparison into a working list.").replace("**Table 7.**", "**Table.**")
     recs = disc.split("## 6.5 Recommendations", 1)[1].split("## 6.6", 1)[0].strip()
-    recs = recs.replace("Tables 5 and 6 can serve as a checklist: for each thread", "the table above can serve as a checklist: for each voice")
+    recs = recs.replace("Tables 6 and 7 can serve as a checklist: for each thread", "the table above can serve as a checklist: for each voice")
     fig = ("![**Figure.** Share of sources that state at least one principle of each family, in sources on physical AI and in sources on AI "
            "in general. Sources that state at least one principle.](figures/fig01_families_physical_vs_general.png)")
     head = ("---\ntitle: \"Many voices, one machine\"\nsubtitle: \"Policy brief: the values and principles in the governance of physical AI, and who brings them\"\n"
