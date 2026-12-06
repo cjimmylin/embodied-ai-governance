@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Embed every extracted principle and group them into small clusters, the raw material for the unified codebook.
 
-Usage: python3 06_embed_cluster.py <tables_dir> <out_dir> [--k 0] [--k-thin 0] [--model sentence-transformers/all-mpnet-base-v2]
+Usage: python3 06_embed_cluster.py <tables_dir> <out_dir> [--k 0] [--k-thin 0] [--model BAAI/bge-small-en-v1.5]
 
 Reads <tables_dir>/principles.csv and docs.csv (from 05_flatten.py). Embeds "label. statement" for each principle
 (cached in <out_dir>/emb.npy, so a rerun embeds only new ones), then makes two sets of clusters with k-means on the
@@ -17,7 +17,7 @@ import argparse, json, os
 import numpy as np, pandas as pd
 ap = argparse.ArgumentParser(); ap.add_argument("tables"); ap.add_argument("out")
 ap.add_argument("--k", type=int, default=0); ap.add_argument("--k-thin", type=int, default=0)
-ap.add_argument("--model", default="sentence-transformers/all-mpnet-base-v2")
+ap.add_argument("--model", default="BAAI/bge-small-en-v1.5")
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 THIN = {"labor_union", "faith_body", "civil_society", "professional_body", "multistakeholder_initiative"}
 
@@ -31,13 +31,19 @@ if os.path.exists(os.path.join(a.out, "emb_ids.json")):
     cache_ids = json.load(open(os.path.join(a.out, "emb_ids.json"))); cache_emb = np.load(os.path.join(a.out, "emb.npy"))
 pos = {p: i for i, p in enumerate(cache_ids)}
 new = [i for i, p in enumerate(P.pid) if p not in pos]
-E = np.zeros((len(P), cache_emb.shape[1] if cache_emb is not None else 768), dtype=np.float32)
+E = np.zeros((len(P), cache_emb.shape[1] if cache_emb is not None else {"BAAI/bge-small-en-v1.5": 384}.get(a.model, 768)), dtype=np.float32)
 for i, p in enumerate(P.pid):
     if p in pos: E[i] = cache_emb[pos[p]]
 if new:
     from sentence_transformers import SentenceTransformer
     m = SentenceTransformer(a.model)
-    E[new] = m.encode([texts[i] for i in new], batch_size=64, normalize_embeddings=True, show_progress_bar=False)
+    have = [i for i, p in enumerate(P.pid) if p in pos]
+    for s in range(0, len(new), 2000):                      # save as we go, so an interrupted run resumes
+        part = new[s:s + 2000]
+        E[part] = m.encode([texts[i] for i in part], batch_size=64, normalize_embeddings=True, show_progress_bar=False)
+        have += part; hs = sorted(have)
+        np.save(os.path.join(a.out, "emb.npy"), E[hs]); json.dump(P.pid.iloc[hs].tolist(), open(os.path.join(a.out, "emb_ids.json"), "w"))
+        print(f"embedded {len(have):,}/{len(P):,}", flush=True)
 np.save(os.path.join(a.out, "emb.npy"), E); json.dump(P.pid.tolist(), open(os.path.join(a.out, "emb_ids.json"), "w"))
 print(f"principles: {len(P):,}; newly embedded: {len(new):,}", flush=True)
 
