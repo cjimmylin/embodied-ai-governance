@@ -33,11 +33,18 @@ def one(c):
            "\n\nStatements nearest the centre:\n- " + "\n- ".join(c["nearest"]) + "\n\nRandom sample of other statements:\n- " + "\n- ".join(c["sample"]))
     so, log = call(a.model, SYSTEM, SCHEMA, inp)
     return {"cluster": c["cluster"], **(so or {"name": "", "definition": "", "coherence": "failed", "sub_themes": [], "kind": "", "physical_ai_specific": False, "distinctive_note": ""})}
-with ThreadPoolExecutor(a.workers) as ex: R = list(ex.map(one, C))
 meta = {c["cluster"]: c for c in C}
-for r in R:
-    m = meta[r["cluster"]]
-    r.update(size=m["size"], sources=m["sources"], share_physical_specific=round(m["share_physical_specific"], 2), top_labels=m["top_labels"][:5],
-             issuer_types=m["issuer_types"], supplement_groups=m["supplement_groups"])
-json.dump(R, open(a.out, "w"), ensure_ascii=False, indent=1)
+def save(R):
+    R = [dict(r) for r in R if r["coherence"] != "failed"]
+    for r in R:
+        m = meta[r["cluster"]]
+        r.update(size=m["size"], sources=m["sources"], share_physical_specific=round(m["share_physical_specific"], 2), top_labels=m["top_labels"][:5],
+                 issuer_types=m["issuer_types"], supplement_groups=m["supplement_groups"])
+    json.dump(sorted(R, key=lambda r: r["cluster"]), open(a.out + ".tmp", "w"), ensure_ascii=False, indent=1); os.replace(a.out + ".tmp", a.out)
+R = []
+with ThreadPoolExecutor(a.workers) as ex:                 # save as we go, so an interrupted run resumes
+    for i, r in enumerate(ex.map(one, C)):
+        R.append(r)
+        if (i + 1) % 40 == 0: save(R); print(f"named {i + 1}/{len(C)}", flush=True)
+save(R)
 print("named:", sum(r["coherence"] != "failed" for r in R), "of", len(R))
