@@ -20,6 +20,8 @@ per-source type labels to /home/user/work/analysis/worldviews_<layer>.csv (priva
 """
 import argparse, os
 
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ.setdefault(_v, "1")  # the machine is shared
+
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -166,7 +168,7 @@ def main():
         g = D[var].astype(str); keep = (g != "") & g.isin(g.value_counts().index[g.value_counts() >= MIN_N])
         tab = pd.crosstab(g[keep], D.type[keep])
         ref = {"voice": VOICE_ORDER, "period": PERIOD_ORDER}.get(var)
-        tab = tab.loc[[x for x in ref if x in tab.index]] if ref else tab.loc[tab.sum(1).sort_values(ascending=False).index]
+        tab = tab.loc[[x for x in ref if x in tab.index]] if ref else tab.loc[tab.sum(axis=1).sort_values(ascending=False).index]
         chi2, p, dof, v = cramers_v(tab)
         tests.append({"variable": var, "n_sources": int(tab.values.sum()), "n_groups": len(tab), "chi2": chi2, "dof": dof, "p": p, "cramers_v": v,
                       "groups_dropped_small": int((g[g != ""].value_counts() < MIN_N).sum())})

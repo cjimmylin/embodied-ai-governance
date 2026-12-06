@@ -19,6 +19,8 @@ results/<layer>/ (files prefixed 30_).
 """
 import argparse, os
 
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ.setdefault(_v, "1")  # the machine is shared
+
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np

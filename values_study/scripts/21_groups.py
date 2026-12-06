@@ -12,7 +12,7 @@ For each group g of the chosen variable and each principle p, among the chosen s
      expressed ~ C(group, Sum) + physical + log(text_words) + C(period) + C(form6), SE clustered by host; each group's
      coefficient is its log odds ratio against the average group; fits that fail or separate fall back to step 2;
   5. "what this group adds": most distinctive and most under-represented principles, contribution ratios >= 2, and
-     principles that fewer than 5 sources outside the group express.
+     principles that at least 5 of its sources and fewer than 5 sources outside it express.
 The voice run also writes two contrasts: industry against government + regulator, and academia + think tank against
 everyone else except news media and other.
 
@@ -193,7 +193,7 @@ def adjusted(S, B, g, groups, ids, base, by):
         rows += [{"group": x, "principle": p, "adj_status": "separation (no or all sources)"} for x in big if x not in fit]
         if len(fit) < 2: continue
         Xp = X[X.grp.isin(fit)].copy()
-        Xp["grp"] = pd.Categorical(Xp.grp, categories=fit)  # sum coding drops the last level in this order
+        Xp["grp"] = pd.Categorical(Xp.grp.astype(str), categories=fit)  # sum coding drops the last level in this order
         dm = full if fit == big else patsy.dmatrix(" + ".join(terms), Xp, return_type="dataframe")
         r, why = cluster_logit((y.loc[Xp.index], dm), Xp, "host", focus="logw")
         names = [f"C(grp, Sum)[S.{x}]" for x in fit[:-1]]
@@ -204,7 +204,7 @@ def adjusted(S, B, g, groups, ids, base, by):
                 b, v = r.params[names[j]], r.cov_params().loc[names[j], names[j]]
             else:  # last level: minus the sum of the others
                 b = -r.params[names].sum(); v = r.cov_params().loc[names, names].values.sum()
-            se = np.sqrt(v); z = b / se
+            se = np.sqrt(v) if v > 0 else np.nan; z = b / se
             if not np.isfinite(se) or abs(b) > 12 or se > 50:
                 rows.append({"group": x, "principle": p, "adj_status": "separation"}); continue
             rows.append({"group": x, "principle": p, "adj_status": "ok", "adj_or": np.exp(b), "adj_lo": np.exp(b - 1.96 * se),
@@ -248,7 +248,7 @@ def adds(S, B, g, groups, ids, V, n_norm):
         c["contribution_ratio"] = c.share_of_expressing / n_share
         contrib.append(c[(c.contribution_ratio >= 2) & (c.k_group >= 5)])
         c = c.assign(k_outside=c.k_all - c.k_group)
-        absent.append(c[(c.k_outside < 5) & (c.k_group > 0)][["group", "principle", "k_group", "k_outside"]])
+        absent.append(c[(c.k_outside < 5) & (c.k_group >= 5)][["group", "principle", "k_group", "k_outside"]])
     cat = lambda L: pd.concat(L, ignore_index=True) if L else pd.DataFrame()
     return cat(top), cat(contrib), cat(absent)
 
@@ -363,14 +363,14 @@ def main():
     lines += [f"- **{x}** (n={sizes[x]}): {describe_top(S, T, x) if not T.empty else 'none notable'}" for x in groups]
     if extra: lines += ["", "## Contrasts requested by the project lead (top differences by points; full tables in contrast_*.csv)", ""] + extra
     if not N.empty:
-        lines += ["", "## Principles that would be nearly absent without a group (fewer than 5 sources outside it)", ""]
+        lines += ["", "## Principles that would be nearly absent without a group (at least 5 sources in it, fewer than 5 outside)", ""]
         lines += [f"- **{x}**: " + "; ".join(f"{S.name[p]} ({k} inside, {o} outside)" for p, k, o in zip(d.principle, d.k_group, d.k_outside))
                   for x, d in N.groupby("group", sort=False)]
     lines += ["", "## Adjusted comparison", "",
               f"{adj_ok.principle.nunique()} principles fitted (expressed by at least 20 sources; groups with at least 30 sources), "
               f"controlling for physical-AI focus, log length, period and document form, SE clustered by organisation (web host). "
               f"{adj_fail} group-principle results fell back to the unadjusted comparison because the fit failed or separated. "
-              f"Of the {int(V.notable.sum())} notable unadjusted differences with an adjusted fit, "
+              f"Of the {int(V.notable.sum())} notable unadjusted differences, "
               f"{int(((V.adj_q < .05) & V.notable & (np.sign(np.log(V.adj_or)) == np.sign(V.log_odds_ratio))).sum())} remain at adjusted q < 0.05 in the same direction.",
               "", "## Caveats", "",
               "- Groups overlap in organisation: prevalence at organisation level (any source of the host) is in prevalence.csv (org_share).",

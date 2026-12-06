@@ -15,7 +15,7 @@ trends.csv, first_appearance.csv, fig_rising_falling, fig_family_area_physical, 
 and time_summary.md. The corpus was collected in 2026: recent years are over-represented and trends describe the
 corpus, not the world.
 """
-import argparse, importlib, os
+import argparse, importlib, os, textwrap
 for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):  # small models; extra threads only contend on a busy machine
     os.environ.setdefault(_v, "1")
 
@@ -160,8 +160,8 @@ def main():
 def fig_small_multiples(S, PP, rise, fall, path):
     sel = list(rise.principle) + list(fall.principle)
     if not sel: return
-    nc = 6; nr = int(np.ceil(len(sel) / nc))
-    fig, axes = plt.subplots(nr, nc, figsize=(180 * MM, 32 * nr * MM), sharex=True, squeeze=False)
+    nc = 5; nr = int(np.ceil(len(sel) / nc))
+    fig, axes = plt.subplots(nr, nc, figsize=(180 * MM, 40 * nr * MM), sharex=True, squeeze=False)
     x = np.arange(len(PERIOD_ORDER))
     for ax, p in zip(axes.flat, sel):
         for sub, c in (("physical", G.BLUE), ("general", G.ORANGE)):
@@ -169,7 +169,7 @@ def fig_small_multiples(S, PP, rise, fall, path):
             ax.fill_between(x, 100 * d.lo, 100 * d.hi, color=c, alpha=.2, lw=0)
             ax.plot(x, 100 * d.share, color=c, lw=1.2, marker="o", ms=2.5, label=f"{sub}-AI")
         nm = S.name[p]
-        ax.set_title(("↑ " if p in set(rise.principle) else "↓ ") + (nm if len(nm) < 34 else nm[:32] + "…"), fontsize=6.5, loc="left")
+        ax.set_title(textwrap.fill(("\u2191 " if p in set(rise.principle) else "\u2193 ") + nm, 30), fontsize=6.5, loc="left")
         ax.tick_params(labelsize=6)
     for ax in axes.flat[len(sel):]: ax.axis("off")
     for ax in axes[-1]: ax.set_xticks(x); ax.set_xticklabels(["–2016", "17–19", "20–22", "23–24", "25–26"], rotation=45, fontsize=6)
@@ -181,8 +181,10 @@ def fig_small_multiples(S, PP, rise, fall, path):
 
 
 def fig_family_area(S, FB, D, sets, path):
-    idx = D.index[sets["physical"] & sets["normative"] & D.year.between(2012, 2026)]
+    idx = D.index[sets["physical"] & sets["normative"] & D.year.between(2010, 2026)]
     yrs = D.loc[idx, "year"].astype(int)
+    n = yrs.value_counts()
+    idx = idx[yrs >= n[n >= 20].index.min()]; yrs = yrs.loc[idx]  # start at the first year with at least 20 sources
     mentions = S.B.loc[idx].T.groupby(lambda i: S.family[i]).sum().T.groupby(yrs).sum()
     share = mentions.div(mentions.sum(axis=1), axis=0)
     fams = [f["id"] for f in S.cb["families"]]
@@ -195,7 +197,7 @@ def fig_family_area(S, FB, D, sets, path):
     ax.set_xticks(share.index); ax.set_xticklabels([f"{y}\n({n.get(y, 0)})" for y in share.index], fontsize=6)
     ax.set_xlabel("year (number of physical-AI normative sources)"); ax.set_ylabel("share of all principle mentions, %")
     ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1), frameon=False, fontsize=6, reverse=True)
-    ax.set_title("Families of principles in physical-AI sources by year (share of mentions)", loc="left")
+    ax.set_title("Families of principles in physical-AI sources by year (share of mentions; from the first year with 20 or more sources)", loc="left")
     G.savefig(fig, path)
 
 
