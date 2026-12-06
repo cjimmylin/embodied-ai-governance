@@ -193,6 +193,7 @@ def main():
         for yy, l, w in zip(y, left, cv[t]):
             if w >= .06: ax.text(l + w / 2, yy, f"T{t}", ha="center", va="center", fontsize=6.5, color="white" if t in (1, 3, 6, 8, 10, 11, 12) else "black")
         left += cv[t].values
+    ax.barh(y, 1 - left, left=left, color="#dddddd", edgecolor="white", lw=1, height=.75, label="cells with fewer than 5 sources (suppressed)")
     ax.set_yticks(y, [f"{v} (n={nv[v]})" for v in cv.index]); ax.set_xlim(0, 1); ax.set_xlabel("share of the voice's sources")
     ax.legend(frameon=False, fontsize=6.5, loc="upper center", bbox_to_anchor=(.45, -.12 - 0.3 / len(cv)), ncol=2)
     ax.set_title("Mix of worldview types within each voice (main corpus, sources with at least 3 principles)", fontsize=8)
@@ -251,7 +252,8 @@ def main():
     fammatch.to_csv(os.path.join(out, "31_family_match.csv"), index=False)
 
     fams_all = [f["id"] for f in S.cb["families"]]
-    famcol = {f: QUAL[i % 8] for i, f in enumerate(fams_all)}
+    dark = ["#0072B2", "#D55E00", "#007A5E", "#AA3377", "#4B4B4B", "#8C6200", "#6A4CE2", "#B2182B"]
+    famcol = {f: dark[i % 8] for i, f in enumerate(fams_all)}
     fig, ax = plt.subplots(figsize=(7.1, 0.12 * len(keep) + 1))
     dn = dendrogram(L, labels=[f"{S.family[ids[i]]}  {nm[ids[i]]}" for i in keep], orientation="right", ax=ax, leaf_font_size=7,
                     color_threshold=0, above_threshold_color="#555555")
@@ -292,7 +294,7 @@ def main():
         L_.append(f"- **{names[t]}** (n={(lab == t).sum()}, {100 * (lab == t).mean():.0f}%). Highest lift: " +
                   ", ".join(f"{r.name} ({100 * r.share_in_type:.0f}% vs {100 * r.share_overall:.0f}%)" for r in d[d.which == "highest lift"].head(5).itertuples()) +
                   ". Lowest: " + ", ".join(f"{r.name} ({100 * r.share_in_type:.0f}% vs {100 * r.share_overall:.0f}%)" for r in d[d.which == "lowest lift"].head(3).itertuples()) + ".")
-    L_ += ["\n## Composition\n"] + [f"- {r.variable}: chi-square {r.chi2:.0f} (df {r.dof}), q {r.q:.2g}, Cramer's V {r.cramers_v:.2f} ({r.n_sources} sources, {r.n_groups} groups)." for r in tests.itertuples()]
+    L_ += ["\n## Composition\n"] + [f"- {r.variable}: chi-square {r.chi2:.0f} (df {r.dof}), q {"< 1e-300" if r.q == 0 else f"{r.q:.2g}"}, Cramer's V {r.cramers_v:.2f} ({r.n_sources} sources, {r.n_groups} groups)." for r in tests.itertuples()]
     L_ += ["\n## Co-occurrence\n",
            "Strongest positive pairs: " + "; ".join(f"{r.name_a} + {r.name_b} (phi {r.phi:.2f}, lift {r.lift:.1f})" for r in pairs.nlargest(5, "phi").itertuples()) + ".",
            "Strongest negative pairs: " + "; ".join(f"{r.name_a} vs {r.name_b} (phi {r.phi:.2f})" for r in pairs.nsmallest(3, "phi").itertuples()) + ".",

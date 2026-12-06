@@ -353,11 +353,11 @@ def main():
         sh = K / K.sum().replace(0, np.nan)
         conc[f"n_sources_{var}"] = K.sum().values
         conc[f"hhi_{var}"] = (sh ** 2).sum().values
-        conc[f"top_{var}"] = sh.idxmax().values; conc[f"top_{var}_share"] = sh.max().values
+        conc[f"top_{var}"] = sh.fillna(-1).idxmax().where(K.sum() > 0).values; conc[f"top_{var}_share"] = sh.max().values
     _, lab = grouping(S, "voice"); vc = lab.value_counts(); lab = lab[lab.isin(vc.index[vc >= MIN_BETA])]
     prev = B.loc[lab.index].groupby(lab.values).mean()
     ps = prev / prev.sum().replace(0, np.nan)
-    conc["hhi_voice_size_adjusted"] = (ps ** 2).sum().values; conc["top_voice_size_adjusted"] = ps.idxmax().values
+    conc["hhi_voice_size_adjusted"] = (ps ** 2).sum().values; conc["top_voice_size_adjusted"] = ps.fillna(-1).idxmax().where(prev.sum() > 0).values
     conc["top_voice_size_adjusted_share"] = ps.max().values; conc["n_voices_size_adjusted"] = len(prev)
     conc.to_csv(os.path.join(out, "30_concentration.csv"), index=False)
 

@@ -233,13 +233,13 @@ def main():
     H = hard_vf[hard_vf.family != "all"].pivot(index="family", columns="voice", values="hardness").reindex(index=fams)
     nv = hard_vf[hard_vf.family == "all"].set_index("voice")
     cols = [v for v in VOICE_ORDER if v in H.columns and nv.loc[v, "n_hardness_base"] >= 100]
-    H = H[cols]
+    H = 100 * H[cols].astype(float)
     fig, ax = plt.subplots(figsize=(7.1, 5.6))
     im = ax.imshow(H.values.astype(float), cmap="Blues", vmin=0, vmax=np.nanmax(H.values), aspect="auto")
     for i in range(H.shape[0]):
         for j in range(H.shape[1]):
             val = H.values[i, j]
-            if np.isfinite(val): ax.text(j, i, f"{100 * val:.0f}", ha="center", va="center", fontsize=6.5, color="white" if val > .6 * np.nanmax(H.values) else "black")
+            if np.isfinite(val): ax.text(j, i, f"{val:.0f}", ha="center", va="center", fontsize=6.5, color="white" if val > .6 * np.nanmax(H.values) else "black")
     ax.set_yticks(range(len(fams)), [f"{S.fam_name[f]} ({f})" for f in fams], fontsize=7)
     ax.set_xticks(range(len(cols)), [f"{v} ({int(nv.loc[v, 'n_hardness_base'])})" for v in cols], rotation=45, ha="right", fontsize=7)
     ax.set_facecolor("#eeeeee"); ax.spines[:].set_visible(False)
