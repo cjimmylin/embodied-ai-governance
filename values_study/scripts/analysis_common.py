@@ -51,6 +51,20 @@ LISTS = ["jurisdictions", "physical_ai_types", "sectors", "robot_framing", "norm
          "protected_groups", "governance_tools", "participation"]
 
 
+_US = {"centred": "centered", "behaviour": "behavior", "minimisation": "minimization", "minimise": "minimize", "authorised": "authorized",
+       "authorisation": "authorization", "labour": "labor", "harmonisation": "harmonization", "ai": "AI", "av": "AV",
+       "indigenous": "Indigenous", "south": "South", "global": "Global"}
+
+
+def display(name):
+    """Name of a principle or family as shown in tables and figures: sentence case, American spelling, AI in capitals.
+    The codebook file keeps the names exactly as the second-pass instructions used them."""
+    import re
+    s = re.sub(r"[A-Za-z]+", lambda m: _US.get(m.group(0), m.group(0)), name)
+    s = s.replace("Global voice", "global voice")
+    return s[:1].upper() + s[1:]
+
+
 def load(tables_dir, layer="closed", codebook=None):
     cb = json.load(open(codebook or os.path.join(STUDY, "codebook_unified.json")))
     ids = [p["id"] for p in cb["principles"]]
@@ -77,8 +91,9 @@ def load(tables_dir, layer="closed", codebook=None):
     anyp = (M > 0).any(axis=1)
     sets["normative"] = sets["main"] & anyp; sets["plus_normative"] = sets["plus"] & anyp
     P = {p["id"]: p for p in cb["principles"]}
-    return SimpleNamespace(cb=cb, ids=ids, name={i: P[i]["name"] for i in ids}, family={i: P[i]["family"] for i in ids},
-                           fam_name={f["id"]: f["name"] for f in cb["families"]}, kind={i: P[i]["kind"] for i in ids},
+    return SimpleNamespace(cb=cb, ids=ids, name={i: display(P[i]["name"]) for i in ids}, raw_name={i: P[i]["name"] for i in ids},
+                           family={i: P[i]["family"] for i in ids},
+                           fam_name={f["id"]: display(f["name"]) for f in cb["families"]}, kind={i: P[i]["kind"] for i in ids},
                            scope={i: P[i]["scope"] for i in ids}, origin={i: P[i]["origin"] for i in ids},
                            docs=D, M=M, B=(M > 0).astype("int8"), sets=sets, layer=layer, tables=tables_dir)
 

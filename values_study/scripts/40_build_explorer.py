@@ -191,9 +191,9 @@ def main():
 
     cb = S.cb
     meta = {
-        "families": [{"id": f["id"], "name": f["name"], "description": f.get("description", "")} for f in cb["families"]],
-        "principles": [{k: p.get(k, "") for k in ("id", "family", "name", "definition", "includes", "excludes", "kind", "scope", "origin")}
-                       for p in cb["principles"]],
+        "families": [{"id": f["id"], "name": S.fam_name[f["id"]], "description": f.get("description", "")} for f in cb["families"]],
+        "principles": [dict({k: p.get(k, "") for k in ("id", "family", "definition", "includes", "excludes", "kind", "scope", "origin")},
+                            name=S.name[p["id"]]) for p in cb["principles"]],
         "options": {k: [pretty(v) for v in vs] for k, vs in opts.items()},
         "counts": {"sources": n, "supplement": int(is_supp.sum()),
                    "closed": int(mats["closed"][1].sum()), "open": int(mats["open"][1].sum()),
