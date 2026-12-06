@@ -61,7 +61,8 @@ def short(g):
 
 def place_labels(ax, xy, texts, fontsize=7):
     """Annotate points; a label that would overlap one placed above it is moved down just below it."""
-    ann = [ax.annotate(t, p, fontsize=fontsize, xytext=(4, 0), textcoords="offset points", va="center") for p, t in zip(xy, texts)]
+    ann = [ax.annotate(t, p, fontsize=fontsize, xytext=(4, 0), textcoords="offset points", va="center",
+                       arrowprops=dict(arrowstyle="-", lw=.4, color="#888888", shrinkA=1, shrinkB=3)) for p, t in zip(xy, texts)]
     fig = ax.figure; r = fig.canvas.get_renderer(); pt = 72 / fig.dpi
     boxes = [a.get_window_extent(r) for a in ann]; placed = []
     for i in np.argsort([-b.y1 for b in boxes]):
@@ -278,9 +279,12 @@ def main():
         gs, ns, bc, xy, ve = ords[var]
         ax.scatter(xy[:, 0], xy[:, 1], s=[8 + 60 * np.sqrt(n / max(ns)) for n in ns], color=CAT[0], alpha=.8, edgecolor="white", lw=1)
         ax.margins(x=.35, y=.15)
-        place_labels(ax, xy, [f"{short(g)} ({n})" for g, n in zip(gs, ns)])
         ax.set_xlabel(f"axis 1 ({100 * ve[0]:.0f}% of variation)"); ax.set_ylabel(f"axis 2 ({100 * ve[1]:.0f}%)")
         ax.set_title(f"Principal coordinates of Bray-Curtis distances: {title}", fontsize=8)
+    fig.draw_without_rendering(); fig.set_layout_engine("none")
+    for ax, var in zip(axes, ("voice", "wb_region")):
+        gs, ns, bc, xy, ve = ords[var]
+        place_labels(ax, xy, [f"{short(g)} ({n})" for g, n in zip(gs, ns)])
     savefig(fig, out, "ordination_groups")
 
     gs, ns, bc = ords["voice_ns"][:3]

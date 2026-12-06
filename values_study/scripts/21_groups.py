@@ -127,7 +127,8 @@ def heatmap(S, mat, path, title, cmap="Blues", vmin=0, vmax=None, center=False, 
     ax.set_xticks(np.arange(-.5, mat.shape[1]), minor=True); ax.tick_params(which="minor", length=0)
     ax.spines[:].set_visible(False)
     cb = fig.colorbar(im, ax=ax, location="top", fraction=0.6 / len(ids), pad=0.4 / len(ids) + .005, shrink=.4, anchor=(0, 0)); cb.set_label(cbar_label)
-    fig.suptitle(textwrap.fill(title, 110), x=0.01, ha="left", fontsize=8)
+    fig.subplots_adjust(top=1 - 4 * MM / h, bottom=min(.3, 40 * MM / h))
+    fig.text(0.01, cb.ax.get_position().y1 + 9 * MM / h, textwrap.fill(title, 110), ha="left", va="bottom", fontsize=8)
     savefig(fig, path)
 
 
