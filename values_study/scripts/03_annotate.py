@@ -20,6 +20,7 @@ ap.add_argument("corpus"); ap.add_argument("out")
 ap.add_argument("--model", default="claude-haiku-5-5"); ap.add_argument("--workers", type=int, default=12)
 ap.add_argument("--codebook", default="values_study/codebook_pass1.md"); ap.add_argument("--schema", default="values_study/schema_pass1.json")
 ap.add_argument("--keys"); ap.add_argument("--limit", type=int); ap.add_argument("--minutes", type=float, default=110)
+ap.add_argument("--reverse", action="store_true", help="work through the list from the end, so two runs on the same list do not collide")
 ap.add_argument("--head", type=int, default=100000); ap.add_argument("--mid", type=int, default=6000); ap.add_argument("--tail", type=int, default=4000)
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
@@ -113,6 +114,7 @@ if a.keys:
     want = {l.strip() for l in open(a.keys) if l.strip()}; rows = [r for r in rows if r["key"] in want]
 rows = [r for r in rows if not os.path.exists(os.path.join(a.out, r["key"] + ".json"))]
 random.Random(7).shuffle(rows)
+if a.reverse: rows.reverse()
 if a.limit: rows = rows[:a.limit]
 print(f"model={a.model} prompt_hash={prompt_hash} to_do={len(rows)} workers={a.workers}", flush=True)
 t0 = time.time(); cost = 0.0; done = 0; tally = {}
