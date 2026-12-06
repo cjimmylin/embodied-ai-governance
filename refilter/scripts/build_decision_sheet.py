@@ -319,7 +319,7 @@ def main():
                           "and answered typed questions: (1) is the page the listed document and (2) does it hold "
                           "the full text. For links that failed, the team's own saved copy (from its 21 Nov "
                           "raw-data archives) was judged the same way.")
-            if row[0] == "Physical AI":
+            if row[0] == "Physical AI" and not j114:  # with --jev114 this row describes the router, which saw the excerpt
                 row[1] = row[1].replace("Jev saw the start, middle and end of the text",
                                         "Jev saw the whole text (cut in the middle only beyond 150,000 characters)")
     colexp = {
@@ -375,12 +375,28 @@ def main():
                       columns=["Column", "What it means"])
 
     if j114:
-        ren = lambda c: (c.replace("Jev: ", "Router: ").replace("Jev model", "Router model")
+        link_cols = {"Jev: link matches", "Jev: full text", "Jev: page kind (re-fetch)", "Jev: why, link (re-fetch)",
+                     "Jev: why, full text (re-fetch)", "Jev: why (team's saved copy)", "Jev model (re-fetch)",
+                     "Jev model (saved copy)", "Jev prompt version"}
+        # with --decider the link check is Jev 1.14's own; only the classification columns are the router's
+        ren = lambda c: (c.replace("Jev: ", "Jev 1.14: ").replace("Jev model", "Jev 1.14 model")
+                         .replace("Jev prompt", "Jev 1.14 prompt") if decider and c in link_cols else
+                         c.replace("Jev: ", "Router: ").replace("Jev model", "Router model")
                          .replace("Jev prompt", "Router prompt"))
         T = T.rename(columns=ren)
         CE["Column"] = CE["Column"].map(ren)
         lead = [ren(c) for c in lead]
         for row in readme:
+            if decider and row[0] == "Router and Jev 1.14":
+                row[1] = ("Everything here comes from Jev 1.14, TypeSafe's decision model, unless marked 'Router:': "
+                          "the two filters, the recommended decision and the four 'Jev 1.14:' columns on governance "
+                          "document, about AI and physical AI (yes = central or relevant). 'Jev 1.14: how sure' gives "
+                          "its top answer and probability for each; Jev writes no reasons. Columns starting 'Router:' "
+                          "are Jev Router's answers to the same questions on the same text, for comparison (the router "
+                          "picked a model per source: OpenAI GPT-6 Luna for most governance and AI answers, Luna or "
+                          "DeepSeek for most physical AI answers; it gave short reasons). The Counts sheet compares "
+                          "the two. An earlier version of this workbook used the router's filters, which pass 8,981 "
+                          "sources; Jev 1.14's pass 8,691.")
             row[1] = (row[1].replace("Four further Jev columns", "Four further Router columns")
                       .replace("Jev's reading", "The router's reading").replace("'Jev: physical AI'", "'Router: physical AI'")
                       .replace("Jev saw", "The router saw").replace("whether Jev read", "whether the router read"))

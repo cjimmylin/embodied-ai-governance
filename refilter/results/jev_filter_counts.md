@@ -281,7 +281,7 @@ that very page; the question now says such pages are "no".
 | 1: accurate link | 9,893 | 9,816 | 8,739 | 86.2% |
 | 2: full text | 8,503 | 8,267 | 7,696 | 91.5% |
 
-The decision workbook and filtered view still use the router's filters.
+The decision workbook and filtered view first used the router's filters; they now use Jev 1.14's (below).
 
 **Governance, AI and physical AI, the 8,981 sources that pass both filters** ($4.51 and $4.69, no errors),
 same text as the router read:
@@ -301,3 +301,28 @@ only as examples as physical AI, and complaint forms and agency pages as governa
 in some cases the router missed (EU Regulation 2019/2144 on vehicle type approval, which covers automated
 vehicles). Use Jev as a cheap second opinion: where the two agree and Jev is sure, accept; send the
 disagreements to a person.
+
+### Switched to Jev 1.14's filters
+
+The workbook (`build_decision_sheet.py ... --jev114 ... --decider`) and the filtered view now take both
+filters and the recommended decision from Jev 1.14. The team's saved copies for links that failed were
+matched again from Jev's verdicts (1,120 copies; Jev judged them for $0.27):
+
+| Step | Jev 1.14, re-fetch only | Jev 1.14, with the team's saved copies | Jev Router, with saved copies |
+|---|---|---|---|
+| Filter 1: accurate link | 9,816 | 10,565 | 10,605 |
+| Filter 2: full text | 8,267 | 8,691 | 8,981 |
+
+The 8,691 sources cover 9,396 of the team's 26,402 rows (Keep 9,396 rows; Check 12,616; Drop 4,390).
+Both models answered the governance, AI and physical AI questions for all 8,691 (earlier answers reused
+where the text was the same; 596 new Jev calls, about 590 new router calls):
+
+| Question | Jev Router | Jev 1.14 | Both | Agreement |
+|---|---|---|---|---|
+| Governance document = yes | 3,199 | 3,234 | 3,003 | 95.1% |
+| About AI = yes | 5,217 | 5,319 | 5,040 | 94.8% |
+| About AI = yes or partly | 5,956 | 5,999 | 5,779 | 95.4% |
+| Physical AI = yes | 3,062 | 3,255 | 2,989 | 96.1% |
+
+By Jev 1.14: 740 governance documents on physical AI, 420 of them also about AI (yes or partly).
+The two models agree on all three questions for 7,292 of the 8,691 sources.
