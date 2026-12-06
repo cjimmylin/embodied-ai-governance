@@ -8,6 +8,9 @@ Usage: python3 -I build_decision_sheet.py <All_Collected.xlsx> <AI_Governance_So
                                           [<classify.jsonl> [<physical.jsonl>]] [--decider]
 --decider: the verdicts come from Jev 1.14 as a decision model (jev_decide.py), not from
 Jev Router (jev_check.py, jev_classify.py); only the Read me's wording changes.
+--jev114 <classify.jsonl> <physical.jsonl>: Jev 1.14's own answers (jev_decide.py) on the
+same sources, as four more columns beside the router's; the router's columns are then
+labelled "Router:" instead of "Jev:".
 The optional classify.jsonl (from jev_classify.py) adds the governance-document and
 about-AI columns.
 The output lists the team's sources: keep it out of the public repository.
@@ -95,6 +98,11 @@ def main():
     decider = "--decider" in sys.argv
     if decider:
         sys.argv.remove("--decider")
+    j114 = None
+    if "--jev114" in sys.argv:
+        i = sys.argv.index("--jev114")
+        j114 = sys.argv[i + 1:i + 3]
+        del sys.argv[i:i + 3]
     allx, srcx, resx, out = sys.argv[1:5]
     cls_path = sys.argv[5] if len(sys.argv) > 5 else None
     phys_path = sys.argv[6] if len(sys.argv) > 6 else None
@@ -172,6 +180,36 @@ def main():
         for i, (c, v) in enumerate(phys.items()):
             E.insert(at + i, c, [x if ok else "" for x, ok in zip(v, passing)])
         cls_cols += list(phys)
+    Z = None
+    if j114:
+        J = [{}, {}]
+        for d, path in zip(J, j114):
+            with open(path) as f:
+                for l in f:
+                    try:
+                        x = json.loads(l)
+                    except json.JSONDecodeError:
+                        continue
+                    if "answer" in x:
+                        d[x["key"]] = x
+        ja = lambda d, f: [((d.get(k) or {}).get("answer") or {}).get(f, "") for k in E.index]
+        top = lambda d, q: [max((((d.get(k) or {}).get("probabilities") or {}).get(q) or {"": None}).items(),
+                                key=lambda kv: kv[1] or 0) for k in E.index]
+        rel = ja(J[1], "physical_ai_relevance")
+        sure = []
+        for g, a, p in zip(top(J[0], "governance_document"), top(J[0], "about_ai"),
+                           top(J[1], "physical_ai_relevance")):
+            parts = [f"{n} {v} {pr:.2f}" for n, (v, pr) in
+                     (("governance", g), ("AI", a), ("physical AI", p)) if pr is not None]
+            sure.append("; ".join(parts))
+        new = {"Jev 1.14: governance document": ja(J[0], "governance_document"),
+               "Jev 1.14: about AI": ja(J[0], "about_ai"),
+               "Jev 1.14: physical AI": ["yes" if v in ("central", "relevant") else "no" if v else "" for v in rel],
+               "Jev 1.14: how sure": sure}
+        passing = E["Passes filter 2: full text"].values
+        for i, (c, v) in enumerate(new.items()):
+            E.insert(6 + i, c, [x if ok else "" for x, ok in zip(v, passing)])
+        cls_cols = list(new) + cls_cols
     n_rows = A.groupby("key").size()
     E["Rows with this link"] = n_rows
 
@@ -208,6 +246,20 @@ def main():
         G = pd.crosstab([F["Jev: governance document"], F["Jev: about robots, drones or automated vehicles"]],
                         F["Jev: about AI"], margins=True, margins_name="All")
 
+    if j114 and "Jev: physical AI" in cls_cols:
+        F3 = T[T["First row for this link"] & T["Passes filter 2: full text"]]
+        zr = []
+        for name, rc, jc, yes in [("Governance document = yes", "Jev: governance document",
+                                   "Jev 1.14: governance document", ("yes",)),
+                                  ("About AI = yes", "Jev: about AI", "Jev 1.14: about AI", ("yes",)),
+                                  ("About AI = yes or partly", "Jev: about AI", "Jev 1.14: about AI", ("yes", "partly")),
+                                  ("Physical AI = yes", "Jev: physical AI", "Jev 1.14: physical AI", ("yes",))]:
+            a, b = F3[rc].isin(yes), F3[jc].isin(yes)
+            zr.append({"Question": name, "Router": int(a.sum()), "Jev 1.14": int(b.sum()),
+                       "Both": int((a & b).sum()), "Router only": int((a & ~b).sum()),
+                       "Jev 1.14 only": int((~a & b).sum()), "Agreement": f"{(a == b).mean():.1%}"})
+        Z = pd.DataFrame(zr).set_index("Question")
+
     readme = [
         ["Decision sheet: every collected source, with the link and full-text checks", ""],
         ["", ""],
@@ -237,6 +289,14 @@ def main():
          "provisions or a full paragraph), passing (an example or a list item), irrelevant. 'Jev: physical AI' is "
          "yes for central or relevant. Jev saw the start, middle and end of the text plus the passages around "
          "every robot, drone or vehicle word found anywhere in it. Filled only for sources that pass both filters."],
+        *([["Router and Jev 1.14", "Columns starting 'Router:' are Jev Router's answers, as before (the "
+           "router picked a model per source: OpenAI GPT-6 Luna for most governance and AI answers, Luna or "
+           "DeepSeek for most physical AI answers). The four 'Jev 1.14:' columns are Jev itself, TypeSafe's "
+           "decision model, answering the same three questions on the same text (the page, or the team's saved "
+           "copy, given whole rather than as an excerpt): governance document, about AI, physical AI (yes = "
+           "central or relevant). 'Jev 1.14: how sure' gives its top answer and probability for each. Jev writes "
+           "no reasons. Filled only for sources that pass both filters. The Counts sheet compares the two."]]
+          if j114 else []),
         ["Your decision", "Blank, with a Keep / Check / Drop list, for the team's own call."],
         ["Repeated links", "A link listed in several regions appears on several rows with the same findings. "
          "'First row for this link' is TRUE once per link; filter on it to count distinct sources."],
@@ -298,6 +358,12 @@ def main():
         "Jev: physical AI relevance": "central / relevant / passing / irrelevant (see Read me).",
         "Jev: main physical AI type": "The main kind of physical AI system, for central or relevant sources.",
         "Jev: embodiment": "physical / software_only (software called a robot) / mixed / none.",
+        "Jev 1.14: governance document": "Jev itself: yes / no / unclear, does the source itself govern or "
+                                         "prescribe? Same question as the router's.",
+        "Jev 1.14: about AI": "Jev itself: yes / partly / no, is AI a topic of the source?",
+        "Jev 1.14: physical AI": "Jev itself: yes when it rates physical AI as central or relevant; otherwise no.",
+        "Jev 1.14: how sure": "Jev's top answer and its probability for each of the three questions "
+                              "(physical AI shows the relevance level). Below 0.6 is a weak call.",
         "Basis for these four": "page text, or the team's saved copy when the link fails now. Blank for sources "
                                 "that do not pass both filters.",
         "Rows with this link": "How many rows of the team's sheet share this link.",
@@ -308,6 +374,16 @@ def main():
                         if (c in team or c.startswith("Team: ")) else "")) for c in T.columns],
                       columns=["Column", "What it means"])
 
+    if j114:
+        ren = lambda c: (c.replace("Jev: ", "Router: ").replace("Jev model", "Router model")
+                         .replace("Jev prompt", "Router prompt"))
+        T = T.rename(columns=ren)
+        CE["Column"] = CE["Column"].map(ren)
+        lead = [ren(c) for c in lead]
+        for row in readme:
+            row[1] = (row[1].replace("Four further Jev columns", "Four further Router columns")
+                      .replace("Jev's reading", "The router's reading").replace("'Jev: physical AI'", "'Router: physical AI'")
+                      .replace("Jev saw", "The router saw").replace("whether Jev read", "whether the router read"))
     with pd.ExcelWriter(out, engine="openpyxl") as w:
         pd.DataFrame(readme).to_excel(w, sheet_name="Read me", index=False, header=False)
         T.to_excel(w, sheet_name="Decisions", index=False)
@@ -318,6 +394,8 @@ def main():
             G.to_excel(w, sheet_name="Counts", startrow=len(C) + len(CL) + 9)
         if H is not None:
             H.to_excel(w, sheet_name="Counts", startrow=len(C) + len(CL) + len(G) + 14)
+        if Z is not None:
+            Z.to_excel(w, sheet_name="Counts", startrow=len(C) + len(CL) + len(G) + len(H) + 19)
         CE.to_excel(w, sheet_name="Columns explained", index=False)
 
     wb = load_workbook(out)
@@ -352,6 +430,9 @@ def main():
     if G is not None:
         wb["Counts"].cell(len(C) + len(CL) + 9, 1, "Sources passing both filters (distinct links): governance "
                           "document and about robots, drones or vehicles (rows) by about AI (columns)").font = Font(bold=True)
+    if Z is not None:
+        wb["Counts"].cell(len(C) + len(CL) + len(G) + len(H) + 19, 1, "Sources passing both filters (distinct "
+                          "links): the router's answers and Jev 1.14's, compared").font = Font(bold=True)
     rm = wb["Read me"]
     rm.column_dimensions["A"].width = 26
     rm.column_dimensions["B"].width = 120
@@ -373,6 +454,8 @@ def main():
         print(); print(G.to_markdown())
     if H is not None:
         print(); print(H.to_markdown())
+    if Z is not None:
+        print(); print(Z.to_markdown())
 
 if __name__ == "__main__":
     main()
