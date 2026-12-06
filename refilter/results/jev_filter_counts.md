@@ -222,3 +222,37 @@ About AI across the 8,981: yes 5,513, partly 766, no 2,702. Kinds of governance 
 regulation 840, strategy or policy 703, guideline, code or principles 668, other instrument 465, bill
 or draft 225, consultation 91, treaty or international 57, court decision 37, standard 37. Jev gave
 high confidence for 8,250. GPT-6 Luna answered 93% of requests.
+
+## Physical AI (6 December 2026)
+
+For the same 8,981 sources, Jev Router judged how much each is about physical AI (`scripts/jev_classify.py
+--task physical_ai`, prompt `jev-physical-ai-v1`; $7.54), with the Tier 1 codebook's levels: central,
+relevant (a section, several provisions or a full paragraph), passing, irrelevant. Physical AI means
+robots, autonomous or automated vehicles, drones and unmanned aircraft, autonomous vessels and weapons,
+exoskeletons and other machines that sense and act in the physical world; software "robots" do not
+count. Besides the start, middle and end of the text, Jev saw the passages around every robot, drone or
+vehicle word anywhere in it. "Physical AI" below means central or relevant.
+
+Central 2,443, relevant 683, passing 1,391, irrelevant 4,464 (high confidence for 8,285).
+
+| Team stage | Sources | Physical AI | Governance document and physical AI | ... and about AI | ... but not about AI |
+|---|---|---|---|---|---|
+| 1. Could not be opened | 291 | 56 | 42 | 28 | 14 |
+| 2. Dropped by the filter | 2,279 | 1,239 | 70 | 49 | 21 |
+| 2b. Passed the filter, not sent to the rubric | 57 | 14 | 11 | 10 | 1 |
+| 2c. Set aside (ministry menu pages) | 89 | 0 | 0 | 0 | 0 |
+| 3. Rubric: Rejected | 1,494 | 343 | 158 | 23 | 135 |
+| 3. Rubric: Unresolved | 957 | 366 | 142 | 85 | 57 |
+| 3c. Rejected by Claude's first read | 936 | 137 | 39 | 23 | 16 |
+| 4. Passed: in the dataset | 2,863 | 968 | 273 | 208 | 65 |
+| 4b. Passed: same document already in the dataset | 15 | 3 | 3 | 3 | 0 |
+| **All** | **8,981** | **3,126** | **738** | **429** | **309** |
+
+Main systems in the 738 governance documents on physical AI: drones 242, road vehicles 183, robots in
+general 133, autonomous weapons 61, service or care robots 29, industrial robots 26, other 64.
+
+Against the team's own Physical AI flag (dataset sources passing both filters): of the 1,621 the team
+marked Yes, Jev rates 894 central or relevant, 342 passing and 385 irrelevant; of the 1,242 marked No,
+it rates 74 central or relevant. Jev answers can differ between language versions of one document (the
+EU AI Act came out "relevant" in one version and "passing" in another), so check a sample before
+reporting these as counts.
