@@ -18,7 +18,7 @@ The second demand is specific to physical AI: a qualified person stays with the 
 
 Third, labor moves the question from productivity to distribution. [[K_LABOR_P058]] sources ask that jobs be protected against automation, [[K_LABOR_P057]] ask for a just transition for displaced workers and [[K_LABOR_P059]] that workers share the gains. A few propose fiscal instruments that appear almost nowhere else in the corpus: "it would be logical for robots to pay social-security contributions and taxes" (UGT, Spain, 2019). Fourth, unions treat the data that machines collect about workers as a matter of rights: [[K_LABOR_P062]] sources set limits on monitoring and on the use of worker data, and [[K_LABOR_P063]] address rights under algorithmic management. Fifth, they prefer machines that relieve heavy, monotonous or dangerous work to machines that replace the worker ([[K_LABOR_P056]] sources): "This requires augmentation rather than replacement of human labour. Rationales premised on cost reduction are neither realistic nor desirable" (European Federation of Public Service Unions, *Carebots and the care crisis*, 2023).
 
-Labor wants these things in binding rules and collective agreements, enforced by public authorities, and opposes deployment by waiver or exemption. It is not of one mind. Some unions negotiate the terms of automation and others resist it outright: "They want our jobs. They want our jurisdiction. They want our bargaining power" (International Longshoremen's Association, 2026). And labor has its own silences. Weapons, children, disability and the environment are rare in these sources, and the workers who label data and moderate content for AI firms appear in only [[K_LABOR_P065]] of them.
+Labor wants these things in binding rules and collective agreements, enforced by public authorities, and opposes deployment by waiver or exemption. It is not of one mind. Some unions negotiate the terms of automation and others resist it outright: "They want our jobs. They want our jurisdiction. They want our bargaining power" (International Longshoremen's Association, 2026). And labor has its own silences. Weapons, children and disability are rare in these sources, and the workers who label data and moderate content for AI firms appear in only [[K_LABOR_P065]] of them.
 
 ## 5.3 Faith bodies: the person, not the risk
 
@@ -58,9 +58,9 @@ Advocacy groups bring the most concrete account of physical AI in the corpus, be
 
 Advocacy groups ask for binding law, for bans on specific uses, for independent verification and for a seat in design. They seldom mention labor rights, and they rarely mention each other's concerns.
 
-## 5.7 Eight ideas that would be missing
+## 5.7 Nine ideas that would be missing
 
-Table 6 lists ideas that are stated mainly by thin voices and are rare or absent among establishment sources. They are the clearest answer to the question of what a wider conversation adds.
+Table 6 lists nine ideas that thin voices state far more often, document for document, than establishment sources do. Most are rare among establishment sources; the environmental footprint of AI is the exception, and is listed because Indigenous and Global South sources treat it as a matter of land, water and consent. They are the clearest answer to the question of what a wider conversation adds.
 
 **Table 6.** Ideas carried by thin voices. Counts are sources stating the principle in the second reading, of the normative sources in each group. Establishment share is the share of the [[N_EST]] establishment sources.
 

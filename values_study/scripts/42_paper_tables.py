@@ -421,7 +421,7 @@ def t08(C, d):
                               "q": Y.q.map(pval), f"Share {first}": [cell(first, i) for i in Y.principle],
                               f"Share {last}": [cell(last, i) for i in Y.principle]})
             d.add(f"Table 8b. Principles {word} fastest, {sub} sources", T,
-                  f"Dated {sub} sources (n = {cnt(nsub)}); logistic trend on year of issue. Only notable trends (BH q < 0.05 and "
+                  f"Dated {sub} sources (n = {cnt(nsub)}); logistic trend on year of issue from 2015, with controls for kind of voice (and physical-AI focus where both kinds of source are pooled). Only notable trends (BH q < 0.05 and "
                   f"odds ratio per year beyond the notability threshold of the analysis). Shares in the first and last period with "
                   f"at least 30 normative sources (n = {cnt(npp[first])} and {cnt(npp[last])}). " + STAR)
 
@@ -916,7 +916,7 @@ def s06(C, d):
                                                           else (label(X.status[i]) if i in X.index else "–") for i in C.S.ids]
         F[f"{label(s)}: q"] = [pval(X.q[i]) if i in X.index and X.status[i] == "ok" else "–" for i in C.S.ids]
     ns = "; ".join(f"{s} n = {cnt(Tr[Tr.subset == s].n.max())}" for s in subs)
-    by_family(C, d, "Table S6. Trends in all principles", F, f"Dated normative main-corpus sources ({ns}); logistic trend on year of issue, BH q across principles.")
+    by_family(C, d, "Table S6. Trends in all principles", F, f"Dated normative main-corpus sources ({ns}); logistic trend on year of issue from 2015 with controls for kind of voice and physical-AI focus, BH q across principles.")
 
 
 def reliability(C):

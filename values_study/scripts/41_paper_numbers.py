@@ -248,6 +248,8 @@ def main():
         for r in W.itertuples():
             if r.n_settled >= 15:
                 N[f"TWIN_{r.principle}"] = pct(r.win_share); N[f"TYIELD_{r.principle}"] = pct(1 - r.win_share); N[f"TN_{r.principle}"] = n(r.n_tensions_involved)
+        tm = float(str(N.get("TENS_MAPPED", "0")).replace(",", "")) or float("nan")
+        for r in W.itertuples(): N[f"TSHARE_{r.principle}"] = pct(r.n_tensions_involved / tm)
         find(t, r"general AI: balanced (\d+)%", "TENS_BAL_GEN", lambda x: x + "%"); find(t, r"physical AI: balanced (\d+)%", "TENS_BAL_PHYS", lambda x: x + "%")
         find(t, r"general AI: balanced \d+%, left open \d+%, one side prevails (\d+)%", "TENS_SIDE_GEN", lambda x: x + "%")
         find(t, r"physical AI: balanced \d+%, left open \d+%, one side prevails (\d+)%", "TENS_SIDE_PHYS", lambda x: x + "%")
