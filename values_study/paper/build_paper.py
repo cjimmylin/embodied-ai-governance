@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Assemble the report from its section files and render it.
 
-    python3 build_paper.py [--no-pdf] [--no-supplement]
+    python3 build_paper.py [--no-pdf] [--no-supplement] [--no-brief]
 
 Reads the sections listed in SECTIONS (Markdown files in this folder), fills the [[KEY]] markers from numbers.json
 (written by ../scripts/41_paper_numbers.py from the analysis results), appends the reference list generated from
@@ -9,7 +9,8 @@ references.bib, and writes paper.md, paper.html (one self-contained file, figure
 --no-pdf, paper.pdf (printed from the HTML with the pre-installed Chromium). Markers that numbers.json does not
 define are listed and left in place, so a missing number is visible in the output and never silently dropped.
 A line <!-- TABLE:name#k --> is replaced by the k-th table of tables/name.md (written by ../scripts/42_paper_tables.py).
-The supplements (methods in detail, all tables, the codebook) are assembled into supplement.md and rendered the same way.
+The supplements (methods in detail, all tables, the codebook) are assembled into supplement.md and rendered the same way,
+and a policy brief (brief.md) is cut from the summary, the table of voices and the recommendations.
 """
 import json, os, re, subprocess, sys
 
@@ -32,7 +33,7 @@ code{font-size:.88em;background:var(--soft);padding:.1em .3em;border-radius:3px}
 nav#TOC{font:14px/1.5 system-ui,sans-serif;background:var(--soft);padding:1em 1.4em;border-radius:6px}nav#TOC ul{padding-left:1.1em;margin:.2em 0}
 .box{background:var(--soft);border:1px solid var(--rule);border-radius:6px;padding:.6em 1.2em;margin:1.4em 0}
 div.csl-entry{font-size:.92em;margin:.5em 0;padding-left:1.6em;text-indent:-1.6em}
-@media print{body{font-size:11pt;max-width:none;margin:0}nav#TOC{display:none}a{color:inherit;text-decoration:none}h1,h2,h3{break-after:avoid}figure,table{break-inside:avoid}}
+@media print{body{font-size:11pt;max-width:none;margin:0}nav#TOC{display:none}a{color:inherit;text-decoration:none}h1,h2,h3,h4{break-after:avoid}figure{break-inside:avoid}table{display:table;width:100%;break-inside:auto}tr{break-inside:avoid}thead{display:table-header-group}p{orphans:3;widows:3}}
 """
 
 
@@ -44,12 +45,12 @@ def table_block(name, k):
     return blocks[k - 1].strip() if 0 < k <= len(blocks) else f"*(table {name}#{k} missing)*"
 
 
-def render(md, stem, toc_depth=2):
+def render(md, stem, toc_depth=2, toc=True):
     """Markdown file to HTML (self-contained), DOCX and PDF."""
     meta = ["--metadata", "nocite=@*", "--bibliography", os.path.join(HERE, "references.bib"), "--citeproc", "--resource-path", HERE]
     html = os.path.join(HERE, stem + ".html")
     fmt = "markdown+pipe_tables+implicit_figures"
-    subprocess.run(["pandoc", md, "-f", fmt, "-o", html, "--standalone", "--embed-resources", "--toc", f"--toc-depth={toc_depth}",
+    subprocess.run(["pandoc", md, "-f", fmt, "-o", html, "--standalone", "--embed-resources"] + (["--toc", f"--toc-depth={toc_depth}"] if toc else []) + [
                     "--css", os.path.join(HERE, "paper.css"), "--metadata", "lang=en"] + meta, check=True, cwd=HERE)
     subprocess.run(["pandoc", md, "-f", fmt, "-o", os.path.join(HERE, stem + ".docx")] + meta, check=True, cwd=HERE)
     if "--no-pdf" not in sys.argv:
@@ -83,6 +84,33 @@ def supplement(fill):
     print(f"supplement.md: {len(re.findall(chr(92) + 'w+', text)):,} words")
 
 
+def brief(fill):
+    """A policy brief cut from the report: the summary for decision-makers, one figure, what each voice brings and the recommendations."""
+    rd = lambda f: open(os.path.join(HERE, f), encoding="utf8").read()
+    front, disc = rd("00_front.md"), rd("06_discussion.md")
+    summary = front.split("# Summary for decision-makers", 1)[1].strip()
+    summary = summary.replace("Section 6.5 gives eighteen recommendations. The five that matter most:", "The five recommendations that matter most (all eighteen follow below):")
+    voices = disc.split("## 6.4 What each voice can contribute", 1)[1].split("## 6.5 Recommendations", 1)[0].strip()
+    voices = voices.replace("Table 6 turns the comparison into a working list.", "The table turns the comparison into a working list.").replace("**Table 6.**", "**Table.**")
+    recs = disc.split("## 6.5 Recommendations", 1)[1].split("## 6.6", 1)[0].strip()
+    recs = recs.replace("Tables 5 and 6 can serve as a checklist: for each thread", "the table above can serve as a checklist: for each voice")
+    fig = ("![**Figure.** Share of sources that state at least one principle of each family, in sources on physical AI and in sources on AI "
+           "in general. Sources that state at least one principle.](figures/fig01_families_physical_vs_general.png)")
+    head = ("---\ntitle: \"Many voices, one machine\"\nsubtitle: \"Policy brief: the values and principles in the governance of physical AI, and who brings them\"\n"
+            "author: \"Centre for Enterprise Innovation (CEI) AI Robotics project, with Claude Code\"\n"
+            "date: \"December 2026. Brief of a working paper that has not been peer reviewed.\"\n---\n\n")
+    body = "\n\n".join([summary.split("**What to do.**")[0].strip(), fig, "**What to do.**" + summary.split("**What to do.**", 1)[1],
+                         "# What each voice can contribute", voices, "# Recommendations", recs,
+                         "# About this brief", "This brief is cut from the report *Many voices, one machine: a corpus-scale map of the values and principles in "
+                         "the governance of physical AI*, which gives the methods, every table and figure, the limitations and the references. Section "
+                         "numbers refer to that report. Percentages describe the corpus as language models read it; validation by human coders is prepared "
+                         "and not yet done."])
+    body = re.sub(r"\[\[([A-Z0-9_]+)\]\]", fill, body)
+    md = os.path.join(HERE, "brief.md"); open(md, "w", encoding="utf8").write(head + body + "\n")
+    render(md, "brief", toc=False)
+    print(f"brief.md: {len(re.findall(chr(92) + 'w+', body)):,} words")
+
+
 def main():
     numbers = {}
     p = os.path.join(HERE, "numbers.json")
@@ -111,6 +139,7 @@ def main():
     open(os.path.join(HERE, "paper.css"), "w").write(CSS)
     render(md, "paper")
     if "--no-supplement" not in sys.argv: supplement(fill)
+    if "--no-brief" not in sys.argv: brief(fill)
     words = len(re.findall(r"\w+", text))
     print(f"paper.md: {words:,} words; sections missing: {missing_files or 'none'}; markers unresolved: {sorted(unresolved) or 'none'}")
     left = sorted(set(re.findall(r"\[\[(?:UPDATE|NEED)[^\]]*\]\]|\[CITE:[^\]]*\]", text)))

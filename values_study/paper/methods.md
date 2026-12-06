@@ -20,6 +20,10 @@ This section describes how the corpus was assembled, how each source was read, h
 
 **What the main set contains.** It covers 49 languages; 22.1% of sources are not in English. Issuers come from 145 countries, plus EU bodies (607 sources) and international bodies (300); the United States (1,008) and the United Kingdom (967) lead. By World Bank income group, 4,259 sources come from high-income countries and 37 from low-income ones. Governments (2,692) and academia (2,299) dominate; industry (169), civil society (40), standards bodies (32), faith bodies (1) and labor (1) are thin. Academic papers are the largest form (2,196); 1,783 sources are governance documents that themselves govern or prescribe. The year is known for 5,351 sources, and 2,322 of them date from 2025 or 2026. Supplement A.3 gives the full tables.
 
+**Table 1.** Sources by kind of voice. Main set: readable, non-duplicate sources about AI; physical AI and normative (stating at least one principle in the second reading) are subsets of it. Supplementary added: documents of the thin-voice supplement that were new and usable (Section 3.2). The last column is the number of normative sources used when voices are compared.
+
+<!-- TABLE:t01_corpus#1 -->
+
 ## 3.2 A supplement of thin voices
 
 The main corpus holds almost no sources from labor or faith bodies and very few from civil society, Indigenous organizations or professional bodies: the voices that principle studies leave out (Section 2.2). We therefore collected a purposive supplement, a sample chosen on purpose to cover these voices rather than drawn at random.

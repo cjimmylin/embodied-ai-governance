@@ -271,8 +271,37 @@ def main():
             if m: N[f"ADJ_{k_}_ALL"], N[f"ADJ_{k_}_KEPT"], N[f"ADJ_{k_}_SHARE"] = n(m.group(1)), n(m.group(2)), pct(int(m.group(2)) / max(int(m.group(1)), 1))
         t = txt("time", "time_summary.md"); find(t, r"(\d+)% of sources dated 2010-2026 are from 2023 or later", "SHARE_2023PLUS", lambda x: x + "%")
         t = txt("prevalence", "prevalence_summary.md"); find(t, r"(\d+) principles differ notably between physical and general", "N_DIFFER_PHYS_GEN")
-    for name, fn in (("diversity", diversity), ("worldviews", worldviews), ("force", force), ("tensions", tensions), ("robustness", robustness), ("adjusted", adjusted)):
+    def context():
+        # CTX_<field>_<ALL|PHYS|GEN>_<option>: share of normative main-corpus sources naming the option; CTXV_<field>_<voice>_<option> by voice
+        fields = {"normative_foundations": "FOUND", "harms_addressed": "HARM", "protected_groups": "PROT", "participation": "PART",
+                  "robot_framing": "FRAME", "stance": "STANCE", "governance_tools": "TOOL"}
+        for f, c in fields.items():
+            T = rd("33_context_fields", f"{f}_physical_vs_general.csv")
+            for r in T.itertuples():
+                o = mkcode(r.option)
+                N[f"CTX_{c}_ALL_{o}"] = pct(r.share_all); N[f"CTX_{c}_PHYS_{o}"] = pct(r.share_physical); N[f"CTX_{c}_GEN_{o}"] = pct(r.share_general)
+            G = rd("33_context_fields", f"{f}_by_group.csv"); G = G[G.grouping == "voice"]
+            for r in G.itertuples():
+                if r.group in VOICE_CODE and pd.notna(r.share): N[f"CTXV_{c}_{VOICE_CODE[r.group]}_{mkcode(r.option)}"] = pct(r.share)
+        Sr = rd("33_context_fields", "participation_self_representation.csv")
+        for r in Sr.itertuples():
+            N[f"SELF_{mkcode(r.participant_option)}"] = pct(r.share_from_own_voices); N[f"SELFN_{mkcode(r.participant_option)}"] = n(r.n_naming)
+
+    def instruments():
+        # INST_<PHYS|GEN>_<instrument>: share of main-corpus sources citing the instrument (suppressed cells are left out)
+        T = rd("35_instruments", "all_instruments_physical_vs_general.csv")
+        for r in T.itertuples():
+            o = mkcode(r.instrument)[:40].strip("_")
+            if pd.notna(r.share_physical): N[f"INST_PHYS_{o}"] = pct(r.share_physical)
+            if pd.notna(r.share_general): N[f"INST_GEN_{o}"] = pct(r.share_general)
+        G = rd("35_instruments", "instrument_types_by_group.csv"); G = G[G.grouping.str.startswith("voice")]
+        for r in G.itertuples():
+            if r.group in VOICE_CODE and pd.notna(r.share): N[f"INSTV_{VOICE_CODE[r.group]}_{mkcode(r.column)}"] = pct(r.share)
+
+    for name, fn in (("diversity", diversity), ("worldviews", worldviews), ("force", force), ("tensions", tensions), ("robustness", robustness),
+                     ("adjusted", adjusted), ("context", context), ("instruments", instruments)):
         block(name, fn)
+    for k in [k for k, v in N.items() if str(v) in ("nan", "nan%")]: N[k] = "n/a"
     json.dump(N, open(os.path.join(STUDY, "paper", "numbers.json"), "w"), indent=0, sort_keys=True)
     print(len(N), "numbers;", {k: N[k] for k in sorted(N) if (k.startswith("N_") and len(k) < 22) or k.split("_")[0] in ("SHARE", "MEAN", "MEDIAN", "RETEST", "CODER", "QUOTE", "PASS2", "PERM", "ACC95", "WV", "TENS", "LAYER", "ROB", "ADJ", "MODE", "DUTY", "TOP", "TOP15", "LENGTH", "BETA", "MEANP")})
 
