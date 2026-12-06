@@ -1,0 +1,1025 @@
+# Experimental log
+
+This file is the complete record of what was done and found. Every number a paper may state about this study must come
+from here. It is assembled from the study's long report, its technical supplement and its aggregate result files.
+
+How to read it:
+- Part A is the data and method as executed. Part B is the technical detail (models, prompts, codebook building, every
+  agreement table, known data problems, the validation plan). Part C is the results. Part D holds analyses added for the
+  conference paper. Part E is the list of limitations, which must be carried into any paper. Part F is the release
+  status. Part G is the master table of all 128 principles.
+- "Section 4.x", "Table n", "Figure n" and "Supplement X" inside Parts A to C are the numbering of the earlier long
+  report, not of the paper to be written.
+- Hedges in this file are part of the record. In particular: the coders were language models of one family; every
+  agreement figure is between models; validation against human coders is prepared and has NOT been done; the corpus is a
+  collection, not a probability sample; the supplement of thin voices was collected on purpose; shares describe this
+  corpus.
+- Model tiers: "the small model" is claude-haiku-5-5, "the mid-sized model" is claude-sonnet-5-5, "the largest model" is
+  claude-opus-5-5 (Part B gives the run settings).
+
+
+# Part A. Data and methods as executed
+
+
+This section describes how the corpus was assembled, how each source was read, how the codebook of principles was built and how far the coding can be trusted; Figure 1 gives the outline. Supplement A gives the full technical account, every agreement table and the list of known data-quality problems. Two points shape everything below. The reading and coding were done by language models, not by people. And every agreement figure we report compares one model with another: such figures show how consistent the coding is, not that it is correct. Human validation has not yet been done (Section 3.7). Section 8 sets out the limitations.
+
+[Figure in the earlier long report, file fig12_pipeline.png: Figure 1. The study in outline. Sources are screened into a main corpus and a general-AI baseline, a purposive supplement of thin voices is added, and every source is read twice: an open reading from which the codebook is built, and a closed reading that codes every source against every principle.]
+
+### 3.1 Corpus
+
+**Where the sources come from.** We use "physical AI" for machines that sense and act in the physical world: robots, autonomous or automated vehicles, drones and other unmanned aircraft, autonomous vessels, autonomous weapons, exoskeletons and similar systems. Software called a "robot" (chatbots, trading bots) is not physical AI. The study builds on a collection of public sources on the governance of AI and physical AI that the project team assembled in earlier phases: searches of eight world regions, targeted searches on physical AI, a harvest of government and regulator websites, and a list of known sources. It held 24,032 distinct web addresses. Every collected address was kept with its screening result, so this study could apply its own inclusion rule to the whole collection.
+
+**Two independent screens.** In the earlier phases every address was fetched again, and two independent relevance screens judged each one that returned readable text. Both were automated, both used language models, and neither saw the other's answers. Each asked two questions in turn: is the page the document the collection lists (not another page, a menu or a landing page), and does it hold the whole document rather than a summary or abstract. Where a page could no longer be fetched, the screens judged the copy saved during the original collection, if there was one. The first screen put each question to a general-purpose language model and showed it an excerpt of the page (start, middle and end). The second used a different model that returns a probability for each answer, and showed it the whole text, because in a pilot the excerpt's cuts were mistaken for gaps. Both screens also labeled each passing source for whether it is a governance document, whether it is about AI and how central physical AI is to it (Supplement A.1).
+
+**This study's corpus.** We included every source that passed both questions of either screen: 9,577 sources, of which 8,095 passed both screens, 886 only the first and 596 only the second. Taking the union keeps sources that one screen wrongly rejected, at the cost of letting in some weak pages, which our own reading then identifies. We did not filter on topic at this stage: the topical scope of the corpus is set by the original searches, and our reading decides which sources are about AI.
+
+**Text.** For 8,563 sources we used the newly fetched text. For 728 we used the saved copy, either because the screens had judged that copy or because the new fetch returned much less text. For 201 only a short new fetch was available, and 85 had no usable text. Of the 9,492 sources with text, 9,479 were read; the other 13 held too little text to read (a median of 14 words).
+
+**Usable sources and near-duplicates.** The first-pass reading (Section 3.3) found 8,145 full documents, 1,184 partial texts or excerpts, 144 landing or listing pages, 4 error or blocked pages and 2 abstracts. It judged 5,643 sources to be about AI, 1,443 partly and 2,393 not. We call a source **usable** when it is a full or partial document and is about AI at least in part: 7,044 sources. The same text is often published at several addresses. We estimated the share of five-word sequences any two texts have in common with MinHash, a standard method for this (Broder, 1997), grouped texts sharing 80% or more, and kept one source per group. This removed 375 sources of the main corpus (in 202 groups), 279 of them usable.
+
+**The main analysis set** is every usable, non-duplicate source in the main corpus: **6,765 sources**. Of these, 3,128 treat physical AI as central (2,524) or as a substantial theme (604). The other 3,637 are about AI in general and serve as a baseline for what is specific to physical AI; 1,263 of them mention physical AI in passing. Our physical-AI judgment agrees with the first earlier screen for 95.6% of the 9,479 sources read and with the second for 96.0%, with Cohen's kappa of 0.90 and 0.91; 2,886 sources are rated physical by all three. Kappa is agreement after removing what chance would produce: 1 is perfect agreement, 0 is chance (Cohen, 1960).
+
+**What the main set contains.** Table 2 gives the sources by kind of voice. The main set covers 49 languages; 22.1% of sources are not in English. Issuers come from 145 countries, plus EU bodies (607 sources) and international bodies (300); the United States (1,008) and the United Kingdom (967) lead. By World Bank income group, 4,259 sources come from high-income countries and 37 from low-income ones. Governments (2,692) and academia (2,299) dominate; industry (169), civil society (40), standards bodies (32), faith bodies (1) and labor (1) are thin. Academic papers are the largest form (2,196); 1,783 sources are governance documents that themselves govern or prescribe. The year is known for 5,351 sources, and 2,322 of them date from 2025 or 2026. Supplement A.3 gives the full tables.
+
+**Table 2.** Sources by kind of voice. Main set: readable, non-duplicate sources about AI; physical AI and normative (stating at least one principle in the second reading) are subsets of it. Supplementary added: documents of the thin-voice supplement that were new and usable (Section 3.2). The last column is the number of normative sources used when voices are compared.
+
+| Voice | Main set | Physical AI | Normative | Supplementary added | Used for voice comparisons |
+|---|---|---|---|---|---|
+| Government | 2,692 | 769 | 2,497 | 2 | 2,499 |
+| Regulator | 535 | 166 | 483 | 0 | 483 |
+| Intergovernmental | 766 | 211 | 722 | 5 | 727 |
+| Standards body | 32 | 14 | 29 | 0 | 29 |
+| Industry | 169 | 49 | 136 | 0 | 136 |
+| Academia | 2,299 | 1,813 | 1,149 | 3 | 1,152 |
+| Think tank | 83 | 33 | 83 | 4 | 87 |
+| Professional body | 9 | 4 | 9 | 15 | 24 |
+| Civil society | 40 | 12 | 40 | 77 | 117 |
+| Labor | 1 | 1 | 1 | 80 | 81 |
+| Faith | 1 | 0 | 1 | 43 | 43 |
+| Indigenous | 0 | 0 | 0 | 20 | 19 |
+| Multistakeholder | 39 | 15 | 38 | 2 | 40 |
+| News media | 54 | 20 | 48 | 0 | 48 |
+| Other | 45 | 21 | 43 | 1 | 44 |
+| All voices | 6,765 | 3,128 | 5,279 | 252 | 5,529 |
+
+### 3.2 A supplement of thin voices
+
+The main corpus holds almost no sources from labor or faith bodies and very few from civil society, Indigenous organizations or professional bodies: the voices that principle studies leave out (Section 2.2). We therefore collected a purposive supplement, a sample chosen on purpose to cover these voices rather than drawn at random.
+
+It was collected in four groups (labor; advocacy and practitioner bodies; Indigenous and Global South organizations; faith bodies), in two rounds, by language-model agents using web search under one written protocol. Each agent logged the bodies it checked, the searches it ran, the documents it found but could not retrieve, and the voices it looked for and did not find. A document was included only if it was issued by a body of the group speaking for itself (not a news report or academic paper about the group); said what should or should not be done about AI, robots, automation or autonomous systems; was dated 2015 to 2026; and could be read in full at an official or stable address without a login or paywall. Documents on physical AI had priority, then the group's landmark statements on AI in general, with at most five documents per issuer. Every document was verified by fetching it.
+
+The agents collected 265 documents: labor 81, advocacy and practitioner bodies 78, Indigenous and Global South organizations 63, and faith bodies 43. Eight were already in the main corpus and are counted there. Of the other 257, one was judged not to be about AI and four were near-duplicates of other documents, which leaves **252 supplementary documents** in the analysis. Together with the main corpus they give 81 labor, 44 faith, 20 Indigenous, 117 civil-society and 24 professional-body sources. Of the 257, 215 are in English and the rest in ten other languages; 94 of the supplementary documents treat physical AI as central or substantial. The supplement is not a sample of anything. We never use it for corpus-wide figures, only to describe what these voices say, and we label such results accordingly.
+
+### 3.3 Reading design: two passes
+
+A small, fast language model read each source twice, with a fixed written codebook and a fixed output format. It saw the cleaned text and the web host only, never the collection's labels or the screens' answers. Cleaning removed markup and menu lines and repaired a known character-encoding fault. Long texts were cut to the first 100,000 characters plus 6,000 from the middle and 4,000 from the end; this affected 10.4% of sources (the median text in the main set is 3,590 words). The model was told to treat the text as material to analyze and not to follow instructions inside it.
+
+**First pass: open reading.** The first pass recorded what each source is: page quality, language, issuer and issuer type, country, document form, legal force, date, how central physical AI is, the kinds of physical AI and the sectors covered, stance, the grounds given for norms, harms, protected groups, governance tools and who should take part in governing. Its core was a list of up to twelve principles: normative claims about how AI or physical AI should be designed, built, used or governed, in the source's own terms. A principle could be a value, a requirement, a right, a goal, a rule of conduct or a criticism that implies a norm; descriptive statements and engineering performance aims did not count. For each, the model gave a short label close to the source's wording, a one-sentence statement in English, a verbatim quote in the source's language, and its prominence (core, supporting or mentioned).
+
+The first pass extracted 41,225 statements from 6,029 sources, 6.8 for each source that states any. After normalizing case, whitespace and punctuation, 95.9% of quotes were found word for word in the text. This guards against invented content; it shows that the passage exists, not that the principle was read correctly from it.
+
+**Second pass: closed coding.** The second pass coded every source against the final codebook of 128 principles (Section 3.4): 0 absent; 1 present (the source states, requires, recommends or argues for it, even briefly); 2 emphasized (a headline principle, given its own section, repeated, or the basis of binding rules). A source that only reports someone else's principle scores 1 at most; one that argues against a principle scores 0. Each code 2 needed a verbatim quote, and the model could name up to three principles that fit no code. The second pass coded 9,479 sources of the main corpus and all 265 supplement documents; 100 of these the model marked as not codable (no readable text about AI).
+
+**Why two passes.** The open pass lets the sources set the vocabulary, so that distinctive ideas such as "human-in-command" or Indigenous data sovereignty can enter the codebook. The closed pass puts the same decision on every principle to every source; an open list records only what a source chose to stress. The design follows model-assisted inductive coding: detect patterns openly, refine them into a codebook, then confirm by coding against it (Nelson, 2020; Lam et al., 2024).
+
+### 3.4 Building the codebook
+
+1. **Embed and cluster.** Each statement (label and English statement) was turned into a numerical vector by a small open-source embedding model, so that statements with similar meanings lie close together (Xiao et al., 2023). K-means clustering then divided the statements into groups of nearby vectors, twice: over all statements (420 clusters) and over thin voices' statements alone (100 clusters), so that their themes were not absorbed into clusters dominated by governments and academics. Clustering used the 16,573 statements from the 2,351 sources whose first-pass reading was complete when codebook construction began (sources were read in a fixed random order, so these are close to a random subset, plus 201 supplement documents). The other 24,652 statements were read afterwards and were held out as a test of coverage.
+2. **Name the clusters.** A mid-sized model of the same family named and defined each of the 520 clusters from its frequent labels, its most central statements and a random sample, and marked it coherent (322) or mixed (198).
+3. **Consolidate.** The clusters were consolidated into a draft of 118 principles in 16 families under written rules: one principle is one distinct normative idea; physical-AI principles stay apart from general-AI ones when embodiment changes what is asked (an emergency stop is not human oversight of automated decisions); values stay apart from the mechanisms that serve them (certification, insurance, incident reporting); opposing positions get their own codes so that disagreement can be seen; and a principle with little support is kept when it is distinct and comes mainly from thin voices. Every cluster was mapped to principles; 2 clusters (20 statements) fitted none. The draft was written by the largest model of the family, working from the named clusters to a written brief (Supplement A.6).
+4. **Review and finalize.** The AI research assistant that ran the study (Section 3.10) reviewed the draft against the clusters. After this review, ten principles were added and several definitions sharpened, giving **128 principles in 16 families**. Six additions rest on clusters or parts of clusters; for example, "no machine decision to kill" was split from "meaningful human control over force" because faith and civil-society voices frame it as dignity rather than control. Four were added on judgment from sub-themes of mixed clusters, with no cluster of their own: "moral consideration for robots", "prevent misuse and malicious use", "technology for peace, not war" and "public procurement conditions".
+
+Each principle has a definition written as a test a coder can apply, typical forms, and the neighboring codes it must not be confused with. Each carries a kind (ethical value, right, governance principle, technical or procedural requirement, policy goal); a scope (74 general, 28 specific to physical AI, 26 both); its nearest match among the eleven principles of Jobin et al. (2019); and an origin (107 common, 20 kept because thin voices state them, 1 minority view).
+
+**Coverage.** When all 41,225 statements were assigned to the codebook (Section 3.5), only 0.36% fitted no code: 0.34% of held-out statements and 0.38% of development statements. No voice had more than 1% unassigned.
+
+### 3.5 The document-by-principle matrix: two layers
+
+The matrix has one row per source and one column per principle, built in two ways.
+
+**The open layer** comes from the first pass. The small model assigned each statement to the principle it fits best, with an optional second principle, in batches of 30. A cell is 2 when a core statement of the source has that principle as its first code, 1 when any other statement is assigned to it, and 0 otherwise. It covers every source read but inherits the twelve-statement limit and records only what the model chose to extract.
+
+**The closed layer** is the second pass's 0, 1 or 2 for every principle in every source. It is the main layer because every source receives the same decision on every principle; the open layer serves as a check. On the closed layer the main analysis set holds 6,765 sources (3,128 on physical AI and 3,637 on AI in general), of which 5,279 express at least one principle; with the supplementary documents the set used to compare voices holds 7,017 sources.
+
+The first pass also recorded, in free text, the trade-offs between values that a source names and the gaps in governance it says exist. A separate step classified each against the codebook; these feed the analyses of tensions and gaps.
+
+### 3.6 Context fields and comparison groups
+
+Comparisons rest on first-pass fields, grouped as follows (Supplement A.8).
+
+- **Voice.** Issuer types grouped into 15 voices: government (including legislatures and courts), regulator, intergovernmental body, standards body, industry, academia, think tank, professional body, civil society, labor, faith, Indigenous, multistakeholder initiative, news media and other. For supplement documents, the collection group overrides the reading for labor, faith and Indigenous organizations.
+- **Place.** Country of the first-named issuer, with EU and international bodies apart, mapped to World Bank regions and income groups (World Bank, 2026).
+- **Time.** Year of issue from the text (4,918 sources) or, failing that, from the web address (433). Where both exist they agree exactly for 82% of sources and within one year for 94%. Five periods: to 2016, 2017 to 2019, 2020 to 2022, 2023 to 2024, 2025 to 2026.
+- **Physical AI, sector, form and force.** Physical relevance; 19 kinds of physical AI and the sectors (a source can name several); 17 document forms; governance document or not; legal force.
+- **Organization.** The first issuer named. The main set has 3,815 issuing organizations; the largest contributes 3.5% of sources and the 15 largest 12.4%. Statistics that assume independent sources cluster on organization.
+
+### 3.7 Reliability and validity
+
+**Design.** The small model did both passes and the assignment of statements. A mid-sized model of the same family reread a stratified sample of 460 sources (400 main, 60 supplement) in each pass, with the same instructions and text. The 400 main-corpus sources were drawn at random within four strata of the first earlier screen's physical-AI rating (140 central, 80 substantial, 80 passing, 100 not relevant), and the 60 supplement documents were 15 drawn at random from each collection group; the largest model reread 100 of them (80 main, 20 supplement) in the second pass. We report Cohen's kappa and Gwet's AC1 (Gwet, 2008). AC1 stays stable when one answer dominates, as here, where most principles are absent from most sources and kappa is pulled down even when coders agree on almost every cell.
+
+**First pass.** On the 460 sources, kappa was 0.91 for issuer type, 0.87 for document form and 0.88 for whether a source states any principle. Physical-AI relevance had a weighted kappa (which gives partial credit for near misses) of 0.93 on its four levels and a kappa of 0.82 as yes or no. Stance was the weakest single-choice field (0.66) and is used with caution. Pairing the two models' statements within each source by similarity of meaning, 89%, 84% and 73% of the small model's statements had a match at three rising thresholds (cosine similarity 0.6, 0.7 and 0.8); for core principles, 95%, 93% and 84%.
+
+**Assignment.** On 1,500 random statements assigned again by the mid-sized model, the first code matched for 76.8% (kappa 0.76 over 128 codes), the family for 84.5% (kappa 0.83), and at least one code was shared for 92.7%.
+
+**Second pass.** On the 460 sources, the small and mid-sized models agreed on presence in 96.8% of cells (kappa 0.79, AC1 0.96; weighted kappa 0.83 on the three levels). Across the 126 principles found in at least five sources, the median kappa was 0.77 (interquartile range 0.71 to 0.85): 52 principles at 0.80 or above, 67 from 0.60 to 0.79, 6 from 0.40 to 0.59 and one below 0.40 ("accessible automated vehicles", 0.39, a rare code). Two rare principles could not be assessed. Family-level kappa ranged from 0.71 to 0.89. Agreement was 0.81 for thin voices and 0.81 for sources not in English, and lowest for industry and standards bodies (0.71, on only 12 sources). Against the largest model on 100 sources, each smaller model reached kappa 0.82. Of the second-pass quotes, 96.4% were found verbatim. In a repeat coding of 300 random sources by the same model, the two runs agreed on 98.0% of cells (kappa 0.87; median kappa per principle 0.87), so run-to-run noise is of the same order as the difference between models. Finally, we asked whether a change of coder would change the comparisons that matter: on the 460 double-coded sources, the differences between physical-AI and general-AI sources computed from the mid-sized model's codes correlate at 0.95 with those computed from the small model's codes across the 128 principles (Supplement A.9).
+
+**What these figures mean.** They measure agreement between models of one family reading the same text with the same instructions. They bound how consistent the coding is, and show that it changes little when another model of the family does it. They do not show that it is correct. Models of one family may share misreadings, and model errors can differ by kind of source, which would bias comparisons between groups (Ashwin et al., 2025); each task needs its own validation against human judgment (Pangakis et al., 2023). **Human validation has not yet been done.** We have prepared a validation kit for this purpose. In its first part, coders judge whether each of 640 sampled positive codes (up to five for each principle, with the supporting quote where there is one) is supported by the source, which measures precision. In its second part, coders read 120 sources without seeing the model's codes and code the 16 families and, for each source, every principle of four families drawn at random, which measures recall. The sources are stratified by voice (thin voices oversampled), physical or general focus, and language, and each item goes to two coders. Until then, the findings describe what this coding procedure finds in this corpus: consistency is established, accuracy is not yet measured.
+
+### 3.8 Analysis
+
+All analyses use the document-by-principle matrix from the second reading (the closed layer) unless stated. The matrix from the first reading (the open layer) serves as a robustness check, because it was produced by a different procedure: free extraction followed by assignment, instead of a decision on each of 128 codes. A source *expresses* a principle when its code is 1 (present) or 2 (emphasized). A source is *normative* when it expresses at least one principle. Shares are computed among normative sources of the relevant set, with Wilson 95% intervals. Corpus-wide statistics use the main corpus only. Comparisons of voices use the main corpus plus the supplement, because several voices exist almost only in the supplement; we mark those results, since the supplement was collected on purpose and its shares are not estimates of prevalence in any population.
+
+**Comparing groups.** For each grouping (voice, region, income group, country, kind of machine, sector, period, legal force, document form, language) and each principle we report the share of the group's sources that express it and compare the group with all other sources: difference in percentage points, log odds ratio with a continuity correction, Fisher's exact test, and adjustment for multiple tests across the 128 principles (Benjamini and Hochberg, 1995). Because groups differ in how much they say, we also compute a measure of distinctiveness that compares each group's share of all principle mentions with the rest: the log odds ratio with an informative Dirichlet prior, expressed as a z-score (Monroe et al., 2008). To separate the effect of who speaks from what they speak about, we fit for each principle a logistic regression of expression on group, physical-AI focus, text length, period and document form, with standard errors clustered by issuing organization. We call a principle distinctive of a group only when the unadjusted comparison is significant after adjustment for multiple tests and differs by at least five percentage points.
+
+**Embodiment and time.** Within physical-AI sources we repeat the comparison for each kind of machine and each sector against the other physical-AI sources; a source that covers several machines counts under each. For change over time we report prevalence by period and fit, for each principle, a logistic regression on year from 2015, controlling for physical-AI focus and voice, clustered by organization. The corpus was collected in 2026, a year is known for 79% of sources, and recent years are over-represented, so trends describe this corpus.
+
+**Diversity.** We treat principles as species and sources as sampling units (Chao et al., 2014). For each group we compute richness and Hill numbers of orders 0, 1 and 2 (Hill, 1973; Jost, 2007), rarefied to a common number of sources so that groups with hundreds of sources can be compared with groups of twenty. Accumulation curves and the Chao2 estimator (Chao, 1987) ask whether more sources would reveal more principles. Differences between groups are measured as Bray-Curtis distances between prevalence profiles, displayed by principal coordinates and clustering, and tested with a permutation analysis of variance on Jaccard distances between sources (Anderson, 2001), with a test for unequal dispersion reported alongside. To ask what each voice adds, we remove each voice in turn and record which principles lose more than half of their sources, and we list for each voice the principles that it states at a rate at least twice that of the other voices.
+
+**Worldviews.** To see whether principles travel together, we weight each principle by its inverse document frequency and factorize the matrix of normative sources that express at least three principles, comparing non-negative matrix factorization (Lee and Seung, 1999) and k-means for 4 to 12 types. We choose the number of types by stability under subsampling (adjusted Rand index) and silhouette, and describe each type by the principles most over-represented in it. Silhouettes are low for every solution, so we treat the types as regions of a continuum, useful for description, and not as discrete camps.
+
+**Words and force.** We call the 10 principles of the assurance and enforcement family *mechanisms*, the 8 principles of the regulatory-approach family *approaches*, and the other 110 *values*. For each value we compute the share of sources expressing it that also express at least one mechanism, with an odds ratio adjusted for how many principles the source states. From the first reading, each extracted statement carries a mode (binding obligation, commitment, recommendation, value statement, analysis, critique or reported position) and a duty-bearer. *Hardness* is the share of binding obligations among a principle's obligations, commitments, recommendations and value statements. Co-occurrence in a source is not proof that a mechanism serves a value, and hardness depends on document form, since laws state obligations; we therefore report both by voice and by form.
+
+**Tensions, gaps, frames and anchors.** The first reading recorded the tensions between values that each source names and how it resolves them, and the gaps in governance that it names. A second model call mapped each tension's two sides and each gap to the codebook and classed the resolution and the type of gap; we report the most frequent pairs, which side prevails, and gaps per 100 sources that express a principle. The first reading also recorded each source's normative foundations, the harms and protected groups it names, who it says should take part in governance, how it frames the machine, its stance, and the instruments it cites; cited instruments were normalized with a dictionary of patterns.
+
+**Robustness.** We recompute prevalence and the main contrasts under alternative choices: sources that both earlier screens accepted, sources that all three readers rate as physical AI, governance documents only, full documents only, English and other languages separately, untruncated texts only, one vote per organization, and at most 20 sources per organization. We compare the closed and open layers principle by principle. Supplement B gives the tables.
+
+### 3.9 Data-quality steps
+
+Supplement A.10 lists every known problem and how it was handled. In brief: landing, listing, error and abstract-only pages and sources not about AI were excluded from the main set; 73 texts with a known encoding fault were repaired, and the model was told so; near-duplicates were removed, although translations of one document are not caught by the method and remain; 15 of the 728 saved copies stop at exactly 20,000 characters, a limit of the original crawler, so those texts are read only in part; missing years were recovered from web addresses and checked against read years; every quote was checked against the text, and statements whose quote was not found (4.1% in the first pass) are flagged but kept; and statistics are clustered on issuing organization.
+
+### 3.10 Ethics, data and code availability
+
+The study uses only public documents and involves no human participants. Source texts are not redistributed; copyright stays with their publishers. We release both passes' codebooks and output formats, the final codebook with its cluster map, every script (in `values_study/scripts/` of the project repository), the agreement reports and aggregate results. Per-source tables (web addresses, titles, readings and quotes) are withheld because they reproduce the earlier collection's list of sources and passages of copyrighted text. Supplement A.4 gives the exact model versions and prompt fingerprints.
+
+**Use of AI in this study.** Language models did the reading and coding, as described above. In addition, an AI research assistant (a language-model agent working at the direction of the project lead) wrote and ran the analysis code, supervised the model readings, reviewed the codebook and drafted this report. The project lead set the questions, the scope, the corpus, the budget and the treatment of thin voices. This draft has not yet had line-by-line human review, and the validation against human coders described in Section 3.7 is pending. We state this so that readers can weigh the findings accordingly.
+
+# Part B. Technical detail
+
+## A.4 Models and run settings
+
+| Role in the study | Tier in the main text | Identifier |
+|---|---|---|
+| First pass, second pass, assignment of statements, classification of tensions and gaps | the small model | `claude-haiku-5-5` |
+| Reliability re-reading of 460 sources in each pass; re-assignment of 1,500 statements; naming of clusters | the mid-sized model | `claude-sonnet-5-5` |
+| Reliability re-reading of 100 sources in the second pass | the largest model | `claude-opus-5-5` |
+
+Every call ran through the Claude Code command line in non-interactive mode (`claude -p`), with no session persistence, all tools disabled, a fixed system prompt, a JSON schema that the output must follow, and JSON output (`03_annotate.py`, `llm.py`). Calls that failed were retried up to four times, with a shared pause for all workers when the service reported a usage limit. Each reading is stored as one file per source with the model identifier, codebook file name, prompt fingerprint, excerpt policy, time and the structured answer, so that a run resumes where it stopped and every reading can be traced to its instructions.
+
+**Prompt fingerprints** (first 12 hexadecimal characters of the SHA-256 hash of system prompt plus schema): first pass `416f6aa75cb7`; second pass `56b4cf229bf8`.
+
+**System prompt for reading.** A fixed sentence casting the model as an expert annotator for a study of values and principles in the governance of AI and physical AI, followed by the instruction to follow the codebook exactly and output only the JSON object, followed by the whole codebook (`values_study/codebook_pass1.md` or `values_study/codebook_pass2.md`).
+
+**What the model sees.** A short metadata block (the web host, the full length of the cleaned text in characters, whether the text was cut, and a note if the encoding was repaired), then the text. It never sees the collection's title, issuer, country, type or region, the team's rubric result, or either screen's answers. Sources were processed in a fixed shuffled order (seed 7).
+
+**Cleaning** (`03_annotate.py`): embedded images and data URIs removed; links reduced to their text; HTML-like tags removed; in the first 400 lines, short lines of four words or fewer without closing punctuation, digits or heading marks dropped as likely menu items (lines with Chinese, Japanese or Korean characters are kept); runs of blank lines collapsed. Texts with many characters typical of UTF-8 decoded as Latin-1 (at least 50 such pairs) are re-decoded, and the model is told that some characters may be lost.
+
+**Excerpt policy.** If the cleaned text is longer than 110,500 characters, the model reads the first 100,000 characters, then 6,000 from the middle, then the last 4,000, with markers between the parts. 10.4% of sources were cut in this way. Texts shorter than 30 words and 200 characters are not read.
+
+## A.5 First pass: fields and rules
+
+The first-pass codebook is `values_study/codebook_pass1.md` (version 1.1, 6 December 2026); the schema is `values_study/schema_pass1.json`, written by `02_make_schema_pass1.py`.
+
+| Part | Fields |
+|---|---|
+| A. The source | `page_quality` (5 levels), `language` (ISO 639-1), `title_en`, `summary_en` (at most 60 words), `about_ai` (yes, partly, no) |
+| B. Who is speaking | `issuers` (up to 3, each with name and country), `issuer_type` (19 types), `author_discipline` (academic and think-tank sources), `jurisdictions`, `jurisdiction_level` |
+| C. What kind of source | `document_form` (17 forms), `is_governance_document`, `legal_force` (4 levels), `date_issued` |
+| D. Physical AI | `physical_ai_relevance` (central, relevant, passing, irrelevant, with a deletion test), `physical_ai_types` (20 values), `ai_scope`, `sectors` (17 values), `robot_framing` (up to 2 of 7) |
+| E. Principles and values | `principles` (up to 12, each with `label`, `statement`, `quote`, `salience`, `mode`, `kind`, `physical_specific`, `duty_bearer`), `normative_foundations` (up to 4 of 16), `stance` (6 levels), `harms_addressed` (15), `protected_groups` (16), `governance_tools` (23), `participation` (11), `tensions` (up to 3), `gaps_named` (up to 3), `instruments_cited` (up to 10) |
+
+**Principles.** A principle is a normative claim about how AI or physical AI should be designed, built, deployed, used or governed: a value, a requirement, a right, a goal, a rule of conduct, or a criticism that implies a norm. Excluded are descriptive statements, engineering choices and performance aims of a method or product, instructions for one product, and norms about subjects other than AI, robots, automation and autonomous systems. The test given to the model: would the claim matter to someone deciding how this technology should be governed, or to a person affected by it? Labels stay close to the source's own terms and keep distinctive concepts (for example "meaningful human control", "ubuntu", "data sovereignty"); generic words are not to replace specific ideas. Salience is `core` (named as a headline, given its own section or article, or repeated), `supporting` or `mentioned`. Mode records how the source puts the principle forward (binding obligation, commitment, recommendation, value statement, analysis, critique, or reported without a position).
+
+**Quotes.** A quote is copied character for character in the text's own language, at most 40 words, with "..." marking skipped words. `05_flatten.py` checks every quote: the quote and the text are both Unicode-normalized (NFKC), lower-cased, stripped of quotation marks and markup, with words hyphenated across lines rejoined and whitespace collapsed; the quote is split at ellipses; parts shorter than 8 characters are ignored; the quote counts as found when every remaining part occurs in the text.
+
+**Result.** 41,225 statements from 6,029 sources (main corpus and supplement together), 6.8 per source that states any; 95.9% of quotes found.
+
+| First-pass sources and statements by set | Sources read | With principles | Statements |
+|---|---|---|---|
+| Passed both screens | 8,026 | 4,995 | 34,159 |
+| Screen 1 only | 870 | 544 | 3,242 |
+| Screen 2 only | 583 | 234 | 1,370 |
+| Supplement | 257 | 256 | 2,454 |
+| **All** | **9,736** | **6,029** | **41,225** |
+
+A source listed in both the supplement and the main corpus is read once and kept with the main corpus reading.
+
+## A.6 Building the codebook
+
+### A.6.1 Embedding and clustering (`06_embed_cluster.py`)
+
+- **Text embedded:** "label. statement" for each extracted principle (both in English, whatever the source language).
+- **Embedding model:** `BAAI/bge-small-en-v1.5` (384 dimensions), vectors scaled to unit length (Xiao et al., 2023).
+- **Development set:** the 16,573 statements extracted when the codebook was built. The remaining 24,652 statements were not used to build the codebook and serve as a held-out set for the coverage test (A.6.5). Because sources were read in a fixed shuffled order, the development set comes from an approximately random subset of the main corpus (2,157 sources) plus the 201 supplement documents that had been read by then. Supplement documents read later are in the held-out set.
+- **Clustering:** k-means on the unit-length vectors (3 initializations, seed 7), twice:
+  - all statements, 420 clusters (16,573 statements), ids A000 to A419;
+  - thin-voice statements only, 100 clusters (2,267 statements), ids T000 to T099. Thin voices here are labor unions, faith bodies, civil society, professional bodies, multistakeholder initiatives and the whole supplement. This second clustering keeps their themes from being absorbed into large clusters that governments and academics dominate. Thin-voice statements are in both clusterings.
+- **Cluster summary:** for each cluster its size, number of sources, mean similarity to the center, most frequent labels, the 12 statements nearest the center, a random sample of 10 others, share stated about physical systems specifically, and the issuer types and supplement groups it draws on.
+
+The script's default number of clusters (about twice the square root of the number of statements, here about 257, and 1.5 times the square root for the thin set, about 71) was raised to 420 and 100. Finer clusters, of about 40 statements on average, keep minority positions apart until the consolidation step, where merging is a recorded decision.
+
+### A.6.2 Naming (`07_name_clusters.py`)
+
+The mid-sized model named and defined each cluster from its frequent labels, central statements and random sample, and classed it coherent, mixed (with sub-themes listed) or noise. Of 520 clusters, 322 were coherent and 198 mixed; none was classed noise.
+
+### A.6.3 Consolidation into a draft
+
+The named clusters were consolidated into a draft codebook under a written brief. The draft was written by the largest model of the family (`claude-opus-5-5`) acting as an agent with access to the named clusters and their example statements. The AI research assistant that ran the study then reviewed the draft against the clusters and applied the changes listed in A.6.4. No human expert has yet reviewed the codebook line by line; the codebook and the cluster map are released so that each decision can be inspected. The brief's design rules:
+
+1. A principle is one distinct normative idea that a document either puts forward or does not. Two clusters belong to one principle when a document expressing one would normally be counted as expressing the other.
+2. Target 90 to 120 principles in 12 to 16 families. A principle should normally rest on at least about 30 statements from at least 15 documents. Exception: keep a principle with as few as about 8 statements from 4 documents when it is distinct and comes mainly from thin voices, and mark it `thin_voice`. Do not invent principles without a cluster behind them.
+3. Keep physical-AI principles apart from their general-AI counterparts when embodiment changes what is demanded.
+4. Keep values and mechanisms apart; put assurance mechanisms (risk tiers, authorization, certification, standards, testing permits, incident reporting, insurance, audit, enforcement) in their own families.
+5. Keep policy goals (innovation, competitiveness, national security, public services, skills) as principles.
+6. Organize families by what is at stake (a suggested starting set was given and could be revised).
+7. Plain, specific names of 2 to 6 words; keep in-vivo terms where a tradition has its own.
+8. Definitions are coding tests ("The source holds that ..."), with neighboring codes named in an exclusion note.
+9. Mixed clusters map to every principle they contain; noise and off-topic clusters map to none.
+10. Support for a principle is the summed size of the clusters mapped to it (over-counted when a mixed cluster maps to several).
+
+**Draft result.** 16 families and 118 principles (28 specific to physical AI, 21 both, 69 general; 18 marked `thin_voice`). 518 of 520 clusters mapped to at least one principle; 2 clusters (20 statements) mapped to none, one because it concerned how to scope a legal definition of an AI system rather than a normative principle, the other because it had no link to AI. Main decisions recorded in the consolidation notes:
+
+- Four changes to the suggested family set: knowledge and skills folded into policy goals; regulation split into a family on how to regulate and a family of assurance mechanisms; sovereignty joined with Indigenous, religious and cultural worldviews ("plural worldviews"); ethics in general and the legal status of AI placed in the dignity family.
+- Physical AI kept separate wherever the demand changes (physical safety near machines, fail-safe fallback, emergency stop, operating domain, self-learning machines, vehicles as safe as human drivers, safety before speed of deployment, vulnerable road users, drones, taking back control, operator on board, meaningful human control over force, liability for machines, privacy around robots and drones, accessible automated vehicles, honest social robots, no armed police or civilian robots).
+- Opposing positions given their own codes (binding law against flexible regulation; uniform national rules against local authority; a treaty ban against arms control in existing fora; a human-driver benchmark against safety before speed; a ban on mass surveillance against authorized surveillance; a general ban on autonomous weapons against bans on specific types).
+- Merges the consolidation was least sure of, flagged for review: "no machine life-and-death decisions" merged into meaningful human control; non-maleficence merged with technical robustness; a catch-all code for responsible or trustworthy AI; the right to a human alternative; calibrated trust with overreliance; disinformation with protection of democratic institutions; technological with data sovereignty.
+- Sub-themes left unmapped: possible moral status of robots, research integrity, non-animal research methods, website terms of use, prosthesis users' rights, space medicine, admissibility of device evidence.
+
+### A.6.4 Review and final codebook (version 1.0)
+
+The review decisions were applied by a script that edits the draft, adds principles, renumbers everything in family order and rewrites cross-references. Ten principles were added:
+
+| Added principle | Family | Origin | Cluster support (statements, sources) |
+|---|---|---|---|
+| ethics built into machine behaviour | dignity and the human-machine relationship | common | 112, 91 (2 clusters) |
+| moral consideration for robots | dignity and the human-machine relationship | minority view | none |
+| prevent catastrophic ai risks | safety | common | 29, 23 (2 clusters) |
+| prevent misuse and malicious use | safety | common | none |
+| gender equality and diversity | fairness and inclusion | common | 40, 40 (1 cluster) |
+| no machine decision to kill | peace, security and force | thin voice | 72, 56 (2 clusters) |
+| technology for peace, not war | peace, security and force | thin voice | none |
+| open science and open source | innovation, knowledge and skills | common | 56, 49 (1 cluster) |
+| research integrity and professional ethics | innovation, knowledge and skills | common | 51, 49 (2 clusters) |
+| public procurement conditions | assurance and enforcement | common | none |
+
+Principles with "none" were added on judgment from sub-themes inside mixed clusters, or to give a home to statements that would otherwise be forced into a neighbor. Other edits sharpened definitions and exclusion notes, widened "safety and precaution before deployment" from physical AI to both scopes, and renamed the innovation family "innovation, knowledge, skills and public goals". The final codebook is `values_study/codebook_unified.json`; the cluster map, with a note on every judgment call, is `values_study/codebook_cluster_map.csv` (520 rows).
+
+**Families.**
+
+| Id | Family | Principles |
+|---|---|---|
+| F01 | human dignity, ethics and the human-machine relationship | 10 |
+| F02 | safety of people and reliability of machines | 13 |
+| F03 | human control and oversight | 8 |
+| F04 | accountability, liability and redress | 6 |
+| F05 | transparency and explainability | 5 |
+| F06 | fairness, inclusion and non-discrimination | 6 |
+| F07 | privacy, data and surveillance | 7 |
+| F08 | work and economic justice | 11 |
+| F09 | care, education and protected groups | 6 |
+| F10 | peace, security and the use of force | 12 |
+| F11 | democracy, participation and who decides | 7 |
+| F12 | sovereignty, global justice and plural worldviews | 9 |
+| F13 | environment and sustainable development | 3 |
+| F14 | innovation, knowledge, skills and public goals | 7 |
+| F15 | regulatory approach and legal frameworks | 8 |
+| F16 | assurance and enforcement mechanisms | 10 |
+| | **Total** | **128** |
+
+**Attributes.**
+
+| Attribute | Distribution |
+|---|---|
+| Kind | governance principle 41; procedural requirement 21; right or entitlement 19; policy goal 17; ethical value 16; technical requirement 14 |
+| Scope | general 74; specific to physical AI 28; both 26 |
+| Nearest of the eleven principles of Jobin et al. (2019) | non-maleficence 22; responsibility 20; justice and fairness 14; solidarity 11; freedom and autonomy 9; dignity 8; privacy 7; beneficence 6; transparency 6; trust 3; sustainability 3; none 19 |
+| Origin | common 107; thin voice 20; minority view 1 |
+
+**Principles kept because thin voices state them (20) and the minority view (1).** Thin voice: well-being before profit and efficiency; human operator on board; clinicians keep final judgment; accessibility for disabled people; accessible automated vehicles; protect jobs against automation; collective bargaining over technology; worker data rights and monitoring limits; labour standards across ai value chain; no machine decision to kill; technology for peace, not war; no armed police or civilian robots; global south voice and equity; indigenous data sovereignty; free, prior and informed consent; indigenous participation and treaty partnership; culturally grounded ai and ethics; religious ministry stays human; ai use faithful to religious teaching; preserve state and local authority. Minority view: moral consideration for robots.
+
+### A.6.5 Coverage test
+
+All 41,225 statements were assigned to the final codebook (A.7.1). 0.36% fitted no code: 0.34% of the 24,652 statements held out of codebook development and 0.38% of the 16,573 development statements. No voice had more than 1% of its statements unassigned. The close match between held-out and development statements suggests the codebook was not fitted to the statements it was built from. The test is weak in one direction: a model asked to choose a code will tend to choose one, so a low "none" rate shows that the codebook offers a plausible home for nearly every statement, not that each home is right. The assignment agreement in A.9.3 bears on the second point.
+
+## A.7 The two layers of the matrix
+
+### A.7.1 Open layer (`09_assign.py`, `11_build_matrix.py`)
+
+The small model received the whole codebook (id, name, definition, typical forms, exclusion note for every principle) and batches of 30 numbered statements (label and statement, not the quote or the source). For each it returned `code` (the one principle it expresses best, or "none" when no principle fits or the statement is not a normative principle about AI, robots or automation) and `second` (a second, different principle the statement clearly also expresses, else "none"). It was told to choose by meaning, not shared words, and to prefer the more specific principle. Statements were processed in shuffled order (seed 3).
+
+Cell values: 2 when at least one statement the reading marked `core` has the principle as its first code; 1 when any other statement has it as first code, or any statement has it as second code; 0 otherwise. Because the first pass kept at most twelve statements per source, the open layer under-records principles in long, many-sided documents.
+
+### A.7.2 Closed layer (`10_make_pass2.py`, `03_annotate.py`, `11_build_matrix.py`)
+
+`10_make_pass2.py` writes the second-pass codebook and schema from the final codebook, so the two cannot drift apart. The codebook text gives the coding rules and every principle with its definition, typical forms and exclusion note, in family order. The schema requires a value of 0, 1 or 2 for each of the 128 principles, a list of quotes (one for each principle coded 2), up to three labels for principles that fit no code, and a `not_codable` flag for pages with no usable content. Reading used the same script, cleaning and excerpt policy as the first pass. `11_build_matrix.py` writes the closed matrix, a per-source summary (model, prompt fingerprint, not-codable flag, number present and emphasized, other principles named) and a quote table with a verbatim check identical to the first pass's.
+
+Coverage: 9,479 main-corpus sources and 265 supplement documents coded; 100 marked not codable. Quotes: 20,939, of which 96.4% were found verbatim. On the closed layer the main set holds 6,765 sources (3,128 physical-AI, 3,637 general-AI; 5,279 normative)..
+
+### A.7.3 Tensions and gaps (`12_code_tensions_gaps.py`)
+
+The free-text tensions ("A vs B" with how the source settles it) and gaps from the first pass were classified by the small model in batches of 25 against the codebook. For each tension: whether it is a conflict between governance values or goals or only an engineering trade-off; the principle on each side (or "other"); and which side the source favors, or whether it balances them or leaves the question open. For each gap: its type, the principle it most concerns (or "none"), and whether it is a gap in governance or only in technical knowledge.
+
+## A.8 Derived fields and comparison groups (`derive.py`)
+
+**Voice.** Issuer types from the reading map to voices as follows: national government, legislature, subnational government and court to government; regulator or agency to regulator; intergovernmental body to intergovernmental; standards body to standards body; company and industry association to industry; academic to academia; think tank; civil society; labor union to labor; faith body to faith; professional body; multistakeholder initiative; news media; individual or other and unknown to other. For supplement documents, the collection group overrides the reading: labor collection group to labor, faith collection group to faith, and any document whose collection subgroup starts "Indigenous" to Indigenous. The Indigenous voice therefore exists only in the supplement. Voices are also grouped into broader roles (rule-maker: government, regulator, intergovernmental; builder: standards body, industry; scholar: academia, think tank; advocate: civil society, labor, faith, professional body, Indigenous; media; other).
+
+**Organization.** The first issuer the reading names, lower-cased with whitespace collapsed; the web host when the reading names none. Web hosts are not used as the default because repositories and government portals carry many issuers under one host.
+
+**Country, region and income.** The first issuer country the reading gives that is a valid ISO 3166-1 alpha-2 code, or EU or INT. Common variants are corrected (UK to GB, EL to GR; INTL and UN to INT). World Bank region and income group come from `values_study/reference/countries_worldbank.csv` (World Bank, 2026; retrieved from the World Bank's public data service in December 2026). EU and international bodies form their own region and the "international" income category. A binary split (high income; low and middle income; international) is also kept.
+
+**Year and period.** The first four-digit year (1990 to 2026) of the date the reading found in the text. Where there is none, a year from the web address: the year of an arXiv identifier, or a four-digit year in the path (1990 to 2026). The field `year_source` records which. Periods: to 2016; 2017 to 2019; 2020 to 2022; 2023 to 2024; 2025 to 2026.
+
+**Physical.** True when the reading rates physical AI central or relevant. `physical_votes` counts how many of three readers (this study's reading and the two earlier screens) rate the source central or relevant.
+
+**Usable.** Page quality full document or partial or excerpt, and about AI yes or partly.
+
+## A.9 Agreement tables
+
+All figures in this section are agreement between models of one family reading the same text under the same instructions. They measure consistency, not accuracy (see A.11). Cohen's kappa (Cohen, 1960) corrects agreement for chance using each coder's own marginal rates; Gwet's AC1 (Gwet, 2008) uses a chance term that stays small when one category dominates, so it is less deflated when most codes are absent. Krippendorff's alpha (Hayes and Krippendorff, 2007) was not computed; with two coders and nominal categories it is close to Cohen's kappa. Weighted kappa uses quadratic weights.
+
+**Samples.** 460 sources read by the small and mid-sized models in both passes: 400 from the main corpus and 60 from the supplement. The main-corpus sample was drawn at random (fixed seed) within four strata of the first earlier screen's physical-AI rating, among sources with at least 150 words of text: 140 central, 80 relevant, 80 passing and 100 irrelevant. The supplement sample is 15 documents drawn at random from each of the four collection groups. In the second-pass sample, 246 sources are physical (central or relevant) and 214 are not; 363 are in English and 97 in other languages. 100 of these (80 main, 20 supplement) were also read by the largest model in the second pass.
+
+### A.9.1 First pass, single-choice fields (small and mid-sized models, 460 sources; `08_reliability_pass1.py`)
+
+| Field | Agree | Cohen's kappa | Gwet's AC1 |
+|---|---|---|---|
+| page quality | 95% | 0.75 | 0.94 |
+| about AI | 89% | 0.77 | 0.85 |
+| issuer type | 92% | 0.91 | 0.92 |
+| author discipline | 95% | 0.91 | 0.95 |
+| jurisdiction level | 93% | 0.89 | 0.91 |
+| document form | 89% | 0.87 | 0.88 |
+| governance document | 92% | 0.79 | 0.86 |
+| legal force | 90% | 0.79 | 0.89 |
+| physical-AI relevance (4 levels) | 83% | 0.77 | 0.78 |
+| AI scope | 86% | 0.80 | 0.82 |
+| stance | 74% | 0.66 | 0.69 |
+| physical-AI relevance, ordered scale | | 0.93 (weighted) | |
+| physical AI central or relevant, yes or no | 91% | 0.82 | 0.82 |
+| year issued (same year, or both blank) | 92% | | |
+| has any principle | 95% | 0.88 | 0.93 |
+
+### A.9.2 First pass, multiple-choice fields and principles
+
+For multiple-choice fields, agreement is given as the mean Jaccard overlap of the two sets of options per source, and as kappa and AC1 for each option chosen by either model in at least 2% of sources (medians shown; the full per-option table is in `values_study/reliability_pass1.md`).
+
+| Field | Mean Jaccard | Options compared | Median kappa | Median AC1 | Lowest kappa (option) |
+|---|---|---|---|---|---|
+| physical AI types | 0.79 | 17 | 0.72 | 0.97 | 0.12 (other) |
+| sectors | 0.70 | 16 | 0.74 | 0.95 | 0.56 (research) |
+| robot framing | 0.79 | 8 | 0.68 | 0.95 | 0.57 (economic engine) |
+| normative foundations | 0.66 | 16 | 0.69 | 0.94 | 0.48 (social harmony and collective good) |
+| harms addressed | 0.76 | 15 | 0.79 | 0.93 | 0.60 (environmental harm) |
+| protected groups | 0.72 | 16 | 0.74 | 0.95 | 0.59 (users and consumers) |
+| governance tools | 0.67 | 23 | 0.74 | 0.92 | 0.59 (oversight body) |
+| participation | 0.71 | 10 | 0.70 | 0.84 | 0.65 (international bodies) |
+
+Among physical-AI types, service robots (kappa 0.47) and industrial arms (0.44) are the weakest named kinds; the two models drew the line between them and "robots in general" differently. Analyses by kind of physical AI should treat these two with caution.
+
+**Principles.** Each model's statements within a source were embedded as in A.6.1 and matched one to one by cosine similarity. The small model extracted a mean of 5.61 principles per source and the mid-sized model 5.47; the correlation of the counts was 0.93. The median similarity of matched pairs was 0.91.
+
+| Similarity threshold | Small-model statements matched | Mid-sized-model statements matched | Small-model core statements matched | Mid-sized-model core statements matched |
+|---|---|---|---|---|
+| 0.60 | 89% | 91% | 95% | 95% |
+| 0.70 | 84% | 86% | 93% | 94% |
+| 0.80 | 73% | 75% | 84% | 86% |
+
+### A.9.3 Assignment of statements (1,500 random statements)
+
+| Measure | Value |
+|---|---|
+| Same first code | 76.8% (kappa 0.76 over 128 codes) |
+| Small model's first code is the mid-sized model's first or second code | 88.5% |
+| At least one code shared | 92.7% |
+| Same family | 84.5% (kappa 0.83) |
+| "No code fits" | 0.2% (small) and 0.4% (mid-sized) |
+
+### A.9.4 Second pass, pooled (`14_reliability_pass2.py`)
+
+Presence means coded 1 or 2. Cells are source-by-principle pairs.
+
+| Measure | Small and mid-sized (460) | Small and largest (100) | Mid-sized and largest (100) |
+|---|---|---|---|
+| Cells | 58,880 | 12,800 | 12,800 |
+| Agree on presence | 96.8% | 97.4% | 97.4% |
+| Cohen's kappa | 0.79 | 0.82 | 0.82 |
+| Gwet's AC1 | 0.96 | 0.97 | 0.97 |
+| Weighted kappa, 3 levels | 0.83 | 0.84 | 0.85 |
+| Principles per source (first coder / second) | 10.6 / 11.2 | 10.2 / 9.3 | 10.9 / 9.3 |
+| Emphasized per source (first / second) | 2.5 / 2.6 | 2.4 / 1.8 | 2.5 / 1.8 |
+| Correlation of counts | 0.96 | 0.97 | 0.97 |
+| First coder's principles also found by second | 83% | 79% | 77% |
+| Second coder's principles also found by first | 79% | 87% | 91% |
+| Mean Jaccard per source (where either found any) | 0.68 (0.61) | 0.74 (0.66) | 0.73 (0.66) |
+| Both found no principle | 18% | 24% | 22% |
+| Agree on whether any principle is expressed | 93% (kappa 0.79) | 98% (kappa 0.95) | 95% (kappa 0.87) |
+
+The largest model codes fewer principles per source and fewer as emphasized than either smaller model. Where it disagrees, it is mostly by leaving out a principle that a smaller model coded. Prevalence on the closed layer may therefore be somewhat higher than the largest model would give.
+
+### A.9.5 Second pass, per principle and per family
+
+Per-principle agreement was computed for principles that either coder found in at least 5 sources. The full table, with each principle's share of sources for each coder, kappa and AC1 for all three pairs, is `values_study/reliability_pass2_by_principle.csv`.
+
+| Pair | Principles assessed | Median kappa (quartiles) | Median AC1 | kappa ≥ 0.80 | 0.60 to 0.79 | 0.40 to 0.59 | < 0.40 |
+|---|---|---|---|---|---|---|---|
+| Small and mid-sized | 126 | 0.77 (0.71 to 0.85) | 0.97 | 52 | 67 | 6 | 1 |
+| Small and largest | 86 | 0.82 (0.73 to 0.89) | 0.97 | 51 | 31 | 4 | 0 |
+| Mid-sized and largest | 89 | 0.83 (0.74 to 0.90) | 0.97 | 54 | 29 | 6 | 0 |
+
+The two principles not assessed in the main pair, because too rare in the sample, are "no armed police or civilian robots" and "religious ministry stays human". Both are thin-voice principles, so their reliability is unknown.
+
+**Weakest principles, small and mid-sized models** (kappa below 0.70): accessible automated vehicles 0.39; uniform national rules 0.49; physical safety of people near machines 0.50; curb concentrated tech power 0.55; protect jobs against automation 0.56; ban mass surveillance and emotion recognition 0.56; free, prior and informed consent 0.57; lawful, transparent government ai 0.62; dedicated law for autonomous machines 0.64; promote robotics, drone and av industries 0.66; public participation and deliberation 0.66; labour standards across ai value chain 0.66. Several are central to the study's questions (physical safety near machines; protecting jobs; free, prior and informed consent). Results on them should be reported with their agreement.
+
+**Weakest against the largest model** (kappa 0.51 to 0.68 in one or both pairs): well-being before profit and efficiency; human oversight of ai systems; clear accountability for ai outcomes; human makes the final decision; safety and precaution before deployment; operate within defined conditions; certification and conformity assessment; curb concentrated tech power; calibrated trust, no overreliance; risk-tiered regulation; testing permits and sandboxes; binding law over self-regulation; right to contest and human review; prevent catastrophic ai risks; accessibility for disabled people; creators' rights and human authorship; lifecycle testing and monitoring; human-in-command of technology; safe and robust ai; dedicated law for autonomous machines. In most of these the largest model codes the principle less often than the smaller ones, which suggests the smaller models read general statements about oversight, accountability and safety more generously.
+
+**Strongest** (kappa 0.91 or above in the main pair): protect privacy and personal data; ai to improve public services; ban fully autonomous weapons; prohibit unpredictable or anti-personnel weapons; worker consultation on workplace ai; mandatory insurance; meaningful human control over force; compliance with international humanitarian law.
+
+**Families** (a source expresses a family if it expresses any principle in it).
+
+| Family | Small and mid-sized: share of sources | kappa | AC1 | Small and largest: kappa | Mid-sized and largest: kappa |
+|---|---|---|---|---|---|
+| human dignity, ethics and the human-machine relationship | 46% / 46% | 0.86 | 0.86 | 0.82 | 0.86 |
+| safety of people and reliability of machines | 43% / 42% | 0.71 | 0.72 | 0.80 | 0.84 |
+| human control and oversight | 30% / 31% | 0.82 | 0.87 | 0.68 | 0.70 |
+| accountability, liability and redress | 32% / 33% | 0.89 | 0.91 | 0.79 | 0.80 |
+| transparency and explainability | 32% / 32% | 0.82 | 0.86 | 0.82 | 0.87 |
+| fairness, inclusion and non-discrimination | 32% / 35% | 0.83 | 0.86 | 0.83 | 0.81 |
+| privacy, data and surveillance | 30% / 32% | 0.88 | 0.91 | 0.92 | 0.81 |
+| work and economic justice | 20% / 23% | 0.80 | 0.90 | 0.96 | 0.81 |
+| care, education and protected groups | 10% / 12% | 0.79 | 0.95 | 0.94 | 0.72 |
+| peace, security and the use of force | 17% / 15% | 0.82 | 0.94 | 0.93 | 0.90 |
+| democracy, participation and who decides | 32% / 40% | 0.74 | 0.77 | 0.84 | 0.89 |
+| sovereignty, global justice and plural worldviews | 28% / 33% | 0.82 | 0.87 | 0.91 | 0.85 |
+| environment and sustainable development | 18% / 18% | 0.79 | 0.91 | 0.93 | 0.83 |
+| innovation, knowledge, skills and public goals | 50% / 52% | 0.77 | 0.77 | 0.80 | 0.86 |
+| regulatory approach and legal frameworks | 34% / 41% | 0.76 | 0.79 | 0.77 | 0.77 |
+| assurance and enforcement mechanisms | 43% / 47% | 0.75 | 0.76 | 0.87 | 0.77 |
+
+### A.9.6 Second pass, by kind of source
+
+| Kind of source | Small and mid-sized: sources | Cell kappa | Mean Jaccard where any principle | Small and largest: sources | Cell kappa | Mid-sized and largest: cell kappa |
+|---|---|---|---|---|---|---|
+| Physical AI central or relevant | 246 | 0.80 | 0.60 | 57 | 0.79 | 0.79 |
+| Other sources | 214 | 0.79 | 0.62 | 43 | 0.84 | 0.86 |
+| Government, regulator, intergovernmental | 213 | 0.80 | 0.60 | 43 | 0.86 | 0.85 |
+| Academia and think tanks | 165 | 0.77 | 0.59 | 37 | 0.70 | 0.73 |
+| Industry and standards bodies | 12 | 0.71 | 0.47 | | | |
+| Labor, faith, Indigenous, civil society, professional | 61 | 0.81 | 0.71 | 18 | 0.82 | 0.82 |
+| English | 363 | 0.79 | 0.60 | 81 | 0.80 | 0.81 |
+| Other languages | 97 | 0.81 | 0.64 | 19 | 0.87 | 0.88 |
+
+Agreement does not fall for thin voices or for sources not in English. It is lowest for industry and standards bodies, on a sample too small (12 sources) to say much, and for academic sources against the largest model (0.70 and 0.73).
+
+### A.9.7 Agreement with the earlier screens
+
+Over the 9,479 main-corpus sources read, this study's physical-AI judgment (central or relevant against the rest) agrees with screen 1 for 95.6% (kappa 0.90) and with screen 2 for 96.0% (kappa 0.91). 2,886 sources are rated physical by all three readers (counted within the main set of 6,765). The three readers are not fully independent: all are language models, and they may share blind spots.
+
+### A.9.8 Pending
+
+- Repeat coding of 300 random sources by the small model in the second pass, to measure run-to-run consistency: 300 sources coded twice, cell agreement 98.0%, kappa 0.87, median kappa per principle 0.87.
+- Human validation (A.11).
+
+## A.10 Known data-quality problems and how each was handled
+
+| # | Problem | Scale | How it was handled | What remains |
+|---|---|---|---|---|
+| 1 | Addresses that no longer open, or open without readable text | 7,819 of 24,032 addresses (6,791 did not open; 1,028 opened without text) | Saved copies from the original collection used where they exist and pass the screens | Sources with no surviving text are absent; blocked sites are mostly publishers and government portals, so the loss is not random |
+| 2 | Saved copies cut at 20,000 characters by the original crawler | 15 of the 728 saved copies used stop at exactly that length | Reading records page quality; partial texts are kept if about AI | Principles stated late in such documents are missed |
+| 3 | Short or missing text | 201 short new fetches; 85 missing | Short texts are read; the reading flags weak pages | 85 sources not read |
+| 4 | Landing, listing, error and abstract pages that passed a screen | 144 landing or listing; 4 error; 2 abstract only | Excluded from the main set by the usability rule | None in the main set, as far as the reading detects |
+| 5 | Sources not about AI | 2,393 not about AI | Excluded from the main set | Sources about robots or vehicles that never mention AI or autonomy may be classed "not about AI" and excluded (56 of the excluded sources are rated physical-AI central or relevant by the reading; the two earlier screens rated 104 and 111 of them so) |
+| 6 | Character-encoding faults (UTF-8 text decoded as Latin-1) | 73 texts repaired | Detected by a character-pair count and re-decoded; the model is told | Some characters are lost |
+| 7 | Menus and boilerplate in web pages | Not counted | Short menu-like lines in the first 400 lines are dropped; markup removed | Some boilerplate remains; a short heading may occasionally be dropped |
+| 8 | Long documents | 10.4% of sources cut to the reading window | Start, middle and end read | Principles stated only in unread parts are missed; affects long laws and reports most |
+| 9 | Near-duplicates (same text at several addresses) | 375 in the main corpus, 202 groups | MinHash on five-word shingles of the first 40,000 characters, 64 hash values, 16 bands of 4, threshold 0.8; the longest text in each group kept, main corpus before supplement | Duplicates with more than 20% different text, and translations, are not caught |
+| 10 | Translations and language versions of one document | Not counted | Not handled | One document may count two or more times; the earlier screens noted that answers can differ between language versions |
+| 11 | Overlap between supplement and main corpus | 8 documents | Read once, counted in the main corpus | None |
+| 12 | Missing years | 1,414 of 6,765 undated after recovery | Year taken from the web address where possible (433); checked against read years (82% exact, 94% within one year) | Undated sources are excluded from time analyses; recovered years can be a posting date rather than an issue date |
+| 13 | Quotes not found in the text | 4.1% of first-pass quotes; 3.6% of second-pass quotes | Flagged in the statement and quote tables | Not removed from the matrix: a statement whose quote is not found still counts. Some are paraphrases or translations of a real passage; some may be invented Dropping first-pass statements whose quote was not found changes the open-layer prevalence of principles very little (Spearman correlation of the two rankings 0.999; largest change 0.5 percentage points) |
+| 14 | Issuer country codes | Not counted | Common variants corrected; "NA" treated as "not applicable" because the readings use it that way | A Namibian source coded "NA" would lose its country |
+| 15 | One organization written several ways | Not counted | Organization is the first issuer name, lower-cased | Spelling variants and translations of one name are not merged, so clustering on organization is somewhat too fine |
+| 16 | Joint and multi-country sources | Not counted | First-named issuer used for voice, country and organization | Co-issuers are not credited |
+| 17 | Voice for supplement documents | 261 documents | Collection group overrides the reading for labor, faith and Indigenous bodies | Other supplement documents rely on the reading's issuer type |
+| 18 | Instructions embedded in source texts | Not counted | Every prompt tells the model to treat the text as material and not to follow instructions in it | Not tested |
+| 19 | Same model family throughout | All coding | Larger models of the family re-read samples | Shared blind spots cannot be detected without human coding |
+
+## A.11 Validation plan
+
+Human validation has not been done. Every agreement figure in A.9 is between models, and models of one family may share misreadings; model errors may also differ by kind of source, which can bias group comparisons (Ashwin et al., 2025). Validation against human judgment is needed for each task (Pangakis et al., 2023).
+
+The validation kit (prepared with this report, not yet used):
+
+- **Sample.** A stratified sample of sources from the main set and the supplement, with strata for voice (thin voices oversampled), physical AI against general AI, and language (120 sources for blind coding and 640 positive codes for the precision check; allocation in the kit's instructions).
+- **Coding.** Trained human coders code each source blind (without the model's codes) against the same second-pass codebook (0, 1 or 2 for every principle), from the same cleaned text the model read. The kit assigns every item to two coders, so that agreement between people can be measured on the whole sample; the training of coders is for the project team to set.
+- **Reporting.** Agreement between humans, and between humans and the model, per principle (kappa and AC1, with the share of sources coding each principle), per family and per voice; precision and recall of the model's presence codes against the human codes; and, for the main comparative findings, whether they hold on the human-coded sample.
+- **First-pass fields.** The same sample will be used to check issuer type, country, document form, year and physical-AI relevance.
+
+## A.12 Analysis sets (`analysis_common.py`)
+
+| Set | Definition |
+|---|---|
+| main | Main corpus (not supplement), usable, not a near-duplicate, with a reading in the chosen layer. Default for every corpus-wide statistic. |
+| main_all | Main corpus with a reading, without the usability and duplicate conditions (for checks). |
+| plus | Main plus usable, non-duplicate supplement documents. Only for what thin voices say. |
+| supplement | Supplement documents alone (including those also in the main corpus), not near-duplicates. |
+| physical | Main sources rated physical AI central or relevant. |
+| general | Main sources not so rated (the general-AI baseline). |
+| physical3 | Main sources that all three readers rate physical. |
+| governance | Main sources the reading classes as governance documents. |
+| both_sets | Main sources that passed both screens. |
+| normative | Main sources that express at least one principle in the chosen layer; plus_normative is the same within plus. |
+
+Because "main" requires a reading in the chosen layer, its size on the closed layer is 6,765. On the open layer it is 6,765.
+
+# Part C. Results
+
+
+Unless stated otherwise, a *share of sources* in this section is a share of normative sources, that is, of sources that state at least one principle in the second reading. Results for the corpus as a whole and for regions, machines and periods use the main corpus. Comparisons of voices add the supplementary documents. Every figure describes this corpus as the models read it (Sections 3.7 and 8).
+
+### 4.1 The landscape: what the sources value
+
+Of the 6,765 sources in the main corpus, 5,279 (78%) state at least one principle. The others describe or analyze without prescribing; most are technical papers, news items and pages of information. A normative source states 13.5 of the 128 principles on average (median 10). All 128 principles are found in the main corpus, and after a few hundred sources drawn at random almost all have appeared (Section 4.8): the list of ideas is finite and largely shared. What differs is who states which.
+
+Figure 2 shows the whole matrix: every normative source as a row and every principle as a column. The broad pattern of the following sections can be read from it directly. Sources on AI in general fill the columns for transparency, fairness, privacy, democracy and innovation; sources on physical AI fill safety, the use of force and the mechanisms of assurance; and the supplement of thin voices fills columns, above all work, that are nearly empty elsewhere.
+
+[Figure in the earlier long report, file fig00_matrix.png: Figure 2. The document-by-principle matrix (second reading). Rows are normative sources, grouped into main-corpus sources on physical AI, main-corpus sources on AI in general and the thin-voice supplement, and ordered within each group by kind of voice (strip at left) and then by the number of principles stated. Columns are the 128 principles in the order of the codebook, grouped by family. Where a group has more sources than the figure has rows, neighboring rows are averaged, so the shade shows local density.]
+
+Table 3 gives the sixteen families. The family stated most widely is innovation, knowledge, skills and public goals (73% of sources), followed by human dignity and ethics (59%), assurance and enforcement mechanisms (58%) and safety (57%). The families stated least are care, education and protected groups (14%), peace, security and the use of force (19%), the environment (22%) and work and economic justice (22%).
+
+**Table 3.** The sixteen families of principles: share of normative sources in the main corpus that state at least one principle of the family, in all sources, in sources on physical AI and in sources on AI in general. Difference in percentage points, physical minus general. Emphasized: share of sources that give a principle of the family emphasis.
+
+| Family | Principles | All | Physical AI | General AI | Difference (points) | Emphasized |
+|---|---|---|---|---|---|---|
+| Innovation, knowledge, skills and public goals | 7 | 73% | 59% | 81% | −22 | 33% |
+| Human dignity, ethics and the human-machine relationship | 10 | 59% | 50% | 64% | −13 | 21% |
+| Assurance and enforcement mechanisms | 10 | 58% | 63% | 55% | +7.4 | 22% |
+| Safety of people and reliability of machines | 13 | 57% | 65% | 51% | +14 | 17% |
+| Transparency and explainability | 5 | 44% | 39% | 48% | −9.1 | 15% |
+| Democracy, participation and who decides | 7 | 44% | 33% | 50% | −18 | 12% |
+| Regulatory approach and legal frameworks | 8 | 43% | 47% | 41% | +5.9 | 13% |
+| Privacy, data and surveillance | 7 | 42% | 29% | 50% | −21 | 16% |
+| Fairness, inclusion and non-discrimination | 6 | 42% | 28% | 50% | −22 | 14% |
+| Accountability, liability and redress | 6 | 40% | 41% | 40% | +1.6 | 13% |
+| Sovereignty, global justice and plural worldviews | 9 | 37% | 33% | 40% | −6.7 | 11% |
+| Human control and oversight | 8 | 34% | 37% | 32% | +5.4 | 9.4% |
+| Work and economic justice | 11 | 22% | 22% | 23% | −1.2 | 4.3% |
+| Environment and sustainable development | 3 | 22% | 20% | 23% | −2.9 | 5.1% |
+| Peace, security and the use of force | 12 | 19% | 27% | 14% | +13 | 7.1% |
+| Care, education and protected groups | 6 | 14% | 12% | 15% | −2.5 | 4.1% |
+
+The single most common principle is the promotion of innovation and competitiveness, stated by 50% of sources. It is followed by responsible and ethical AI (45%), a balance between innovation and protection (39%), safe and robust AI (38%), the protection of privacy and personal data (36%), AI literacy and skills (34%), transparency (32%), clear accountability (30%), multi-stakeholder governance (30%) and international cooperation (29%). The principles on which earlier mapping studies found convergence, namely transparency, fairness, non-maleficence, responsibility and privacy (Jobin et al., 2019), are all here. They do not head the list. Earlier studies sampled ethics guidelines and coded ethical principles. Our corpus also holds strategies, laws, regulators' guidance and commentary, and our codebook also holds policy goals and regulatory approaches. Seen at that width, the most frequent commitment in the governance of AI is to its promotion, and protection is most often framed as something to be balanced against it.
+
+Two qualifications apply. First, mention is not emphasis. The second reading records a principle that is stated even briefly; only 23% of all codes mark a principle as emphasized. The first reading, which recorded only the principles a source puts forward in its own terms, ranks responsible and ethical AI, non-discrimination, safety and privacy above innovation. The order at the top of the list therefore depends on how much weight a mention must carry. The contrasts between groups reported below do not: they agree across the two readings (Section 4.12). Second, prevalence is not importance. At the other end of the list are principles stated by fewer than two sources in a hundred, among them free, prior and informed consent (0.2%), Indigenous data sovereignty (0.6%), labor standards across the AI value chain (0.2%), a human operator on board (1.6%) and the rule that police and civilian robots must not be armed (0.6%). Section 5 shows that several of these are central to the voices that hold them.
+
+[Figure in the earlier long report, file fig01_families_physical_vs_general.png: Figure 3. Families of principles in sources on physical AI and on AI in general. Share of normative main-corpus sources that state at least one principle of the family; families ordered by the difference.]
+
+### 4.2 What embodiment changes
+
+Sources on physical AI and sources on AI in general state the same number of principles on average. They are not the same principles (Figure 3, Table 3). Five families are more common where the subject is a machine: safety (65% of physical-AI sources against 51% of general-AI sources), peace, security and the use of force (27% against 14%), assurance and enforcement mechanisms (63% against 55%), regulatory approach (47% against 41%) and human control (37% against 32%). Four are about equally common, within three percentage points: accountability and liability, work and economic justice, care and education, and the environment. The rest are less common, several of them by a wide margin: fairness and inclusion (28% against 50%), privacy and data (29% against 50%), democracy and participation (33% against 50%), innovation, skills and public goals (59% against 81%) and human dignity and ethics (50% against 64%).
+
+Figure 4 shows the same contrast for single principles. Among principles that could apply to any AI system, those that gain most in physical-AI sources are instruments of permission and proof: authorization, licensing and registration (25% against 6.2%), certification and conformity assessment (20% against 7.1%), technical standards (32% against 20%) and mandatory insurance (11% against 0.5%), with safety and precaution before deployment (14% against 4.0%) and incident reporting and data recorders (16% against 6.7%) close behind. Those that lose most are the core of AI policy and of AI ethics: AI for better public services (9.8% against 34%), the promotion of innovation (36% against 58%), the protection of personal data (23% against 43%), AI literacy (21% against 42%), transparency (21% against 38%), non-discrimination (17% against 34%) and responsible and ethical AI (35% against 51%).
+
+The 28 principles that exist only for machines complete the picture (Figure 4, right). The most common are the promotion of the robotics, drone and automated-vehicle industries (27% of physical-AI sources), a dedicated law for autonomous machines (21%), operation within defined conditions (18%), liability for harm done by autonomous machines (14%) and the physical safety of people near machines (14%). The principles of the weapons debate come next, compliance with international humanitarian law (12%) and meaningful human control over the use of force (11%), level with privacy around robots, vehicles and drones (11%). The least common include five that Section 5 will show to be central for particular voices: a human operator on board (4.2%), priority for vulnerable road users (3.5%), a ban on fully autonomous weapons (3.3%), automated vehicles accessible to disabled people (2.6%) and no armed police or civilian robots (1.6%).
+
+The equal share for work hides a change of content. In sources on AI in general, work means skills, transition and the future of jobs. In sources on physical AI it means above all occupational safety beside the machine (9.1% against 1.9%). Privacy shows a similar shift: a principle of privacy specific to robots, vehicles and drones appears in 11% of physical-AI sources, which does not make up for the lower share of general data protection.
+
+Read together, these results describe two regimes. Physical AI is governed as a product and an operation to be permitted, tested, insured and, in the case of weapons, restrained. AI in general is governed as a capability to be promoted and a set of decisions to be made fair, private and transparent. The contrast is not an artifact of who writes about machines: it holds when sources are counted by organization, when the physical-AI set is restricted to sources that all three readings agree on, and when a second model does the coding (Section 4.12).
+
+[Figure in the earlier long report, file fig02_principles_physical_vs_general.png: Figure 4. What embodiment changes. Left: the general principles with the largest differences in share between physical-AI and general-AI sources. Right: principles specific to physical AI, as a share of physical-AI sources. Normative main-corpus sources.]
+
+### 4.3 Who says what: voices
+
+Figure 5 sets the voices side by side across the sixteen families, and Figure 6 shows the principles that most distinguish each voice from all the others. Supplement B (Tables B5 and S3) gives every number.
+
+[Figure in the earlier long report, file fig03_voice_by_family.png: Figure 5. The fabric: share of each voice's normative sources that state at least one principle of each family. Main corpus plus supplementary documents; voices with at least 15 normative sources. An asterisk marks voices drawn mostly from the supplement, whose shares describe the documents collected and are not estimates of prevalence.]
+
+**Governments** (2,499 sources) are the voice of promotion. They state the promotion of innovation and competitiveness far more often than other sources do (60%, against 38% of all other sources; among the large voices only intergovernmental bodies, at 65%, state it as often), and they are distinguished by AI for public services (34% against 16%), national security (17% against 6.8%), the promotion of the robotics, drone and vehicle industries (17% against 8.1%) and military advantage (8.4% against 1.9%). **Regulators** (483) are the voice of permission. Their distinctive principles are authorization and licensing (28% against 12%), the rule that drones must not endanger people (13% against 2.1%), impact assessment and audit (36% against 27%) and operation within defined conditions (17% against 6.6%). They state fewer principles per source than governments or intergovernmental bodies and say little about work (10% state any principle of that family), the environment (7.2%) or peace and security (5.4%).
+
+**Intergovernmental bodies** (727) carry international cooperation (48% against 25%), human rights (46% against 21%), sustainable development (31% against 12%) and gender equality (25% against 7.3%). **Industry** (136) is distinguished by non-discrimination (54% against 28%), transparency (49% against 32%), life-cycle testing (49% against 28%) and explainability (34% against 19%), and it seldom asks for binding law (2.9%) or capable regulators (12%). The industry voice in our corpus is small and includes many case studies written for one national assurance program, so we read its profile with caution. **Academia** (1,152) is where the philosophical questions live: ethics built into machine behavior (16% against 2.0%), no legal personhood for AI (10% against 1.3%), liability for autonomous machines (14% against 3.6%) and honest, respectful social robots (8.9% against 1.3%). Moral consideration for robots is stated almost only by academics. Academic sources promote innovation far less than others do (25% against 54%).
+
+**Civil society** (117, two in three from the supplement) asks for binding law in place of self-regulation (53% against 11%), for prohibitions of unacceptable practices (26% against 5.8%) and for human rights (60% against 23%), and it is the voice in which the refusal to let a machine decide to kill is most often heard outside faith bodies (20% against 2.1%). **Faith bodies** and **labor** have, with news media, the most distinct profiles of the voices that can be compared on the whole profile (mean distance to the other voices 0.47 and 0.43, against 0.30 for governments; Section 4.8); **Indigenous organizations**, too few for that comparison, are as distinctive on their leading principles. Labor's leading principles are worker consultation (79% against 3.1%) and collective bargaining over technology (60% against 0.8%); those of faith bodies are human dignity (77% against 10%) and fidelity to religious teaching (67%); those of Indigenous organizations are data sovereignty (89% against 0.6%) and free, prior and informed consent (84% against 0.2%). Section 5 reads these voices in detail.
+
+[Figure in the earlier long report, file fig04_voice_distinctive_principles.png: Figure 6. What distinguishes each voice. Difference in percentage points between a voice's share and the share among all other sources, for the three most distinctive principles of each voice (dots). Blue: stated more by the voice; red: stated less. Vertical rules separate families.]
+
+Two contrasts that are often drawn can be tested directly. *Industry against government and regulators:* industry sources state non-discrimination, transparency and explainability more often, and innovation, licensing, capable regulators and the prevention of misuse less often. *Academia and think tanks against practitioners* (all other voices): academic sources state the ethics of machine behavior, liability and the retention of human responsibility more often, and innovation, public services, international cooperation, sovereignty and risk-tiered regulation less often. In short, practitioners write about what to build and permit, and academics about what could go wrong and who would answer for it.
+
+How much does voice matter overall? Less than these profiles suggest, and in a specific way. Across all principles, the kind of voice accounts for a small part of the variation between sources, about as much as region or physical-AI focus (Section 4.8). Most sources of most voices draw on the same common stock. The differences are concentrated in a limited number of principles at the edges of the distribution, and it is there that the thin voices are found.
+
+### 4.4 Where: regions and income groups
+
+Figure 7 compares regions across families. We treat bodies of the European Union and international bodies as groups of their own, since they are not countries.
+
+[Figure in the earlier long report, file fig07_regions_by_family.png: Figure 7. Regions and families. Difference in percentage points between a region's share of normative sources stating the family and the share in all other regions. Main corpus; regions with at least 30 normative sources.]
+
+**European Union bodies** (572 sources) have the fullest profile, with more of almost every family than other regions. Their distinctive principles are those of the AI Act and its neighbors: the prohibition of unacceptable practices (18% against 4.4% elsewhere), a ban on mass surveillance and emotion recognition (13% against 1.5%), certification and conformity assessment (34% against 9.4%), uniform rules across the union (20% against 1.9%) and the environmental footprint of AI (31% against 11%). National sources from **Europe and Central Asia** (1,805) are distinguished more modestly, by calibrated trust in automation (14% against 9.5%), military advantage (7.0% against 4.1%) and honest, respectful social robots (4.1% against 2.1%).
+
+**North American** sources (813) are marked by federalism and by particular harms: uniform national rules (7.0% against 3.3%) and, against it, the preservation of state and local authority (3.1% against 0.7%); the claim that automated vehicles should be safer than human drivers (6.6% against 3.0%); and the prohibition of sexual abuse imagery and deepfakes (7.0% against 2.2%). They state human dignity and ethics, fairness, sovereignty and the environment less often than other regions. **East Asia and the Pacific** (789) is distinguished by the promotion of robotics industries (20% against 11%) and by technical standards (30% against 24%).
+
+**Latin America and the Caribbean** (412) stand out for public participation (23% against 12%), human rights (36% against 22%) and human dignity (17% against 8.9%), and state safety and assurance mechanisms less often than any other region (44% and 43% of sources). **Sub-Saharan Africa** (167) has a profile of its own: Global South voice and equity (24% against 3.5%), ethics grounded in culture (26% against 6.5%), the fair sharing of benefits (35% against 12%) and consent and the rights of data subjects (26% against 12%). Sources from **international bodies** (280) share that vocabulary of equity. Sources from **South Asia** (88) state responsible and ethical AI (67% against 44%), accountability (52% against 30%) and equitable access (35% against 19%) more often than other regions. Sources from the **Middle East and North Africa** (258) more often state the protection of personal data (45% against 35%), AI literacy (43% against 33%) and explainability (26% against 19%), and less often testing over the life cycle (21% against 29%) and precaution before deployment (2.7% against 8.1%).
+
+By income group the pattern is consistent. Sources from high-income countries are distinguished by life-cycle testing, calibrated trust, military advantage and conditions in public procurement: the concerns of those who build and deploy. Sources from lower-middle-income countries are distinguished by culturally grounded ethics, Global South voice, equitable access and the protection of jobs: the concerns of those who expect to receive the technology (Supplement B, Table B6).
+
+Three cautions apply. Regions differ in the kinds of document they contribute: European Union sources are often long legal texts that state many principles, while sources from some regions are mostly national strategies. When we control for physical-AI focus, length, period and form of document, fewer than half of the notable regional differences remain. And a region's sources are those our collection found, in the languages and on the sites it reached.
+
+### 4.5 Machines and sectors
+
+Within physical AI, each kind of machine has its own vocabulary of values (Figure 8).
+
+[Figure in the earlier long report, file fig06_machines_by_principle.png: Figure 8. Kinds of physical AI and the principles that distinguish them. Share of the normative physical-AI sources on each kind of machine that state the principle; for each kind its two most distinctive principles are included. A source that covers several kinds counts under each.]
+
+**Autonomous weapons** (363 sources) are discussed in the language of law and control: compliance with international humanitarian law (61%), meaningful human control over the use of force (60%), responsible and accountable military AI (48%) and international arms control (48%). A binding treaty is asked for by 28% and a ban on fully autonomous weapons by 18%. **Road vehicles** (584) are discussed in the language of permission and promise: testing permits and sandboxes (40%), regulation friendly to innovation (32%), vehicles that are to be safer than human drivers (29%) and public trust (24%). The priority of vulnerable road users is stated by 8.7% of these sources and accessibility for disabled people by 8.7%. **Drones** (564) combine an aviation-safety vocabulary, in which drones must not endanger people (30%) and need authorization (42%), with a security vocabulary of national security (30%) and the prevention of misuse (27%). Privacy around robots, vehicles and drones is stated by 18% of drone sources.
+
+**Care robots** (242) and **companion robots** (183) are the machines around which the vocabulary of the person is used: honest and respectful social robots (26% and 37%), the dignity and consent of care recipients (25%), a right to human contact in care (26%) and co-design with the people affected (27%). **Industrial arms** (189) and **collaborative robots** (130) bring the vocabulary of the workplace: occupational safety (36% and 48%) and the physical safety of people near machines (40% and 52%). Worker consultation appears in 17% of sources on collaborative robots. **Surgical robots** (162) bring the vocabulary of medicine: evidence (30%) and the clinician's final judgment (27%). **Delivery robots** (64) are governed as small vehicles, by dedicated statutes (45%), defined operating conditions (45%) and mandatory insurance (36%), and they are the kind of machine for which the priority of vulnerable road users is most often stated (30%).
+
+**Humanoid robots** (176) are a telling case. The principles that distinguish them are philosophical: moral consideration for robots (12%), no legal personhood (14%) and human-centered AI (43%). The physical safety of people near the machine appears in 17% of humanoid sources, occupational safety in 10% and worker consultation in 2.8%. Most of these sources are academic. The governance vocabulary for the machine that industry now proposes to put on factory floors is still largely that of the seminar room.
+
+Sectors repeat the pattern (Supplement B, Table B7). Transport is the sector of licensing, testing permits and capable regulators. Defense is the sector of humanitarian law. Health and elder care are the sectors of human-centered AI, dignity, consent and equitable access. Manufacturing is the sector of occupational safety, just transition and skills. Who writes also differs by machine: governments supply the largest share of sources on vehicles, drones, weapons and delivery robots, and academics the largest share of sources on humanoid, care, companion, household and surgical robots.
+
+Two observations follow. Values travel with the machine: a principle that is routine for one kind of machine can be nearly absent for another that raises the same question. Human contact and consent are asked of care robots and seldom of the delivery robot on the same sidewalk as the same older person. And the vocabulary of rights appears where a vulnerable person is in view as a user, and thins where the people affected are bystanders or workers.
+
+### 4.6 Change over time
+
+The corpus is recent. Of the sources with a known year, most date from 2023 or later (Supplement B, Table B8), which reflects both the growth of the field and a collection made in 2026 by searching for current material. Trends therefore describe this corpus.
+
+Figure 9 follows the sixteen families by period in physical-AI and general-AI sources. In physical-AI sources the families of machine governance are stable or declining from a high level: safety was stated by 67% of sources in the earliest period and 66% in the latest, and regulatory approach by 49% and 45%. The families of AI ethics rose between the earliest period and 2017 to 2019. Since then none has gained much: fairness, transparency and dignity are about where they were, privacy, democracy and the environment have fallen back, and only sovereignty and global justice has risen further. Fairness and inclusion went from 9.5% of physical-AI sources (to 2016) to 32% (2017 to 2019) and stands at 33% in the latest period; human dignity and ethics went from 34% to 53% and stands at 52%; transparency from 33% to 44% and 44%; sovereignty and global justice from 21% to 32% and 38%; and the environment from 11% to 28% and 19%. The earliest period holds few sources (95 on physical AI), so the size of the first step is uncertain. The vocabulary of AI ethics entered the governance of machines in the years when that vocabulary was being written, and has gained little ground there since. In the latest period fairness and inclusion are stated by 33% of physical-AI sources and 48% of general-AI sources, privacy by 31% and 49%, and democracy and participation by 32% and 52%. The gap is narrower than at its widest in 2020 to 2022 (fairness: 29% against 65%), but mainly because general-AI sources of the latest periods state these families less often, not because physical-AI sources state them more.
+
+[Figure in the earlier long report, file fig08_time_families.png: Figure 9. Families of principles over time in sources on physical AI and on AI in general. Share of normative main-corpus sources of each period that state at least one principle of the family; periods with fewer than 30 sources are omitted.]
+
+For single principles we fit a trend by year with controls for physical-AI focus and kind of voice (Supplement B, Tables B8 and S6). In sources on physical AI, the principles in decline are those of the first wave of law for automated vehicles and robots in the mid-2010s: a dedicated law for autonomous machines (27% of sources to 2016, 17% in 2025 to 2026), mandatory insurance (19% and 7.6%), privacy around robots, vehicles and drones (18% and 9.5%), the promise that automated vehicles will be safer than human drivers (15% and 4.3%) and uniform national rules (8.4% and 2.4%). The principles on the rise come from general AI governance and from geopolitics: national security (7.4% and 16%), culturally grounded AI and ethics (0% and 7.8%), conditions in public procurement (1.1% and 6.5%) and the prohibition of unacceptable AI practices (0% and 3.9%, after a peak in 2023 to 2024). Across all sources, calibrated trust in automation rises (5.5% and 13%), together with two concerns of generative AI, sexual deepfakes and creators' rights. The early case that automation would by itself make roads safer is now seldom made, and the early call for a law of robots has given way to rules drawn from general AI governance. For a few principles the fitted trend and the change in raw shares between the first and last period point in opposite directions, because the principle peaked in the periods between or because the first period holds sources older than the trend model; we do not interpret those.
+
+### 4.7 Types of source: principles that travel together
+
+Principles do not occur independently of one another. To see which travel together, we grouped the normative sources by the set of principles each states (Section 3.8). The solution that best met our criteria has 7 types (Table 4), fitted on the 4,568 main-corpus sources that state at least three principles. The types are regions of a continuum and not camps. They are stable when the sources are resampled (mean adjusted Rand index 0.90), but they are not well separated (silhouette 0.10), and many sources lie between two of them.
+
+**Table 4.** Types of normative source. Share: of the sources used to fit the types. Characteristic principles are the most over-represented in the type. Names are ours. Supplement B, Table B10 gives the full profiles and the comparison of solutions.
+
+| Type | Share | Characteristic principles | Where it is found |
+|---|---|---|---|
+| 1. Development and equity | 28% | AI for sustainable development; data governed for public benefit; fair sharing of benefits; equitable access; Global South voice | Strategies and plans; intergovernmental and multi-stakeholder bodies; international sources, Sub-Saharan Africa, Latin America; promotional in stance |
+| 2. Rights and prohibitions | 19% | Prohibition of unacceptable practices; special protection of children; disclosure of AI; bans on mass surveillance; limits on biometric surveillance | Bills, laws and ethics frameworks; civil society; EU bodies |
+| 3. Human oversight and calibrated trust | 17% | Calibrated trust; a human makes the final decision; honest information on the limits of automation; a human alternative | Guidelines and codes; industry and regulators |
+| 4. Rules of the road and the air | 11% | Drones must not endanger people; automated vehicles safer than human drivers; a human can take back control; an operator on board; vulnerable road users | Laws and regulations with binding force; regulators; North America and East Asia; the earlier periods |
+| 5. Robot ethics and robot law | 11% | Legal personhood; ethics built into machine behavior; liability for autonomous machines; moral consideration for robots; honest social robots; dignity in care | Academic papers and commentary; critical of existing governance |
+| 6. Industrial and military strength | 8.5% | Promotion of the robotics, drone and vehicle industries; military advantage; national security; technological sovereignty | Government strategies and press material; promotional in stance; the fewest principles per source (8.4) |
+| 7. Weapons and humanitarian law | 5.0% | Compliance with humanitarian law; prohibition of unpredictable or anti-personnel weapons; a binding treaty; no machine decision to kill | Submissions and declarations; civil society, think tanks and international bodies; prohibitive in stance |
+
+Three observations follow. First, whether a source concerns physical AI is by far the strongest correlate of its type (Cramér's V 0.72), ahead of the form of the document (0.39), its stance (0.35), its legal force (0.33), the kind of voice (0.28) and the region (0.19). Types 1 to 3 are the types of general-AI governance: they hold 41%, 27% and 23% of general-AI sources and 7.8%, 5.7% and 8.4% of physical-AI sources. Types 4 to 7 are the types of physical-AI governance: they hold 28%, 23%, 15% and 12% of physical-AI sources, against 0.6%, 3.5%, 4.8% and 0.5% of general-AI sources. What a source is about is more closely associated with its type than who wrote it or where. Part of this is built in, since 28 of the 128 principles apply only to machines.
+
+Second, the governance of physical AI is not one conversation. It is four, held by different people in different kinds of document: regulators writing binding rules for vehicles and drones (type 4), scholars arguing about the status of robots and responsibility for them (type 5), governments promoting industries and military capability (type 6), and civil society, humanitarian organizations and states arguing over autonomous weapons (type 7). These conversations share few principles. The strongest bonds in the whole matrix are within the weapons debate, where sources that state meaningful human control also state compliance with humanitarian law, responsible military AI and arms control, and little else. The families of the codebook are confirmed only in part by this structure: principles of one family occur together more often than principles of different families (mean phi 0.203 within families, 0.086 between), but a clustering of principles by co-occurrence recovers the families only weakly (adjusted Rand index 0.06). Sources combine principles by topic and occasion more than by family.
+
+Third, the thin voices spread across these types in proportions of their own. (The types were fitted on the main corpus and the supplementary documents were then assigned to the nearest type, so they could not form a type of their own.) Faith sources fall mostly into robot ethics (47%) and weapons (21%), civil-society sources into rights and prohibitions (49%) and weapons (21%), and labor sources into rights and prohibitions (43%) and development and equity (23%). Labor and civil-society sources fall into rules of the road and the air about as often as the main corpus does (11% and 9.4%, against 11%), and hardly ever into industrial and military strength (2.5% and 0.9%, against 8.5%). The voices of Section 5 speak about machines mostly in the vocabulary of rights. The documents that promote machines are written in another.
+
+### 4.8 Diversity: how many ideas, and who carries them
+
+Borrowing from ecology, we treat principles as species and sources as samples. Four results describe the diversity of the debate.
+
+*The stock of ideas is finite and quickly found.* All 128 principles occur in the main corpus. Sources drawn at random reveal 95% of them after about 162 sources (134 for physical AI, 549 for AI in general; Figure 10, right). A normative source states 13.5 principles from 6.5 of the sixteen families. A reader of a few hundred well-chosen documents would meet nearly every idea in the corpus. This is the convergence that earlier studies reported, and at the level of the list it holds.
+
+*Voices differ in breadth.* Compared at the same number of sources, multi-stakeholder bodies, think tanks, civil society and intergovernmental bodies draw on the widest range of principles, and news media, industry and regulators on the narrowest (Figure 10, left). Breadth is not a merit in itself. A regulator's permit conditions are narrow because they are specific.
+
+[Figure in the earlier long report, file fig09_diversity.png: Figure 10. Diversity. Left: effective number of principles (Hill number of order 1) in 20 sources of each voice drawn at random, with 95% ranges. Right: number of principles found as sources are drawn at random from the main corpus.]
+
+*Group membership explains little of the variation between single sources.* In a permutation analysis of variance on the distances between sources, the kind of voice accounts for 2.7% of the variation, region for 2.0%, physical-AI focus for 2.2% and period for 0.7%. Each effect is distinguishable from chance (p = 0.003, the smallest value that 300 permutations can give) and each is small. The groups also differ in how widely their sources are spread, so these shares mix differences of position with differences of spread. Within physical-AI sources voice accounts for more (5.1%). Two sources from the same voice or region usually differ from each other almost as much as two sources from different ones, because each document selects a handful of principles from the common stock. Group profiles are tendencies, visible in the aggregate; they are not uniforms. The closest pair of voice profiles is intergovernmental and think tank, and the most distant is multistakeholder and news media. Averaged over all the other voices, faith bodies (0.47), news media (0.46) and labor (0.43) lie farthest away, and governments (0.30) and intergovernmental bodies (0.31) closest.
+
+*A few principles depend on one voice.* We removed each voice in turn and counted the principles that lose more than half of their sources. Removing governments, which supply 45% of the sources compared, halves 28 principles. Removing labor, with 81 documents, halves 1; removing faith bodies, with 43, halves 1; removing Indigenous organizations, with 19, halves 1. Thin voices together are 6.0% of the sources used for voice comparisons. They supply 72% of the sources that state free, prior and informed consent, 67% of those that state labor standards across the AI value chain, 40% for Indigenous data sovereignty, 55% for collective bargaining over technology, 38% for limits on the monitoring of workers and 26% for the refusal to let a machine decide to kill (Figure 11). Since nearly all of these documents entered the corpus through the supplement, the result has a plain reading: a corpus assembled the usual way would have contained the first of these ideas barely or not at all, and the others far less often.
+
+[Figure in the earlier long report, file fig05_carried_by_thin_voices.png: Figure 11. Principles carried by thin voices. Share of thin-voice sources and of establishment sources that state each principle, for the 20 principles with the highest ratio between the two; at right, the share of all sources stating the principle that come from thin voices.]
+
+### 4.9 Words and force
+
+A stated value may or may not come with the means to make it real. We look at three signs of force: whether a source that states a value also states a mechanism of assurance or enforcement, whether its statements are phrased as binding obligations, and who is asked to act.
+
+*Mechanisms.* 58% of normative sources state at least one mechanism. The most common are testing and monitoring over the life cycle (28%), impact assessment and audit (27%), technical standards (24%) and capable regulators (24%). Values differ widely in how often they are accompanied by any mechanism in the same source (Figure 12). Among values stated by at least 15 sources, the top is held mostly by the operating rules of machines: a human operator on board (97% of the sources that state it also state a mechanism), a fail-safe fallback (96%), priority for vulnerable road users (96%), the ability of a human to take back control (95%) and an emergency stop (95%), with the right to contest a decision (95%) among them. At the bottom are moral consideration for robots (24%) and the demands of the weapons debate: a binding treaty on autonomous weapons (37%), the refusal to let a machine decide to kill (42%) and a ban on fully autonomous weapons (51%). Arms control, compliance with humanitarian law and meaningful human control over the use of force follow closely (52%, 53% and 53%). The principles stated most widely of all, among them the promotion of innovation, responsible and ethical AI, a balance of innovation and protection, and human-centered AI, sit in the lower half.
+
+[Figure in the earlier long report, file fig10_words_and_force.png: Figure 12. Stated and backed. Each dot is a value. Horizontal: share of normative main-corpus sources that state it (log scale). Vertical: share of those sources that also state at least one assurance or enforcement mechanism. Co-occurrence in a source does not show that the mechanism serves the value.]
+
+*Obligations.* Of the statements of principle extracted in the first reading, 38% are recommendations, 19% statements of value, 13% binding obligations and 14% commitments by the issuer. We call *hardness* the share of binding obligations among these four kinds of prescriptive statement, leaving out statements that analyze, criticize or report the views of others. It is 16% overall, 21% in sources on physical AI and 12% in sources on AI in general: where there is a machine there is more law. Hardness is highest for authorization and licensing (74%), a human operator on board (74%), the rule that drones must not endanger people (73%) and the ability of a human to take back control (68%). It is zero for the refusal to let a machine decide to kill, for a treaty on autonomous weapons and for Global South voice and equity. The sources with binding force show the same pattern in the second reading: 51% of them state authorization or licensing, against 8.1% of other sources; 23% state defined operating conditions, against 5.3%; and 17% state mandatory insurance, against 2.7%.
+
+*Who binds and who is bound.* Hardness follows the power to legislate. It is 30% for regulators, 20% for governments and 19% for intergovernmental bodies, and it is 7.5% for the 19 Indigenous sources, 5.9% for standards bodies, 2.4% for industry, 1.8% for civil society, 0.6% for academia, 0.4% for labor and 0% for faith bodies. The voices that ask most often for binding law in place of self-regulation, civil society (53% of its sources), Indigenous organizations (42%) and labor (36%), are those whose own documents seldom or never bind. The duty to act is placed on governments or regulators in 39% of statements, on developers or manufacturers in 24%, on deployers or operators in 20% and on users in 2%; 7% address everyone or society at large.
+
+The picture is consistent across the three signs. Force in the governance of physical AI is real and is concentrated in the conditions under which vehicles and drones may operate. The broad values, and the demands of the weapons debate, are stated without it. Three limits apply: a mechanism named in the same source need not serve the value named there; hardness reflects the form of a document, since laws state obligations and reports do not; and a source can only show what is written, not what is enforced.
+
+### 4.10 Tensions and gaps that the sources name
+
+*Tensions.* In the first reading, 4,163 main-corpus sources name at least one tension between goals (6,907 tensions in all), and for 4,860 of these both sides correspond to principles of the codebook. One principle dominates: the promotion of innovation and competitiveness is a party to 2,294 tensions, several times more than any other. The most frequent pairs set innovation against safety, against human dignity and ethics, against work and economic justice, against the form of regulation, and against privacy (Figure 13). Among tensions that do not involve innovation, the commonest set the protection of personal data against the use of data for public benefit, national sovereignty against international cooperation, and military advantage against humanitarian law.
+
+[Figure in the earlier long report, file fig11_tensions.png: Figure 13. Tensions between families of principles named by main-corpus sources, and how the source resolves them. The twelve most frequent pairs of different families.]
+
+How are tensions resolved? In 63% of value conflicts the source declares a balance or makes one value a condition of the other, and in 14% it leaves the matter open. A side prevails in the rest. When a side does prevail, it is seldom innovation, which gives way in 75% of the settled tensions in which it takes part; respect for human rights prevails in 83% of its settled tensions, and military advantage gives way in 88%. Sources on physical AI settle more often than sources on AI in general: in the fifteen most frequent pairs of families, one side prevails in 29% of the tensions they name, against 19%. So the rhetoric of the corpus is balance. Where sources do decide, innovation and military advantage usually give way and human rights usually prevail. Safety in the general sense is less protected: safe and robust AI gives way in 61% of the settled tensions in which it takes part. What a declared balance leaves unsaid is who will strike it in a given case.
+
+*Gaps.* 3,051 sources name at least one gap in governance. The gap named most often by far is that law or regulation is missing or unclear (56% of these sources), followed by missing evidence on impacts (19%), missing skills, funding or infrastructure (17%), missing standards or test methods (16%), unclear liability (15%), weak enforcement (14%) and weak international coordination (11%). Sources on physical AI name liability far more often than sources on AI in general (23% against 9.8%), and also standards and test methods (19% against 14%) and international coordination (16% against 7.8%). Sources on AI in general name skills and funding (23% against 9.3%) and enforcement capacity more often. Relative to how often a principle is stated, gaps concentrate on a treaty for autonomous weapons, on liability, both for AI harms in general and for harm done by autonomous machines, and on a dedicated law for such machines (Supplement B, Table B12).
+
+One absence stands out. Of the kinds of gap that sources name in any number, a lack of participation or representation is named least often, by 4.9% of the sources that name any gap. The sources see missing law, missing evidence and missing standards. They seldom see missing voices.
+
+### 4.11 Grounds, harms, participants and instruments
+
+The first reading also recorded, for every source, the grounds it gives for its norms, the harms it addresses, the people it seeks to protect, who it says should take part in governance, how it frames the machine, its overall stance and the instruments it cites. These fields were coded apart from the principles, so they give a second view of the same contrasts (Supplement B, Tables B13 and B14).
+
+*Grounds.* Sources on physical AI rest their norms above all on safety and risk management (63% against 34% of sources on AI in general). They also rest more often than general sources on international humanitarian law (12% against 0.3%) and on philosophical ethics (17% against 3.8%), the latter because the academic literature on robots is large. They rest less often on human rights (21% against 34%), on economic growth and innovation (26% against 39%) and on democracy and the rule of law (15% against 26%). Three grounds are rare in the main corpus: labor rights and decent work (4.4% of sources), religious or spiritual tradition (0.6%) and an Indigenous or communitarian worldview (0.9%). For the thin voices they are the main grounds. 99% of labor sources ground their norms in labor rights, 91% of faith sources in religious tradition and 89% of Indigenous sources in an Indigenous worldview. The thin voices differ from the main voices in why a norm holds as well as in what it says.
+
+*Harms.* Physical injury or death is addressed by 70% of sources on physical AI and 13% of sources on AI in general, one of the largest differences in the study (Table 5). Loss of human control (37% against 13%), armed conflict and the use of force (18% against 2.1%) and gaps in accountability (57% against 43%) are also more common in physical-AI sources. Discrimination and bias (21% against 41%), privacy and surveillance (33% against 48%), deception and manipulation (15% against 29%) and inequality (10% against 17%) are less common. Job loss and the quality of work are addressed about equally (18% and 19%). Two harms come with care and companion robots and are seldom seen in general sources: the erosion of dignity and of human relationships (15% against 6.2%) and psychological or emotional harm (14% against 6.7%).
+
+**Table 5.** Harms addressed: share of normative main-corpus sources that address each kind of harm, in all sources, in sources on physical AI and in sources on AI in general. Difference in percentage points; "yes" marks a notable difference (Section 3.8).
+
+| Category | All | Physical AI | General AI | Difference | Notable |
+|---|---|---|---|---|---|
+| Accountability gaps | 49% | 57% | 43% | +14 | yes |
+| Privacy and surveillance | 42% | 33% | 48% | −16 | yes |
+| Security and misuse | 39% | 38% | 39% | −0.8 |  |
+| Physical injury or death | 35% | 70% | 13% | +57 | yes |
+| Discrimination and bias | 34% | 21% | 41% | −20 | yes |
+| Deception and manipulation | 24% | 15% | 29% | −15 | yes |
+| Loss of human control | 22% | 37% | 13% | +24 | yes |
+| Job loss and work quality | 19% | 18% | 19% | −0.8 |  |
+| Inequality and concentration of power | 14% | 10% | 17% | −6.5 | yes |
+| Erosion of dignity or human relationships | 9.7% | 15% | 6.2% | +9.1 | yes |
+| Psychological and emotional harm | 9.6% | 14% | 6.7% | +7.5 | yes |
+| Armed conflict and use of force | 8.2% | 18% | 2.1% | +16 | yes |
+
+*The people protected.* The people a source seeks to protect change in the same way. Bystanders and road users (24% against 0.3%), civilians in conflict (13% against 0.5%), older persons (15% against 5.8%) and patients and care recipients (19% against 9.6%) are the particular concern of physical-AI sources. Marginalized communities (8.8% against 20%), children (10% against 16%) and women and gender minorities (6.6% against 12%) are named less often than in general sources. Physical-AI governance protects people by their position relative to the machine (on the road, in the ward, under the drone) more than by who they are. Section 5.6 shows what disability, older people's and road-safety organizations add on this point.
+
+*Framing and stance.* 68% of physical-AI sources frame the machine as a tool or product, 22% as infrastructure, 22% as an economic engine, 20% as a weapon or threat, 17% as an autonomous agent, 10% as a coworker and 8.6% as a companion or carer (a source can use several frames). The stance of physical-AI sources is more often precautionary (38% against 23%) and less often promotional (25% against 33%).
+
+*Who should govern.* Asked who should take part in governance, sources name governments (63%), industry (45%), academia (40%) and technical experts (31%). Civil society (20%) and affected communities or the public (20%) are named much less often, workers and unions by 6.4%, Indigenous peoples by 1.0% and faith communities by 0.2%. Sources on physical AI name technical experts more often than general sources do (37% against 28%), and civil society (13% against 24%) and affected communities (16% against 22%) less often. Faith communities are named as participants mostly by faith bodies themselves: with the supplement included, faith sources are 73% of the 45 sources that name them. Workers and unions and Indigenous peoples are named mostly by others, though not often: labor sources are 18% of the 440 sources that name workers and unions, and Indigenous sources are 24% of the 76 that name Indigenous peoples. That these groups are seldom named agrees with the finding of Section 4.10 that missing participation is the gap named least.
+
+*Instruments.* The instruments that sources cite show the two traditions of Section 4.2 as two libraries (shares here are of all main-corpus sources, whether or not they state a principle). Sources on physical AI cite the Convention on Certain Conventional Weapons (5.9%), international humanitarian law (4.4%), the European Parliament's resolution on civil law rules on robotics (3.5%), EU drone and aviation rules (3.2%), the EU machinery rules (2.8%), UNECE vehicle regulations (2.2%) and the robot safety standard ISO 10218 (2.0%). Sources on AI in general seldom or never cite these. They cite the EU AI Act (16%, against 4.3% of physical-AI sources) and the GDPR (11% against 6.4%). Asimov's laws of robotics are cited by 2.9% of physical-AI sources, more than cite the OECD AI Principles (1.3%) or the UNESCO Recommendation on the Ethics of AI (0.6%). Voices also differ in what they treat as authority. 41% of regulators' sources and 59% of intergovernmental sources cite binding law. 30% of labor sources, 29% of civil-society sources and 50% of Indigenous sources cite a human-rights instrument, against 5.8% of government sources. 45% of faith sources cite a religious or ethical text. Instruments were matched against a dictionary of names, so these shares are lower bounds.
+
+### 4.12 Robustness
+
+We repeated the main analyses under other choices (Supplement B, Table B15). *Which sources.* The ranking of principles by prevalence is nearly unchanged when we restrict the corpus to sources that both earlier screens accepted (Spearman correlation with the default 0.999), to full documents (0.997), to texts that were not truncated (0.997), to English (0.996) or to other languages (0.980), and when we count organizations in place of sources (0.994) or cap each organization at 20 sources (0.998). It moves most when only governance documents are kept (0.975). The largest organization supplies 3.5% of sources and the fifteen largest 12.4%.
+
+*Physical against general.* The contrast for each principle is almost identical when the physical-AI set is limited to sources that all three readings rate as physical AI (correlation of log odds ratios 0.991) and when organizations are counted in place of sources (0.996). In the reliability sample, the contrasts computed from the mid-sized model's codes correlate at 0.95 with those from the small model's codes, with the same sign for 93% of principles.
+
+*Open against closed reading.* The two readings differ in sensitivity by design. The first records the principles a source puts forward (5.9 per source on average); the second decides on every principle and records brief mentions too (13.5 per normative source). Agreement on single codes is accordingly moderate (median kappa per principle 0.55), and the second reading finds diffuse principles such as the promotion of innovation, balance and multi-stakeholder governance far more often. Prevalence across the 128 principles nonetheless correlates at 0.91 between the readings, and the physical-against-general contrasts correlate at 0.96, with the same sign for 96% of principles. Levels of prevalence should therefore be read as depending on the threshold for a mention; rankings within a reading and contrasts between groups are stable.
+
+*Length.* Longer texts state more principles (Spearman correlation 0.54). Group comparisons that might reflect length are reported with adjustment for it (Sections 4.3 and 4.4): with controls for physical-AI focus, length, period and form of document, 39% of the notable differences between voices and 44% of those between regions remain. *Repeat coding.* A second run of the small model on 300 sources agreed with the first on 98.0% of codes (kappa 0.87). *Quotes.* 96.4% of the quotes given for emphasized codes were found verbatim in the source text.
+
+## 5.7 Nine ideas that would be missing
+
+Table 6 lists nine ideas that thin voices state far more often, document for document, than establishment sources do. Most are rare among establishment sources; the environmental footprint of AI is the exception, and is listed because Indigenous and Global South sources treat it as a matter of land, water and consent. They are the clearest answer to the question of what a wider conversation adds.
+
+**Table 6.** Ideas carried by thin voices. Counts are sources stating the principle in the second reading, of the normative sources in each group. Establishment share is the share of the 5,016 establishment sources.
+
+| Idea | Who states it | In their documents | Establishment share |
+|---|---|---|---|
+| Bargaining and co-determination over machines | Labor | 49 of 81 (collective bargaining over technology) | 0.8% |
+| A qualified human stays on board, for safety and for work | Labor | 12 of 81 (human operator on board) | 1.7% |
+| Sharing the gains of automation, including through taxes and contributions | Labor | 31 of 81 (workers share automation gains) | 0.9% |
+| Collective data sovereignty and free, prior and informed consent | Indigenous organizations | 17 of 19 and 16 of 19 | 0.6% and 0.1% |
+| The material chain of AI as an object of governance: land, water, energy, minerals and data work | Indigenous organizations, Global South civil society, some faith bodies | 9 of 19, 13 of 28 and 15 of 43 (environmental footprint); 11 of 28 (labor standards across the AI value chain) | 13%; 0.2% |
+| Dignity and conscience as the reason machines must not decide to kill | Faith bodies, humanitarian organizations | 13 of 43 and 12 of 13 (no machine decision to kill) | 1.9% |
+| Rights to refuse the machine and to a human alternative | Older people's, patients' and consumer organizations, some unions | 3 of 5, 3 of 10 and 7 of 81 (right to a human alternative); 4 of 5 (human contact in care) | 2.9%; 2.2% |
+| Accessibility and the detection of vulnerable people as conditions of deployment | Disability and road-safety organizations | 5 of 9 (accessible automated vehicles); 7 of 7 (priority for vulnerable road users) | 1.1%; 1.3% |
+| Justice between countries: differentiated responsibilities, non-proliferation, a voice in rule-making | Global South regional bodies and civil society | 8 of 12 and 11 of 28 (Global South voice and equity) | 3.8% |
+
+Three observations follow. First, these ideas are not variations on the establishment's themes. They name other objects of governance (the staffing of a vehicle, the consent of a people, the water under a data center), other holders of rights (collectives, future generations, the person being cared for), and other instruments (collective agreements, treaties between nations and peoples, fiscal contributions, bans). Second, several of them are about physical AI in a way that the establishment's own vocabulary misses. The operator on board, the pavement, the care relationship and the decision to kill are where machines meet bodies. Third, no voice sees the whole. Labor is nearly silent on weapons and disability, faith bodies on vehicles and standards, Indigenous organizations on robots, advocacy groups on work, and the establishment on nearly all of the ideas in Table 6. The fabric is made by adding voices together; no single voice, however broad, supplies it.
+
+# Part D. Analyses added for the conference paper
+
+Computed by `values_study/scripts/50_target_analyses.py` from the same closed-layer matrix.
+
+### A. Physical-AI against general-AI sources, with and without adjustment
+
+Sample: 5,279 normative main sources (2,018 physical AI, 3,261 general AI) from 3,108 issuing organisations. Logistic regression of each family and principle on physical AI. The adjusted model adds issuer voice (6 levels), world region (10 levels including unknown), period (6 levels including undated), document form (14 levels), English against other languages, and the logarithm of text length. Standard errors are clustered by issuing organisation. q is the Benjamini-Hochberg adjusted p-value within families or within principles. Principles expressed by fewer than 30 sources are not modeled.
+
+| Family | Physical | General | Odds ratio, unadjusted (95% CI) | Odds ratio, adjusted (95% CI) | q adjusted |
+|---|---|---|---|---|---|
+| Human dignity, ethics and the human-machine relationship | 50.3% | 63.8% | 0.57 (0.48 to 0.68) | 0.27 (0.23 to 0.33) | 1.6e-39 |
+| Safety of people and reliability of machines | 65.3% | 51.5% | 1.77 (1.51 to 2.08) | 1.71 (1.45 to 2.01) | 4e-10 |
+| Human control and oversight | 37.2% | 31.8% | 1.27 (1.08 to 1.50) | 1.02 (0.86 to 1.22) | 0.93 |
+| Accountability, liability and redress | 41.3% | 39.7% | 1.07 (0.90 to 1.27) | 0.74 (0.62 to 0.87) | 0.00048 |
+| Transparency and explainability | 38.5% | 47.6% | 0.69 (0.59 to 0.81) | 0.49 (0.41 to 0.59) | 1.1e-14 |
+| Fairness, inclusion and non-discrimination | 28.0% | 50.3% | 0.38 (0.32 to 0.46) | 0.27 (0.23 to 0.32) | 8.1e-45 |
+| Privacy, data and surveillance | 29.3% | 49.8% | 0.42 (0.34 to 0.51) | 0.27 (0.23 to 0.33) | 8.1e-45 |
+| Work and economic justice | 21.5% | 22.7% | 0.94 (0.79 to 1.11) | 0.80 (0.65 to 0.99) | 0.054 |
+| Care, education and protected groups | 12.3% | 14.9% | 0.81 (0.65 to 1.00) | 0.59 (0.48 to 0.73) | 1.1e-06 |
+| Peace, security and the use of force | 27.4% | 13.9% | 2.34 (1.96 to 2.79) | 3.29 (2.52 to 4.29) | 5e-18 |
+| Democracy, participation and who decides | 32.7% | 50.4% | 0.48 (0.41 to 0.56) | 0.38 (0.32 to 0.44) | 1.8e-29 |
+| Sovereignty, global justice and plural worldviews | 33.2% | 39.9% | 0.75 (0.64 to 0.88) | 0.78 (0.65 to 0.93) | 0.0071 |
+| Environment and sustainable development | 19.9% | 22.8% | 0.84 (0.65 to 1.08) | 1.01 (0.81 to 1.25) | 0.99 |
+| Innovation, knowledge, skills and public goals | 59.2% | 81.0% | 0.34 (0.29 to 0.40) | 0.38 (0.32 to 0.45) | 4e-27 |
+| Regulatory approach and legal frameworks | 46.8% | 40.9% | 1.27 (1.10 to 1.47) | 1.00 (0.83 to 1.21) | 0.99 |
+| Assurance and enforcement mechanisms | 62.6% | 55.2% | 1.36 (1.16 to 1.59) | 1.52 (1.27 to 1.82) | 1.1e-05 |
+
+- Families: 12 of 16 differ before adjustment (q < 0.05) and 12 after; 10 differ both before and after in the same direction; 2 change direction (Accountability, liability and redress; Environment and sustainable development). Families that differ before adjustment and not after: Human control and oversight; Regulatory approach and legal frameworks. Families that differ only after adjustment: Accountability, liability and redress; Care, education and protected groups.
+- Principles: 124 of 128 modeled. 99 differ before adjustment (q < 0.05), 101 after, 89 both before and after in the same direction. 8 change direction, of which 0 differ significantly in both models. Pearson correlation of adjusted with unadjusted log odds ratios 0.980 (Spearman 0.974). Median absolute log odds ratio 0.79 unadjusted, 0.85 adjusted.
+
+### B. How much of what each group expresses a short list of principles covers
+
+An expression is one principle coded present or emphasised in one source. Coverage of a group by a list is the share of the group's expressions that fall on principles in the list. The pooled lists hold the k most common principles among all normative main sources; the general-AI lists hold the k most common among general-AI sources only. Voices are taken from the main corpus plus the purposive supplement (voices with at least 15 normative sources); labor, faith and Indigenous sources come almost entirely from the supplement, which was collected to make them visible, so their rows describe those documents and not a sample.
+
+The lists: 109 of 128 principles have a nearest principle among the eleven of Jobin et al. (2019) and 19 have none; 100 are not specific to physical AI and 28 are.
+
+| Group | Sources | Expressions | Pooled top 10 | Pooled top 20 | Pooled top 30 | General-AI top 20 | Nearest a Jobin et al. principle | Not specific to physical AI (codebook scope general or both) | Own top 10 inside pooled top 20 | Rank correlation with pooled profile |
+|---|---|---|---|---|---|---|---|---|---|---|
+| All normative main sources | 5,279 | 71,450 | 26.7% | 45.4% | 58.2% | 44.8% | 79.6% | 91.6% | 10 of 10 | 1.00 |
+| Physical-AI sources | 2,018 | 27,453 | 20.5% | 37.3% | 48.0% | 35.1% | 78.6% | 81.2% | 9 of 10 | 0.85 |
+| General-AI sources | 3,261 | 43,997 | 30.5% | 50.5% | 64.5% | 50.9% | 80.2% | 98.1% | 10 of 10 | 0.92 |
+| Government | 2,499 | 33,727 | 26.9% | 45.7% | 58.8% | 44.8% | 77.9% | 91.3% | 10 of 10 | 0.98 |
+| Regulator | 483 | 4,831 | 26.7% | 48.5% | 59.6% | 46.4% | 83.3% | 91.3% | 9 of 10 | 0.85 |
+| Intergovernmental | 727 | 13,138 | 25.3% | 43.9% | 58.3% | 43.7% | 78.4% | 93.6% | 10 of 10 | 0.94 |
+| Standards body | 29 | 442 | 27.4% | 52.7% | 62.4% | 47.3% | 81.7% | 90.0% | 10 of 10 | 0.78 |
+| Industry | 136 | 1,545 | 31.1% | 54.9% | 68.0% | 54.8% | 84.1% | 95.8% | 9 of 10 | 0.91 |
+| Academia | 1,152 | 13,384 | 26.8% | 43.9% | 54.7% | 44.0% | 83.1% | 90.1% | 9 of 10 | 0.84 |
+| Think tank | 87 | 1,870 | 26.2% | 43.3% | 56.7% | 43.8% | 80.4% | 91.1% | 10 of 10 | 0.92 |
+| Professional body | 24 | 548 | 26.3% | 43.8% | 53.5% | 43.6% | 88.9% | 95.1% | 10 of 10 | 0.75 |
+| Civil society | 117 | 2,176 | 19.3% | 36.6% | 46.1% | 37.3% | 87.7% | 88.8% | 8 of 10 | 0.67 |
+| Labor | 81 | 1,537 | 17.8% | 32.3% | 38.6% | 33.6% | 91.3% | 96.0% | 4 of 10 | 0.50 |
+| Faith | 43 | 677 | 22.3% | 35.0% | 41.4% | 35.9% | 91.9% | 89.4% | 5 of 10 | 0.36 |
+| Indigenous | 19 | 293 | 20.1% | 38.2% | 46.4% | 40.6% | 90.1% | 99.3% | 4 of 10 | 0.61 |
+| Multistakeholder | 40 | 1,148 | 23.2% | 40.8% | 55.1% | 40.8% | 81.7% | 92.4% | 10 of 10 | 0.90 |
+| News media | 48 | 355 | 31.3% | 50.4% | 62.8% | 48.2% | 69.0% | 93.2% | 8 of 10 | 0.79 |
+| Other | 44 | 533 | 29.6% | 49.2% | 60.6% | 48.6% | 80.1% | 92.9% | 10 of 10 | 0.81 |
+
+Pooled top 20, in order: Promote innovation and competitiveness (49.7%); Responsible and ethical AI (44.8%); Balance innovation and protection (38.6%); Safe and robust AI (38.4%); Protect privacy and personal data (35.5%); AI literacy and lifelong skills (34.0%); Transparency about AI systems (31.6%); Clear accountability for AI outcomes (29.9%); Multi-stakeholder governance (29.8%); International cooperation and harmonization (28.6%); Lifecycle testing and monitoring (28.4%); Human-centered AI serving humanity (28.1%); Non-discrimination and bias prevention (27.8%); Impact assessment and audit (26.8%); Cybersecurity of AI and machines (24.6%); Technical standards (24.5%); AI to improve public services (24.5%); Capable regulators and enforcement (23.5%); Respect for human rights (23.3%); Human oversight of AI systems (22.2%).
+
+General-AI top 20, in order: Promote innovation and competitiveness (58.2%); Responsible and ethical AI (51.0%); Balance innovation and protection (43.9%); Protect privacy and personal data (43.5%); AI literacy and lifelong skills (41.9%); Safe and robust AI (39.1%); Transparency about AI systems (38.1%); Non-discrimination and bias prevention (34.2%); AI to improve public services (33.5%); Multi-stakeholder governance (33.4%); Clear accountability for AI outcomes (32.2%); International cooperation and harmonization (30.3%); Human-centered AI serving humanity (29.9%); Impact assessment and audit (29.6%); Respect for human rights (27.7%); Lifecycle testing and monitoring (25.4%); Capable regulators and enforcement (24.8%); Equitable access, no one left behind (24.5%); Cybersecurity of AI and machines (23.7%); Explainable AI decisions (21.3%).
+
+Physical-AI top 20, in order: Safe and robust AI (37.2%); Promote innovation and competitiveness (36.0%); Responsible and ethical AI (34.9%); Lifecycle testing and monitoring (33.3%); Technical standards (31.5%); Balance innovation and protection (30.1%); Promote robotics, drone and AV industries (26.8%); Clear accountability for AI outcomes (26.1%); International cooperation and harmonization (26.0%); Cybersecurity of AI and machines (25.9%); Human-centered AI serving humanity (25.3%); Authorization, licensing and registration (25.3%); Adapt law to new technology (24.9%); Human oversight of AI systems (24.6%); Multi-stakeholder governance (23.9%); Protect privacy and personal data (22.6%); Impact assessment and audit (22.3%); Capable regulators and enforcement (21.5%); AI literacy and lifelong skills (21.1%); Transparency about AI systems (21.1%).
+
+The physical-AI top 20 and the general-AI top 20 share 15 principles. In the physical-AI top 20 only: Technical standards; Promote robotics, drone and AV industries; Authorization, licensing and registration; Adapt law to new technology; Human oversight of AI systems. In the general-AI top 20 only: Non-discrimination and bias prevention; AI to improve public services; Respect for human rights; Equitable access, no one left behind; Explainable AI decisions.
+
+Principles with no nearest Jobin et al. principle that physical-AI sources express most often: Promote innovation and competitiveness (36.0%); Technical standards (31.5%); Balance innovation and protection (30.1%); Promote robotics, drone and AV industries (26.8%); Adapt law to new technology (24.9%); Dedicated law for autonomous machines (20.6%); Testing permits and sandboxes (17.8%); Innovation-friendly, proportionate regulation (16.3%); Risk-tiered regulation (14.7%); National security (12.3%).
+
+Share of physical-AI normative sources expressing at least one principle specific to physical AI: 76.8%; at least one principle with no nearest Jobin et al. principle: 77.2%. Among general-AI normative sources: 16.5% and 79.4%.
+
+### C. Pooled ranking against a ranking in which every voice weighs the same
+
+Set: main corpus plus supplement, normative sources (5,529). Pooled share: share of all these sources. Voice-balanced share: the unweighted mean over 15 voices of the share within each voice (government 2499, regulator 483, intergovernmental 727, standards body 29, industry 136, academia 1152, think tank 87, professional body 24, civil society 117, labor 81, faith 43, indigenous 19, multistakeholder 40, news media 48, other 44). Government and academia together are 66% of the pooled set and 13% of the voice-balanced one.
+
+- Top 10: the two rankings share 9 principles. Enter when voices are balanced: Non-discrimination and bias prevention (pooled rank 11). Leave: Multi-stakeholder governance (balanced rank 12).
+- Top 20: the two rankings share 18 principles. Enter when voices are balanced: Equitable access, no one left behind (pooled rank 22); Explainable AI decisions (pooled rank 23). Leave: Cybersecurity of AI and machines (balanced rank 21); AI to improve public services (balanced rank 35).
+- Top 30: the two rankings share 24 principles. Enter when voices are balanced: Fair sharing of AI benefits (pooled rank 32); Minimize environmental footprint (pooled rank 34); Participatory co-design with affected people (pooled rank 61); Binding law over self-regulation (pooled rank 46); Respect for human dignity (pooled rank 51); Augment, not replace, workers (pooled rank 48). Leave: AI to improve public services (balanced rank 35); Risk-tiered regulation (balanced rank 36); Innovation-friendly, proportionate regulation (balanced rank 44); Prevent misuse and malicious use (balanced rank 43); National technological and data sovereignty (balanced rank 48); AI for sustainable development (balanced rank 40).
+- Spearman correlation of the two rankings over 128 principles: 0.92.
+- Largest gains in rank when voices are balanced: Free, prior and informed consent (126 to 72); Indigenous data sovereignty (124 to 70); Indigenous participation and treaty partnership (122 to 69); Participatory co-design with affected people (61 to 26); AI use faithful to religious teaching (123 to 91); Well-being before profit and efficiency (89 to 60); Protect jobs against automation (110 to 84); Worker consultation on workplace AI (88 to 63); Worker data rights and monitoring limits (109 to 85); Respect for human dignity (51 to 29).
+- Largest losses: Prevent catastrophic AI risks (73 to 110); Military advantage from AI and robots (81 to 114); Dedicated law for autonomous machines (60 to 86); Mandatory insurance (87 to 113); Drones must not endanger people (98 to 123); Uniform national rules (93 to 118); Testing permits and sandboxes (33 to 54); Authorization, licensing and registration (38 to 58); National technological and data sovereignty (29 to 48); Innovation-friendly, proportionate regulation (25 to 44).
+- Share of all expressions by family, pooled then voice-balanced: Human dignity, ethics and the human-machine relationship 10.0% / 10.8%; Safety of people and reliability of machines 9.3% / 8.2%; Human control and oversight 4.8% / 5.1%; Accountability, liability and redress 5.7% / 6.0%; Transparency and explainability 6.6% / 7.0%; Fairness, inclusion and non-discrimination 5.8% / 6.6%; Privacy, data and surveillance 6.4% / 6.0%; Work and economic justice 3.2% / 4.9%; Care, education and protected groups 1.4% / 1.6%; Peace, security and the use of force 3.3% / 2.8%; Democracy, participation and who decides 6.3% / 7.1%; Sovereignty, global justice and plural worldviews 4.2% / 5.3%; Environment and sustainable development 2.2% / 2.3%; Innovation, knowledge, skills and public goals 12.5% / 10.4%; Regulatory approach and legal frameworks 6.3% / 5.0%; Assurance and enforcement mechanisms 11.9% / 10.8%.
+
+### Caveats
+
+- Adjustment uses labels assigned by the reading model (voice, document form, physical AI) and cannot remove what they miss.
+- The voice-balanced ranking gives the same weight to voices represented by 19 documents as to voices represented by thousands; it is a sensitivity analysis of the aggregation rule, not an estimate of what any population wants.
+- Coverage counts expressions, so sources that express many principles weigh more.
+
+# Part E. Limitations (all must be carried into the paper)
+
+
+**The coders were language models.** Every reading in this study was done by a language model. We report agreement between independent models of different sizes, agreement of one model with itself, and the share of supporting quotes found verbatim in the source. These figures bound how consistent the coding is. They do not show that it is correct, because models of one family can share a blind spot. Validation against trained human coders on a stratified sample is planned and has not been done. Until then, results for individual principles with lower agreement (Supplement A lists them) should be read as provisional, and small differences between groups should not be over-interpreted. Model errors can also correlate with the kind of source (Ashwin et al., 2025); agreement was no lower for thin voices or for sources not in English, but industry and standards-body sources were too few in the agreement sample to say the same for them with confidence.
+
+**The corpus is a collection, not a sample of a known population.** The main corpus came from searches and crawls for governance documents about AI and physical AI, followed by two relevance screens. It over-represents what is published on the open web by governments, intergovernmental bodies and universities, in or near English, and recently. The United States, the United Kingdom and EU bodies together supply 38% of the main corpus. Shares in this paper describe this corpus. They are not estimates of what all governments, firms or unions say.
+
+**Thin voices are thin, and the supplement is purposive.** The supplement of labor, faith, Indigenous, Global South and advocacy documents was assembled by targeted search to make those voices visible. It is small (252 documents), mostly in English and mostly from Europe and North America. Some groups within it are too small to describe: faith traditions other than Christianity, Indigenous peoples outside Aotearoa New Zealand, Canada, the United States and Sápmi, and unions in low- and middle-income countries. There is also a circularity to keep in mind: a document was sought because of who issued it, so finding that unions speak about workers is not a discovery. The informative results are the specific ideas these voices state and how rarely the same ideas appear elsewhere. A number of documents we looked for could not be retrieved, because the sites refuse automated access and we did not work around such refusals; Supplement E lists them.
+
+**Labels of voice, place and time are imperfect.** The kind of issuer was assigned by the model from the text and the web host. Agreement between models on this label was high, but individual errors remain: we found, for example, a defense ministry document labeled as academic and a consultancy report labeled as industry. The industry voice is dominated by one kind of document, case studies of AI assurance published in one country, and should not be read as the voice of robot makers. The intergovernmental voice is largely the European Union. A year is known for 79% of sources. A source counts once however long or influential it is: a national law and a press release weigh the same, and we do not measure influence, adoption or enforcement.
+
+**Stating is not doing.** We measure what sources say. The analysis of binding force and mechanisms shows which values come with obligations and enforcement on paper; it cannot show whether those obligations are met. Co-occurrence of a value and a mechanism in one source does not prove that the mechanism serves the value.
+
+**The codebook is one defensible way to divide a continuum.** Other analysts would draw some boundaries differently. The level of every share also depends on how generously a mention is counted: the second reading records brief mentions and finds 13.5 principles in a normative source on average, the first reading 5.9. Rankings and contrasts agree between the two readings (Section 4.12); levels do not, and a share in this paper should be read as "mentions at least briefly". Richness saturates at the size of the codebook by construction, so our diversity results rest on rarefied measures and on distances between profiles, not on raw counts. Long sources were read as excerpts (8.8% of sources exceeded the reading window), so principles stated only deep in a long document can be missed. Translations of quotes from languages other than English are ours.
+
+**Physical AI is a moving target.** The corpus ends in 2026. Humanoid robots, robot foundation models and autonomous systems in armed conflict are changing quickly, and the balance of the debate may change with them.
+
+# Part F. Release status
+
+- Public now: the first-pass and second-pass coding instructions and output schemas, the final codebook (128 principles,
+  16 families, with definitions, inclusions, exclusions and the cluster map), every script, the agreement reports and all
+  aggregate result tables.
+- Not public: per-source tables (web addresses, titles, per-source codes and quotes). They reproduce the earlier
+  collection's list of sources and passages of copyrighted text. No decision has been taken to release a per-source matrix.
+- Source texts are not redistributed.
+- Human validation kit: prepared (640 sampled positive codes for a precision check; 120 sources for blind coding; two
+  coders per item); not yet used.
+
+
+# Part G. Master table: the 128 principles
+
+Shares are of normative main sources (all 5,279; physical AI 2,018; general AI 3,261), closed layer. Scope: whether the codebook marks the principle as specific to physical AI. Origin: `thin_voice` marks principles kept in the codebook because thin voices state them. q: Benjamini-Hochberg adjusted p of Fisher's exact test, physical against general.
+
+| Id | Family | Principle | Kind | Scope | Origin | All | Physical | General | Difference (points) | q |
+|---|---|---|---|---|---|---|---|---|---|---|
+| P001 | F01 human dignity, ethics and the human-machine relationship | Respect for human dignity | ethical_value | general | common | 9.5% | 11.3% | 8.4% | +2.9 | 0.00097 |
+| P002 | F01 human dignity, ethics and the human-machine relationship | Respect for human rights | right_or_entitlement | general | common | 23.3% | 16.2% | 27.7% | -11.5 | 5.1e-22 |
+| P003 | F01 human dignity, ethics and the human-machine relationship | Human-centered AI serving humanity | ethical_value | general | common | 28.1% | 25.3% | 29.9% | -4.6 | 0.00041 |
+| P004 | F01 human dignity, ethics and the human-machine relationship | Well-being before profit and efficiency | ethical_value | general | thin_voice | 2.9% | 3.7% | 2.4% | +1.2 | 0.014 |
+| P005 | F01 human dignity, ethics and the human-machine relationship | Preserve human autonomy | ethical_value | general | common | 11.9% | 10.6% | 12.7% | -2.2 | 0.022 |
+| P006 | F01 human dignity, ethics and the human-machine relationship | Responsible and ethical AI | ethical_value | general | common | 44.8% | 34.9% | 51.0% | -16.1 | 8.9e-30 |
+| P007 | F01 human dignity, ethics and the human-machine relationship | Ethics built into machine behavior | technical_requirement | both | common | 5.0% | 10.0% | 2.0% | +8.0 | 3e-36 |
+| P008 | F01 human dignity, ethics and the human-machine relationship | No legal personhood for AI | governance_principle | both | common | 3.1% | 6.0% | 1.3% | +4.7 | 2.5e-20 |
+| P009 | F01 human dignity, ethics and the human-machine relationship | Moral consideration for robots | ethical_value | both | minority_view | 1.2% | 2.6% | 0.3% | +2.4 | 3.4e-14 |
+| P010 | F01 human dignity, ethics and the human-machine relationship | Honest, respectful social robots | ethical_value | physical_ai_specific | common | 2.8% | 5.3% | 1.2% | +4.1 | 3e-17 |
+| P011 | F02 safety of people and reliability of machines | Safe and robust AI | technical_requirement | general | common | 38.4% | 37.2% | 39.1% | -1.9 | 0.2 |
+| P012 | F02 safety of people and reliability of machines | Prevent catastrophic AI risks | governance_principle | general | common | 5.7% | 4.5% | 6.4% | -2.0 | 0.0035 |
+| P013 | F02 safety of people and reliability of machines | Prevent misuse and malicious use | governance_principle | both | common | 15.1% | 15.2% | 15.1% | +0.0 | 0.98 |
+| P014 | F02 safety of people and reliability of machines | Physical safety of people near machines | technical_requirement | physical_ai_specific | common | 5.8% | 13.7% | 0.9% | +12.8 | 4.1e-84 |
+| P015 | F02 safety of people and reliability of machines | Fail-safe fallback to safe state | technical_requirement | physical_ai_specific | common | 4.9% | 10.8% | 1.3% | +9.6 | 1.2e-53 |
+| P016 | F02 safety of people and reliability of machines | Emergency stop | technical_requirement | physical_ai_specific | common | 5.3% | 9.9% | 2.5% | +7.4 | 7.4e-30 |
+| P017 | F02 safety of people and reliability of machines | Operate within defined conditions | technical_requirement | physical_ai_specific | common | 7.6% | 17.6% | 1.3% | +16.3 | 1.4e-106 |
+| P018 | F02 safety of people and reliability of machines | Safety of self-learning machines | technical_requirement | physical_ai_specific | common | 5.1% | 7.9% | 3.4% | +4.4 | 6.6e-12 |
+| P019 | F02 safety of people and reliability of machines | Automated vehicles safer than human drivers | policy_goal | physical_ai_specific | common | 3.5% | 8.9% | 0.2% | +8.7 | 2.4e-66 |
+| P020 | F02 safety of people and reliability of machines | Safety and precaution before deployment | ethical_value | both | common | 7.8% | 14.0% | 4.0% | +10.0 | 1.7e-37 |
+| P021 | F02 safety of people and reliability of machines | Priority for vulnerable road users | technical_requirement | physical_ai_specific | common | 1.3% | 3.5% | 0.0% | +3.5 | 1e-29 |
+| P022 | F02 safety of people and reliability of machines | Drones must not endanger people | technical_requirement | physical_ai_specific | common | 3.2% | 8.4% | 0.0% | +8.4 | 1.3e-70 |
+| P023 | F02 safety of people and reliability of machines | Cybersecurity of AI and machines | technical_requirement | both | common | 24.6% | 25.9% | 23.7% | +2.1 | 0.093 |
+| P024 | F03 human control and oversight | Human oversight of AI systems | governance_principle | general | common | 22.2% | 24.6% | 20.7% | +4.0 | 0.0011 |
+| P025 | F03 human control and oversight | Human-in-command of technology | governance_principle | general | common | 7.1% | 9.7% | 5.4% | +4.3 | 1.2e-08 |
+| P026 | F03 human control and oversight | Human makes the final decision | governance_principle | general | common | 13.5% | 9.8% | 15.8% | -6.0 | 8.1e-10 |
+| P027 | F03 human control and oversight | Right to a human alternative | right_or_entitlement | general | common | 2.9% | 1.7% | 3.6% | -2.0 | 3.2e-05 |
+| P028 | F03 human control and oversight | Calibrated trust, no overreliance | procedural_requirement | both | common | 11.1% | 10.1% | 11.7% | -1.6 | 0.082 |
+| P029 | F03 human control and oversight | Human can take back control | technical_requirement | physical_ai_specific | common | 4.4% | 10.7% | 0.5% | +10.2 | 8e-72 |
+| P030 | F03 human control and oversight | Human operator on board | procedural_requirement | physical_ai_specific | thin_voice | 1.6% | 4.2% | 0.0% | +4.2 | 2.6e-34 |
+| P031 | F03 human control and oversight | Clinicians keep final judgment | governance_principle | general | thin_voice | 1.9% | 2.8% | 1.3% | +1.5 | 0.00022 |
+| P032 | F04 accountability, liability and redress | Clear accountability for AI outcomes | governance_principle | general | common | 29.9% | 26.1% | 32.2% | -6.1 | 3.3e-06 |
+| P033 | F04 accountability, liability and redress | Responsibility stays with humans | ethical_value | both | common | 12.5% | 18.6% | 8.8% | +9.9 | 1.6e-24 |
+| P034 | F04 accountability, liability and redress | Clear liability for AI harms | governance_principle | general | common | 8.1% | 10.6% | 6.6% | +4.0 | 4e-07 |
+| P035 | F04 accountability, liability and redress | Liability for autonomous machine harms | governance_principle | physical_ai_specific | common | 5.9% | 14.5% | 0.6% | +13.9 | 1.1e-99 |
+| P036 | F04 accountability, liability and redress | Redress and compensation for harm | right_or_entitlement | general | common | 12.8% | 10.8% | 14.1% | -3.3 | 0.0007 |
+| P037 | F04 accountability, liability and redress | Right to contest and human review | right_or_entitlement | general | common | 8.1% | 3.4% | 10.9% | -7.5 | 4.1e-24 |
+| P038 | F05 transparency and explainability | Transparency about AI systems | governance_principle | general | common | 31.6% | 21.1% | 38.1% | -17.0 | 1e-38 |
+| P039 | F05 transparency and explainability | Explainable AI decisions | technical_requirement | general | common | 18.9% | 15.0% | 21.3% | -6.3 | 2.1e-08 |
+| P040 | F05 transparency and explainability | Traceable and auditable operation | technical_requirement | both | common | 16.6% | 17.9% | 15.7% | +2.2 | 0.042 |
+| P041 | F05 transparency and explainability | Disclose AI interaction and content | procedural_requirement | general | common | 12.2% | 5.0% | 16.6% | -11.6 | 4.1e-39 |
+| P042 | F05 transparency and explainability | Honest information on automation limits | procedural_requirement | both | common | 11.4% | 14.7% | 9.3% | +5.4 | 4.5e-09 |
+| P043 | F06 fairness, inclusion and non-discrimination | Non-discrimination and bias prevention | right_or_entitlement | general | common | 27.8% | 17.3% | 34.2% | -16.9 | 1.5e-41 |
+| P044 | F06 fairness, inclusion and non-discrimination | Gender equality and diversity | ethical_value | general | common | 9.4% | 6.3% | 11.2% | -5.0 | 1.8e-09 |
+| P045 | F06 fairness, inclusion and non-discrimination | Equitable access, no one left behind | policy_goal | general | common | 19.6% | 11.8% | 24.5% | -12.6 | 3.9e-30 |
+| P046 | F06 fairness, inclusion and non-discrimination | Fair sharing of AI benefits | policy_goal | general | common | 13.2% | 8.6% | 16.1% | -7.5 | 2.2e-15 |
+| P047 | F06 fairness, inclusion and non-discrimination | Accessibility for disabled people | right_or_entitlement | general | thin_voice | 5.6% | 4.2% | 6.5% | -2.3 | 0.00062 |
+| P048 | F06 fairness, inclusion and non-discrimination | Accessible automated vehicles | right_or_entitlement | physical_ai_specific | thin_voice | 1.1% | 2.6% | 0.2% | +2.4 | 1.3e-16 |
+| P049 | F07 privacy, data and surveillance | Protect privacy and personal data | right_or_entitlement | general | common | 35.5% | 22.7% | 43.5% | -20.8 | 3.4e-54 |
+| P050 | F07 privacy, data and surveillance | Consent and data subject rights | right_or_entitlement | general | common | 12.5% | 8.3% | 15.1% | -6.8 | 2e-13 |
+| P051 | F07 privacy, data and surveillance | Data minimization and privacy by design | technical_requirement | general | common | 13.2% | 7.5% | 16.7% | -9.2 | 9.1e-23 |
+| P052 | F07 privacy, data and surveillance | Privacy around robots, vehicles and drones | right_or_entitlement | physical_ai_specific | common | 4.8% | 11.2% | 0.9% | +10.3 | 4.3e-65 |
+| P053 | F07 privacy, data and surveillance | Ban mass surveillance and emotion recognition | governance_principle | general | common | 2.7% | 2.0% | 3.2% | -1.2 | 0.011 |
+| P054 | F07 privacy, data and surveillance | Authorized, proportionate biometric surveillance | procedural_requirement | general | common | 3.8% | 3.6% | 3.9% | -0.3 | 0.64 |
+| P055 | F07 privacy, data and surveillance | Data governed for public benefit | governance_principle | general | common | 13.3% | 8.0% | 16.7% | -8.7 | 4.7e-20 |
+| P056 | F08 work and economic justice | Augment, not replace, workers | ethical_value | general | common | 10.8% | 10.9% | 10.8% | +0.1 | 0.94 |
+| P057 | F08 work and economic justice | Just transition for displaced workers | policy_goal | general | common | 8.1% | 7.1% | 8.6% | -1.5 | 0.071 |
+| P058 | F08 work and economic justice | Protect jobs against automation | policy_goal | both | thin_voice | 1.2% | 1.3% | 1.2% | +0.1 | 0.74 |
+| P059 | F08 work and economic justice | Workers share automation gains | policy_goal | general | common | 0.9% | 1.2% | 0.6% | +0.6 | 0.038 |
+| P060 | F08 work and economic justice | Worker consultation on workplace AI | procedural_requirement | general | common | 3.1% | 3.2% | 3.1% | +0.2 | 0.77 |
+| P061 | F08 work and economic justice | Collective bargaining over technology | procedural_requirement | general | thin_voice | 0.8% | 0.6% | 0.9% | -0.3 | 0.23 |
+| P062 | F08 work and economic justice | Worker data rights and monitoring limits | right_or_entitlement | general | thin_voice | 1.5% | 1.7% | 1.4% | +0.4 | 0.38 |
+| P063 | F08 work and economic justice | Workers' rights under algorithmic management | right_or_entitlement | general | common | 1.6% | 1.1% | 2.0% | -0.9 | 0.017 |
+| P064 | F08 work and economic justice | Occupational safety under automation | governance_principle | both | common | 4.6% | 9.1% | 1.9% | +7.2 | 1.7e-32 |
+| P065 | F08 work and economic justice | Labor standards across AI value chain | right_or_entitlement | general | thin_voice | 0.2% | 0.2% | 0.2% | +0.1 | 0.56 |
+| P066 | F08 work and economic justice | Creators' rights and human authorship | right_or_entitlement | general | common | 4.4% | 0.8% | 6.7% | -5.8 | 5.5e-28 |
+| P067 | F09 care, education and protected groups | Right to human contact in care | right_or_entitlement | both | common | 2.2% | 4.2% | 1.0% | +3.2 | 1.8e-13 |
+| P068 | F09 care, education and protected groups | Dignity and consent of care recipients | right_or_entitlement | physical_ai_specific | common | 2.2% | 4.7% | 0.7% | +4.0 | 6.5e-21 |
+| P069 | F09 care, education and protected groups | Evidence-based medical AI and robotics | procedural_requirement | both | common | 3.2% | 4.1% | 2.6% | +1.5 | 0.0035 |
+| P070 | F09 care, education and protected groups | Special protection for children | right_or_entitlement | general | common | 6.8% | 3.8% | 8.6% | -4.9 | 3.3e-12 |
+| P071 | F09 care, education and protected groups | No sexual abuse imagery or deepfakes | governance_principle | both | common | 3.0% | 1.1% | 4.1% | -3.0 | 4.7e-11 |
+| P072 | F09 care, education and protected groups | AI supports, not replaces, teachers | governance_principle | general | common | 1.5% | 0.7% | 2.0% | -1.3 | 0.0002 |
+| P073 | F10 peace, security and the use of force | Meaningful human control over force | governance_principle | physical_ai_specific | common | 4.6% | 11.0% | 0.7% | +10.3 | 3.8e-68 |
+| P074 | F10 peace, security and the use of force | No machine decision to kill | ethical_value | physical_ai_specific | thin_voice | 2.1% | 5.0% | 0.2% | +4.8 | 5.9e-33 |
+| P075 | F10 peace, security and the use of force | Ban fully autonomous weapons | governance_principle | physical_ai_specific | common | 1.5% | 3.3% | 0.4% | +2.9 | 1.3e-16 |
+| P076 | F10 peace, security and the use of force | Prohibit unpredictable or anti-personnel weapons | governance_principle | physical_ai_specific | common | 2.3% | 5.8% | 0.1% | +5.7 | 5.2e-44 |
+| P077 | F10 peace, security and the use of force | Compliance with international humanitarian law | governance_principle | physical_ai_specific | common | 4.7% | 11.6% | 0.4% | +11.2 | 2.3e-82 |
+| P078 | F10 peace, security and the use of force | Binding autonomous weapons treaty | policy_goal | physical_ai_specific | common | 2.1% | 5.1% | 0.3% | +4.8 | 1.7e-32 |
+| P079 | F10 peace, security and the use of force | International arms control of military AI | governance_principle | physical_ai_specific | common | 3.9% | 8.8% | 0.9% | +7.9 | 9.9e-47 |
+| P080 | F10 peace, security and the use of force | Technology for peace, not war | ethical_value | both | thin_voice | 1.0% | 1.2% | 0.9% | +0.3 | 0.35 |
+| P081 | F10 peace, security and the use of force | Responsible, accountable military AI | governance_principle | physical_ai_specific | common | 3.7% | 8.8% | 0.6% | +8.2 | 1.4e-53 |
+| P082 | F10 peace, security and the use of force | Military advantage from AI and robots | policy_goal | physical_ai_specific | common | 5.1% | 8.7% | 2.9% | +5.8 | 1e-19 |
+| P083 | F10 peace, security and the use of force | No armed police or civilian robots | governance_principle | physical_ai_specific | thin_voice | 0.6% | 1.6% | 0.0% | +1.6 | 1.6e-12 |
+| P084 | F10 peace, security and the use of force | National security | policy_goal | general | common | 11.7% | 12.3% | 11.3% | +1.0 | 0.32 |
+| P085 | F11 democracy, participation and who decides | Multi-stakeholder governance | governance_principle | general | common | 29.8% | 23.9% | 33.4% | -9.4 | 5.1e-13 |
+| P086 | F11 democracy, participation and who decides | Public participation and deliberation | procedural_requirement | general | common | 12.9% | 8.4% | 15.6% | -7.3 | 1.1e-14 |
+| P087 | F11 democracy, participation and who decides | Participatory co-design with affected people | procedural_requirement | general | common | 6.6% | 6.4% | 6.7% | -0.3 | 0.76 |
+| P088 | F11 democracy, participation and who decides | Protect democracy and information integrity | governance_principle | general | common | 9.9% | 4.7% | 13.2% | -8.5 | 3.8e-25 |
+| P089 | F11 democracy, participation and who decides | Curb concentrated tech power | governance_principle | general | common | 4.0% | 1.8% | 5.4% | -3.6 | 5.1e-11 |
+| P090 | F11 democracy, participation and who decides | Lawful, transparent government AI | governance_principle | general | common | 5.8% | 2.1% | 8.1% | -6.0 | 9.4e-22 |
+| P091 | F11 democracy, participation and who decides | Public trust in AI | policy_goal | general | common | 16.1% | 11.0% | 19.2% | -8.2 | 1.9e-15 |
+| P092 | F12 sovereignty, global justice and plural worldviews | National technological and data sovereignty | policy_goal | general | common | 14.7% | 10.4% | 17.4% | -7.0 | 2.5e-12 |
+| P093 | F12 sovereignty, global justice and plural worldviews | Global South voice and equity | governance_principle | general | thin_voice | 4.1% | 2.2% | 5.4% | -3.2 | 9.8e-09 |
+| P094 | F12 sovereignty, global justice and plural worldviews | International cooperation and harmonization | governance_principle | general | common | 28.6% | 26.0% | 30.3% | -4.3 | 0.00097 |
+| P095 | F12 sovereignty, global justice and plural worldviews | Indigenous data sovereignty | right_or_entitlement | general | thin_voice | 0.6% | 0.2% | 0.8% | -0.6 | 0.0035 |
+| P096 | F12 sovereignty, global justice and plural worldviews | Free, prior and informed consent | right_or_entitlement | general | thin_voice | 0.2% | 0.0% | 0.2% | -0.2 | 0.033 |
+| P097 | F12 sovereignty, global justice and plural worldviews | Indigenous participation and treaty partnership | governance_principle | general | thin_voice | 0.8% | 0.4% | 1.0% | -0.6 | 0.018 |
+| P098 | F12 sovereignty, global justice and plural worldviews | Culturally grounded AI and ethics | ethical_value | general | thin_voice | 7.1% | 4.5% | 8.8% | -4.3 | 4e-09 |
+| P099 | F12 sovereignty, global justice and plural worldviews | Religious ministry stays human | ethical_value | general | thin_voice | 0.0% | 0.0% | 0.0% | +0.0 | 1 |
+| P100 | F12 sovereignty, global justice and plural worldviews | AI use faithful to religious teaching | ethical_value | general | thin_voice | 0.6% | 0.8% | 0.4% | +0.4 | 0.11 |
+| P101 | F13 environment and sustainable development | Minimize environmental footprint | governance_principle | both | common | 13.1% | 12.9% | 13.2% | -0.2 | 0.85 |
+| P102 | F13 environment and sustainable development | AI for sustainable development | policy_goal | general | common | 14.5% | 9.6% | 17.5% | -7.9 | 1.9e-15 |
+| P103 | F13 environment and sustainable development | Automated mobility for public benefit | policy_goal | physical_ai_specific | common | 2.3% | 5.2% | 0.6% | +4.7 | 4e-27 |
+| P104 | F14 innovation, knowledge, skills and public goals | Promote innovation and competitiveness | policy_goal | general | common | 49.7% | 36.0% | 58.2% | -22.2 | 6.7e-55 |
+| P105 | F14 innovation, knowledge, skills and public goals | Balance innovation and protection | governance_principle | general | common | 38.6% | 30.1% | 43.9% | -13.8 | 2.6e-23 |
+| P106 | F14 innovation, knowledge, skills and public goals | Promote robotics, drone and AV industries | policy_goal | physical_ai_specific | common | 12.6% | 26.8% | 3.7% | +23.1 | 6.6e-131 |
+| P107 | F14 innovation, knowledge, skills and public goals | AI to improve public services | policy_goal | general | common | 24.5% | 9.8% | 33.6% | -23.7 | 1.9e-91 |
+| P108 | F14 innovation, knowledge, skills and public goals | AI literacy and lifelong skills | policy_goal | general | common | 34.0% | 21.1% | 41.9% | -20.8 | 2.5e-55 |
+| P109 | F14 innovation, knowledge, skills and public goals | Open science and open source | governance_principle | general | common | 7.3% | 5.2% | 8.6% | -3.5 | 2.4e-06 |
+| P110 | F14 innovation, knowledge, skills and public goals | Research integrity and professional ethics | procedural_requirement | general | common | 8.4% | 11.4% | 6.6% | +4.8 | 4.9e-09 |
+| P111 | F15 regulatory approach and legal frameworks | Risk-tiered regulation | governance_principle | general | common | 17.5% | 14.7% | 19.2% | -4.5 | 4.3e-05 |
+| P112 | F15 regulatory approach and legal frameworks | Prohibit unacceptable AI practices | governance_principle | general | common | 5.9% | 4.0% | 7.1% | -3.1 | 2.9e-06 |
+| P113 | F15 regulatory approach and legal frameworks | Binding law over self-regulation | governance_principle | general | common | 10.6% | 10.0% | 10.9% | -1.0 | 0.3 |
+| P114 | F15 regulatory approach and legal frameworks | Innovation-friendly, proportionate regulation | governance_principle | general | common | 17.9% | 16.2% | 18.9% | -2.7 | 0.017 |
+| P115 | F15 regulatory approach and legal frameworks | Adapt law to new technology | governance_principle | general | common | 22.0% | 24.9% | 20.2% | +4.7 | 0.0001 |
+| P116 | F15 regulatory approach and legal frameworks | Dedicated law for autonomous machines | governance_principle | physical_ai_specific | common | 8.3% | 20.6% | 0.6% | +19.9 | 1e-152 |
+| P117 | F15 regulatory approach and legal frameworks | Uniform national rules | governance_principle | both | common | 3.8% | 6.2% | 2.4% | +3.8 | 1.7e-11 |
+| P118 | F15 regulatory approach and legal frameworks | Preserve state and local authority | governance_principle | both | thin_voice | 1.1% | 2.0% | 0.6% | +1.4 | 3.3e-06 |
+| P119 | F16 assurance and enforcement mechanisms | Authorization, licensing and registration | procedural_requirement | both | common | 13.5% | 25.3% | 6.2% | +19.1 | 4.7e-83 |
+| P120 | F16 assurance and enforcement mechanisms | Technical standards | procedural_requirement | both | common | 24.5% | 31.5% | 20.1% | +11.4 | 5.5e-20 |
+| P121 | F16 assurance and enforcement mechanisms | Certification and conformity assessment | procedural_requirement | both | common | 12.1% | 20.1% | 7.1% | +13.0 | 1.5e-42 |
+| P122 | F16 assurance and enforcement mechanisms | Lifecycle testing and monitoring | procedural_requirement | both | common | 28.4% | 33.3% | 25.4% | +7.9 | 1.6e-09 |
+| P123 | F16 assurance and enforcement mechanisms | Testing permits and sandboxes | procedural_requirement | both | common | 14.3% | 17.8% | 12.2% | +5.6 | 3.6e-08 |
+| P124 | F16 assurance and enforcement mechanisms | Incident reporting and data recorders | procedural_requirement | both | common | 10.4% | 16.4% | 6.7% | +9.7 | 5.1e-28 |
+| P125 | F16 assurance and enforcement mechanisms | Mandatory insurance | procedural_requirement | both | common | 4.5% | 10.8% | 0.5% | +10.4 | 5e-73 |
+| P126 | F16 assurance and enforcement mechanisms | Impact assessment and audit | procedural_requirement | general | common | 26.8% | 22.4% | 29.6% | -7.3 | 9.8e-09 |
+| P127 | F16 assurance and enforcement mechanisms | Public procurement conditions | procedural_requirement | general | common | 5.9% | 4.1% | 7.1% | -3.0 | 9.1e-06 |
+| P128 | F16 assurance and enforcement mechanisms | Capable regulators and enforcement | procedural_requirement | general | common | 23.5% | 21.5% | 24.8% | -3.3 | 0.0079 |

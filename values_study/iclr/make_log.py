@@ -1,0 +1,90 @@
+"""Assemble the experimental log for the conference-paper pipeline from the built report, its supplement and the
+aggregate results. Run from anywhere:  python3 values_study/iclr/make_log.py
+The log holds every number the paper may use. It is built only from files already in the repository."""
+import csv, json, os, re
+HERE = os.path.dirname(os.path.abspath(__file__)); STUDY = os.path.dirname(HERE)
+P = open(os.path.join(STUDY, "paper", "paper.md"), encoding="utf-8").read()
+SUP = open(os.path.join(STUDY, "paper", "supplement.md"), encoding="utf-8").read()
+
+
+def section(text, start, stops):
+    """Text from the heading line `start` up to the first of the heading lines in `stops`."""
+    i = text.index("\n" + start + "\n") + 1
+    j = min([text.index("\n" + s + "\n", i) for s in stops if ("\n" + s + "\n") in text[i:]] or [len(text)])
+    return text[i:j].strip()
+
+
+def clean(t, shift=1):
+    t = re.sub(r"!\[(.*?)\]\((figures/[^)]+)\)", lambda m: "[Figure in the earlier long report, file " + m.group(2).split("/")[-1] + ": " + m.group(1).replace("**", "") + "]", t, flags=re.S)
+    t = re.sub(r"^(#+) ", lambda m: "#" * (len(m.group(1)) + shift) + " ", t, flags=re.M)
+    return t
+
+
+parts = []
+parts.append("""# Experimental log
+
+This file is the complete record of what was done and found. Every number a paper may state about this study must come
+from here. It is assembled from the study's long report, its technical supplement and its aggregate result files.
+
+How to read it:
+- Part A is the data and method as executed. Part B is the technical detail (models, prompts, codebook building, every
+  agreement table, known data problems, the validation plan). Part C is the results. Part D holds analyses added for the
+  conference paper. Part E is the list of limitations, which must be carried into any paper. Part F is the release
+  status. Part G is the master table of all 128 principles.
+- "Section 4.x", "Table n", "Figure n" and "Supplement X" inside Parts A to C are the numbering of the earlier long
+  report, not of the paper to be written.
+- Hedges in this file are part of the record. In particular: the coders were language models of one family; every
+  agreement figure is between models; validation against human coders is prepared and has NOT been done; the corpus is a
+  collection, not a probability sample; the supplement of thin voices was collected on purpose; shares describe this
+  corpus.
+- Model tiers: "the small model" is claude-haiku-5-5, "the mid-sized model" is claude-sonnet-5-5, "the largest model" is
+  claude-opus-5-5 (Part B gives the run settings).
+""")
+parts.append("# Part A. Data and methods as executed\n\n" + clean(section(P, "# 3 Data and methods", ["# 4 Findings"]).split("\n", 1)[1]))
+b = []
+for start, stops in (("## A.4 Models and run settings", ["## A.5 First pass: fields and rules"]),
+                     ("## A.5 First pass: fields and rules", ["## A.6 Building the codebook"]),
+                     ("## A.6 Building the codebook", ["## A.7 The two layers of the matrix"]),
+                     ("## A.7 The two layers of the matrix", ["## A.8 Derived fields and comparison groups (`derive.py`)"]),
+                     ("## A.8 Derived fields and comparison groups (`derive.py`)", ["## A.9 Agreement tables"]),
+                     ("## A.9 Agreement tables", ["## A.10 Known data-quality problems and how each was handled"]),
+                     ("## A.10 Known data-quality problems and how each was handled", ["## A.11 Validation plan"]),
+                     ("## A.11 Validation plan", ["## A.12 Analysis sets (`analysis_common.py`)"]),
+                     ("## A.12 Analysis sets (`analysis_common.py`)", ["## A.13 Reproducing the study"])):
+    b.append(clean(section(SUP, start, stops), 0))
+parts.append("# Part B. Technical detail\n\n" + "\n\n".join(b))
+parts.append("# Part C. Results\n\n" + clean(section(P, "# 4 Findings", ["# 5 What each voice adds"]).split("\n", 1)[1])
+             + "\n\n" + clean(section(P, "## 5.7 Nine ideas that would be missing", ["# 6 Discussion"]), 0))
+d = open(os.path.join(STUDY, "results", "closed", "50_target_analyses", "50_target_analyses_summary.md"), encoding="utf-8").read()
+parts.append("# Part D. Analyses added for the conference paper\n\nComputed by `values_study/scripts/50_target_analyses.py` from the same closed-layer "
+             "matrix.\n\n" + clean(d.split("\n", 1)[1].strip(), 1))
+extra = os.path.join(HERE, "log_extra.md")
+if os.path.exists(extra): parts.append(open(extra, encoding="utf-8").read().strip())
+parts.append("# Part E. Limitations (all must be carried into the paper)\n\n" + clean(section(P, "# 8 Limitations", ["# 9 Conclusion"]).split("\n", 1)[1]))
+parts.append("""# Part F. Release status
+
+- Public now: the first-pass and second-pass coding instructions and output schemas, the final codebook (128 principles,
+  16 families, with definitions, inclusions, exclusions and the cluster map), every script, the agreement reports and all
+  aggregate result tables.
+- Not public: per-source tables (web addresses, titles, per-source codes and quotes). They reproduce the earlier
+  collection's list of sources and passages of copyrighted text. No decision has been taken to release a per-source matrix.
+- Source texts are not redistributed.
+- Human validation kit: prepared (640 sampled positive codes for a precision check; 120 sources for blind coding; two
+  coders per item); not yet used.
+""")
+cb = json.load(open(os.path.join(STUDY, "codebook_unified.json")))
+pr = {r["principle"]: r for r in csv.DictReader(open(os.path.join(STUDY, "results", "closed", "prevalence", "principles.csv")))}
+fam = {f["id"]: f["name"] for f in cb["families"]}
+rows = ["# Part G. Master table: the 128 principles", "",
+        "Shares are of normative main sources (all 5,279; physical AI 2,018; general AI 3,261), closed layer. Scope: whether the "
+        "codebook marks the principle as specific to physical AI. Origin: `thin_voice` marks principles kept in the codebook because "
+        "thin voices state them. q: Benjamini-Hochberg adjusted p of Fisher's exact test, physical against general.", "",
+        "| Id | Family | Principle | Kind | Scope | Origin | All | Physical | General | Difference (points) | q |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+for p in cb["principles"]:
+    r = pr[p["id"]]
+    rows.append(f"| {p['id']} | {p['family']} {fam[p['family']]} | {r['name']} | {p['kind']} | {p['scope']} | {p['origin']} | "
+                f"{float(r['share']):.1%} | {float(r['physical_share']):.1%} | {float(r['general_share']):.1%} | {float(r['phys_vs_gen_diff_pp']):+.1f} | {float(r['phys_vs_gen_q']):.2g} |")
+parts.append("\n".join(rows))
+out = "\n\n".join(parts) + "\n"
+open(os.path.join(HERE, "raw_materials", "experimental_log.md"), "w", encoding="utf-8").write(out)
+print(len(out.split()), "words;", out.count("[["), "unfilled markers;", len(re.findall(r"Ethical Intelligence|CEI\b|github\.com|claude\.ai", out)), "identifying strings")
