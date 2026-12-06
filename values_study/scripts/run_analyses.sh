@@ -9,7 +9,7 @@ set -u
 LAYER="${1:-closed}"; TABLES="${2:-/home/user/work/tables}"
 HERE="$(cd "$(dirname "$0")" && pwd)"; LOGS="$(dirname "$TABLES")/analysis/logs"; mkdir -p "$LOGS"
 run() { local name="$1"; shift; if python3 "$@" > "$LOGS/${name}_${LAYER}.log" 2>&1; then echo "ok   $name"; else echo "FAIL $name (see $LOGS/${name}_${LAYER}.log)"; fi; }
-cd "$HERE"
+cd "$HERE"; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 run 20_prevalence 20_prevalence.py --layer "$LAYER" --tables "$TABLES" &
 run 23_embodiment 23_embodiment_sector.py --layer "$LAYER" --tables "$TABLES" &
 run 24_time 24_time.py --layer "$LAYER" --tables "$TABLES" &
@@ -24,6 +24,7 @@ run 30_diversity 30_diversity.py --layer "$LAYER" --tables "$TABLES" &
 run 31_worldviews 31_worldviews.py --layer "$LAYER" --tables "$TABLES" &
 run 32_operational 32_operationalisation.py --layer "$LAYER" --tables "$TABLES" &
 run 35_instruments 35_instruments.py --layer "$LAYER" --tables "$TABLES" &
+run 37_voice_adds 37_voice_adds.py --layer "$LAYER" --tables "$TABLES" &
 wait
 run 36_robustness 36_robustness.py --layer "$LAYER" --tables "$TABLES"
 echo "done $LAYER"

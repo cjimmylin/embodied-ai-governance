@@ -397,7 +397,7 @@ def main():
     for _, r in perm.iterrows():
         lines.append(f"- **PERMANOVA, {r.grouping}{' within physical sources' if r.within != 'all' else ''}:** pseudo-F {fmt(r.pseudo_F)}, "
                      f"R-squared {fmt(r.R2, 3)}, p {fmt(r.p, 3)} ({r.n_sources_tested} sources, {r.n_groups} groups, {r.permutations} permutations); "
-                     f"dispersions differ (F {fmt(r.dispersion_F)}, p {r.dispersion_p:.2g}).")
+                     f"test of equal dispersions F {fmt(r.dispersion_F)}, p {r.dispersion_p:.2g}.")
     bvz = beta[beta.grouping == "voice"].sort_values("bray_curtis")
     if len(bvz):
         lines.append(f"- **Beta diversity.** Most similar voice profiles: {bvz.group_a.iloc[0]} and {bvz.group_b.iloc[0]} (Bray-Curtis {fmt(bvz.bray_curtis.iloc[0], 2)}); "
