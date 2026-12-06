@@ -5,7 +5,9 @@ its dataset).
 
 Usage: python3 -I build_decision_sheet.py <All_Collected.xlsx> <AI_Governance_Sources.xlsx>
                                           <jev_link_results_with_recovery.xlsx> <out.xlsx>
-                                          [<classify.jsonl> [<physical.jsonl>]]
+                                          [<classify.jsonl> [<physical.jsonl>]] [--decider]
+--decider: the verdicts come from Jev 1.14 as a decision model (jev_decide.py), not from
+Jev Router (jev_check.py, jev_classify.py); only the Read me's wording changes.
 The optional classify.jsonl (from jev_classify.py) adds the governance-document and
 about-AI columns.
 The output lists the team's sources: keep it out of the public repository.
@@ -90,6 +92,9 @@ def decide(r):
             "Try a browser fetch, Wayback or an open-access copy", "None", "", "")
 
 def main():
+    decider = "--decider" in sys.argv
+    if decider:
+        sys.argv.remove("--decider")
     allx, srcx, resx, out = sys.argv[1:5]
     cls_path = sys.argv[5] if len(sys.argv) > 5 else None
     phys_path = sys.argv[6] if len(sys.argv) > 6 else None
@@ -235,11 +240,28 @@ def main():
         ["Your decision", "Blank, with a Keep / Check / Drop list, for the team's own call."],
         ["Repeated links", "A link listed in several regions appears on several rows with the same findings. "
          "'First row for this link' is TRUE once per link; filter on it to count distinct sources."],
-        ["Jev Router", "A router that picks a model for each request; the model behind each verdict is recorded. "
-         "Treat the verdicts as a filter, and have a person check a sample before reporting them as a measure."],
+        *([] if decider else [["Jev Router", "A router that picks a model for each request; the model behind each verdict is recorded. "
+         "Treat the verdicts as a filter, and have a person check a sample before reporting them as a measure."]]),
+        *([["Jev 1.14", "A decision model (TypeSafe's Jev, through OpenRouter's Decisions API): it answers each "
+           "question with a choice and a probability for every option, and writes no reasons. The 'why' columns "
+           "show its top probabilities; a top probability below 0.6 is a weak call worth a look. Treat the "
+           "verdicts as a filter, and have a person check a sample before reporting them as a measure."]]
+          if decider else []),
         ["Sheets", "Decisions (the full table); Counts (by the team's stage, rows and distinct links); "
          "Reasons (rows by recommended decision and reason); Columns explained."],
     ]
+    if decider:
+        for row in readme:
+            if row[0] == "How the findings were made":
+                row[1] = ("Every distinct link (24,032) was fetched again on 5 Dec 2026. For each that opened with "
+                          "readable text, Jev 1.14 (TypeSafe's decision model, through OpenRouter's Decisions API) "
+                          "read the listing and the whole text (cut in the middle only beyond 150,000 characters) "
+                          "and answered typed questions: (1) is the page the listed document and (2) does it hold "
+                          "the full text. For links that failed, the team's own saved copy (from its 21 Nov "
+                          "raw-data archives) was judged the same way.")
+            if row[0] == "Physical AI":
+                row[1] = row[1].replace("Jev saw the start, middle and end of the text",
+                                        "Jev saw the whole text (cut in the middle only beyond 150,000 characters)")
     colexp = {
         "Your decision": "Your call: Keep, Check or Drop (drop-down).",
         "Your notes": "Free text.",
