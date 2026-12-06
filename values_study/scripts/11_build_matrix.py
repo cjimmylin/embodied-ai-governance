@@ -5,7 +5,7 @@ Usage: python3 -I 11_build_matrix.py <tables_dir> <codebook_unified.json> <assig
                                      [<corpus.csv>:<pass2_dir> ...]
 
 Reads <tables_dir>/docs.csv and principles.csv (from 05_flatten.py) and writes to <tables_dir>:
-  docs_groups.csv     docs.csv plus the comparison groups from derive.py
+  docs_groups.csv     docs.csv plus the comparison groups from derive.py and the near-duplicate marks
   matrix_open.csv     key, then one column per principle. Open layer: built from the principles each source put
                       forward in the first pass, each assigned to the unified list. 2 = at least one statement the
                       reading marked as core has this as its first code; 1 = any other assigned statement, or a
@@ -28,6 +28,12 @@ tdir, cbp, asg = sys.argv[1:4]
 ids = [p["id"] for p in json.load(open(cbp))["principles"]]
 D = pd.read_csv(os.path.join(tdir, "docs.csv"), low_memory=False)
 G = add_groups(D, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reference"))
+dup = os.path.join(tdir, "duplicates.csv")          # from 15_near_duplicates.py, when it has been run
+if os.path.exists(dup):
+    U = pd.read_csv(dup).set_index("key")
+    G["is_duplicate"] = G.key.map(U.is_duplicate).fillna(False).astype(bool); G["dup_of"] = G.key.map(U.dup_of).fillna("")
+else:
+    G["is_duplicate"] = False; G["dup_of"] = ""
 G.to_csv(os.path.join(tdir, "docs_groups.csv"), index=False)
 
 # open layer

@@ -14,9 +14,10 @@ and uses the attributes of S:
     S.sets      named boolean masks over S.docs (see ANALYSIS SETS below)
 
 ANALYSIS SETS
-    main        the main corpus: sources that passed either relevance filter, readable, and about AI at least in part,
-                with a reading in the chosen layer. The default for every corpus-wide statistic.
-    main_all    the main corpus without the readable/about-AI condition (robustness).
+    main        the main corpus: sources that passed either relevance filter, readable, about AI at least in part,
+                not a near-duplicate of another source, with a reading in the chosen layer. The default for every
+                corpus-wide statistic.
+    main_all    the main corpus without the readable/about-AI and duplicate conditions (robustness).
     plus        main plus the supplementary documents (purposively collected thin voices). Use ONLY for analyses
                 of what thin voices say, and say so in the output; never for corpus-wide prevalence.
     supplement  the supplementary documents alone.
@@ -57,16 +58,20 @@ def load(tables_dir, layer="closed", codebook=None):
                     na_values={"year": [""], "text_words": [""], "n_principles": [""]}).set_index("key")
     for c in ("physical", "usable", "is_governance_document", "in_router_set", "in_jev114_set"):
         if c in D: D[c] = D[c].astype(str).str.lower().isin(["true", "1", "1.0"])
-    D["host"] = D.link.map(lambda u: (urlsplit(str(u)).hostname or "").removeprefix("www."))
+    D["web_host"] = D.link.map(lambda u: (urlsplit(str(u)).hostname or "").removeprefix("www."))
+    # "host" is the cluster used for dependence between sources: the issuing organisation (see derive.py), not the
+    # web host, because repositories and government portals carry many issuers under one host.
+    D["host"] = D.org.where(D.org.astype(str).str.len() > 0, D.web_host) if "org" in D else D.web_host
+    D["is_duplicate"] = D.is_duplicate.astype(str).str.lower().isin(["true", "1"]) if "is_duplicate" in D else False
     D["is_supplement"] = (D.set == "supplement") | (D.also_in_set == "supplement")
     D["text_words"] = pd.to_numeric(D.text_words, errors="coerce")
     M = pd.read_csv(os.path.join(tables_dir, f"matrix_{layer}.csv")).set_index("key")[ids]
     have = D.index.isin(M.index)
     M = M.reindex(D.index).fillna(0).astype("int8")
     main_all = (D.set != "supplement") & have
-    main = main_all & D.usable
-    sets = {"main": main, "main_all": main_all, "plus": (main | ((D.set == "supplement") & have & D.usable)),
-            "supplement": D.is_supplement & have, "physical": main & D.physical, "general": main & ~D.physical,
+    main = main_all & D.usable & ~D.is_duplicate
+    sets = {"main": main, "main_all": main_all, "plus": (main | ((D.set == "supplement") & have & D.usable & ~D.is_duplicate)),
+            "supplement": D.is_supplement & have & ~D.is_duplicate, "physical": main & D.physical, "general": main & ~D.physical,
             "physical3": main & (pd.to_numeric(D.physical_votes, errors="coerce") == 3), "governance": main & D.is_governance_document,
             "both_sets": main & (D.set == "both")}
     anyp = (M > 0).any(axis=1)

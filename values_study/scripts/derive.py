@@ -1,7 +1,10 @@
 """Comparison groups derived from the first-pass readings (used by every analysis script).
 
 add_groups(D, reference_dir) adds to the docs table:
-  voice         who is speaking, in 14 groups (Indigenous organisations come from the supplement's own grouping)
+  voice         who is speaking, in 15 groups. For supplementary documents the collectors' grouping, which rests on
+                who the issuer is, overrides the reading for labor, faith and Indigenous organisations.
+  org           the issuing organisation: the first issuer named in the reading, lower-cased; the web host if none.
+                Used to cluster sources from the same organisation (web hosts mix many issuers in repositories).
   role          rule-maker, builder, scholar, advocate, media, other
   iso2          first issuer country (ISO 3166-1 alpha-2), or EU / INT
   wb_region, income, north_south   World Bank region and income group of that country
@@ -42,6 +45,12 @@ def add_groups(D, reference_dir):
     D["voice"] = D.issuer_type.map(VOICE).fillna("other")
     if "subgroup" in D:
         D.loc[D.subgroup.fillna("").str.startswith("Indigenous"), "voice"] = "indigenous"
+    if "group" in D:
+        D.loc[D.group.fillna("") == "labor", "voice"] = "labor"
+        D.loc[D.group.fillna("") == "faith", "voice"] = "faith"
+    host = D.link.map(lambda u: re.sub(r"^www\.", "", re.sub(r"^https?://", "", str(u)).split("/")[0].lower())) if "link" in D else ""
+    first = D.issuer_names.fillna("").map(lambda v: re.sub(r"\s+", " ", str(v).split(" | ")[0].strip().lower()))
+    D["org"] = first.where(first.str.len() > 0, host)
     D["role"] = D.voice.map(ROLE)
     def first_iso(s):
         for c in str(s if isinstance(s, str) else "").split("|"):
