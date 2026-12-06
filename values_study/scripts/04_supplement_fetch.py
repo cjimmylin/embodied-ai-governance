@@ -22,8 +22,17 @@ def main():
     D = D.drop_duplicates("url").reset_index(drop=True)
     D["key"] = D.url.map(F.key)
 
+    prev = {}
+    pc = os.path.join(sup, "supplement_corpus.csv")
+    if os.path.exists(pc):   # keep what an earlier run already fetched
+        prev = {r["key"]: r for r in pd.read_csv(pc).to_dict("records")}
+
     def one(r):
         p = os.path.join(out, "texts", r.key + ".txt.gz")
+        o = prev.get(r.key)
+        if o and o.get("text_words", 0) >= 150 and os.path.exists(p):
+            return {"key": r.key, "fetched_from": o["fetched_from"], "status": o["status"], "kind": o["kind"],
+                    "text_words": o["text_words"], "error": o.get("error", "")}
         rec = F.fetch(r.url, out)
         used = r.url
         if (rec.get("text_words") or 0) < 150 and isinstance(r.alt_url, str) and r.alt_url.startswith("http"):
