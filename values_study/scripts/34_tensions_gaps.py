@@ -115,7 +115,8 @@ def main():
     out = a.out or os.path.join(RESULTS, a.layer, "34_tensions_gaps"); os.makedirs(out, exist_ok=True)
     fam_label = {f: f"{f} {n}" for f, n in S.fam_name.items()}
     fam_short = {f: S.fam_name[f].split(",")[0].split(" and ")[0] for f in S.fam_name}
-    L = [f"# Tensions and gaps ({a.layer} layer)", ""]
+    L = [f"# Tensions and gaps ({a.layer} layer)", "",
+         f"Classified inputs: {os.path.basename(a.tensions)}, {os.path.basename(a.gaps)} (files named trial_* hold a 50-row development sample).", ""]
 
     # ---------------- tensions
     T0 = read_jsonl(a.tensions)

@@ -21,7 +21,7 @@ adds_contribution.csv, adds_nearly_absent.csv, group_sizes.csv, (voice) contrast
 principles, prevalence top 40, z top 40) as PNG and PDF, and groups_<by>_summary.md.
 The other analysis scripts of this series import the helpers defined here (fightin_words, cluster_logit, heatmap...).
 """
-import argparse, os, warnings
+import argparse, os, textwrap, warnings
 
 import matplotlib
 matplotlib.use("Agg")
@@ -116,7 +116,7 @@ def heatmap(S, mat, path, title, cmap="Blues", vmin=0, vmax=None, center=False, 
     vmax = vmax if vmax is not None else np.nanmax(mat.values)
     im = ax.imshow(mat.values.astype(float), aspect="auto", cmap=cmap, vmin=-vmax if center else vmin, vmax=vmax, interpolation="nearest")
     ax.set_yticks(range(len(ids))); ax.set_yticklabels([S.name[i] for i in ids])
-    cols = [f"{c} ({col_n[c]})" if col_n is not None else str(c) for c in mat.columns]
+    cols = [str(c).replace("_", " ") + (f" ({col_n[c]})" if col_n is not None else "") for c in mat.columns]
     ax.set_xticks(range(mat.shape[1])); ax.set_xticklabels(cols, rotation=60, ha="right")
     fams = [S.family[i] for i in ids]
     for j in range(1, len(ids)):
@@ -126,8 +126,8 @@ def heatmap(S, mat, path, title, cmap="Blues", vmin=0, vmax=None, center=False, 
         ax.annotate(S.fam_name[fams[j]], xy=(1.01, j - .4), xycoords=("axes fraction", "data"), va="top", fontsize=6.5, color="#333333", annotation_clip=False)
     ax.set_xticks(np.arange(-.5, mat.shape[1]), minor=True); ax.tick_params(which="minor", length=0)
     ax.spines[:].set_visible(False)
-    cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.35 if len(ids) > 0 else .05, shrink=min(1, 40 / len(ids) + .1)); cb.set_label(cbar_label)
-    ax.set_title(title, loc="left")
+    cb = fig.colorbar(im, ax=ax, location="top", fraction=0.6 / len(ids), pad=0.4 / len(ids) + .005, shrink=.4, anchor=(0, 0)); cb.set_label(cbar_label)
+    fig.suptitle(textwrap.fill(title, 110), x=0.01, ha="left", fontsize=8)
     savefig(fig, path)
 
 
