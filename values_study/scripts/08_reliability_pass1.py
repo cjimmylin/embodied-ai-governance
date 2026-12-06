@@ -9,7 +9,7 @@ Each pair of folders holds <key>.json readings from 03_annotate.py; sources read
 - Multiple-choice fields: mean Jaccard overlap, and for every option chosen by either model in at least 2% of
   sources, kappa and AC1 (the table gives their medians).
 - Principles: each model's principles are embedded ("label. statement") and matched one-to-one within a source by
-  cosine similarity; a pair counts as the same principle at 0.60 or more. Reported: the share of each model's
+  cosine similarity (bge-small embeddings); the table gives three similarity thresholds. Reported: the share of each model's
   principles, and of its core principles, that the other model also found.
 """
 import glob, json, os, sys
@@ -77,9 +77,14 @@ for f in ["physical_ai_types", "sectors", "robot_framing", "normative_foundation
 
 from sentence_transformers import SentenceTransformer
 from scipy.optimize import linear_sum_assignment
-m = SentenceTransformer("sentence-transformers/all-mpnet-base-v2")
+m = SentenceTransformer("BAAI/bge-small-en-v1.5")
 tx = lambda p: f"{p['label']}. {p['statement']}"
-res = {t: {"a": [0, 0], "b": [0, 0], "a_core": [0, 0], "b_core": [0, 0]} for t in (0.5, 0.6, 0.7)}
+# embed every principle of both models in one batch, then match within each source
+flat = [(k, s, i, tx(p)) for k in keys for s, X in (("a", A), ("b", B)) for i, p in enumerate(X[k]["principles"])]
+EMB = m.encode([f[3] for f in flat], batch_size=128, normalize_embeddings=True, show_progress_bar=False) if flat else np.zeros((0, 384))
+where = {}
+for row, (k, s, i, _) in enumerate(flat): where.setdefault((k, s), []).append(row)
+res = {t: {"a": [0, 0], "b": [0, 0], "a_core": [0, 0], "b_core": [0, 0]} for t in (0.6, 0.7, 0.8)}
 sims = []; na, nb = [], []
 for k in keys:
     pa, pb = A[k]["principles"], B[k]["principles"]; na.append(len(pa)); nb.append(len(pb))
@@ -87,9 +92,7 @@ for k in keys:
         res[t]["a"][1] += len(pa); res[t]["b"][1] += len(pb)
         res[t]["a_core"][1] += sum(p["salience"] == "core" for p in pa); res[t]["b_core"][1] += sum(p["salience"] == "core" for p in pb)
     if not pa or not pb: continue
-    Ea = m.encode([tx(p) for p in pa], normalize_embeddings=True, show_progress_bar=False)
-    Eb = m.encode([tx(p) for p in pb], normalize_embeddings=True, show_progress_bar=False)
-    S = Ea @ Eb.T; r, c = linear_sum_assignment(-S)
+    S = EMB[where[(k, "a")]] @ EMB[where[(k, "b")]].T; r, c = linear_sum_assignment(-S)
     for i, j in zip(r, c):
         sims.append(S[i, j])
         for t in res:
