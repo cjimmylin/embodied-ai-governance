@@ -5,7 +5,7 @@ its dataset).
 
 Usage: python3 -I build_decision_sheet.py <All_Collected.xlsx> <AI_Governance_Sources.xlsx>
                                           <jev_link_results_with_recovery.xlsx> <out.xlsx>
-                                          [<classify.jsonl>]
+                                          [<classify.jsonl> [<physical.jsonl>]]
 The optional classify.jsonl (from jev_classify.py) adds the governance-document and
 about-AI columns.
 The output lists the team's sources: keep it out of the public repository.
@@ -92,6 +92,7 @@ def decide(r):
 def main():
     allx, srcx, resx, out = sys.argv[1:5]
     cls_path = sys.argv[5] if len(sys.argv) > 5 else None
+    phys_path = sys.argv[6] if len(sys.argv) > 6 else None
     A = pd.read_excel(allx, "All collected")
     A.insert(0, "Row in team's sheet", range(2, len(A) + 2))
     A["key"] = A.Link.map(key)
@@ -142,6 +143,30 @@ def main():
         for i, (c, v) in enumerate(cls.items()):  # only for sources that pass both filters
             E.insert(6 + i, c, [x if ok else "" for x, ok in zip(v, passing)])
         cls_cols = list(cls)
+    if phys_path:
+        P = {}
+        with open(phys_path) as f:
+            for l in f:
+                try:
+                    x = json.loads(l)
+                except json.JSONDecodeError:
+                    continue
+                if "answer" in x:
+                    P[x["key"]] = x
+        pget = lambda f: E.index.map(lambda k: (P.get(k) or {}).get("answer", {}).get(f, ""))
+        rel = list(pget("physical_ai_relevance"))
+        phys = {"Jev: physical AI": ["yes" if v in ("central", "relevant") else "no" if v else "" for v in rel],
+                "Jev: physical AI relevance": rel,
+                "Jev: main physical AI type": pget("main_type"),
+                "Jev: embodiment": pget("embodiment"),
+                "Jev: why (physical AI)": pget("physical_ai_reason"),
+                "Jev: confidence (physical AI)": pget("confidence"),
+                "Jev model (physical AI)": E.index.map(lambda k: (P.get(k) or {}).get("model", ""))}
+        passing = E["Passes filter 2: full text"].values
+        at = 6 + len(cls_cols)
+        for i, (c, v) in enumerate(phys.items()):
+            E.insert(at + i, c, [x if ok else "" for x, ok in zip(v, passing)])
+        cls_cols += list(phys)
     n_rows = A.groupby("key").size()
     E["Rows with this link"] = n_rows
 
@@ -168,8 +193,12 @@ def main():
     CL = pd.crosstab(T.loc[T["First row for this link"], "Stage"],
                      T.loc[T["First row for this link"], "Recommended decision"], margins=True, margins_name="All")
     W = T.groupby(["Recommended decision", "Why"]).size().rename("Rows").reset_index()
-    G = None
-    if cls_cols:
+    G = H = None
+    if "Jev: physical AI" in cls_cols:
+        F2 = T[T["First row for this link"] & T["Passes filter 2: full text"]]
+        H = pd.crosstab([F2["Jev: governance document"], F2["Jev: about AI"]], F2["Jev: physical AI relevance"],
+                        margins=True, margins_name="All")
+    if "Jev: governance document" in cls_cols:
         F = T[T["First row for this link"] & T["Passes filter 2: full text"]]
         G = pd.crosstab([F["Jev: governance document"], F["Jev: about robots, drones or automated vehicles"]],
                         F["Jev: about AI"], margins=True, margins_name="All")
@@ -196,6 +225,13 @@ def main():
          "or automated vehicles (whether or not it calls them AI; the team's rubric rejected many such rules as not "
          "about AI). They are filled only for sources that pass both filters (accurate link and full text); "
          "'Basis for these four' says whether Jev read the page text or the team's saved copy."],
+        ["Physical AI", "Jev's reading of how much the source is about physical AI: robots, autonomous or "
+         "automated vehicles, drones and unmanned aircraft, autonomous vessels and weapons, exoskeletons and other "
+         "machines that sense and act in the physical world (software 'robots' such as chatbots or trading bots do "
+         "not count). Relevance as in the Tier 1 codebook: central (the main subject), relevant (a section, several "
+         "provisions or a full paragraph), passing (an example or a list item), irrelevant. 'Jev: physical AI' is "
+         "yes for central or relevant. Jev saw the start, middle and end of the text plus the passages around "
+         "every robot, drone or vehicle word found anywhere in it. Filled only for sources that pass both filters."],
         ["Your decision", "Blank, with a Keep / Check / Drop list, for the team's own call."],
         ["Repeated links", "A link listed in several regions appears on several rows with the same findings. "
          "'First row for this link' is TRUE once per link; filter on it to count distinct sources."],
@@ -232,6 +268,14 @@ def main():
         "Jev: about AI": "yes (a main topic) / partly (discussed substantively) / no (absent or in passing).",
         "Jev: about robots, drones or automated vehicles": "yes if substantively about machines that sense and act "
                                                            "in the physical world, whether or not called AI.",
+        "Jev: physical AI": "yes when the physical AI relevance is central or relevant; otherwise no.",
+        "Jev: physical AI relevance": "central / relevant / passing / irrelevant (see Read me).",
+        "Jev: main physical AI type": "The main kind of physical AI system, for central or relevant sources.",
+        "Jev: embodiment": "physical / software_only (software called a robot) / mixed / none.",
+        "Jev: physical AI": "yes when the physical AI relevance is central or relevant; otherwise no.",
+        "Jev: physical AI relevance": "central / relevant / passing / irrelevant (see Read me).",
+        "Jev: main physical AI type": "The main kind of physical AI system, for central or relevant sources.",
+        "Jev: embodiment": "physical / software_only (software called a robot) / mixed / none.",
         "Basis for these four": "page text, or the team's saved copy when the link fails now. Blank for sources "
                                 "that do not pass both filters.",
         "Rows with this link": "How many rows of the team's sheet share this link.",
@@ -250,6 +294,8 @@ def main():
         W.to_excel(w, sheet_name="Reasons", index=False)
         if G is not None:
             G.to_excel(w, sheet_name="Counts", startrow=len(C) + len(CL) + 9)
+        if H is not None:
+            H.to_excel(w, sheet_name="Counts", startrow=len(C) + len(CL) + len(G) + 14)
         CE.to_excel(w, sheet_name="Columns explained", index=False)
 
     wb = load_workbook(out)
@@ -277,6 +323,10 @@ def main():
             c.fill = PatternFill("solid", fgColor=col[c.value])
     wb["Counts"].cell(1, 1, "Rows of the team's sheet, by stage and recommended decision").font = Font(bold=True)
     wb["Counts"].cell(len(C) + 5, 1, "Distinct links, by stage and recommended decision").font = Font(bold=True)
+    if H is not None:
+        wb["Counts"].cell(len(C) + len(CL) + len(G) + 14, 1, "Sources passing both filters (distinct links): "
+                          "governance document and about AI (rows) by physical AI relevance (columns)"
+                          ).font = Font(bold=True)
     if G is not None:
         wb["Counts"].cell(len(C) + len(CL) + 9, 1, "Sources passing both filters (distinct links): governance "
                           "document and about robots, drones or vehicles (rows) by about AI (columns)").font = Font(bold=True)
@@ -299,6 +349,8 @@ def main():
     print(W.to_markdown(index=False))
     if G is not None:
         print(); print(G.to_markdown())
+    if H is not None:
+        print(); print(H.to_markdown())
 
 if __name__ == "__main__":
     main()

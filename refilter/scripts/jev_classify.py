@@ -12,6 +12,10 @@ Basis for each link:
 Usage: python3 -I jev_classify.py <All_Collected.xlsx> <jev_link_results_with_recovery.xlsx>
                                   <fetch_dir> [--workers 16] [--limit N] [--sample-seed S]
                                   [--max-usd 40] [--out classify.jsonl] [--only-passing]
+                                  [--task governance_ai|physical_ai]
+--task physical_ai asks instead how much the source is about physical AI (the Tier 1
+codebook's relevance levels), adding the passages around robot, drone and vehicle words
+found anywhere in the text.
 Reads texts from <fetch_dir>/texts/ and <fetch_dir>/saved/; appends to
 <fetch_dir>/<out>, so a rerun resumes.
 """
@@ -22,7 +26,7 @@ import pandas as pd
 import requests
 
 URL = "https://openrouter.ai/api/v1/chat/completions"
-PROMPT_VERSION = "jev-classify-v1"
+PROMPT_VERSION = {"governance_ai": "jev-classify-v1", "physical_ai": "jev-physical-ai-v1"}
 
 SYSTEM = """You classify sources in a database of AI-governance material. For one source \
 you get its listing (title, issuer or country, type) and, when available, an excerpt of its text.
@@ -60,6 +64,61 @@ Answer with JSON only:
  "about_ai": "yes|partly|no", "autonomous_systems": "yes|no",
  "ai_reason": "<15 words or fewer>", "confidence": "high|medium|low"}"""
 
+SYSTEM_PHYSICAL = """You classify sources in a database of AI-governance material. For one source \
+you get its listing, an excerpt of its text (start, middle and end), and the passages around every \
+mention of robots, drones, autonomous vehicles and similar machines found anywhere in the text, with \
+a count of such mentions.
+
+Physical AI means robots, autonomous or automated vehicles, drones and unmanned aircraft, autonomous \
+vessels, autonomous weapons, exoskeletons and other machines that sense and act in the physical \
+world. Autonomous or remotely piloted vehicles, aircraft and weapons count even when the text does \
+not say "AI". Software called a "robot" (chatbots, RPA, trading bots, robo-advisors, web crawlers) \
+is NOT physical AI.
+
+physical_ai_relevance: how much of the source is about physical AI?
+- "central": physical AI is the main subject; most of the text is about it. Examples: a drone \
+regulation; a standard on care robots; a paper on the ethics of care robots; an autonomous-vehicle law.
+- "relevant": one of several substantial themes: a dedicated section, chapter or article, several \
+provisions, or at least a full paragraph of discussion. Examples: a national AI strategy with a \
+section on robotics or autonomous vehicles; an AI act with articles on machinery or vehicles.
+- "passing": only as an example, in a list, or in one or two sentences, not discussed. Example: a \
+strategy that lists "robotics" among priority technologies without saying more.
+- "irrelevant": no physical AI at all, or only software "robots".
+Test: delete every passage about physical AI. If the source is still essentially the same, choose \
+passing or irrelevant; if a section or main argument is gone, relevant; if little is left, central.
+
+main_type (only for central or relevant, else "none"): industrial_robot | service_or_care_robot | \
+humanoid | surgical_or_medical_robot | road_vehicle | drone | maritime_or_rail | farm_robot | \
+autonomous_weapon | exoskeleton_or_prosthetic | space_or_extreme | robots_in_general | other | none
+embodiment: physical | software_only | mixed | none
+Answer with JSON only:
+{"physical_ai_relevance": "central|relevant|passing|irrelevant", "main_type": "<one value>",
+ "embodiment": "physical|software_only|mixed|none", "physical_ai_reason": "<20 words or fewer>",
+ "confidence": "high|medium|low"}"""
+
+PHYS = re.compile(
+    r"robot|drone|unmanned|uncrewed|uav\b|uas\b|rpas\b|self-driving|driverless|autonomous (vehicle|car|"
+    r"driving|ship|vessel|weapon|system|machine)|automated (vehicle|driving)|humanoid|exoskeleton|cobot|"
+    r"lethal autonomous|remotely piloted|véhicule autonome|vehículo autónomo|veículo autônomo|"
+    r"aeronave no tripulada|aeronave não tripulada|roboter|autonomes fahren|selbstfahrend|"
+    r"ロボット|自動運転|ドローン|机器人|无人机|自动驾驶|智能网联汽车|로봇|드론|자율주행|"
+    r"робот|беспилот|روبوت|طائرة بدون طيار|רובוט|רחפן", re.I)
+
+def phys_passages(txt, n_max=8, width=60):
+    w = txt.split()
+    hits = [i for i, t in enumerate(w) if PHYS.search(t) or
+            (i + 1 < len(w) and PHYS.search(t + " " + w[i + 1]))]
+    out, last_end = [], -1
+    for i in hits:
+        if i <= last_end:
+            continue
+        a, b = max(0, i - width // 2), min(len(w), i + width // 2)
+        out.append(" ".join(w[a:b]))
+        last_end = b
+        if len(out) >= n_max:
+            break
+    return len(hits), out
+
 def norm(u):
     return re.sub(r"^https?://(www\.)?", "", str(u).strip().lower()).rstrip("/")
 
@@ -78,8 +137,8 @@ def parse(content):
     s = re.sub(r"^```(?:json)?|```$", "", content.strip(), flags=re.M).strip()
     return json.loads(s[s.find("{"):s.rfind("}") + 1])
 
-def ask(model, user, headers):
-    body = {"model": model, "messages": [{"role": "system", "content": SYSTEM},
+def ask(model, user, headers, system=SYSTEM):
+    body = {"model": model, "messages": [{"role": "system", "content": system},
                                          {"role": "user", "content": user}],
             "response_format": {"type": "json_object"}, "max_tokens": 4000,
             "usage": {"include": True}}
@@ -109,6 +168,7 @@ def main():
     ap.add_argument("--max-usd", type=float, default=40.0)
     ap.add_argument("--model", default="typesafe/jev-router")
     ap.add_argument("--out", default="classify.jsonl")
+    ap.add_argument("--task", choices=["governance_ai", "physical_ai"], default="governance_ai")
     ap.add_argument("--only-passing", action="store_true",
                     help="only sources that pass both filters (accurate link and full text, "
                          "counting the team's saved copies)")
@@ -169,10 +229,15 @@ def main():
             with gzip.open(path, "rt", encoding="utf8") as f:
                 txt = f.read()
             user += f"\nTEXT ({basis}, {len(txt.split())} words; start, middle and end):\n{excerpt(txt)}"
+            if a.task == "physical_ai":
+                n_hits, ps = phys_passages(txt)
+                user += (f"\n\nMENTIONS OF ROBOTS, DRONES, AUTONOMOUS VEHICLES AND SIMILAR: {n_hits} in the "
+                         f"whole text." + ("".join(f"\n[{i + 1}] ...{p}..." for i, p in enumerate(ps))
+                                           if ps else " None found."))
         else:
             user += "\n(No usable text: judge from the listing only.)"
-        res = ask(a.model, user, headers)
-        res.update(key=k, link=link, basis=basis, prompt_version=PROMPT_VERSION)
+        res = ask(a.model, user, headers, SYSTEM_PHYSICAL if a.task == "physical_ai" else SYSTEM)
+        res.update(key=k, link=link, basis=basis, prompt_version=PROMPT_VERSION[a.task])
         return res
 
     n = 0
