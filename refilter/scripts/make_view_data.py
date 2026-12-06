@@ -34,13 +34,18 @@ COLS = {  # output column: (sheet column, max characters)
     "language": ("Page language", None), "words": ("Words of text (re-fetch)", None),
     "team_tier": ("Team: Tier", None), "dataset_id": ("Dataset ID", None),
     "rubric": ("Rubric result", None), "rows_with_link": ("Rows with this link", None),
+    "jev_governance": ("Jev 1.14: governance document", None), "jev_about_ai": ("Jev 1.14: about AI", None),
+    "jev_physical_ai": ("Jev 1.14: physical AI", None), "jev_how_sure": ("Jev 1.14: how sure", None),
 }
 
 def main():
     src, out = sys.argv[1], sys.argv[2]
     D = pd.read_excel(src, "Decisions")
+    # a workbook built with --jev114 labels the router's columns "Router:" rather than "Jev:"
+    D = D.rename(columns=lambda c: c.replace("Router: ", "Jev: ").replace("Router model", "Jev model"))
     D = D[D["First row for this link"].astype(bool) & D["Passes filter 2: full text"].astype(bool)]
-    rows = [{k: clean(r[c], n) for k, (c, n) in COLS.items()} for _, r in D.iterrows()]
+    cols = {k: v for k, v in COLS.items() if v[0] in D.columns}
+    rows = [{k: clean(r[c], n) for k, (c, n) in cols.items()} for _, r in D.iterrows()]
     meta = [{"label": "make_view_data.py", "value": open(__file__).read(), "type": "code", "lang": "python"},
             {"label": "Input", "value": "AI_Governance_All_Collected_with_decisions_2026-12-05.xlsx, sheet Decisions"}]
     json.dump({"rows": rows, "meta": meta}, open(out, "w"), ensure_ascii=False, separators=(",", ":"))

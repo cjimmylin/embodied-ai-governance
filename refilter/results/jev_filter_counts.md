@@ -256,3 +256,48 @@ marked Yes, Jev rates 894 central or relevant, 342 passing and 385 irrelevant; o
 it rates 74 central or relevant. Jev answers can differ between language versions of one document (the
 EU AI Act came out "relevant" in one version and "passing" in another), so check a sample before
 reporting these as counts.
+
+## Jev itself as the judge (Jev 1.14, 6 Dec 2026)
+
+Jev Router passes each request to another model (mostly OpenAI GPT-6 Luna for the governance and AI
+questions; Luna or DeepSeek for most physical AI answers). Jev itself, TypeSafe's decision model
+(`~typesafe/jev-latest`, which resolved to `typesafe/jev-1.14-20261014`), writes no text: it answers typed
+questions through OpenRouter's Decisions API (`POST /api/alpha/decisions`) with a choice and a probability
+for every option, at $0.042 per million input tokens. `scripts/jev_decide.py` asks it the router runs'
+questions on the same listing and text and writes records in the same form, so the other scripts read them
+unchanged. The "reason" fields hold its top probabilities.
+
+**Whole text, not an excerpt.** In a 300-link pilot given the router runs' excerpt (start, middle and end),
+Jev called 74 of 154 complete documents "partial", with probabilities near 0.5: the excerpt's cuts looked
+like gaps. Given the whole text (cut in the middle only beyond 150,000 characters), its filter-2 verdicts
+agreed with the router's on 93% of the pilot links (151 passes against 154). The full runs use the whole
+text. The pilot also showed Jev calling a hub or profile page "the listed document" when the listing names
+that very page; the question now says such pages are "no".
+
+**Link check, all 16,221 links that opened with text** ($5.16, no errors):
+
+| Filter (before recovery) | Jev Router | Jev 1.14 | Both | Agreement |
+|---|---|---|---|---|
+| 1: accurate link | 9,893 | 9,816 | 8,739 | 86.2% |
+| 2: full text | 8,503 | 8,267 | 7,696 | 91.5% |
+
+The decision workbook and filtered view still use the router's filters.
+
+**Governance, AI and physical AI, the 8,981 sources that pass both filters** ($4.51 and $4.69, no errors),
+same text as the router read:
+
+| Question | Jev Router | Jev 1.14 | Both | Router only | Jev 1.14 only | Agreement |
+|---|---|---|---|---|---|---|
+| Governance document = yes | 3,123 | 3,189 | 2,945 | 178 | 244 | 95.3% |
+| About AI = yes | 5,513 | 5,616 | 5,336 | 177 | 280 | 94.9% |
+| About AI = yes or partly | 6,279 | 6,306 | 6,098 | 181 | 208 | 95.7% |
+| Physical AI = yes (central or relevant) | 3,126 | 3,319 | 3,052 | 74 | 267 | 96.2% |
+
+They agree on all three for 7,584 sources and differ on at least one for 1,397. Where Jev's top
+probability is 0.9 or more (6,858 sources for governance, 7,268 for AI, 7,376 for physical AI), agreement
+is 99.6%, 98.5% and 99.5%; a third of the disagreements are Jev calls below 0.6. In a sample of
+disagreements the router's reasoned answers were more often right: Jev counted papers that use robots
+only as examples as physical AI, and complaint forms and agency pages as governance documents. Jev was right
+in some cases the router missed (EU Regulation 2019/2144 on vehicle type approval, which covers automated
+vehicles). Use Jev as a cheap second opinion: where the two agree and Jev is sure, accept; send the
+disagreements to a person.
