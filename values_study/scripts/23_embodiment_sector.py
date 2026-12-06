@@ -131,7 +131,7 @@ def family_heatmap(S, F, coln, path, title):
     for (i, j), v in np.ndenumerate(F.values):
         ax.text(j, i, f"{100 * v:.0f}", ha="center", va="center", fontsize=5.5, color="white" if v > .6 * F.values.max() else "black")
     ax.spines[:].set_visible(False)
-    fig.colorbar(im, ax=ax, fraction=.03).set_label("share of sources")
+    fig.colorbar(im, ax=ax, fraction=.03).set_label("share of sources (cell labels in %)")
     ax.set_title(title, loc="left")
     G.savefig(fig, path)
 
