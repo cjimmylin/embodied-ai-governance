@@ -188,7 +188,7 @@ Legal force: binding 674; voluntary 890; draft or proposed 291; not applicable 4
 | Faith | 43 |
 | **Total** | **265** |
 
-Accounting: 265 documents were collected. Eight were already in the main corpus and are counted there. Of the other 257, one was judged by the reading not to be about AI and four were near-duplicates of other documents, leaving [[N_SUPP_ADDED]] supplementary documents in the analysis sets.
+Accounting: 265 documents were collected. Eight were already in the main corpus and are counted there. Of the other 257, one was judged by the reading not to be about AI and four were near-duplicates of other documents, leaving [[N_SUPP_ADDED]] supplementary documents in the analysis sets. The next table gives the voice as analyzed of the 261 collected documents that are not near-duplicates (the eight already in the main corpus and the one not about AI included).
 
 | Voice as analyzed | Documents |
 |---|---|

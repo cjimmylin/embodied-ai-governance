@@ -127,7 +127,7 @@ def op_table(S, mask, St, mech, values, regs):
         s = St[St.code == p]; bo, den = hardness(s["mode"]); db = s.duty_bearer.value_counts()
         dev, pub = sum(db.get(d, 0) for d in DEV), sum(db.get(d, 0) for d in PUBLIC)
         x = B[p] == 1; lf = S.docs.loc[B.index[x], "legal_force"]
-        rows.append({"principle": p, "prevalence": x.mean(), "share_emphasised": (M[p] == 2)[x].mean() if x.sum() else np.nan,
+        rows.append({"principle": p, "prevalence": norm[p].mean(), "share_emphasised": (M[p] == 2)[x].mean() if x.sum() else np.nan,
                      "n_statements": len(s), "n_mode_hardness_base": den, "hardness": bo / den if den >= MIN_N else np.nan,
                      "binding_source_share": (lf == "binding").mean() if x.sum() >= MIN_N else np.nan,
                      "dev_or_operator_share": dev / (dev + pub) if dev + pub >= MIN_N else np.nan})

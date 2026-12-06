@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Assemble the report from its section files and render it.
 
-    python3 build_paper.py [--no-pdf]
+    python3 build_paper.py [--no-pdf] [--no-supplement]
 
 Reads the sections listed in SECTIONS (Markdown files in this folder), fills the [[KEY]] markers from numbers.json
 (written by ../scripts/41_paper_numbers.py from the analysis results), appends the reference list generated from
 references.bib, and writes paper.md, paper.html (one self-contained file, figures embedded), paper.docx and, unless
 --no-pdf, paper.pdf (printed from the HTML with the pre-installed Chromium). Markers that numbers.json does not
 define are listed and left in place, so a missing number is visible in the output and never silently dropped.
+A line <!-- TABLE:name#k --> is replaced by the k-th table of tables/name.md (written by ../scripts/42_paper_tables.py).
+The supplements (methods in detail, all tables, the codebook) are assembled into supplement.md and rendered the same way.
 """
 import json, os, re, subprocess, sys
 
@@ -34,6 +36,53 @@ div.csl-entry{font-size:.92em;margin:.5em 0;padding-left:1.6em;text-indent:-1.6e
 """
 
 
+def table_block(name, k):
+    """The k-th pipe table (1-based) of tables/<name>.md, without its title and note: the section text supplies those."""
+    f = os.path.join(HERE, "tables", name + ".md")
+    if not os.path.exists(f): return f"*(table {name} not built yet)*"
+    blocks = re.findall(r"((?:^\|.*\n)+)", open(f, encoding="utf8").read() + "\n", flags=re.M)
+    return blocks[k - 1].strip() if 0 < k <= len(blocks) else f"*(table {name}#{k} missing)*"
+
+
+def render(md, stem, toc_depth=2):
+    """Markdown file to HTML (self-contained), DOCX and PDF."""
+    meta = ["--metadata", "nocite=@*", "--bibliography", os.path.join(HERE, "references.bib"), "--citeproc", "--resource-path", HERE]
+    html = os.path.join(HERE, stem + ".html")
+    fmt = "markdown+pipe_tables+implicit_figures"
+    subprocess.run(["pandoc", md, "-f", fmt, "-o", html, "--standalone", "--embed-resources", "--toc", f"--toc-depth={toc_depth}",
+                    "--css", os.path.join(HERE, "paper.css"), "--metadata", "lang=en"] + meta, check=True, cwd=HERE)
+    subprocess.run(["pandoc", md, "-f", fmt, "-o", os.path.join(HERE, stem + ".docx")] + meta, check=True, cwd=HERE)
+    if "--no-pdf" not in sys.argv:
+        js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();"
+              f"await p.goto('file://{html}');await p.emulateMedia({{media:'print',colorScheme:'light'}});"
+              f"await p.pdf({{path:'{os.path.join(HERE, stem + '.pdf')}',format:'A4',margin:{{top:'22mm',bottom:'22mm',left:'20mm',right:'20mm'}},printBackground:true}});await b.close()}})()")
+        subprocess.run(["node", "-e", js], check=True, cwd=HERE)
+
+
+def supplement(fill):
+    """Supplements A (methods), B (tables) and C (codebook) in one document."""
+    parts = []
+    f = os.path.join(HERE, "supplement_methods.md")
+    if os.path.exists(f): parts.append(open(f, encoding="utf8").read().strip())
+    f = os.path.join(HERE, "tables", "ALL_TABLES.md")
+    if os.path.exists(f):
+        t = open(f, encoding="utf8").read()
+        t = re.sub(r"^# .*$", "# Supplement B: tables of results\n\nTables B1 to B16 follow the order of Sections 4 and 5; Tables S1 to S7 "
+                   "give every principle, group and trend. Shares are of sources that express at least one principle unless a note says "
+                   "otherwise.", t, count=1, flags=re.M)
+        t = re.sub(r"^## [ts](\d+)_(.*?)\.md$", lambda m: "## " + m.group(2).replace("_", " ").capitalize(), t, flags=re.M)
+        t = re.sub(r"^\*\*Table (\d)", r"**Table B\1", t, flags=re.M)
+        parts.append(t.strip())
+    f = os.path.join(HERE, "supplement_codebook.md")
+    if os.path.exists(f): parts.append(open(f, encoding="utf8").read().strip())
+    if not parts: return
+    head = ("---\ntitle: \"Many voices, one machine: supplementary materials\"\nsubtitle: \"Methods in detail, tables of results and the codebook\"\n---\n\n")
+    text = re.sub(r"\[\[([A-Z0-9_]+)\]\]", fill, "\n\n".join(parts))
+    md = os.path.join(HERE, "supplement.md"); open(md, "w", encoding="utf8").write(head + text + "\n")
+    render(md, "supplement", toc_depth=2)
+    print(f"supplement.md: {len(re.findall(chr(92) + 'w+', text)):,} words")
+
+
 def main():
     numbers = {}
     p = os.path.join(HERE, "numbers.json")
@@ -54,21 +103,14 @@ def main():
         k = m.group(1)
         if k in numbers: return str(numbers[k])
         unresolved.add(k); return m.group(0)
+    text = re.sub(r"<!-- TABLE:([A-Za-z0-9_]+)(?:#(\d+))? -->", lambda m: table_block(m.group(1), int(m.group(2) or 1)), text)
     text = re.sub(r"\[\[([A-Z0-9_]+)\]\]", fill, text)
     text += "\n\n# References\n\n::: {#refs}\n:::\n"
     md = os.path.join(HERE, "paper.md")
     open(md, "w", encoding="utf8").write(text + "\n")
     open(os.path.join(HERE, "paper.css"), "w").write(CSS)
-    meta = ["--metadata", "nocite=@*", "--bibliography", os.path.join(HERE, "references.bib"), "--citeproc", "--resource-path", HERE]
-    html = os.path.join(HERE, "paper.html")
-    subprocess.run(["pandoc", md, "-f", "markdown+pipe_tables+implicit_figures", "-o", html, "--standalone", "--embed-resources", "--toc",
-                    "--toc-depth=2", "--css", os.path.join(HERE, "paper.css"), "--metadata", "lang=en"] + meta, check=True, cwd=HERE)
-    subprocess.run(["pandoc", md, "-f", "markdown+pipe_tables+implicit_figures", "-o", os.path.join(HERE, "paper.docx")] + meta, check=True, cwd=HERE)
-    if "--no-pdf" not in sys.argv:
-        js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();"
-              f"await p.goto('file://{html}');await p.emulateMedia({{media:'print',colorScheme:'light'}});"
-              f"await p.pdf({{path:'{os.path.join(HERE, 'paper.pdf')}',format:'A4',margin:{{top:'22mm',bottom:'22mm',left:'20mm',right:'20mm'}},printBackground:true}});await b.close()}})()")
-        subprocess.run(["node", "-e", js], check=True, cwd=HERE)
+    render(md, "paper")
+    if "--no-supplement" not in sys.argv: supplement(fill)
     words = len(re.findall(r"\w+", text))
     print(f"paper.md: {words:,} words; sections missing: {missing_files or 'none'}; markers unresolved: {sorted(unresolved) or 'none'}")
     left = sorted(set(re.findall(r"\[\[(?:UPDATE|NEED)[^\]]*\]\]|\[CITE:[^\]]*\]", text)))

@@ -89,12 +89,14 @@ def main():
     a = ap.parse_args()
     S = load(a.tables, a.layer); D, B = S.docs, S.B
     out = os.path.join(RESULTS, a.layer, "36_robustness"); os.makedirs(out, exist_ok=True)
-    name = pd.Series(S.name); main_ = S.sets["main"]
+    name = pd.Series(S.name); anyp = B.sum(axis=1) > 0; main_every = S.sets["main"]
+    NS = {k: v & anyp for k, v in S.sets.items()}      # shares are among sources that express at least one principle, as in the report
+    main_ = NS["main"]
     L = [f"# Robustness ({a.layer} layer)", ""]
 
     # ---- 1. prevalence under alternative sets
     trunc = truthy(D.excerpt_is_truncated)
-    alt = {"main (default)": main_, "main_all": S.sets["main_all"], "both_sets": S.sets["both_sets"], "governance": S.sets["governance"],
+    alt = {"main (default)": main_, "main_all": NS["main_all"], "both_sets": NS["both_sets"], "governance": NS["governance"],
            "full documents": main_ & (D.page_quality == "full_document"), "English": main_ & (D.language == "en"),
            "other languages": main_ & (D.language != "en"), "untruncated texts": main_ & ~trunc}
     P, K, N = {}, {}, {}
@@ -108,7 +110,7 @@ def main():
         caps.append(B.loc[idx].mean())
     capped = pd.concat(caps, axis=1); P[f"hosts capped at {a.cap}"] = capped.mean(axis=1); N[f"hosts capped at {a.cap}"] = len(idx)
     K[f"hosts capped at {a.cap}"] = (capped.mean(axis=1) * len(idx)).round()
-    for k_, m in (("physical (default)", S.sets["physical"]), ("physical3", S.sets["physical3"])): K[k_], N[k_], P[k_] = prevalence(B, m)
+    for k_, m in (("physical (default)", NS["physical"]), ("physical3", NS["physical3"])): K[k_], N[k_], P[k_] = prevalence(B, m)
     rows, moves = [], []
     for k_ in P:
         base = P["physical (default)"] if k_ == "physical3" else P["main (default)"]
@@ -124,16 +126,16 @@ def main():
     PT.to_csv(os.path.join(out, "prevalence_by_set.csv"))
     pd.DataFrame({"set": list(N), "n_sources": list(N.values())}).to_csv(os.path.join(out, "set_sizes.csv"), index=False)
     L += ["## Prevalence under alternative source sets", "",
-          "Spearman correlation of the principle ranking with the default (main corpus; physical3 against physical); principles moving more than 15 ranks:", ""]
+          "Shares are among sources that express at least one principle. Spearman correlation of the principle ranking with the default (main corpus; physical3 against physical); principles moving more than 15 ranks:", ""]
     for r in RC.itertuples():
         mv = MV[MV.set == r.set].reindex(MV[MV.set == r.set].rank_change.abs().sort_values(ascending=False).index).head(4)
         L.append(f"- {r.set} (n = {r.n_sources}): rho = {r.spearman_rho:.3f}; {r.n_rank_moves_over_15} moves"
                  + (": " + ", ".join(f"{x.name} ({x.rank_change:+d})" for x in mv.itertuples()) if len(mv) else ""))
 
     # ---- 2. physical vs general log odds ratios
-    gen = S.sets["general"]
-    o0 = odds_table(B, S.sets["physical"], gen); o3 = odds_table(B, S.sets["physical3"], gen)
-    Hp, Hg = host_matrix(B[S.sets["physical"]], D.host), host_matrix(B[gen], D.host)
+    gen = NS["general"]
+    o0 = odds_table(B, NS["physical"], gen); o3 = odds_table(B, NS["physical3"], gen)
+    Hp, Hg = host_matrix(B[NS["physical"]], D.host), host_matrix(B[gen], D.host)
     H = pd.concat([Hp, Hg], keys=["p", "g"]); H.index = [f"{x}|{y}" for x, y in H.index]
     oh = odds_table(H, pd.Series(H.index.str.startswith("p|"), index=H.index), pd.Series(H.index.str.startswith("g|"), index=H.index))
     LO = pd.DataFrame({"principle": S.ids, "name": name.values, "lor_default": o0.log_odds_ratio.values, "q_default": o0.q.values,
@@ -142,7 +144,7 @@ def main():
     for c in ("physical3", "organisation"): LO[f"sign_change_{c}"] = np.sign(LO.lor_default) != np.sign(LO[f"lor_{c}"])
     LO.to_csv(os.path.join(out, "physical_general_lor_robustness.csv"), index=False)
     L += ["", "## Physical versus general log odds ratios", "",
-          f"Default: {int(S.sets['physical'].sum())} physical vs {int(gen.sum())} general sources; physical3: {int(S.sets['physical3'].sum())} physical sources; "
+          f"Default: {int(NS['physical'].sum())} physical vs {int(gen.sum())} general sources; physical3: {int(NS['physical3'].sum())} physical sources; "
           f"organisation level: {len(Hp)} host groups with physical sources vs {len(Hg)} with general sources."]
     for c in ("physical3", "organisation"):
         sc = LO[LO[f"sign_change_{c}"]]; scn = sc[(sc.q_default < .05) & (LO[f"q_{c}"].reindex(sc.index) < .05)]
@@ -189,8 +191,8 @@ def main():
           "Among the 20 most common principles, long/short prevalence ratio ranges from " + f"{ratio.min():.2f} ({LT.name[ratio.idxmin()]}) to {ratio.max():.2f} ({LT.name[ratio.idxmax()]})."]
 
     # ---- 4. dominant organisations
-    hc = hosts_main.value_counts()
-    top = pd.DataFrame({"rank": range(1, 16), "n_sources": hc.values[:15], "share_of_main": hc.values[:15] / len(hosts_main)})
+    hc = D.host[main_every].value_counts()
+    top = pd.DataFrame({"rank": range(1, 16), "n_sources": hc.values[:15], "share_of_main": hc.values[:15] / int(main_every.sum())})
     top["cumulative_share"] = top.share_of_main.cumsum()
     os.makedirs(a.private, exist_ok=True)
     top.assign(host=hc.index[:15]).to_csv(os.path.join(a.private, f"36_top_hosts_{a.layer}.csv"), index=False)

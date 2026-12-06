@@ -7,7 +7,8 @@ interval, share emphasised (code 2), rank, and organisation-level share (a web h
 its sources does); physical versus general with odds_table (difference in points, log odds ratio, BH q). The same at
 family level (a source expresses a family if it expresses any of its principles). Distribution of the number of
 principles and families per source, and the share of sources that are normative by voice, document form and
-physical-AI focus.
+physical-AI focus. Shares are among normative sources (sources that express at least one principle) unless
+--denominator all is given.
 
 Writes to results/<layer>/prevalence/: principles.csv, families.csv, per_source_counts.csv, normative_share.csv,
 fig_prevalence_ranked, fig_physical_vs_general_dumbbell, fig_families_physical_vs_general (PNG and PDF) and
@@ -39,8 +40,8 @@ def prevalence_block(S, B, M2, mask, hosts, prefix):
     return out.add_prefix(prefix)
 
 
-def compare(S, B, M2, ids, labels):
-    sets, hosts = S.sets, S.docs.host
+def compare(S, B, M2, ids, labels, sets):
+    hosts = S.docs.host
     parts = [prevalence_block(S, B, M2, sets[s], hosts, f"{s}_" if s != "main" else "") for s in ("main", "physical", "general")]
     T = pd.concat(parts, axis=1)
     o = odds_table(B, sets["physical"], sets["general"], ids).set_index("principle")[["diff_pp", "log_odds_ratio", "se", "p", "q"]]
@@ -102,20 +103,27 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--layer", default="closed", choices=["closed", "open"])
     ap.add_argument("--tables", default="/home/user/work/tables")
+    ap.add_argument("--denominator", default="normative", choices=["normative", "all"])
     a = ap.parse_args()
     S = load(a.tables, a.layer)
     out = G.outdir(a.layer, "prevalence"); pre = os.path.join(out, "")
-    D, sets, ids = S.docs, S.sets, S.ids
+    D, full, ids = S.docs, S.sets, S.ids
+    # Shares are among normative sources (sources that express at least one principle), as everywhere in the report;
+    # --denominator all gives shares of every source instead. The share of sources that are normative is reported apart.
+    sets = dict(full)
+    if a.denominator == "normative":
+        sets["main"] = full["normative"]; sets["physical"] = full["physical"] & full["normative"]; sets["general"] = full["general"] & full["normative"]
+    den = "normative sources" if a.denominator == "normative" else "all sources"
 
     lab = G.group_names(S, ids).assign(family_id=[S.family[i] for i in ids], kind=[S.kind[i] for i in ids], origin=[S.origin[i] for i in ids])
-    P = compare(S, S.B, S.M, ids, lab)
+    P = compare(S, S.B, S.M, ids, lab, sets)
     G.write_csv(P, pre + "principles.csv")
 
     fams = [f["id"] for f in S.cb["families"]]
     FB = pd.DataFrame({f: S.B[[i for i in ids if S.family[i] == f]].max(axis=1) for f in fams})
     FM = pd.DataFrame({f: S.M[[i for i in ids if S.family[i] == f]].max(axis=1) for f in fams})
     flab = pd.DataFrame({"family": fams, "name": [S.fam_name[f] for f in fams], "n_principles": [sum(S.family[i] == f for i in ids) for f in fams]})
-    F = compare(S, FB, FM, fams, flab)
+    F = compare(S, FB, FM, fams, flab, sets)
     G.write_csv(F, pre + "families.csv")
 
     # per-source counts
@@ -131,7 +139,7 @@ def main():
     G.write_csv(pd.DataFrame(rows), pre + "per_source_counts.csv")
 
     # share normative
-    m = sets["main"]; norm = sets["normative"][m]
+    m = full["main"]; norm = full["normative"][m]
     rows = []
     for var, order in (("voice", VOICE_ORDER), ("document_form", None), ("physical", None)):
         x = D.loc[m, var].astype(str)
@@ -153,14 +161,15 @@ def main():
     ph, ge = P[P.notable].nlargest(8, "phys_vs_gen_diff_pp"), P[P.notable].nsmallest(8, "phys_vs_gen_diff_pp")
     cnt = pd.DataFrame(rows)
     mean_p = {s: S.B[sets[s]].sum(axis=1) for s in ("main", "physical", "general")}
-    rare = P[P.k < 0.005 * nm]
+    rare = P[P.k < 0.005 * int(sets["main"].sum())]
     L = [f"# Prevalence of principles ({S.layer} layer)", "",
-         f"Main corpus: {nm} sources ({int(sets['physical'].sum())} physical-AI, {int(sets['general'].sum())} general-AI), "
-         f"from {D.loc[m, 'host'].nunique()} organisations (web hosts). {int(sets['normative'].sum())} sources ({pc(sets['normative'].sum() / nm)}) express at least one principle. "
-         "All shares describe this corpus, not the world's governance.", "",
+         f"Main corpus: {nm} sources ({int(full['physical'].sum())} physical-AI, {int(full['general'].sum())} general-AI), "
+         f"from {D.loc[m, 'host'].nunique()} organisations (web hosts). {int(full['normative'].sum())} sources ({pc(full['normative'].sum() / nm)}) express at least one principle "
+         f"({int((full['physical'] & full['normative']).sum())} physical-AI, {int((full['general'] & full['normative']).sum())} general-AI). "
+         f"Shares below are of {den}. All shares describe this corpus, not the world's governance.", "",
          "## Findings", "",
-         "- Most often expressed principles (share of main corpus, organisation-level share): " + "; ".join(f"{n} {pc(s)} ({pc(o)})" for n, s, o in zip(top.name, top.share, top.org_share)) + ".",
-         f"- Sources list on average {mean_p['main'].mean():.1f} principles (median {mean_p['main'].median():.0f}); physical-AI sources {mean_p['physical'].mean():.1f}, general-AI sources {mean_p['general'].mean():.1f}. "
+         f"- Most often expressed principles (share of {den}, organisation-level share): " + "; ".join(f"{n} {pc(s)} ({pc(o)})" for n, s, o in zip(top.name, top.share, top.org_share)) + ".",
+         f"- Counting {den}, sources list on average {mean_p['main'].mean():.1f} principles (median {mean_p['main'].median():.0f}); physical-AI sources {mean_p['physical'].mean():.1f}, general-AI sources {mean_p['general'].mean():.1f}. "
          f"Among normative sources: {mean_p['main'][mean_p['main'] > 0].mean():.1f}.",
          f"- Share emphasised (code 2) is {pc((S.M[m] == 2).values.sum() / max(S.B[m].values.sum(), 1))} of all expressions.",
          f"- {len(rare)} principles are expressed by fewer than 0.5% of sources: " + ", ".join(rare.sort_values("k").name.head(15)) + (" ..." if len(rare) > 15 else "") + ".",

@@ -53,7 +53,7 @@ LISTS = ["jurisdictions", "physical_ai_types", "sectors", "robot_framing", "norm
 
 _US = {"centred": "centered", "behaviour": "behavior", "minimisation": "minimization", "minimise": "minimize", "authorised": "authorized",
        "authorisation": "authorization", "labour": "labor", "harmonisation": "harmonization", "ai": "AI", "av": "AV",
-       "indigenous": "Indigenous", "south": "South", "global": "Global"}
+       "indigenous": "Indigenous"}
 
 
 def display(name):
@@ -61,7 +61,7 @@ def display(name):
     The codebook file keeps the names exactly as the second-pass instructions used them."""
     import re
     s = re.sub(r"[A-Za-z]+", lambda m: _US.get(m.group(0), m.group(0)), name)
-    s = s.replace("Global voice", "global voice")
+    s = re.sub(r"\bglobal south\b", "Global South", s)
     return s[:1].upper() + s[1:]
 
 
