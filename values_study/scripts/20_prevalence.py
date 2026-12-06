@@ -14,6 +14,9 @@ fig_prevalence_ranked, fig_physical_vs_general_dumbbell, fig_families_physical_v
 prevalence_summary.md.
 """
 import argparse, importlib, os
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):  # small models; extra threads only contend on a busy machine
+    os.environ.setdefault(_v, "1")
+
 
 import matplotlib.pyplot as plt
 import numpy as np

@@ -16,6 +16,9 @@ and time_summary.md. The corpus was collected in 2026: recent years are over-rep
 corpus, not the world.
 """
 import argparse, importlib, os
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):  # small models; extra threads only contend on a busy machine
+    os.environ.setdefault(_v, "1")
+
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -39,7 +42,7 @@ def trends(S, idx, ids, physical_term):
         y = S.B.loc[idx, p]
         if y.sum() < 20:
             rows.append({"principle": p, "k": int(y.sum()), "status": "fewer than 20 sources"}); continue
-        r, why = G.cluster_logit(f, X.assign(y=y.values), "host")
+        r, why = G.cluster_logit(f, X.assign(y=y.values), "host", focus="yc")
         if r is None:
             rows.append({"principle": p, "k": int(y.sum()), "status": why}); continue
         b, se = r.params["yc"], r.bse["yc"]
@@ -127,13 +130,13 @@ def main():
 
     pc = lambda x: f"{100 * x:.0f}%"
     lst = lambda d: "; ".join(f"{n} (OR {o:.2f} per year, k={k})" for n, o, k in zip(d.name, d.or_per_year, d.k)) if len(d) else "none at q < 0.05"
-    recent = Y[Y.year >= 2023].all.sum() / max(Y.all.sum(), 1)
+    recent = Y.loc[Y.year >= 2023, "all"].sum() / max(Y["all"].sum(), 1)
     L = [f"# Change over time ({S.layer} layer)", "",
          "The corpus was collected in 2026 by searching for current material, so recent years are heavily over-represented and older "
          "documents survive selectively. Trends describe this corpus, not the world's governance.", "",
          f"- Main corpus: {int(m.sum())} sources, {int(dated.sum())} with a year ({int((~dated).sum())} undated); {from_url} years come from the web address rather than the reading. "
          f"Undated shares are highest for: " + "; ".join(f"{r.group} {pc(r.share_undated)} (n={r.n})" for r in U[U.n >= 30].nlargest(5, "share_undated").itertuples()) + ".",
-         f"- {pc(recent)} of sources dated 2010-2026 are from 2023 or later. Sources per year 2015-2026: " + ", ".join(f"{y}: {n}" for y, n in zip(Y.year, Y.all) if y >= 2015) + ".",
+         f"- {pc(recent)} of sources dated 2010-2026 are from 2023 or later. Sources per year 2015-2026: " + ", ".join(f"{y}: {n}" for y, n in zip(Y.year, Y["all"]) if y >= 2015) + ".",
          f"- Trend models: {len(base)} normative dated sources from {a.from_year} ({len(pbase)} physical); {int((T.status == 'ok').sum())} principle fits; "
          f"{int(T.notable.sum())} notable trends (q < 0.05, OR per year beyond 1.1/0.91) across both subsets.",
          "- Fastest rising (all normative): " + lst(rise.get("all normative", [])) + ".",

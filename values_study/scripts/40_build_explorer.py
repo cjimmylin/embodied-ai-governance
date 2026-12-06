@@ -179,7 +179,7 @@ def main():
 
     def flush():
         if not buf: return
-        with open(os.path.join(out, f"quotes_{len(starts):02d}.json"), "w", encoding="utf-8") as f:
+        with open(os.path.join(out, f"quotes_{len(starts) - 1:02d}.json"), "w", encoding="utf-8") as f:
             f.write("[" + ",".join(buf) + "]")
     for j in range(n):
         s = json.dumps({"u": links[j], "s": summ[j], "c": closed_q[j], "o": open_s[j]}, ensure_ascii=False, separators=(",", ":"))

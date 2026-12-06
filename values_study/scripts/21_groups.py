@@ -22,12 +22,16 @@ principles, prevalence top 40, z top 40) as PNG and PDF, and groups_<by>_summary
 The other analysis scripts of this series import the helpers defined here (fightin_words, cluster_logit, heatmap...).
 """
 import argparse, os, textwrap, warnings
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):  # small models; extra threads only contend on a busy machine
+    os.environ.setdefault(_v, "1")
+
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import patsy
 import statsmodels.api as sm
 from scipy import stats
 import statsmodels.formula.api as smf
@@ -87,13 +91,17 @@ def fightin_words(k_g, k_r, prior=PRIOR):
     return d / np.sqrt(1 / (k_g + a) + 1 / (k_r + a))
 
 
-def cluster_logit(formula, data, cluster):
-    """Binomial GLM with host-clustered SE. Returns the fitted result, or None with a reason if it fails or separates."""
+def cluster_logit(formula, data, cluster, focus=""):
+    """Binomial GLM with host-clustered SE. `formula` is a formula string ("y ~ ...") or a (y, design matrix) pair.
+    Returns (result, "") or (None, reason) if the fit fails or the terms whose names start with `focus` separate
+    (separation of other covariates, e.g. a small level with no events, is tolerated)."""
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            r = smf.glm(formula, data, family=sm.families.Binomial()).fit(cov_type="cluster", cov_kwds={"groups": data[cluster].astype("category").cat.codes}, maxiter=100)
-        if not np.all(np.isfinite(r.bse)) or np.abs(r.params).max() > 12 or r.bse.max() > 50:
+            model = smf.glm(formula, data, family=sm.families.Binomial()) if isinstance(formula, str) else sm.GLM(*formula, family=sm.families.Binomial())
+            r = model.fit(cov_type="cluster", cov_kwds={"groups": data[cluster].astype("category").cat.codes.values}, maxiter=100)
+        f = [n for n in r.params.index if n.startswith(focus)]
+        if not np.all(np.isfinite(r.bse[f])) or np.abs(r.params[f]).max() > 12 or r.bse[f].max() > 50:
             return None, "separation"
         return r, ""
     except Exception as e:  # perfect separation, singular matrix
@@ -172,22 +180,33 @@ def adjusted(S, B, g, groups, ids, base, by):
     sizes = X.grp.value_counts()
     big = [x for x in groups if sizes.get(x, 0) >= 30]
     X = X[X.grp.isin(big)]
-    X["grp"] = pd.Categorical(X.grp, categories=big)  # sum coding drops the last level in this order
     terms = ["C(grp, Sum)"] + (["physical"] if by != "physical" else []) + ["logw", "C(period)"] + (["C(form)"] if by not in ("document_form", "legal_force") else [])
+    X["grp"] = pd.Categorical(X.grp, categories=big)
+    full = patsy.dmatrix(" + ".join(terms), X, return_type="dataframe")  # built once; rebuilt only when groups drop out
     rows = []
     for p in ids:
         y = B.loc[X.index, p]
         if y.sum() < 20 or len(big) < 2: continue
-        r, why = cluster_logit("y ~ " + " + ".join(terms), X.assign(y=y.values), "host")
-        names = [f"C(grp, Sum)[S.{x}]" for x in big[:-1]]
-        for j, x in enumerate(big):
+        # a group in which no source (or every source) expresses p is left out of the fit, so it cannot shift the average
+        kg = y.groupby(X.grp).agg(["sum", "size"])
+        fit = [x for x in big if 0 < kg.loc[x, "sum"] < kg.loc[x, "size"]]
+        rows += [{"group": x, "principle": p, "adj_status": "separation (no or all sources)"} for x in big if x not in fit]
+        if len(fit) < 2: continue
+        Xp = X[X.grp.isin(fit)].copy()
+        Xp["grp"] = pd.Categorical(Xp.grp, categories=fit)  # sum coding drops the last level in this order
+        dm = full if fit == big else patsy.dmatrix(" + ".join(terms), Xp, return_type="dataframe")
+        r, why = cluster_logit((y.loc[Xp.index], dm), Xp, "host", focus="logw")
+        names = [f"C(grp, Sum)[S.{x}]" for x in fit[:-1]]
+        for j, x in enumerate(fit):
             if r is None:
                 rows.append({"group": x, "principle": p, "adj_status": why}); continue
-            if j < len(big) - 1:
+            if j < len(fit) - 1:
                 b, v = r.params[names[j]], r.cov_params().loc[names[j], names[j]]
             else:  # last level: minus the sum of the others
                 b = -r.params[names].sum(); v = r.cov_params().loc[names, names].values.sum()
             se = np.sqrt(v); z = b / se
+            if not np.isfinite(se) or abs(b) > 12 or se > 50:
+                rows.append({"group": x, "principle": p, "adj_status": "separation"}); continue
             rows.append({"group": x, "principle": p, "adj_status": "ok", "adj_or": np.exp(b), "adj_lo": np.exp(b - 1.96 * se),
                          "adj_hi": np.exp(b + 1.96 * se), "adj_p": 2 * stats.norm.sf(abs(z))})
     A = pd.DataFrame(rows, columns=["group", "principle", "adj_status", "adj_or", "adj_lo", "adj_hi", "adj_p"])
@@ -280,7 +299,7 @@ def main():
     prev = prevalence(B, {x: g.index[g == x] for x in groups}, ids)
     prev = prev.merge(group_names(S, ids), on="principle")
     # organisation level: a host expresses a principle if any of its sources in the set does
-    H = B.assign(grp=g, host=S.docs.loc[g.index, "host"]).groupby(["grp", "host"])[ids].max()
+    H = B[ids].groupby([g.rename("grp"), S.docs.loc[g.index, "host"]]).max()
     org = H.groupby(level=0).agg(["sum", "count"])
     prev["org_n"] = [org.loc[x, (p, "count")] for x, p in zip(prev.group, prev.principle)]
     prev["org_share"] = [org.loc[x, (p, "sum")] / org.loc[x, (p, "count")] for x, p in zip(prev.group, prev.principle)]
