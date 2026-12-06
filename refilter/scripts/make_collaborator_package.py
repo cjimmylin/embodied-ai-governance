@@ -11,7 +11,7 @@ Writes, in <out dir>:
   jev114_answers_<n>.jsonl   every probability Jev 1.14 gave, per source
   jev114_questions.json      the questions Jev 1.14 was asked
   README.md, SHA256SUMS.txt
-The link-level data this writes stays out of the repository.
+refilter/sources_8691/ in the repository holds this output without the texts zip.
 """
 import gzip, hashlib, json, os, re, sys, zipfile
 from collections import Counter

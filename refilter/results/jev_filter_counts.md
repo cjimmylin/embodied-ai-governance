@@ -17,8 +17,9 @@ Method:
 Jev Router picks a model for each request, so the model behind each answer is recorded in the
 link-level table. 0 of 16,221 requests failed; the whole check cost $11.72.
 
-The link-level table (`jev_link_results.xlsx`) is kept out of this public repository; it lists the
-team's sources.
+The full link-level table for all 24,032 links (`jev_link_results.xlsx`) is not in this repository.
+The 8,691 sources that pass both Jev 1.14 filters, with their labels, are in
+[`refilter/sources_8691/`](../sources_8691/README.md) (table and labels; the document texts are not included).
 
 ## What is left after the two Jev filters
 
