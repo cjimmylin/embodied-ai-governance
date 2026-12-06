@@ -3,7 +3,7 @@
 
 Usage: python3 -I 09_assign.py <principles.csv> <codebook_unified.json> <out.jsonl> [--model claude-haiku-5-5] [--workers 12] [--batch 30]
 
-The model sees the codebook (id, name, definition) and a batch of principle statements, and returns for each the
+The model sees the codebook (id, name, definition, typical forms, neighbouring codes) and a batch of principle statements, and returns for each the
 code that fits best, an optional second code, or "none" when no code fits. Appends to <out.jsonl>, so a rerun resumes.
 """
 import argparse, json, os, sys, threading
@@ -13,13 +13,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from llm import call
 ap = argparse.ArgumentParser(); ap.add_argument("principles"); ap.add_argument("codebook"); ap.add_argument("out")
 ap.add_argument("--model", default="claude-haiku-5-5"); ap.add_argument("--workers", type=int, default=12); ap.add_argument("--batch", type=int, default=30)
+ap.add_argument("--limit", type=int, help="assign only this many statements (for a trial run)")
 a = ap.parse_args()
 CB = json.load(open(a.codebook)); ids = [p["id"] for p in CB["principles"]]
 fam = {f["id"]: f["name"] for f in CB["families"]}
 lines = []
 for f in CB["families"]:
     lines.append(f"\n## {f['name']}")
-    lines += [f"- {p['id']} {p['name']}: {p['definition']}" for p in CB["principles"] if p["family"] == f["id"]]
+    lines += [f"- {p['id']} {p['name']}: {p['definition']}" + (f" Typical forms: {p['includes']}." if p.get("includes") else "")
+              + (f" Not this code: {p['excludes']}." if p.get("excludes") else "") for p in CB["principles"] if p["family"] == f["id"]]
 SYSTEM = ("You are coding principle statements extracted from documents about the governance of AI and physical AI against a fixed codebook. "
           "For each numbered statement give `code`: the id of the one codebook principle it expresses best. Give `second` only when the statement "
           "clearly expresses a second, different principle as well; otherwise \"none\". Use \"none\" for `code` only when no principle in the codebook "
@@ -33,6 +35,7 @@ done = set()
 if os.path.exists(a.out):
     done = {json.loads(l)["pid"] for l in open(a.out) if l.strip()}
 P = P[~P.pid.isin(done)].sample(frac=1, random_state=3)
+if a.limit: P = P.iloc[:a.limit]
 batches = [P.iloc[i:i + a.batch] for i in range(0, len(P), a.batch)]
 print(f"to assign: {len(P):,} in {len(batches):,} batches; codebook {len(ids)} principles", flush=True)
 lock = threading.Lock(); fh = open(a.out, "a")
