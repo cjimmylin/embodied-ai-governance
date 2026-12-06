@@ -7,7 +7,9 @@ Second-pass reads are merged from every <work_dir>/second/<name>/ that holds dec
 decisions of s4_decide.py) and info.csv (key, cls, url, via): texts obtained after the
 first assembly through another route (open scholarly indexes, another copy found by web
 search, an official alternative address, a copy the team saved). cls is the kind of text:
-open, official, elsewhere, saved (full texts) or abstract.
+open, official, elsewhere, saved, earlier (full texts) or abstract. "earlier" marks texts the
+earlier pass fetched with a browser-like identity; they are used only where the team has
+agreed to it, and the lists name that source.
 --gapread names the folder in which the cited instruments the collection lacks (list F)
 were fetched and read (map.pkl, dec.pkl): the verdicts are added to list F.
 
@@ -49,7 +51,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pa_common as pc  # noqa: E402
 
-FULL = {"official", "open", "rendered", "followed", "link_itself", "found", "elsewhere", "saved"}  # alternative texts that are the document
+FULL = {"official", "open", "rendered", "followed", "link_itself", "found", "elsewhere", "saved", "earlier"}  # alternative texts that are the document
 
 
 def last(path):
@@ -137,7 +139,8 @@ def main():
         SDec = pd.read_pickle(f"{W}/search/dec.pkl").set_index("key")
 
     second = {}  # key -> (decision, kind of text, address, how it was obtained); full texts win
-    for d in sorted(glob.glob(f"{W}/second/*/")):
+    # sets in name order, the earlier pass's own fetch last, so that on a tie another route keeps the entry
+    for d in sorted(glob.glob(f"{W}/second/*/"), key=lambda x: (os.path.basename(x.rstrip("/")) == "earlier", x)):
         if not (os.path.exists(d + "dec.pkl") and os.path.exists(d + "info.csv")):
             continue
         dec = pd.read_pickle(d + "dec.pkl").set_index("key")
@@ -196,7 +199,8 @@ def main():
                     "abstract": "its abstract", "catalogue": "its catalogue record", "open": "an open-access copy",
                     "official": "an official copy", "rendered": "the page as a browser builds it",
                     "followed": "the document the page links to", "found": "its new address",
-                    "elsewhere": "another copy found by web search", "saved": "the copy the team saved"}.get(
+                    "elsewhere": "another copy found by web search", "saved": "the copy the team saved",
+                    "earlier": "the text the earlier pass fetched on 5 December"}.get(
                         cls_alt, "another copy") + ")"
             else:
                 reason = {
@@ -239,8 +243,8 @@ def main():
             best, repair_note = rp["archive_url"], "dead link replaced by the Internet Archive copy (not read here)"
         else:
             best, repair_note = "", "dead link, no working copy found"
-        if lst == "A" and cls_alt == "saved" and use is al and not best:
-            lst = "B"  # verified in the team's saved copy, but there is no working address to give
+        if lst == "A" and cls_alt in ("saved", "earlier") and use is al and not best:
+            lst = "B"  # verified in a text held from before, but there is no working address to give
         if sec and not (use is al or (use is None and lst == "X" and not m)):
             sec = None  # the second-pass text did not decide this link
         row = {"key": k, "list": lst, "reason_excluded": reason,
@@ -443,6 +447,8 @@ def main():
     SB["why_not_in_A"] = [
         "Verified in the team's saved copy, but the link did not answer and no other copy was found: check it in a browser"
         if (vd == "IN" and not ltu and "saved copy" in str(rf)) else
+        "Verified in the text fetched on 5 December, but the link did not answer and no other copy was found: check it "
+        "in a browser" if (vd == "IN" and not ltu and "5 December" in str(rf)) else
         "Standard sold by ISO: only its catalogue record is open" if "catalogue" in str(rf).lower() else
         "Paper behind a paywall: only its abstract is open" if "abstract" in str(rf).lower() else
         "Only a summary, abstract or record of the document could be read; the document itself was not found"
@@ -470,9 +476,13 @@ def main():
             return "Subscription or library access (no open copy or abstract in open indexes)"
         return "Open it in a browser (the site turns automated readers away or builds its text by script)"
 
-    # a second web search looked for another copy of browser-only documents (<work>/search2/results.csv)
-    cs = pd.read_csv(f"{W}/search2/results.csv").fillna("").set_index("key").outcome \
-        if os.path.exists(f"{W}/search2/results.csv") else pd.Series(dtype=str)
+    # later web searches looked for another copy of documents still unread (<work>/search2, search3: results.csv);
+    # a later search overrides an earlier one
+    cs = pd.Series(dtype=str)
+    for sd in ("search2", "search3"):
+        if os.path.exists(f"{W}/{sd}/results.csv"):
+            x = pd.read_csv(f"{W}/{sd}/results.csv").fillna("").set_index("key").outcome
+            cs = pd.concat([cs[~cs.index.isin(x.index)], x])
     SD["copy_search"] = SD.key.map(cs).fillna("")
     SD["what_would_unlock_it"] = [
         unlock(r, g) + (". An Internet Archive copy also exists (located, not read here)"
@@ -585,6 +595,8 @@ def main():
                     "Regulations) and through open scholarly indexes (Europe PMC, Semantic Scholar, Crossref). "
                     "The team's own saved copies (many cut at 20,000 characters) were read too, where a link was still "
                     "unread or read only in an abstract, or had no text and the saved copy mentions physical AI. "
+                    "With the team's agreement, so were texts that the earlier pass fetched on 5 December 2026 with "
+                    "a browser-like identity, for links that refuse this crawler; the lists mark them. "
                     "Every text found was read in the same way. The column 'Second pass' names the route. "
                     "The cited instruments on sheet F were fetched from their official address and read too."],
               [""], ["Sheet", "What it holds", "Rows"]]
