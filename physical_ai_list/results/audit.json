@@ -1,0 +1,59 @@
+{
+ "precision_list_A_before_arbitration": {
+  "2 of 2 readers": {
+   "sampled": 60,
+   "IN": 57,
+   "THIN": 2,
+   "OUT": 1
+  },
+  "2 of 3 readers": {
+   "sampled": 40,
+   "THIN": 18,
+   "IN": 16,
+   "OUT": 6
+  }
+ },
+ "recall_among_texts_judged_OUT": {
+  "sampled": 150,
+  "OUT": 146,
+  "THIN": 3,
+  "IN": 1,
+  "by_first_basis": {
+   "2 of 2 readers": {
+    "OUT": 139,
+    "THIN": 1
+   },
+   "2 of 3 readers": {
+    "OUT": 7,
+    "THIN": 2,
+    "IN": 1
+   }
+  },
+  "estimated_list_A_documents_among_all_OUT": 7
+ },
+ "list_C_sample": {
+  "sampled": 40,
+  "THIN": 32,
+  "OUT": 8
+ },
+ "recall_among_texts_never_sent_to_readers": {
+  "0 terms, listing: possible": {
+   "sampled": 150,
+   "stratum_size": 1611,
+   "flagged_by_either_first_reader": 0,
+   "list_A_by_stronger_reader": 0
+  },
+  "0 terms, listing: unlikely": {
+   "sampled": 100,
+   "stratum_size": 6412,
+   "flagged_by_either_first_reader": 0,
+   "list_A_by_stronger_reader": 0
+  },
+  "1-2 terms": {
+   "sampled": 150,
+   "stratum_size": 966,
+   "flagged_by_either_first_reader": 2,
+   "list_A_by_stronger_reader": 0
+  }
+ }
+}
