@@ -6,5 +6,7 @@ annotations/**/_inputs/
 texts_private/
 pilot_tier1/annotations*/_inputs/
 
-# analysis outputs stay local until each has been reviewed for link-level data
-values_study/results/
+# analysis outputs: the aggregate tables and summaries are committed (reviewed: no links, titles or per-source rows);
+# the working plots are not (the report's figures are in values_study/paper/figures)
+values_study/results/**/*.png
+values_study/results/**/*.pdf
