@@ -1,7 +1,15 @@
 """Stage 5: one final record per distinct link, the lists, and the workbook.
 
 Usage: python3 -I s5_assemble.py <work_dir> <out_dir> [--cite <cite_dir>] [--audit <audit.json>]
-                                 [--saved <saved_matches.csv>]
+                                 [--saved <saved_matches.csv>] [--gapread <dir>]
+
+Second-pass reads are merged from every <work_dir>/second/<name>/ that holds dec.pkl (the
+decisions of s4_decide.py) and info.csv (key, cls, url, via): texts obtained after the
+first assembly through another route (open scholarly indexes, another copy found by web
+search, an official alternative address, a copy the team saved). cls is the kind of text:
+open, official, elsewhere, saved (full texts) or abstract.
+--gapread names the folder in which the cited instruments the collection lacks (list F)
+were fetched and read (map.pkl, dec.pkl): the verdicts are added to list F.
 
 --saved names a table (Link, saved text, saved words) of links for which the team keeps
 its own saved text; lists B and D then say where such a text exists, since reading it
@@ -33,7 +41,7 @@ Lists
      collection lacks.
   X  Everything else, with the reason.
 """
-import argparse, hashlib, json, os, re, sys, unicodedata
+import argparse, hashlib, json, os, re, sys, unicodedata, glob
 from collections import Counter, defaultdict
 
 import pandas as pd
@@ -41,7 +49,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pa_common as pc  # noqa: E402
 
-FULL = {"official", "open", "rendered", "followed", "link_itself", "found"}  # alternative texts that are the document
+FULL = {"official", "open", "rendered", "followed", "link_itself", "found", "elsewhere", "saved"}  # alternative texts that are the document
 
 
 def last(path):
@@ -113,7 +121,7 @@ DOI = re.compile(r"(10\.\d{4,9}/[^\s\"<>?#]+)", re.I)
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("work"); ap.add_argument("out")
-    ap.add_argument("--cite"); ap.add_argument("--audit"); ap.add_argument("--saved")
+    ap.add_argument("--cite"); ap.add_argument("--audit"); ap.add_argument("--saved"); ap.add_argument("--gapread")
     a = ap.parse_args()
     W = a.work
     os.makedirs(a.out, exist_ok=True)
@@ -128,6 +136,20 @@ def main():
         srch = pd.read_csv(f"{W}/search/results.csv").fillna("").set_index("key").to_dict("index")
         SDec = pd.read_pickle(f"{W}/search/dec.pkl").set_index("key")
 
+    second = {}  # key -> (decision, kind of text, address, how it was obtained); full texts win
+    for d in sorted(glob.glob(f"{W}/second/*/")):
+        if not (os.path.exists(d + "dec.pkl") and os.path.exists(d + "info.csv")):
+            continue
+        dec = pd.read_pickle(d + "dec.pkl").set_index("key")
+        for i in pd.read_csv(d + "info.csv").fillna("").itertuples():
+            if i.key not in dec.index:
+                continue
+            new = (dec.loc[i.key].to_dict(), i.cls, i.url, i.via)
+            old = second.get(i.key)
+            better = lambda x: (x[0]["verdict"] == "IN" and x[1] in FULL, x[1] in FULL)  # noqa: E731
+            if not old or better(new) > better(old):
+                second[i.key] = new
+
     rows = []
     for k, r in F.iterrows():
         m = M.loc[k].to_dict() if (k in M.index and r.has_text) else None
@@ -136,6 +158,13 @@ def main():
         sr = srch.get(k, {})
         if k in SDec.index and not (al and al["verdict"] == "IN"):  # the text at a new address found by web search
             al, cls_alt = SDec.loc[k].to_dict(), "found"
+        sec = second.get(k)
+        if sec and not (m and m["verdict"] == "IN") and not (al and al["verdict"] == "IN" and cls_alt in FULL) \
+                and (sec[1] in FULL or not al or al.get("text_kind") not in ("document", "summary_or_abstract")):
+            # a full text replaces an abstract; an abstract fills a gap (nothing read, or only an error or menu page)
+            al, cls_alt = sec[0], sec[1]
+        else:
+            sec = None
         if al and al["verdict"] == "UNDECIDED":
             al["verdict"] = "THIN"
         if m and m["verdict"] == "UNDECIDED":
@@ -161,7 +190,8 @@ def main():
                 reason = out_reason(al) + " (judged from " + {
                     "abstract": "its abstract", "catalogue": "its catalogue record", "open": "an open-access copy",
                     "official": "an official copy", "rendered": "the page as a browser builds it",
-                    "followed": "the document the page links to", "found": "its new address"}.get(
+                    "followed": "the document the page links to", "found": "its new address",
+                    "elsewhere": "another copy found by web search", "saved": "the copy the team saved"}.get(
                         cls_alt, "another copy") + ")"
             else:
                 reason = {
@@ -173,7 +203,9 @@ def main():
                     "read": "Not decided"}.get(r.route, r.route)
         rp, rn, fo = rep.get(k, {}), ren.get(k, {}), fol.get(k, {})
         alt_url = ""
-        if cls_alt in ("official", "open", "abstract", "catalogue"):
+        if sec:
+            alt_url = sec[2]
+        elif cls_alt in ("official", "open", "abstract", "catalogue"):
             alt_url = rp.get("resolved_url", "")
         elif cls_alt == "followed":
             alt_url = fo.get("resolved_url", "")
@@ -193,8 +225,9 @@ def main():
             best, repair_note = r.link, ""
         elif cls_alt == "found" and alt_url:
             best, repair_note = alt_url, "dead link replaced by a new address found by web search"
-        elif alt_url and cls_alt in ("official", "open", "followed"):
-            best, repair_note = alt_url, "dead link replaced by " + (rp.get("via") or fo.get("via") or "another copy")
+        elif alt_url and cls_alt in ("official", "open", "followed", "elsewhere"):
+            best, repair_note = alt_url, "dead link replaced by " + (
+                (sec[3] if sec else "") or rp.get("via") or fo.get("via") or "another copy")
         elif alt_url and cls_alt in ("abstract", "catalogue"):
             best, repair_note = alt_url, "dead link replaced by the record the abstract was read from"
         elif rp.get("archive_url"):
@@ -207,6 +240,7 @@ def main():
                "other_copy": alt_url if alt_url and alt_url != best else "",
                "archive_copy": rp.get("archive_url", ""), "candidate_address": candidate,
                "search_outcome": sr.get("outcome", ""), "read_from": read_from,
+               "second_pass": sec[3] if sec else "",
                "catalogue_issuer": r.issuer, "catalogue_type": r.type, "regions": r.regions_all,
                "listing_screen": f"{r.tri_pa}/{r.tri_gov}", "terms_in_text": r.x_n_strong,
                "team_stage": r.get("Stage"), "team_tier": r.get("Team: Tier"),
@@ -335,7 +369,37 @@ def main():
         if len(G):
             G["suggestion"] = ["Add to the collection: it is about physical AI" if x == "specific" else
                                "Background instrument (horizontal)" for x in G.about_physical_ai]
-            G = G.sort_values(["about_physical_ai", "n_citing_in"], ascending=[False, False])
+            G["checked"], G["gist"], G["quote"], G["read_from"] = "", "", "", ""
+            if a.gapread:  # the instruments were fetched from their official address and read like any source
+                gm, gd = None, []
+                for d in a.gapread.split(","):
+                    if os.path.exists(f"{d}/map.pkl"):
+                        gm = pd.read_pickle(f"{d}/map.pkl").set_index("canon_id").key
+                    if os.path.exists(f"{d}/dec.pkl"):
+                        gd.append(pd.read_pickle(f"{d}/dec.pkl"))
+                gd = pd.concat(gd).drop_duplicates("key", keep="last").set_index("key")
+                for i, g in G.iterrows():
+                    k = gm.get(g.canon_id)
+                    if k is None or k not in gd.index:
+                        G.at[i, "checked"] = ("Not read: no address found" if not g.official_url else
+                                              "Not read: the address refuses automated readers, or the text is sold")
+                        continue
+                    d = gd.loc[k]
+                    if d.verdict == "IN":
+                        G.at[i, "checked"] = "Verified: read in full, quote checked"
+                        G.at[i, "gist"] = d.gist or ""
+                        G.at[i, "quote"] = (list(d.quotes or []) + [""])[0]
+                        G.at[i, "suggestion"] = "Add to the collection: verified here"
+                    elif d.text_kind != "document":
+                        G.at[i, "checked"] = "Read: the address gave only a landing page or summary"
+                    else:
+                        G.at[i, "checked"] = "Read in full: little that is specific to physical AI"
+                    src = str(d.get("text_source") or "")
+                    G.at[i, "read_from"] = src.split(": ", 1)[1] if ": " in src else ""
+            held = [R.at[pc.key(u), "list"] if u and pc.key(u) in R.index else "" for u in G.official_url]
+            G["in_collection"] = [f"The collection has this address after all (list {x})" if x else "" for x in held]
+            G["_v"] = G.checked.str.startswith("Verified")
+            G = G.sort_values(["_v", "about_physical_ai", "n_citing_in"], ascending=[False, False, False]).drop(columns="_v")
         E = E.rename(columns=NAMES_E)
         G = G.rename(columns=NAMES_E)
     else:
@@ -360,7 +424,7 @@ def main():
     role_order = {"instrument": 0, "official_guidance": 1, "governance_analysis": 2, "position": 3}
     core = ["title", "issuer_read", "issuer_type", "jurisdictions", "regions", "year", "document_form", "role",
             "legal_force", "systems", "pa_relevance", "gist", "quote_1", "quote_2", "quote_3", "link_to_use",
-            "link_status", "other_copy", "read_from", "basis", "other_links_same_document", "cited_by_n_listed",
+            "link_status", "other_copy", "read_from", "second_pass", "basis", "other_links_same_document", "cited_by_n_listed",
             "cited_instruments", "link_repair", "archive_copy", "listing_note", "title_listed", "catalogue_type", "team_stage",
             "team_tier", "earlier_router", "earlier_jev", "link", "key"]
     prim = R[R.same_document_as == ""]
@@ -395,9 +459,15 @@ def main():
             return "Subscription or library access (no open copy or abstract in open indexes)"
         return "Open it in a browser (the site turns automated readers away or builds its text by script)"
 
+    # a second web search looked for another copy of browser-only documents (<work>/search2/results.csv)
+    cs = pd.read_csv(f"{W}/search2/results.csv").fillna("").set_index("key").outcome \
+        if os.path.exists(f"{W}/search2/results.csv") else pd.Series(dtype=str)
+    SD["copy_search"] = SD.key.map(cs).fillna("")
     SD["what_would_unlock_it"] = [
         unlock(r, g) + (". An Internet Archive copy also exists (located, not read here)"
-                        if (r.archive_copy and not g) else "") for r, g in zip(SD.itertuples(), gone)]
+                        if (r.archive_copy and not g) else "")
+        + (". A web search found no other copy that the automated reader could open"
+           if r.copy_search == "not_found" else "") for r, g in zip(SD.itertuples(), gone)]
     kind_ok = SD.listing_screen.str.split("/").str[1].isin(["instrument", "analysis"])
     earlier = SD.earlier_router.str.match(r"yes/(central|relevant)") | SD.earlier_jev.eq("yes/yes") | \
         SD.team_stage.astype(str).str.startswith("4.")
@@ -406,6 +476,8 @@ def main():
                       "2 medium: the listing points to a physical-AI governance document" if (c and ko) else
                       "3 lower: physical AI is the subject, the kind of document is unclear"
                       for c, ko, e in zip(SD.listing_screen.str.startswith(("central", "section")), kind_ok, earlier)]
+    SD.loc[SD.copy_search == "not_a_document", "priority"] = \
+        "3 lower: a web search suggests a news item, FAQ, product or navigation page"
     SD = SD.sort_values(["priority", "catalogue_type", "regions", "title_listed"])
     dcols = ["priority", "title_listed", "catalogue_issuer", "catalogue_type", "regions", "listing_screen", "link",
              "link_status", "what_would_unlock_it", "team_saved_words", "candidate_address", "archive_copy", "oa_title", "oa_venue",
@@ -461,7 +533,10 @@ def main():
               "repairs": R.link_repair.value_counts().to_dict(),
               "E_framework": {"instruments": int(len(E)),
                               "not_yet_in_A": int((~E["Already on list A"]).sum()) if len(E) else 0,
-                              "gaps": int(len(G))}}
+                              "gaps": int(len(G))},
+              "F_checked": G["Checked here"].value_counts().to_dict() if len(G) else {},
+              "second_pass": R[R.second_pass != ""].groupby("second_pass").list.value_counts().unstack(fill_value=0)
+              .to_dict("index")}
     cov = pd.crosstab(SA.regions.map(lambda s: str(s).split("; ")[0]), SA.role)
     cov2 = pd.DataFrame([{"system": s, "role": r} for ss, r in zip(SA.systems, SA.role)
                          for s in str(ss).split("; ") if s])
@@ -493,6 +568,12 @@ def main():
               ["5", "Links to the same document were merged. The instruments that list-A sources cite most often "
                     "were collected (sheets E and F). Samples of every list were re-read by the stronger reader "
                     "(Audits, below)."],
+              ["6", "Second pass, for sources still unread or read only in an abstract: another copy of the same "
+                    "document was looked for by web search (official hosts first), through more official "
+                    "open-data services (European Parliament, EU Publications Office, US Code of Federal "
+                    "Regulations) and through open scholarly indexes (Europe PMC, Semantic Scholar, Crossref). "
+                    "Every text found was read in the same way. The column 'Second pass' names the route. "
+                    "The cited instruments on sheet F were fetched from their official address and read too."],
               [""], ["Sheet", "What it holds", "Rows"]]
     notes = {"A Verified list": "Documents read in full (or in an official/open copy) that hold specific governance "
              "content on physical AI; each has quotes checked against its text. One row per document.",
@@ -505,7 +586,8 @@ def main():
              "E Framework instruments": "Laws, treaties and standards the list-A sources cite most often, with "
              "the collection's link for each. Many are horizontal (machinery, liability, AI act).",
              "F Cited but not held": "Instruments cited by at least three list-A sources that the collection "
-             "does not hold, with an official address where one was found.",
+             "does not hold, with an official address where one was found. 'Checked here' says whether the "
+             "instrument was fetched from that address and read like any other source.",
              "Repaired links": "Links on lists A to D that are dead or closed to automated readers, with the "
              "working copy, new address or archived copy found for each.",
              "X Excluded": "Every other link, with the reason."}
@@ -552,7 +634,10 @@ NAMES_E = {"canon_id": "Instrument id", "instrument": "Instrument", "canonical_n
            "links_in_collection": "Links to it in the collection",
            "status_of_those_links": "Lists those links are on", "key": "Link key",
            "official_url": "Official address", "http_status": "Answer to an automated check (HTTP status)",
-           "source_kind": "Kind of source", "suggestion": "Suggestion", "confidence": "Confidence it is this instrument", "note": "Note"}
+           "source_kind": "Kind of source", "suggestion": "Suggestion", "confidence": "Confidence it is this instrument", "note": "Note",
+           "checked": "Checked here", "gist": "What it says about governing physical AI",
+           "quote": "Quote (checked in the text)", "read_from": "Text read from (if not the official address)",
+           "in_collection": "Note on the collection"}
 
 NAMES = {"title": "Title", "issuer_read": "Issuer (as read)", "issuer_type": "Issuer type",
          "jurisdictions": "Jurisdictions", "regions": "Region (as catalogued)", "year": "Year",
@@ -576,7 +661,8 @@ NAMES = {"title": "Title", "issuer_read": "Issuer (as read)", "issuer_type": "Is
          "terms_in_text": "Physical-AI terms found in the text", "same_document_as": "Same document as (link key)",
          "list": "List", "priority": "Priority for a manual check", "candidate_address": "Candidate new address",
          "what_was_done": "What was done", "listing_note": "Note on the listing",
-         "team_saved_words": "Words in the team's own saved text (0 = none)"}
+         "team_saved_words": "Words in the team's own saved text (0 = none)",
+         "second_pass": "Second pass: how the text was obtained"}
 
 if __name__ == "__main__":
     main()

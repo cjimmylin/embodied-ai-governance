@@ -9,6 +9,9 @@ routes below are tried in order until one returns at least MIN_WORDS words of te
   official   an official alternative address for the same document:
              EUR-Lex and European Parliament adopted texts -> the EU Publications Office
              (CELLAR), by CELEX number, OJ reference or COM number;
+             European Parliament reports and motions -> the Parliament's open-data
+             service; its studies -> CELLAR, found by title;
+             ecfr.gov -> the same part of the Code of Federal Regulations on govinfo.gov;
              undocs.org -> the UN documents API; congress.gov bills -> govinfo.gov;
              federalregister.gov -> the Federal Register API; laws.e-gov.go.jp -> the
              e-Gov law API
@@ -133,9 +136,88 @@ def eu_ids(link):
     return out
 
 
+def ep_doc_id(link):
+    """(document id, language) for a European Parliament plenary document, in the form the
+    Parliament's open-data service uses (A-8-2017-0005, B-8-2018-0360, TA-8-2017-0051)."""
+    u = urllib.parse.unquote(link).replace("+", " ")
+    m = re.search(r"doceo/document/(A|B|RC|TA)-(\d{1,2})-(\d{4})-(\d{4})(?:_([A-Z]{2}))?", u)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}-{m.group(4)}", (m.group(5) or "EN").lower()
+    m = re.search(r"(?:REPORT|MOTION) ([AB])(\d{1,2})-(\d{4})-(\d{4}) .*?//([A-Z]{2})", u)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}-{m.group(4)}", m.group(5).lower()
+    m = re.search(r"P(\d{1,2})[-_]TA(?:-PROV)?[-_(]*(\d{4})[-_)]*(\d{4})(?:_([A-Z]{2}))?", u)
+    if m:
+        return f"TA-{m.group(1)}-{m.group(2)}-{m.group(3)}", (m.group(4) or "EN").lower()
+    return None, None
+
+
+def europarl_open_data(link):
+    """A plenary document from data.europarl.europa.eu, the Parliament's open-data service."""
+    doc, lang = ep_doc_id(link)
+    if not doc:
+        return None, None
+    s, _fu, _ct, data, _enc = http(f"https://data.europarl.europa.eu/api/v2/documents/{doc}"
+                                   "?format=application%2Fld%2Bjson", accept="application/ld+json")
+    if s != 200:
+        return None, None
+    files = set(re.findall(r'"(distribution/[^"]+)"', data.decode("utf8", "replace")))
+    for lg in dict.fromkeys((lang, "en")):
+        for ext in ("html", "xhtml", "xml", "pdf", "docx"):
+            for f in sorted(x for x in files if x.lower().endswith(f"_{lg}.{ext}")):
+                u = "https://data.europarl.europa.eu/" + f
+                txt, kind, _s, _d = get_text(u)
+                if good(txt):
+                    return txt, {"route": "official", "resolved_url": u,
+                                 "via": "European Parliament open-data service", "kind": kind}
+    return None, None
+
+
+def cellar_by_title(title):
+    """A study or report in the EU Publications Office (CELLAR), found by its title."""
+    words = re.sub(r"[^\w\s-]", " ", str(title)).split()
+    if len(words) < 3 or str(title).lower().startswith("http"):
+        return None, None
+    phrase = " ".join(words[:8]).replace("'", " ")
+    q = ("PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> SELECT DISTINCT ?t ?m WHERE { "
+         "?e cdm:expression_title ?t . ?t bif:contains \"'" + phrase + "'\" . "
+         "?e cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/ENG> . "
+         "?m cdm:manifestation_manifests_expression ?e ; cdm:manifestation_type ?ty . "
+         "FILTER(STRSTARTS(STR(?ty), 'pdf')) } LIMIT 10")
+    s, _fu, _ct, data, _enc = http("https://publications.europa.eu/webapi/rdf/sparql?format="
+                                   "application%2Fsparql-results%2Bjson&query=" + urllib.parse.quote(q),
+                                   accept="application/sparql-results+json")
+    try:
+        rows = json.loads(data)["results"]["bindings"] if s == 200 else []
+    except (json.JSONDecodeError, KeyError):
+        rows = []
+    for r in rows:
+        if fuzz.partial_ratio(_t(title), _t(r["t"]["value"])) < 88:
+            continue
+        u = r["m"]["value"].replace("http://", "https://") + "/DOC_1"
+        txt, kind, _s, _d = get_text(u)
+        if good(txt, 600):
+            return txt, {"route": "official", "resolved_url": u, "via": "EU Publications Office (CELLAR), "
+                         "found by title", "kind": kind}
+    return None, None
+
+
 def try_official(link, _title):
     pr = urllib.parse.urlsplit(link)
     host = (pr.hostname or "").lower()
+    if host.endswith("europarl.europa.eu"):
+        txt, info = europarl_open_data(link)
+        if not txt and re.search(r"/etudes/|/thinktank/", link):
+            txt, info = cellar_by_title(_title)
+        if txt:
+            return txt, info
+    m = re.search(r"ecfr\.gov/current/title-(\d+)/.*?part-(\d+)", link)
+    if m:  # the Code of Federal Regulations as the Government Publishing Office publishes it
+        u = f"https://www.govinfo.gov/link/cfr/{m.group(1)}/{m.group(2)}?link-type=xml&year=mostrecent"
+        txt, kind, _s, _d = get_text(u)
+        if good(txt):
+            return txt, {"route": "official", "resolved_url": u, "via": "govinfo.gov (US Government Publishing "
+                         "Office), latest annual edition of the CFR part", "kind": kind}
     if host.endswith("europa.eu"):
         lm = re.search(r"/(?:legal-content|TXT)/([A-Z]{2})/|_([A-Z]{2})\.(?:html|pdf)", link)
         lang = ((lm.group(1) or lm.group(2)) if lm else "EN").lower()
