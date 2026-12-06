@@ -97,7 +97,7 @@ def brief(fill):
     fig = ("![**Figure.** Share of sources that state at least one principle of each family, in sources on physical AI and in sources on AI "
            "in general. Sources that state at least one principle.](figures/fig01_families_physical_vs_general.png)")
     head = ("---\ntitle: \"Many voices, one machine\"\nsubtitle: \"Policy brief: the values and principles in the governance of physical AI, and who brings them\"\n"
-            "author: \"Centre for Enterprise Innovation (CEI) AI Robotics project, with Claude Code\"\n"
+            "author: \"Center for Ethical Intelligence (CEI) AI Robotics project, with Claude Code\"\n"
             "date: \"December 2026. Brief of a working paper that has not been peer reviewed.\"\n---\n\n")
     body = "\n\n".join([summary.split("**What to do.**")[0].strip(), fig, "**What to do.**" + summary.split("**What to do.**", 1)[1],
                          "# What each voice can contribute", voices, "# Recommendations", recs,

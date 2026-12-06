@@ -1,7 +1,7 @@
 ---
 title: "Many voices, one machine"
 subtitle: "A corpus-scale map of the values and principles in the governance of physical AI"
-author: "Centre for Enterprise Innovation (CEI) AI Robotics project, with Claude Code. Author list to be completed by the project lead."
+author: "Center for Ethical Intelligence (CEI) AI Robotics project, with Claude Code. Author list to be completed by the project lead."
 date: "Working paper, version 1, December 2026. Not peer reviewed."
 ---
 

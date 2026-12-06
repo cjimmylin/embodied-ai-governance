@@ -1,7 +1,7 @@
 ---
 title: "Many voices, one machine"
 subtitle: "Policy brief: the values and principles in the governance of physical AI, and who brings them"
-author: "Centre for Enterprise Innovation (CEI) AI Robotics project, with Claude Code"
+author: "Center for Ethical Intelligence (CEI) AI Robotics project, with Claude Code"
 date: "December 2026. Brief of a working paper that has not been peer reviewed."
 ---
 
