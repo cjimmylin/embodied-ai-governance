@@ -423,7 +423,8 @@ def t08(C, d):
             d.add(f"Table 8b. Principles {word} fastest, {sub} sources", T,
                   f"Dated {sub} sources (n = {cnt(nsub)}); logistic trend on year of issue from 2015, with controls for kind of voice (and physical-AI focus where both kinds of source are pooled). Only notable trends (BH q < 0.05 and "
                   f"odds ratio per year beyond the notability threshold of the analysis). Shares in the first and last period with "
-                  f"at least 30 normative sources (n = {cnt(npp[first])} and {cnt(npp[last])}). " + STAR)
+                  f"at least 30 normative sources (n = {cnt(npp[first])} and {cnt(npp[last])}). The fitted trend can differ in direction from the change between these two "
+                  f"periods when a principle peaked in the periods between or when the first period holds sources older than 2015. " + STAR)
 
 
 def t09(C, d):

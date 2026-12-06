@@ -122,6 +122,10 @@ def main():
             idx = D.index[mask & (D.period == per)]; N[f"NY_{sub}_{k_}"] = n(len(idx))
             if len(idx) >= 30:
                 for f in FB.columns: N[f"YF_{sub}_{k_}_{f}"] = pct(FB.loc[idx, f].mean())
+    for sub, mask in (("PHYS", ph), ("ALL", ph | ge)):                  # single principles in the first and last period
+        for k_ in (1, len(PERIOD_ORDER)):
+            idx = D.index[mask & (D.period == PERIOD_ORDER[k_ - 1])]
+            for i in S.ids: N[f"YP_{sub}_{k_}_{i}"] = pct(B.loc[idx, i].mean())
     # second pass coverage and quotes
     pm = pd.read_csv(os.path.join(a.tables, "pass2_meta.csv")); q = pd.read_csv(os.path.join(a.tables, "pass2_quotes.csv"))
     is_supp = pm.key.map(lambda k: D.set.get(k) == "supplement")
@@ -211,7 +215,7 @@ def main():
         N["WV_N_FIT"] = n(Tz.n_sources.sum())
         for r in rd("31_composition_tests.csv").itertuples(): N[f"WV_V_{mkcode(r.variable)}"] = f"{r.cramers_v:.2f}"
         t = txt("31_worldviews_summary.md"); find(t, r"agrees with the codebook families with ARI ([0-9.]+)", "WV_FAMILY_ARI")
-        find(t, r"Mean phi within families ([0-9.]+)", "WV_PHI_WITHIN"); find(t, r"within families [0-9.]+, between ([0-9.]+)", "WV_PHI_BETWEEN")
+        find(t, r"Mean phi within families ([0-9]+\.[0-9]+)", "WV_PHI_WITHIN"); find(t, r"within families [0-9.]+, between ([0-9]+\.[0-9]+)", "WV_PHI_BETWEEN")
         C = rd("31_composition.csv")
         for r in C[C.variable == "physical_or_general"].itertuples(): N[f"WV_{mkcode(r.group)}_{r.type}"] = pct(r.share_of_group)
         Tv = rd("31_thin_voice_types.csv")

@@ -11,7 +11,7 @@ This folder holds a study of *what is valued* in the governance of physical AI (
 | The report (long form, venue-agnostic) | `paper/paper.pdf`, `paper/paper.html`, `paper/paper.docx`, source `paper/paper.md` |
 | Policy brief (summary, what each voice brings, recommendations) | `paper/brief.pdf`, `paper/brief.html`, `paper/brief.docx` |
 | Supplement (methods in detail, all tables, the codebook) | `paper/supplement.pdf`, `paper/supplement.html`, `paper/supplement.docx` |
-| Figures | `paper/figures/` (PNG and PDF; captions in `figures.md`) |
+| Figures | `paper/figures/` (PNG and PDF; captions in `figures.md`). `fig00_matrix` shows the whole document-by-principle matrix |
 | Tables | `paper/tables/` (Markdown; `ALL_TABLES.md` has them all) |
 | The codebook: 128 principles in 16 families | `codebook_unified.json` (machine-readable), `paper/supplement_codebook.md` (readable), `codebook_cluster_map.csv` (how the clusters of statements map to principles) |
 | Instructions given to the coding models | `codebook_pass1.md`, `codebook_pass2.md`, `schema_pass1.json`, `schema_pass2.json` |
@@ -37,7 +37,7 @@ Scripts are in `scripts/` and run in number order. Inputs and per-source outputs
 | Code the tensions and gaps that sources name | `12_code_tensions_gaps.py` |
 | Analyses | `20_prevalence.py`, `21_groups.py`, `23_embodiment_sector.py`, `24_time.py`, `30_diversity.py`, `31_worldviews.py`, `32_operationalisation.py`, `33_context_fields.py`, `34_tensions_gaps.py`, `35_instruments.py`, `36_robustness.py`, `37_voice_adds.py`; all at once with `bash run_analyses.sh closed` or `open` |
 | Human-validation kit | `16_validation_kit.py` |
-| Report | `41_paper_numbers.py`, `42_paper_tables.py`, `43_codebook_appendix.py`, `45_paper_figures.py`, then `paper/build_paper.py` |
+| Report | `41_paper_numbers.py`, `42_paper_tables.py`, `43_codebook_appendix.py`, `45_paper_figures.py`, `46_matrix_figure.py` (the whole matrix as one picture), then `paper/build_paper.py` |
 | Interactive explorer of the matrix | `40_build_explorer.py` |
 
 The report text contains no typed results: numbers are markers of the form `[[KEY]]` that `build_paper.py` fills from `paper/numbers.json`, and tables are inserted from `paper/tables/`. Rerunning the pipeline on a changed matrix updates every number.

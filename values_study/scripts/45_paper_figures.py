@@ -557,7 +557,9 @@ def fig10(S, out, layer, max_labels=14):
     xmid = np.median(lx)
     texts = []
     for idx in pick:
-        r = T.loc[idx]; right = np.log10(r.x) <= xmid + 0.6
+        r = T.loc[idx]; lr = np.log10(r.x); near = lx[(T.y - r.y).abs() < 5]
+        crowd_r, crowd_l = ((near > lr) & (near < lr + 0.9)).sum(), ((near < lr) & (near > lr - 0.9)).sum()
+        right = lr <= xmid + 0.6 and (crowd_r <= crowd_l or lr < lx.min() + 0.5)        # label on the emptier side
         texts.append(ax.annotate(wrap(S.name[r.principle], 28), (r.x, r.y), xytext=(6 if right else -6, 0), textcoords="offset points",
                                  ha="left" if right else "right", va="center", fontsize=7, color=INK,
                                  bbox=dict(fc="white", ec="none", alpha=0.85, pad=0.4),
