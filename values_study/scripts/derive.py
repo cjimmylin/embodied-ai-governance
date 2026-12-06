@@ -28,7 +28,7 @@ ROLE = {"government": "rule-maker", "regulator": "rule-maker", "intergovernmenta
 VOICE_ORDER = ["government", "regulator", "intergovernmental", "standards body", "industry", "academia", "think tank", "professional body",
                "civil society", "labor", "faith", "indigenous", "multistakeholder", "news media", "other"]
 EU = {"AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"}
-FIX = {"UK": "GB", "EL": "GR", "INTL": "INT", "UN": "INT", "XX": "", "N/A": "", "NA": "", "NONE": ""}   # "NA" is also Namibia; the readings use it for "not applicable"
+FIX = {"UK": "GB", "EL": "GR", "INTL": "INT", "UN": "INT", "XX": "", "N/A": "", "NONE": ""}   # "NA" is kept: in the readings it is Namibia (checked: every use names a Namibian body)
 PERIODS = [(0, 2016, "to 2016"), (2017, 2019, "2017 to 2019"), (2020, 2022, "2020 to 2022"), (2023, 2024, "2023 to 2024"), (2025, 2100, "2025 to 2026")]
 
 def url_year(u):

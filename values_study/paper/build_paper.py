@@ -12,7 +12,7 @@ define are listed and left in place, so a missing number is visible in the outpu
 import json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SECTIONS = ["00_front.md", "01_introduction.md", "related_work.md", "methods.md", "03b_analysis_methods.md", "04_findings.md",
+SECTIONS = ["00_front.md", "01_introduction.md", "related_work.md", "methods.md", "04_findings.md",
             "05_voices.md", "06_discussion.md", "08_limitations.md", "09_conclusion.md", "10_back.md"]
 CSS = """
 :root{color-scheme:light dark;--ink:#1b1f24;--muted:#57606a;--rule:#d0d7de;--bg:#fff;--accent:#0b5cad;--soft:#f6f8fa}
@@ -44,6 +44,8 @@ def main():
         if not os.path.exists(f): missing_files.append(s); continue
         t = open(f, encoding="utf8").read()
         if s == "related_work.md": t = t.split("\n---\n")[0]          # drop the unverified reading list at the end
+        if s == "methods.md":                                          # the analysis subsection is kept in its own file
+            t = t.replace("<!-- ANALYSIS -->", open(os.path.join(HERE, "03b_analysis_methods.md"), encoding="utf8").read().strip())
         parts.append(t.strip())
     text = "\n\n".join(parts)
     unresolved = set()
