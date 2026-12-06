@@ -102,9 +102,16 @@ def brief(fill):
     body = "\n\n".join([summary.split("**What to do.**")[0].strip(), fig, "**What to do.**" + summary.split("**What to do.**", 1)[1],
                          "# What each voice can contribute", voices, "# Recommendations", recs,
                          "# About this brief", "This brief is cut from the report *Many voices, one machine: a corpus-scale map of the values and principles in "
-                         "the governance of physical AI*, which gives the methods, every table and figure, the limitations and the references. Section "
-                         "numbers refer to that report. Percentages describe the corpus as language models read it; validation by human coders is prepared "
+                         "the governance of physical AI*, which gives the methods, every table and figure, the limitations and the references. Percentages describe the corpus as language models read it; validation by human coders is prepared "
                          "and not yet done."])
+    for a, b in (("This report does so, and asks", "The report behind this brief does so, and asks"),          # the brief stands alone
+                 ("Section 5 describes nine such ideas", "The report describes nine such ideas"),
+                 ("(Section 3.7, Supplement B)", "(Section 3.7 and Supplement B of the report)"),
+                 ("(Section 4.12)", "(Section 4.12 of the report)"), ("Section 8 lists the limitations.", "Section 8 of the report lists the limitations."),
+                 ("Based on Sections 4.3 and 5.", "Based on Sections 4.3 and 5 of the report."),
+                 ("the thin places listed in Section 6.2", "the thin places listed in Section 6.2 of the report")):
+        if a not in body: print("  brief: phrase not found:", a)
+        body = body.replace(a, b)
     body = re.sub(r"\[\[([A-Z0-9_]+)\]\]", fill, body)
     md = os.path.join(HERE, "brief.md"); open(md, "w", encoding="utf8").write(head + body + "\n")
     render(md, "brief", toc=False)

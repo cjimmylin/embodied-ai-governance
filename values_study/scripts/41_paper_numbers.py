@@ -198,7 +198,12 @@ def main():
         for k_, c in (("ALL", "all normative sources"), ("PHYS", "physical"), ("GEN", "general")):
             N[f"ACC95_{k_}"] = n(A.sources_to_95pct_of_observed[c]); N[f"OBSERVED_{k_}"] = n(A.observed[c])
         L = rd("30_leave_one_out.csv"); L = L[L.grouping == "voice"]
-        for r in L.itertuples(): N[f"LOO_{VOICE_CODE.get(r.removed, mkcode(r.removed))}"] = n(r.n_principles_more_than_halved)
+        for r in L.itertuples():
+            N[f"LOO_{VOICE_CODE.get(r.removed, mkcode(r.removed))}"] = n(r.n_principles_more_than_halved)
+            N[f"LOO_SHARE_{VOICE_CODE.get(r.removed, mkcode(r.removed))}"] = pct(r.share_of_sources_removed)
+        Bv = rd("30_beta_distances.csv"); Bv = Bv[Bv.grouping == "voice"]                 # mean distance of each voice to the others
+        dist = pd.concat([Bv[["group_a", "bray_curtis"]].set_axis(["g", "d"], axis=1), Bv[["group_b", "bray_curtis"]].set_axis(["g", "d"], axis=1)])
+        for g_, v_ in dist.groupby("g").d.mean().items(): N[f"BETA_MEAN_{VOICE_CODE.get(g_, mkcode(g_))}"] = f"{v_:.2f}"
         Bd = rd("30_breadth_by_group.csv"); Bd = Bd[Bd.grouping == "voice"]
         for r in Bd.itertuples(): N[f"MEANP_V_{VOICE_CODE.get(r.group, mkcode(r.group))}"] = f"{r.mean_principles:.1f}"
         N["MEAN_FAMILIES"] = f"{FB[nm].sum(axis=1).mean():.1f}"
