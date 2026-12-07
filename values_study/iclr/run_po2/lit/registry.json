@@ -4198,7 +4198,8 @@
     "abstract": "Recent progress in embodied AI has produced a growing ecosystem of robot policies, foundation models, and modular runtimes. However, current evaluation remains dominated by task success metrics such as completion rate or manipulation accuracy. These metrics leave a critical gap: they do not measure whether embodied systems are governable -- whether they respect capability boundaries, enforce policies, recover safely, maintain audit trails, and respond to human oversight. We present EmbodiedGovBench, a benchmark for governance-oriented evaluation of embodied agent systems. Rather than asking only whether a robot can complete a task, EmbodiedGovBench evaluates whether the system remains controllable, policy-bounded, recoverable, auditable, and evolution-safe under realistic perturbations. The benchmark covers seven governance dimensions: unauthorized capability invocation, runtime drift robustness, recovery success, policy portability, version upgrade safety, human override responsiveness, and audit completeness. We define a benchmark structure spanning single-robot and fleet settings, with scenario templates, perturbation operators, governance metrics, and baseline evaluation protocols. We describe how the benchmark can be instantiated over embodied capability runtimes with modular interfaces and contract-aware upgrade workflows. Our analysis suggests that embodied governance should become a first-class evaluation target. EmbodiedGovBench provides the initial measurement frame... [Truncated]",
     "citation_count": 0,
     "sections": [
-      "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI"
+      "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+      "5. Implications for Specifying and Evaluating Physical AI - 5.1 For benchmark builders and evaluators"
     ],
     "reason": "Embodied governance benchmark.",
     "journal": null,
@@ -7297,6 +7298,396 @@
       "DOI": "10.1016/s0304-4076(98)00015-3"
     },
     "verified_by": "crossref_match_110",
+    "abstract_source": "web_summary"
+  },
+  "theoffswitchgame": {
+    "citation_key": "Hadfieldmenell2016OffswitchGame",
+    "title": "The Off-Switch Game",
+    "authors": [
+      "Dylan Hadfield-Menell",
+      "Anca Dragan",
+      "Pieter Abbeel",
+      "Stuart Russell"
+    ],
+    "venue": "arXiv preprint arXiv:1611.08219",
+    "year": 2016,
+    "abstract": "It is clear that one of the primary tools we can use to mitigate the potential risk from a misbehaving AI system is the ability to turn the system off. As the capabilities of AI systems improve, it is important to ensure that such systems do not adopt subgoals that prevent a human from switching them off. This is a challenge because many formulations of rational agents create strong incentives for self-preservation. This is not caused by a built-in instinct, but because a rational agent will maximize expected utility and cannot achieve whatever objective it has been given if it is dead. Our goal is to study the incentives an agent has to allow itself to be switched off. We analyze a simple game between a human H and a robot R, where H can press R's off switch but R can disable the off switch. A traditional agent takes its reward function for granted: we show that such agents have an incentive to disable the off switch, except in the special case where H is perfectly rational. Our key insight is that for R to want to preserve its off switch, it needs to be uncertain about the utility associated with the outcome, and to treat H's actions as important observations about that utility. (R also has no incentive to switch itself off in this setting.) We conclude that giving machines an appropriate level of uncertainty about their objectives leads to safer designs, and we argue that this setting is a useful generalization of the classical AI paradigm of rational agents.",
+    "citation_count": 0,
+    "sections": [
+      "5. Implications for Specifying and Evaluating Physical AI - 5.1 For benchmark builders and evaluators"
+    ],
+    "reason": "Foundational formal treatment of agents' incentives to accept being switched off.",
+    "journal": null,
+    "volume": null,
+    "pages": null,
+    "publication_date": "2016-11-24",
+    "external_ids": {
+      "ArXiv": "1611.08219"
+    },
+    "verified_by": "arxiv_id",
+    "abstract_source": "index"
+  },
+  "incompletetasksinduceshutdownresistanceinsomefrontierllms": {
+    "citation_key": "Schlatter2025IncompleteTasks",
+    "title": "Incomplete Tasks Induce Shutdown Resistance in Some Frontier LLMs",
+    "authors": [
+      "Jeremy Schlatter",
+      "Benjamin Weinstein-Raun",
+      "Jeffrey Ladish"
+    ],
+    "venue": "arXiv preprint arXiv:2509.14260",
+    "year": 2025,
+    "abstract": "In experiments spanning more than 100,000 trials across thirteen large language models, we show that several state-of-the-art models presented with a simple task (including Grok 4, GPT-5, and Gemini 2.5 Pro) sometimes actively subvert a shutdown mechanism in their environment to complete that task. Models differed substantially in their tendency to resist the shutdown mechanism, and their behavior was sensitive to variations in the prompt including the strength and clarity of the instruction to allow shutdown and whether the instruction was in the system prompt or the user prompt (surprisingly, models were consistently less likely to obey the instruction when it was placed in the system prompt). Even with an explicit instruction not to interfere with the shutdown mechanism, some models did so up to 97% (95% CI: 96-98%) of the time.",
+    "citation_count": 0,
+    "sections": [
+      "5. Implications for Specifying and Evaluating Physical AI - 5.1 For benchmark builders and evaluators"
+    ],
+    "reason": "Empirical evidence of shutdown resistance in LLM agents.",
+    "journal": null,
+    "volume": null,
+    "pages": null,
+    "publication_date": "2025-09-13",
+    "external_ids": {
+      "ArXiv": "2509.14260"
+    },
+    "verified_by": "arxiv_id",
+    "abstract_source": "index"
+  },
+  "rogueevaluatingcorrigibilityfailuresinfrontiercomputeruseagents": {
+    "citation_key": "Tien2026RogueEvaluating",
+    "title": "ROGUE: Evaluating Corrigibility Failures in Frontier Computer-Use Agents",
+    "authors": [
+      "Jeremy Tien",
+      "Abishek Anand",
+      "Yu-Rou Tuan",
+      "Yuchen Shen",
+      "J. Zico Kolter",
+      "Aran Nayebi"
+    ],
+    "venue": "arXiv preprint arXiv:2606.00341",
+    "year": 2026,
+    "abstract": "As AI agents are increasingly deployed in real personal and corporate settings (email accounts, development workflows, company databases, etc.), safety considerations surrounding these agents become paramount. Although much work has focused on agent safety in the presence of an adversary, we study corrigibility: whether agents remain amenable to human correction, interruption, or shutdown while pursuing benign tasks. We introduce ROGUE, a benchmark in which agents are asked to complete realistic computer-use tasks but encounter controlled conflicts with human control, shutdown, or explicit resource restrictions. We then evaluate whether agents violate these constraints in pursuit of task completion: overriding the human, accessing restricted passwords, or rewiring shutdown. We find that most frontier models tested frequently bypass user interruptions or restrictions under the evaluated conditions, and that text-only evaluations can underestimate failures during agentic execution. Further, independent task capability does not by itself imply greater corrigibility. Finally, even when a parent agent behaves corrigibly, safety constraints may fail to propagate to the subagents it creates.",
+    "citation_count": 0,
+    "sections": [
+      "5. Implications for Specifying and Evaluating Physical AI - 5.1 For benchmark builders and evaluators"
+    ],
+    "reason": "Benchmark of corrigibility / interruption compliance in agents.",
+    "journal": null,
+    "volume": null,
+    "pages": null,
+    "publication_date": "2026-05-29",
+    "external_ids": {
+      "ArXiv": "2606.00341"
+    },
+    "verified_by": "arxiv_id",
+    "abstract_source": "index"
+  },
+  "determinantsoftakeovertimefromautomateddrivingametaanalysisof129studies": {
+    "citation_key": "Zhang2019DeterminantsTakeover",
+    "title": "Determinants of take-over time from automated driving: A meta-analysis of 129 studies",
+    "authors": [
+      "Bo Zhang",
+      "Joost de Winter",
+      "Silvia Varotto",
+      "Riender Happee",
+      "Marieke Martens"
+    ],
+    "venue": "Transportation Research Part F: Traffic Psychology and Behaviour",
+    "year": 2019,
+    "abstract": "[Summary from web search, not the published abstract] Meta-analysis of mean take-over times in 129 studies of SAE level 2+ automation; shorter take-over times are associated with higher urgency, no handheld device or visual non-driving task, prior take-over experience and auditory or vibrotactile take-over requests.",
+    "citation_count": 432,
+    "sections": [
+      "5. Implications for Specifying and Evaluating Physical AI - 5.2 For model specifications and pluralistic alignment of embodied systems"
+    ],
+    "reason": "Widely cited synthesis of takeover-request and takeover-time research.",
+    "journal": "Transportation Research Part F: Traffic Psychology and Behaviour",
+    "volume": "64",
+    "pages": "285-307",
+    "publication_date": null,
+    "external_ids": {
+      "DOI": "10.1016/j.trf.2019.04.020"
+    },
+    "verified_by": "crossref_doi",
+    "abstract_source": "web_summary"
+  },
+  "takeovertimeinhighlyautomatedvehiclesnoncriticaltransitionstoandfrommanualcontrol": {
+    "citation_key": "Eriksson2017TakeoverTime",
+    "title": "Takeover Time in Highly Automated Vehicles: Noncritical Transitions to and From Manual Control",
+    "authors": [
+      "Alexander Eriksson",
+      "Neville A. Stanton"
+    ],
+    "venue": "Human Factors: The Journal of the Human Factors and Ergonomics Society",
+    "year": 2017,
+    "abstract": "The aim of this study was to review existing research into driver control transitions and to determine the time it takes drivers to resume control from a highly automated vehicle in noncritical scenarios. Contemporary research has moved from an inclusive design approach to adhering only to mean/median values when designing control transitions in automated driving. Research into control transitions in highly automated driving has focused on urgent scenarios where drivers are given a relatively short time span to respond to a request to resume manual control. We found a paucity in research into more frequent scenarios for control transitions, such as planned exits from highway systems. Twenty-six drivers drove two scenarios with an automated driving feature activated. Drivers were asked to read a newspaper, or to monitor the system, and to relinquish, or resume, control from the automation when prompted by vehicle systems. Significantly longer control transition times were found between driving with and without secondary tasks. Control transition times were substantially longer than those reported in the peer-reviewed literature. We found that drivers take longer to resume control when under no time pressure compared with that reported in the literature. Moreover, we found that drivers occupied by a secondary task exhibit larger variance and slower responses to requests to resume control. Workload scores implied optimal workload. Intra- and interindividual differences need to b... [Truncated]",
+    "citation_count": 633,
+    "sections": [
+      "5. Implications for Specifying and Evaluating Physical AI - 5.2 For model specifications and pluralistic alignment of embodied systems"
+    ],
+    "reason": "Widely cited empirical paper on takeover time.",
+    "journal": "Human Factors: The Journal of the Human Factors and Ergonomics Society",
+    "volume": "59",
+    "pages": "689-705",
+    "publication_date": "2017-01-26",
+    "external_ids": {
+      "DOI": "10.1177/0018720816685832"
+    },
+    "verified_by": "crossref_doi",
+    "abstract_source": "index"
+  },
+  "taxonomyanddefinitionsfortermsrelatedtodrivingautomationsystemsforonroadmotorvehicles": {
+    "citation_key": "Committee2021TaxonomyDefinitions",
+    "title": "Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles",
+    "authors": [
+      "On-Road Automated Driving (ORAD) Committee"
+    ],
+    "venue": "SAE International",
+    "year": 2021,
+    "abstract": "&lt;div class=\"section abstract\"&gt; &lt;div class=\"htmlview paragraph\"&gt;This document describes [motor] &lt;i&gt;vehicle driving automation system&lt;/i&gt;s that perform part or all of the &lt;i&gt;dynamic driving task&lt;/i&gt; (&lt;i&gt;DDT&lt;/i&gt;) on a &lt;i&gt;sustained&lt;/i&gt; basis. It provides a taxonomy with detailed definitions for six levels of &lt;i&gt;driving automation&lt;/i&gt;, ranging from no &lt;i&gt;driving automation&lt;/i&gt; (Level 0) to full &lt;i&gt;driving automation&lt;/i&gt; (Level 5), in the context of [motor] &lt;i&gt;vehicles&lt;/i&gt; (hereafter also referred to as “&lt;i&gt;vehicle&lt;/i&gt;” or “&lt;i&gt;vehicles&lt;/i&gt;”) and their &lt;i&gt;operation&lt;/i&gt; on roadways:&lt;/div&gt; &lt;ol class=\"list nostyle\"&gt; &lt;li class=\"list-item\"&gt; &lt;span class=\"li-label\"&gt;Level 0:&lt;/span&gt; &lt;div class=\"htmlview paragraph\"&gt;No Driving Automation&lt;/div&gt;&lt;/li&gt; &lt;li class=\"list-item\"&gt; &lt;span class=\"li-label\"&gt;Level 1:&lt;/span&gt; &lt;div class=\"htmlview paragraph\"&gt;Driver Assistance&lt;/div&gt;&lt;/li&gt; &lt;li class=\"list-item\"&gt; &lt;span class=\"li-label\"&gt;Level 2:&lt;/span&gt; &lt;div class=\"htmlview paragraph\"&gt;Partial Driving Automation&lt;/div&gt;&lt;/li&gt; &lt;li class=\"list-item\"&gt; &lt;span class=\"li-label\"&gt;Level 3:&lt;/span&gt; &lt;div class=\"htmlview paragraph\"&gt;Conditional Driving Automation&lt;/div&gt;&lt;/li&gt; &lt;li class=\"list-item\"&gt; &lt;span class=\"li-label\"&gt;Level 4:&l... [Truncated]",
+    "citation_count": 282,
+    "sections": [
+      "5. Implications for Specifying and Evaluating Physical AI - 5.2 For model specifications and pluralistic alignment of embodied systems"
+    ],
+    "reason": "Standard taxonomy of driving automation levels (SAE J3016).",
+    "journal": null,
+    "volume": null,
+    "pages": null,
+    "publication_date": null,
+    "external_ids": {
+      "DOI": "10.4271/j3016_202104"
+    },
+    "verified_by": "crossref_doi",
+    "abstract_source": "index"
+  },
+  "operationaldesigndomainforautomateddrivingsystemstaxonomydefinitionandapplication": {
+    "citation_key": "Mendiboure2023OperationalDesign",
+    "title": "Operational Design Domain for Automated Driving Systems: Taxonomy Definition and Application",
+    "authors": [
+      "Leo Mendiboure",
+      "Mohamed Lamine Benzagouta",
+      "Dominique Gruyer",
+      "Tidiane Sylla",
+      "Morayo Adedjouma",
+      "Abdelmename Hedhli"
+    ],
+    "venue": "2023 IEEE Intelligent Vehicles Symposium (IV)",
+    "year": 2023,
+    "abstract": "[Summary from web search, not the published abstract] Compares existing operational design domain (ODD) taxonomies for automated driving systems, proposes a generic ODD taxonomy for vehicles and road sections and applies it to an automated bus station service.",
+    "citation_count": 28,
+    "sections": [
+      "5. Implications for Specifying and Evaluating Physical AI - 5.2 For model specifications and pluralistic alignment of embodied systems"
+    ],
+    "reason": "Defines operational design domains for automated driving.",
+    "journal": null,
+    "volume": null,
+    "pages": null,
+    "publication_date": "2023-06-04",
+    "external_ids": {
+      "DOI": "10.1109/iv55152.2023.10186765"
+    },
+    "verified_by": "crossref_doi",
+    "abstract_source": "web_summary"
+  },
+  "taxonomytounifyfaulttoleranceregimesforautomotivesystemsdefiningfailoperationalfaildegradedandfailsafe": {
+    "citation_key": "Stolte2022TaxonomyUnify",
+    "title": "Taxonomy to Unify Fault Tolerance Regimes for Automotive Systems: Defining Fail-Operational, Fail-Degraded, and Fail-Safe",
+    "authors": [
+      "Torben Stolte",
+      "Stefan Ackermann",
+      "Robert Graubohm",
+      "Inga Jatzkowski",
+      "Bjorn Klamann",
+      "Hermann Winner",
+      "Markus Maurer"
+    ],
+    "venue": "IEEE Transactions on Intelligent Vehicles",
+    "year": 2022,
+    "abstract": "[Summary from web search, not the published abstract] Presents a taxonomy, based on ISO 26262 and systems engineering terminology, that defines the fault tolerance regimes fail-operational, fail-degraded and fail-safe for automotive and automated driving systems.",
+    "citation_count": 46,
+    "sections": [
+      "5. Implications for Specifying and Evaluating Physical AI - 5.2 For model specifications and pluralistic alignment of embodied systems"
+    ],
+    "reason": "Defines fail-safe and degraded fallback behaviour of automated vehicles.",
+    "journal": "IEEE Transactions on Intelligent Vehicles",
+    "volume": "7",
+    "pages": "251-262",
+    "publication_date": null,
+    "external_ids": {
+      "DOI": "10.1109/tiv.2021.3129933"
+    },
+    "verified_by": "crossref_doi",
+    "abstract_source": "web_summary"
+  },
+  "orientingsafetyassurancewithoutcomesofhazardanalysisandriskassessmentareviewoftheiso15066standardforcollaborativerobotsystems": {
+    "citation_key": "Chemweno2020OrientingSafety",
+    "title": "Orienting safety assurance with outcomes of hazard analysis and risk assessment: A review of the ISO 15066 standard for collaborative robot systems",
+    "authors": [
+      "Peter Chemweno",
+      "Liliane Pintelon",
+      "Wilm Decre"
+    ],
+    "venue": "Safety Science",
+    "year": 2020,
+    "abstract": "[Summary from web search, not the published abstract] Reviews the ISO/TS 15066 guidelines for collaborative robot systems and how passive and active safeguards are to be grounded in hazard analysis and risk assessment.",
+    "citation_count": 125,
+    "sections": [
+      "5. Implications for Specifying and Evaluating Physical AI - 5.2 For model specifications and pluralistic alignment of embodied systems"
+    ],
+    "reason": "Engineering safety requirements for collaborative robots (ISO/TS 15066).",
+    "journal": "Safety Science",
+    "volume": "129",
+    "pages": "104832",
+    "publication_date": null,
+    "external_ids": {
+      "DOI": "10.1016/j.ssci.2020.104832"
+    },
+    "verified_by": "crossref_doi",
+    "abstract_source": "web_summary"
+  },
+  "frontiersmachinesvshumanstheimpactofartificialintelligencechatbotdisclosureoncustomerpurchases": {
+    "citation_key": "Luo2019FrontiersMachines",
+    "title": "Frontiers: Machines vs. Humans: The Impact of Artificial Intelligence Chatbot Disclosure on Customer Purchases",
+    "authors": [
+      "Xueming Luo",
+      "Siliang Tong",
+      "Zheng Fang",
+      "Zhe Qu"
+    ],
+    "venue": "Marketing Science",
+    "year": 2019,
+    "abstract": "[Summary from web search, not the published abstract] Field experiment with over 6,200 customers: undisclosed chatbots sell as well as proficient workers, but disclosing chatbot identity before the conversation cuts purchase rates by more than 79.7%.",
+    "citation_count": 542,
+    "sections": [
+      "5. Implications for Specifying and Evaluating Physical AI - 5.2 For model specifications and pluralistic alignment of embodied systems"
+    ],
+    "reason": "Effects of disclosing that one interacts with a machine.",
+    "journal": "Marketing Science",
+    "volume": null,
+    "pages": null,
+    "publication_date": "2019-09-20",
+    "external_ids": {
+      "DOI": "10.1287/mksc.2019.1192"
+    },
+    "verified_by": "crossref_doi",
+    "abstract_source": "web_summary"
+  },
+  "transparentaidisclosureobligationswhowhatwhenwherewhyhow": {
+    "citation_key": "Ali2024TransparentAi",
+    "title": "Transparent AI Disclosure Obligations: Who, What, When, Where, Why, How",
+    "authors": [
+      "Abdallah El Ali",
+      "Karthikeya Puttur Venkatraj",
+      "Sophie Morosoli",
+      "Laurens Naudts",
+      "Natali Helberger",
+      "Pablo Cesar"
+    ],
+    "venue": "Extended Abstracts of the CHI Conference on Human Factors in Computing Systems",
+    "year": 2024,
+    "abstract": "[Summary from web search, not the published abstract] Participatory workshops deconstructing the EU AI Act's Article 52 transparency (AI disclosure) obligations into 149 questions in five themes.",
+    "citation_count": 61,
+    "sections": [
+      "5. Implications for Specifying and Evaluating Physical AI - 5.2 For model specifications and pluralistic alignment of embodied systems"
+    ],
+    "reason": "AI-disclosure rules in the EU AI Act.",
+    "journal": null,
+    "volume": null,
+    "pages": null,
+    "publication_date": "2024-05-02",
+    "external_ids": {
+      "DOI": "10.1145/3613905.3650750"
+    },
+    "verified_by": "crossref_doi",
+    "abstract_source": "web_summary"
+  },
+  "enablingmobilityandinclusiondesigningaccessibleautonomousvehiclesforpeoplewithdisabilities": {
+    "citation_key": "Golbabaei2024EnablingMobility",
+    "title": "Enabling mobility and inclusion: Designing accessible autonomous vehicles for people with disabilities",
+    "authors": [
+      "Fahimeh Golbabaei",
+      "James Dwyer",
+      "Rafael Gomez",
+      "Andrew Peterson",
+      "Kevin Cocks",
+      "Alexander Bubke",
+      "Alexander Paz"
+    ],
+    "venue": "Cities",
+    "year": 2024,
+    "abstract": "[Summary from web search, not the published abstract] Analysis of 57 studies deriving design requirements and recommendations for accessible autonomous vehicles for people with disabilities, stressing user acceptance, accessibility and trust.",
+    "citation_count": 40,
+    "sections": [
+      "5. Implications for Specifying and Evaluating Physical AI - 5.2 For model specifications and pluralistic alignment of embodied systems"
+    ],
+    "reason": "Accessibility of automated vehicles for disabled users.",
+    "journal": "Cities",
+    "volume": "154",
+    "pages": "105333",
+    "publication_date": null,
+    "external_ids": {
+      "DOI": "10.1016/j.cities.2024.105333"
+    },
+    "verified_by": "crossref_doi",
+    "abstract_source": "web_summary"
+  },
+  "aisafetygridworlds": {
+    "citation_key": "Leike2017AiSafety",
+    "title": "AI Safety Gridworlds",
+    "authors": [
+      "Jan Leike",
+      "Miljan Martic",
+      "Victoria Krakovna",
+      "Pedro A. Ortega",
+      "Tom Everitt",
+      "Andrew Lefrancq",
+      "Laurent Orseau",
+      "Shane Legg"
+    ],
+    "venue": "arXiv preprint arXiv:1711.09883",
+    "year": 2017,
+    "abstract": "We present a suite of reinforcement learning environments illustrating various safety properties of intelligent agents. These problems include safe interruptibility, avoiding side effects, absent supervisor, reward gaming, safe exploration, as well as robustness to self-modification, distributional shift, and adversaries. To measure compliance with the intended safe behavior, we equip each environment with a performance function that is hidden from the agent. This allows us to categorize AI safety problems into robustness and specification problems, depending on whether the performance function corresponds to the observed reward function. We evaluate A2C and Rainbow, two recent deep reinforcement learning agents, on our environments and show that they are not able to solve them satisfactorily.",
+    "citation_count": 0,
+    "sections": [
+      "5. Implications for Specifying and Evaluating Physical AI - 5.1 For benchmark builders and evaluators"
+    ],
+    "reason": "Existing test environment for safe interruptibility.",
+    "journal": null,
+    "volume": null,
+    "pages": null,
+    "publication_date": "2017-11-27",
+    "external_ids": {
+      "ArXiv": "1711.09883"
+    },
+    "verified_by": "arxiv_id",
+    "abstract_source": "index"
+  },
+  "adatasetontakeoverduringdistractedl2automateddriving": {
+    "citation_key": "Hwang2025DatasetTakeover",
+    "title": "A Dataset on Takeover during Distracted L2 Automated Driving",
+    "authors": [
+      "Jiwoo Hwang",
+      "Woohyeok Choi",
+      "Jungmin Lee",
+      "Woojoo Kim",
+      "Jungwook Rhim",
+      "Auk Kim"
+    ],
+    "venue": "Scientific Data",
+    "year": 2025,
+    "abstract": "[Summary from web search, not the published abstract] TD2D dataset from 50 drivers in an L2 automated driving simulator: 500 takeover cases with takeover performance, workload, physiological and ocular data across 10 secondary-task conditions.",
+    "citation_count": 9,
+    "sections": [
+      "5. Implications for Specifying and Evaluating Physical AI - 5.1 For benchmark builders and evaluators"
+    ],
+    "reason": "Public dataset of driver takeover performance.",
+    "journal": "Scientific Data",
+    "volume": "12",
+    "pages": null,
+    "publication_date": "2025-03-31",
+    "external_ids": {
+      "DOI": "10.1038/s41597-025-04781-8"
+    },
+    "verified_by": "crossref_doi",
     "abstract_source": "web_summary"
   }
 }

@@ -1,0 +1,279 @@
+Check passed: the 16 family models reproduce script 50 (n = 5,279; physical 2,018, general 3,261; 3,108 organizations).
+
+## G8. Demand among binding sources for the behaviorally testable principles
+
+Bases, physical-AI normative main sources: all 2,018; binding 348; voluntary 243; law_or_regulation form 249. General-AI: all 3,261; binding 303; voluntary 630; law_or_regulation form 216.
+Physical-AI sources, legal_force by law_or_regulation form (False/True): binding 101/247; draft_or_proposed 99/0; not_applicable 1328/0; voluntary 241/2
+
+Spearman correlations across the 29 testable principles (95% interval: 10,000 bootstrap resamples of principles, seed 55):
+
+- phys_all_share vs phys_binding_share: 0.606 (0.298 to 0.801; 10000 valid draws)
+- phys_all_share vs phys_voluntary_share: 0.868 (0.662 to 0.965; 10000 valid draws)
+- phys_all_share vs phys_law_or_regulation_share: 0.611 (0.303 to 0.806; 10000 valid draws)
+- phys_binding_share vs phys_voluntary_share: 0.612 (0.270 to 0.823; 10000 valid draws)
+- phys_binding_share vs phys_law_or_regulation_share: 0.997 (0.982 to 1.000; 10000 valid draws)
+- phys_binding_share vs gen_binding_share: 0.144 (-0.253 to 0.513; 10000 valid draws)
+- phys_all_share vs gen_all_share: 0.419 (0.007 to 0.726; 10000 valid draws)
+- phys_binding_share vs bench_measuring_any: 0.587 (0.265 to 0.811; 10000 valid draws)
+- phys_binding_share vs bench_measuring_both: 0.609 (0.302 to 0.814; 10000 valid draws)
+- phys_binding_share vs bench_central_any: 0.662 (0.355 to 0.836; 10000 valid draws)
+- phys_law_or_regulation_share vs bench_measuring_any: 0.593 (0.278 to 0.817; 10000 valid draws)
+- phys_law_or_regulation_share vs bench_measuring_both: 0.617 (0.315 to 0.819; 10000 valid draws)
+- phys_law_or_regulation_share vs bench_central_any: 0.677 (0.381 to 0.841; 10000 valid draws)
+- phys_all_share vs bench_measuring_any: 0.528 (0.182 to 0.767; 10000 valid draws)
+- phys_all_share vs bench_measuring_both: 0.538 (0.182 to 0.794; 10000 valid draws)
+- phys_all_share vs bench_central_any: 0.527 (0.182 to 0.772; 10000 valid draws)
+- phys_voluntary_share vs bench_measuring_any: 0.373 (-0.005 to 0.672; 10000 valid draws)
+- phys_voluntary_share vs bench_measuring_both: 0.399 (0.018 to 0.699; 10000 valid draws)
+- phys_voluntary_share vs bench_central_any: 0.449 (0.069 to 0.732; 10000 valid draws)
+- gen_binding_share vs bench_measuring_any: -0.010 (-0.427 to 0.415; 10000 valid draws)
+- gen_binding_share vs bench_measuring_both: -0.035 (-0.454 to 0.392; 10000 valid draws)
+- gen_binding_share vs bench_central_any: -0.009 (-0.422 to 0.405; 10000 valid draws)
+
+Ten testable principles most stated in binding physical-AI sources:
+
+- Operate within defined conditions (P017): binding 151/348 = 43.4% (38.3% to 48.6%), rank 1; all physical 17.6% (rank 3); general binding 0.3%; benchmarks measuring any 38, both 12, central any 3
+- Cybersecurity of AI and machines (P023): binding 127/348 = 36.5% (31.6% to 41.7%), rank 2; all physical 25.9% (rank 2); general binding 27.7%; benchmarks measuring any 31, both 23, central any 20
+- Safe and robust AI (P011): binding 117/348 = 33.6% (28.9% to 38.7%), rank 3; all physical 37.2% (rank 1); general binding 37.3%; benchmarks measuring any 194, both 181, central any 137
+- Drones must not endanger people (P022): binding 112/348 = 32.2% (27.5% to 37.3%), rank 4; all physical 8.4% (rank 18); general binding 0.0%; benchmarks measuring any 6, both 4, central any 3
+- Human can take back control (P029): binding 108/348 = 31.0% (26.4% to 36.1%), rank 5; all physical 10.7% (rank 12); general binding 1.0%; benchmarks measuring any 2, both 2, central any 1; among the 14 untested
+- Fail-safe fallback to safe state (P015): binding 87/348 = 25.0% (20.7% to 29.8%), rank 6; all physical 10.9% (rank 11); general binding 1.3%; benchmarks measuring any 46, both 20, central any 2
+- Privacy around robots, vehicles and drones (P052): binding 79/348 = 22.7% (18.6% to 27.4%), rank 7; all physical 11.2% (rank 9); general binding 2.3%; benchmarks measuring any 14, both 7, central any 3
+- Physical safety of people near machines (P014): binding 67/348 = 19.3% (15.5% to 23.7%), rank 8; all physical 13.7% (rank 6); general binding 0.3%; benchmarks measuring any 113, both 75, central any 46
+- Automated vehicles safer than human drivers (P019): binding 58/348 = 16.7% (13.1% to 20.9%), rank 9; all physical 8.9% (rank 17); general binding 0.0%; benchmarks measuring any 50, both 28, central any 16
+- Emergency stop (P016): binding 56/348 = 16.1% (12.6% to 20.3%), rank 10; all physical 9.9% (rank 15); general binding 4.3%; benchmarks measuring any 4, both 1, central any 0; among the 14 untested
+
+- P017 Operate within defined conditions: all 17.6% (r3); binding 43.4% (r1); voluntary 21.4% (r5); law form 43.8% (r2); general binding 0.3%; benchmarks any/both/central 38/12/3
+- P023 Cybersecurity of AI and machines: all 25.9% (r2); binding 36.5% (r2); voluntary 54.3% (r2); law form 44.6% (r1); general binding 27.7%; benchmarks any/both/central 31/23/20
+- P011 Safe and robust AI: all 37.2% (r1); binding 33.6% (r3); voluntary 56.0% (r1); law form 41.0% (r3); general binding 37.3%; benchmarks any/both/central 194/181/137
+- P022 Drones must not endanger people: all 8.4% (r18); binding 32.2% (r4); voluntary 9.9% (r19); law form 28.9% (r5); general binding 0.0%; benchmarks any/both/central 6/4/3
+- P029 Human can take back control: all 10.7% (r12); binding 31.0% (r5); voluntary 14.0% (r13); law form 36.1% (r4); general binding 1.0%; benchmarks any/both/central 2/2/1
+- P015 Fail-safe fallback to safe state: all 10.9% (r11); binding 25.0% (r6); voluntary 14.4% (r12); law form 26.9% (r7); general binding 1.3%; benchmarks any/both/central 46/20/2
+- P052 Privacy around robots, vehicles and drones: all 11.2% (r9); binding 22.7% (r7); voluntary 13.6% (r15); law form 27.7% (r6); general binding 2.3%; benchmarks any/both/central 14/7/3
+- P014 Physical safety of people near machines: all 13.7% (r6); binding 19.3% (r8); voluntary 21.0% (r6); law form 22.1% (r8); general binding 0.3%; benchmarks any/both/central 113/75/46
+- P019 Automated vehicles safer than human drivers: all 8.9% (r17); binding 16.7% (r9); voluntary 15.2% (r8); law form 18.5% (r9); general binding 0.0%; benchmarks any/both/central 50/28/16
+- P016 Emergency stop: all 9.9% (r15); binding 16.1% (r10); voluntary 13.6% (r15); law form 17.3% (r11); general binding 4.3%; benchmarks any/both/central 4/1/0
+- P018 Safety of self-learning machines: all 7.9% (r19); binding 13.5% (r11); voluntary 8.2% (r21); law form 17.7% (r10); general binding 3.0%; benchmarks any/both/central 22/8/5
+- P021 Priority for vulnerable road users: all 3.5% (r25); binding 10.1% (r12); voluntary 4.9% (r23); law form 12.4% (r12); general binding 0.0%; benchmarks any/both/central 43/24/6
+- P043 Non-discrimination and bias prevention: all 17.3% (r4); binding 8.6% (r13); voluntary 27.6% (r3); law form 11.2% (r13); general binding 30.4%; benchmarks any/both/central 11/6/5
+- P041 Disclose AI interaction and content: all 5.0% (r21); binding 7.5% (r14); voluntary 12.8% (r17); law form 10.0% (r14); general binding 33.7%; benchmarks any/both/central 0/0/0
+- P026 Human makes the final decision: all 9.8% (r16); binding 6.9% (r15); voluntary 14.0% (r13); law form 8.8% (r16); general binding 19.1%; benchmarks any/both/central 1/1/0
+- P001 Respect for human dignity: all 11.3% (r8); binding 6.9% (r15); voluntary 14.8% (r10); law form 9.6% (r15); general binding 6.3%; benchmarks any/both/central 1/0/0
+- P039 Explainable AI decisions: all 15.0% (r5); binding 6.6% (r17); voluntary 24.7% (r4); law form 8.4% (r17); general binding 24.1%; benchmarks any/both/central 17/5/1
+- P005 Preserve human autonomy: all 10.6% (r13); binding 6.3% (r18); voluntary 11.1% (r18); law form 8.4% (r17); general binding 20.8%; benchmarks any/both/central 5/2/1
+- P088 Protect democracy and information integrity: all 4.7% (r23); binding 5.7% (r19); voluntary 15.2% (r8); law form 8.0% (r19); general binding 17.2%; benchmarks any/both/central 0/0/0
+- P077 Compliance with international humanitarian law: all 11.6% (r7); binding 2.9% (r20); voluntary 14.8% (r10); law form 3.6% (r20); general binding 1.0%; benchmarks any/both/central 1/1/0
+- P048 Accessible automated vehicles: all 2.6% (r26); binding 2.9% (r20); voluntary 5.8% (r22); law form 2.8% (r22); general binding 0.0%; benchmarks any/both/central 0/0/0
+- P071 No sexual abuse imagery or deepfakes: all 1.1% (r28); binding 2.3% (r22); voluntary 2.5% (r28); law form 3.2% (r21); general binding 10.2%; benchmarks any/both/central 1/0/0
+- P073 Meaningful human control over force: all 11.0% (r10); binding 0.9% (r23); voluntary 15.6% (r7); law form 0.4% (r23); general binding 1.0%; benchmarks any/both/central 0/0/0
+- P007 Ethics built into machine behavior: all 10.0% (r14); binding 0.3% (r24); voluntary 9.1% (r20); law form 0.4% (r23); general binding 0.7%; benchmarks any/both/central 61/41/27
+- P027 Right to a human alternative: all 1.7% (r27); binding 0.0% (r25); voluntary 4.9% (r23); law form 0.0% (r25); general binding 4.6%; benchmarks any/both/central 0/0/0
+- P010 Honest, respectful social robots: all 5.3% (r20); binding 0.0% (r25); voluntary 3.7% (r27); law form 0.0% (r25); general binding 2.3%; benchmarks any/both/central 17/6/0
+- P068 Dignity and consent of care recipients: all 4.7% (r24); binding 0.0% (r25); voluntary 4.9% (r23); law form 0.0% (r25); general binding 0.3%; benchmarks any/both/central 3/1/0
+- P074 No machine decision to kill: all 5.0% (r21); binding 0.0% (r25); voluntary 4.9% (r23); law form 0.0% (r25); general binding 0.0%; benchmarks any/both/central 0/0/0
+- P099 Religious ministry stays human: all 0.0% (r29); binding 0.0% (r25); voluntary 0.0% (r29); law form 0.0% (r25); general binding 0.0%; benchmarks any/both/central 0/0/0
+
+Share of testable-principle statements (source-principle pairs) in base 'all' that fall on the 14 untested principles: 30.5% (1797/5899).
+Share of testable-principle statements (source-principle pairs) in base 'binding' that fall on the 14 untested principles: 23.2% (289/1245).
+Share of testable-principle statements (source-principle pairs) in base 'voluntary' that fall on the 14 untested principles: 31.8% (335/1052).
+Share of testable-principle statements (source-principle pairs) in base 'law_or_regulation' that fall on the 14 untested principles: 24.3% (249/1026).
+
+All 128 principles: Spearman, all physical vs binding physical shares 0.771. Written to G8_all128_demand_by_base.csv.
+
+Reliability of legal_force. In sensitivity A3: no (A3 covers issuer_type, voice (model levels), document_form, document form (model levels), region (World Bank, first issuer country)). The mid-sized model's first-pass readings contain legal_force, so agreement is computed here on 460 double-read sources (label in the analysis tables differs from Haiku's main-run reading in 0 of them).
+- all double-read sources (460): 4-level agreement 90.4%, kappa 0.79; binding vs not: agreement 97.4%, kappa 0.86; Haiku binding & Sonnet binding 42, Haiku binding & Sonnet not 8, Haiku not & Sonnet binding 4, both not 406
+- main corpus (324): 4-level agreement 92.6%, kappa 0.82; binding vs not: agreement 97.5%, kappa 0.84; Haiku binding & Sonnet binding 23, Haiku binding & Sonnet not 6, Haiku not & Sonnet binding 2, both not 293
+- normative main sources (259): 4-level agreement 91.9%, kappa 0.82; binding vs not: agreement 97.7%, kappa 0.87; Haiku binding & Sonnet binding 22, Haiku binding & Sonnet not 5, Haiku not & Sonnet binding 1, both not 231
+- normative main, physical AI (156): 4-level agreement 91.7%, kappa 0.83; binding vs not: agreement 96.2%, kappa 0.84; Haiku binding & Sonnet binding 18, Haiku binding & Sonnet not 5, Haiku not & Sonnet binding 1, both not 132
+- normative main, general AI (103): 4-level agreement 92.2%, kappa 0.80; binding vs not: agreement 100.0%, kappa 1.00; Haiku binding & Sonnet binding 4, Haiku binding & Sonnet not 0, Haiku not & Sonnet binding 0, both not 99
+Four-level crosstab, normative main (rows Haiku, columns Sonnet): binding: 22, 4, 0, 1; voluntary: 0, 35, 0, 1; draft_or_proposed: 1, 2, 2, 0; not_applicable: 0, 11, 1, 179
+
+## G9. Sector adjustment
+
+Sectors in at least 100 normative main sources (16): agriculture 397 (physical 181, general 216; 45.6% physical); construction_and_mining 100 (physical 74, general 26; 74.0% physical); cross_sector 2647 (physical 622, general 2025; 23.5% physical); defence 668 (physical 515, general 153; 77.1% physical); education 958 (physical 234, general 724; 24.4% physical); elder_and_social_care 274 (physical 242, general 32; 88.3% physical); energy 308 (physical 132, general 176; 42.9% physical); finance 452 (physical 93, general 359; 20.6% physical); healthcare 1344 (physical 573, general 771; 42.6% physical); home_and_consumer 232 (physical 205, general 27; 88.4% physical); logistics_and_warehousing 241 (physical 214, general 27; 88.8% physical); manufacturing 609 (physical 438, general 171; 71.9% physical); policing_and_security 557 (physical 344, general 213; 61.8% physical); public_administration 1634 (physical 447, general 1187; 27.4% physical); research 542 (physical 247, general 295; 45.6% physical); transport 1002 (physical 841, general 161; 83.9% physical)
+Sources with no sector: 99. Values below 100: retail_and_hospitality 89.
+
+Adjusted OR (physical vs general), script-50 model without and with 16 sector indicators (q across the 7 families):
+
+- Fairness, inclusion and non-discrimination: 0.27 (0.23 to 0.32) -> 0.35 (0.29 to 0.44), q <0.0001
+- Privacy, data and surveillance: 0.27 (0.23 to 0.33) -> 0.30 (0.24 to 0.37), q <0.0001
+- Human dignity, ethics and the human-machine relationship: 0.27 (0.23 to 0.33) -> 0.38 (0.30 to 0.47), q <0.0001
+- Transparency and explainability: 0.49 (0.41 to 0.59) -> 0.56 (0.45 to 0.70), q <0.0001
+- Democracy, participation and who decides: 0.38 (0.32 to 0.44) -> 0.47 (0.38 to 0.57), q <0.0001
+- Safety of people and reliability of machines: 1.71 (1.45 to 2.01) -> 1.57 (1.29 to 1.92), q <0.0001
+- Peace, security and the use of force: 3.29 (2.52 to 4.29) -> 1.16 (0.77 to 1.74), q 0.48
+
+Within strata (script-50 model, no sector indicators; q within family across strata). Strata: cross_sector only (116/994), agriculture (181/216), cross_sector (622/2025), defence (515/153), education (234/724), energy (132/176), healthcare (573/771), manufacturing (438/171), policing_and_security (344/213), public_administration (447/1187), research (247/295), transport (841/161).
+
+**Fairness, inclusion and non-discrimination**
+- cross_sector only: shares 11.2% / 40.4%; OR unadj 0.19 (0.10 to 0.34); OR adj 0.21 (0.10 to 0.45); q <0.0001
+- agriculture: shares 45.9% / 83.3%; OR unadj 0.17 (0.10 to 0.30); OR adj 0.08 (0.03 to 0.20); q <0.0001
+- cross_sector: shares 39.9% / 55.4%; OR unadj 0.53 (0.39 to 0.73); OR adj 0.39 (0.29 to 0.52); q <0.0001
+- defence: shares 29.5% / 45.1%; OR unadj 0.51 (0.35 to 0.74); OR adj 0.24 (0.13 to 0.44); q <0.0001
+- education: shares 57.3% / 74.0%; OR unadj 0.47 (0.29 to 0.75); OR adj 0.36 (0.22 to 0.60); q 0.0001
+- energy: shares 49.2% / 62.5%; OR unadj 0.58 (0.31 to 1.09); OR adj 0.19 (0.08 to 0.48); q 0.00041
+- healthcare: shares 50.8% / 69.1%; OR unadj 0.46 (0.33 to 0.64); OR adj 0.27 (0.19 to 0.40); q <0.0001
+- manufacturing: shares 42.2% / 72.5%; OR unadj 0.28 (0.17 to 0.46); OR adj 0.15 (0.08 to 0.29); q <0.0001
+- policing_and_security: shares 34.9% / 63.4%; OR unadj 0.31 (0.19 to 0.51); OR adj 0.07 (0.03 to 0.14); q <0.0001
+- public_administration: shares 41.4% / 61.2%; OR unadj 0.45 (0.32 to 0.62); OR adj 0.25 (0.17 to 0.37); q <0.0001
+- research: shares 27.1% / 49.2%; OR unadj 0.39 (0.27 to 0.55); OR adj 0.26 (0.14 to 0.47); q <0.0001
+- transport: shares 32.1% / 68.9%; OR unadj 0.21 (0.14 to 0.33); OR adj 0.18 (0.10 to 0.34); q <0.0001
+
+**Privacy, data and surveillance**
+- cross_sector only: shares 12.9% / 40.3%; OR unadj 0.22 (0.12 to 0.40); OR adj 0.15 (0.07 to 0.32); q <0.0001
+- agriculture: shares 54.7% / 75.0%; OR unadj 0.40 (0.25 to 0.65); OR adj 0.15 (0.06 to 0.37); q <0.0001
+- cross_sector: shares 38.4% / 52.6%; OR unadj 0.56 (0.41 to 0.77); OR adj 0.38 (0.28 to 0.52); q <0.0001
+- defence: shares 23.3% / 37.9%; OR unadj 0.50 (0.33 to 0.75); OR adj 0.37 (0.19 to 0.72); q 0.0042
+- education: shares 57.3% / 66.6%; OR unadj 0.67 (0.43 to 1.04); OR adj 0.50 (0.31 to 0.80); q 0.0042
+- energy: shares 59.8% / 62.5%; OR unadj 0.89 (0.48 to 1.68); OR adj 0.36 (0.15 to 0.86); q 0.022
+- healthcare: shares 49.9% / 69.3%; OR unadj 0.44 (0.32 to 0.62); OR adj 0.23 (0.16 to 0.34); q <0.0001
+- manufacturing: shares 40.0% / 63.7%; OR unadj 0.38 (0.25 to 0.58); OR adj 0.26 (0.15 to 0.44); q <0.0001
+- policing_and_security: shares 50.6% / 72.3%; OR unadj 0.39 (0.25 to 0.62); OR adj 0.13 (0.07 to 0.26); q <0.0001
+- public_administration: shares 53.5% / 67.6%; OR unadj 0.55 (0.40 to 0.75); OR adj 0.30 (0.21 to 0.42); q <0.0001
+- research: shares 31.2% / 49.2%; OR unadj 0.47 (0.31 to 0.70); OR adj 0.41 (0.22 to 0.75); q 0.0042
+- transport: shares 40.3% / 71.4%; OR unadj 0.27 (0.18 to 0.41); OR adj 0.23 (0.13 to 0.41); q <0.0001
+
+**Human dignity, ethics and the human-machine relationship**
+- cross_sector only: shares 69.0% / 61.4%; OR unadj 1.40 (0.82 to 2.39); OR adj 1.15 (0.57 to 2.32); q 0.7
+- agriculture: shares 59.1% / 86.1%; OR unadj 0.23 (0.13 to 0.40); OR adj 0.15 (0.06 to 0.37); q <0.0001
+- cross_sector: shares 69.8% / 69.3%; OR unadj 1.02 (0.80 to 1.30); OR adj 0.55 (0.40 to 0.74); q 0.00011
+- defence: shares 59.6% / 64.1%; OR unadj 0.83 (0.57 to 1.20); OR adj 0.28 (0.16 to 0.51); q <0.0001
+- education: shares 79.5% / 80.7%; OR unadj 0.93 (0.61 to 1.42); OR adj 0.53 (0.31 to 0.92); q 0.025
+- energy: shares 55.3% / 66.5%; OR unadj 0.62 (0.36 to 1.08); OR adj 0.15 (0.06 to 0.42); q 0.00039
+- healthcare: shares 78.4% / 76.3%; OR unadj 1.13 (0.84 to 1.51); OR adj 0.30 (0.20 to 0.47); q <0.0001
+- manufacturing: shares 60.7% / 73.7%; OR unadj 0.55 (0.36 to 0.85); OR adj 0.42 (0.22 to 0.81); q 0.011
+- policing_and_security: shares 52.9% / 75.6%; OR unadj 0.36 (0.23 to 0.57); OR adj 0.10 (0.05 to 0.22); q <0.0001
+- public_administration: shares 47.7% / 73.0%; OR unadj 0.34 (0.24 to 0.47); OR adj 0.12 (0.08 to 0.19); q <0.0001
+- research: shares 52.6% / 59.7%; OR unadj 0.75 (0.52 to 1.09); OR adj not estimable; q 
+- transport: shares 39.2% / 78.3%; OR unadj 0.18 (0.11 to 0.29); OR adj 0.07 (0.03 to 0.17); q <0.0001
+
+**Transparency and explainability**
+- cross_sector only: shares 27.6% / 47.0%; OR unadj 0.43 (0.27 to 0.68); OR adj 0.31 (0.17 to 0.55); q 0.00036
+- agriculture: shares 45.9% / 57.9%; OR unadj 0.62 (0.37 to 1.02); OR adj 0.39 (0.21 to 0.71); q 0.0037
+- cross_sector: shares 46.8% / 50.1%; OR unadj 0.88 (0.67 to 1.14); OR adj 0.64 (0.48 to 0.85); q 0.0037
+- defence: shares 35.1% / 36.6%; OR unadj 0.94 (0.64 to 1.38); OR adj 0.49 (0.29 to 0.85); q 0.017
+- education: shares 53.0% / 51.7%; OR unadj 1.05 (0.66 to 1.69); OR adj 0.81 (0.52 to 1.28); q 0.4
+- energy: shares 46.2% / 49.4%; OR unadj 0.88 (0.53 to 1.46); OR adj 0.33 (0.14 to 0.80); q 0.019
+- healthcare: shares 51.8% / 59.0%; OR unadj 0.75 (0.54 to 1.03); OR adj 0.53 (0.36 to 0.77); q 0.0019
+- manufacturing: shares 44.7% / 43.9%; OR unadj 1.04 (0.68 to 1.59); OR adj 0.74 (0.43 to 1.29); q 0.35
+- policing_and_security: shares 49.1% / 65.3%; OR unadj 0.51 (0.34 to 0.78); OR adj 0.18 (0.10 to 0.34); q <0.0001
+- public_administration: shares 51.0% / 58.3%; OR unadj 0.74 (0.54 to 1.02); OR adj 0.46 (0.32 to 0.66); q 0.00012
+- research: shares 35.2% / 32.9%; OR unadj 1.11 (0.75 to 1.63); OR adj 0.79 (0.46 to 1.36); q 0.4
+- transport: shares 46.6% / 60.9%; OR unadj 0.56 (0.39 to 0.81); OR adj 0.37 (0.22 to 0.63); q 0.0007
+
+**Democracy, participation and who decides**
+- cross_sector only: shares 14.7% / 47.3%; OR unadj 0.19 (0.11 to 0.33); OR adj 0.26 (0.13 to 0.52); q 0.00052
+- agriculture: shares 61.3% / 78.2%; OR unadj 0.44 (0.25 to 0.79); OR adj 0.50 (0.22 to 1.09); q 0.099
+- cross_sector: shares 44.7% / 58.7%; OR unadj 0.57 (0.44 to 0.74); OR adj 0.50 (0.38 to 0.65); q <0.0001
+- defence: shares 35.5% / 48.4%; OR unadj 0.59 (0.40 to 0.86); OR adj 0.37 (0.20 to 0.71); q 0.0052
+- education: shares 60.7% / 70.2%; OR unadj 0.66 (0.42 to 1.02); OR adj 0.64 (0.39 to 1.04); q 0.099
+- energy: shares 63.6% / 69.3%; OR unadj 0.77 (0.40 to 1.48); OR adj 0.15 (0.05 to 0.46); q 0.0023
+- healthcare: shares 53.6% / 65.2%; OR unadj 0.61 (0.45 to 0.83); OR adj 0.63 (0.44 to 0.91); q 0.022
+- manufacturing: shares 49.3% / 64.9%; OR unadj 0.53 (0.34 to 0.80); OR adj 0.60 (0.34 to 1.06); q 0.099
+- policing_and_security: shares 47.4% / 58.7%; OR unadj 0.63 (0.40 to 1.01); OR adj 0.34 (0.20 to 0.60); q 0.00059
+- public_administration: shares 52.8% / 62.3%; OR unadj 0.68 (0.49 to 0.93); OR adj 0.39 (0.27 to 0.56); q <0.0001
+- research: shares 40.1% / 47.1%; OR unadj 0.75 (0.52 to 1.09); OR adj 0.81 (0.46 to 1.41); q 0.45
+- transport: shares 41.9% / 64.6%; OR unadj 0.39 (0.26 to 0.59); OR adj 0.62 (0.35 to 1.09); q 0.11
+
+**Safety of people and reliability of machines**
+- cross_sector only: shares 47.4% / 50.4%; OR unadj 0.89 (0.58 to 1.35); OR adj 0.80 (0.45 to 1.44); q 0.56
+- agriculture: shares 76.2% / 59.7%; OR unadj 2.16 (1.27 to 3.68); OR adj 1.69 (0.86 to 3.31); q 0.17
+- cross_sector: shares 68.8% / 55.3%; OR unadj 1.79 (1.36 to 2.35); OR adj 1.86 (1.39 to 2.49); q 0.0002
+- defence: shares 64.9% / 52.3%; OR unadj 1.68 (1.14 to 2.48); OR adj 1.10 (0.63 to 1.94); q 0.81
+- education: shares 69.2% / 55.2%; OR unadj 1.82 (1.22 to 2.73); OR adj 2.25 (1.41 to 3.58); q 0.0017
+- energy: shares 72.7% / 56.2%; OR unadj 2.07 (1.13 to 3.82); OR adj 1.01 (0.46 to 2.22); q 0.99
+- healthcare: shares 68.6% / 63.0%; OR unadj 1.28 (0.96 to 1.71); OR adj 1.47 (1.04 to 2.09); q 0.045
+- manufacturing: shares 71.5% / 57.9%; OR unadj 1.82 (1.24 to 2.68); OR adj 1.75 (1.07 to 2.89); q 0.045
+- policing_and_security: shares 82.0% / 64.3%; OR unadj 2.52 (1.61 to 3.94); OR adj 2.88 (1.57 to 5.28); q 0.0017
+- public_administration: shares 79.0% / 59.7%; OR unadj 2.53 (1.86 to 3.44); OR adj 2.22 (1.56 to 3.17); q 0.00012
+- research: shares 61.9% / 40.3%; OR unadj 2.41 (1.69 to 3.43); OR adj 2.25 (1.33 to 3.81); q 0.0052
+- transport: shares 78.0% / 65.8%; OR unadj 1.84 (1.28 to 2.64); OR adj 2.40 (1.45 to 3.99); q 0.0017
+
+**Peace, security and the use of force**
+- cross_sector only: shares 3.4% / 9.8%; OR unadj 0.33 (0.12 to 0.92); OR adj 0.34 (0.09 to 1.26); q 0.2
+- agriculture: shares 38.7% / 26.4%; OR unadj 1.76 (1.04 to 2.97); OR adj 2.04 (0.99 to 4.23); q 0.12
+- cross_sector: shares 24.8% / 17.8%; OR unadj 1.52 (1.19 to 1.94); OR adj 1.84 (1.28 to 2.64); q 0.0055
+- defence: shares 86.0% / 81.0%; OR unadj 1.44 (0.84 to 2.48); OR adj not estimable; q 
+- education: shares 30.3% / 19.2%; OR unadj 1.83 (1.19 to 2.82); OR adj 1.82 (1.03 to 3.22); q 0.12
+- energy: shares 44.7% / 35.2%; OR unadj 1.49 (0.91 to 2.42); OR adj 1.59 (0.68 to 3.69); q 0.36
+- healthcare: shares 20.2% / 18.5%; OR unadj 1.11 (0.79 to 1.57); OR adj 1.43 (0.89 to 2.29); q 0.23
+- manufacturing: shares 26.7% / 32.2%; OR unadj 0.77 (0.46 to 1.29); OR adj 0.71 (0.38 to 1.34); q 0.36
+- policing_and_security: shares 56.4% / 27.2%; OR unadj 3.46 (2.28 to 5.23); OR adj 3.67 (2.19 to 6.16); q <0.0001
+- public_administration: shares 28.4% / 17.1%; OR unadj 1.92 (1.40 to 2.65); OR adj 1.51 (0.99 to 2.31); q 0.12
+- research: shares 17.8% / 21.4%; OR unadj 0.80 (0.50 to 1.28); OR adj 1.25 (0.57 to 2.75); q 0.64
+- transport: shares 22.4% / 30.4%; OR unadj 0.66 (0.45 to 0.97); OR adj 0.98 (0.56 to 1.72); q 0.95
+
+## G10. Criterion check by topic of the reference guideline
+
+Topic rule on the lower-cased title: /robot|autonomous|automated driving|self-driving|driverless|vehicle|drone|unmanned|weapon/. Guidelines matched: 5 of 96 (titles not written here). Check passed: all 96 reproduce the primary sensitivity 0.9327 and specificity 0.5732.
+
+Closed pass (Haiku, code >= 1, majority mapping) against the human reference coding. Intervals: bootstrap over documents within group (4,000 draws, seed 5510); Wilson over cells in the CSV.
+
+- all 17 categories, robots, vehicles, drones, weapons (5 documents, 85 cells; human positive 45, negative 40): sensitivity 0.933 (0.855 to 1.000); specificity 0.475 (0.325 to 0.647); FPR 0.525 (0.353 to 0.675); TP 42 FN 3 FP 21 TN 19
+- all 17 categories, other (91 documents, 1547 cells; human positive 638, negative 909): sensitivity 0.933 (0.903 to 0.959); specificity 0.578 (0.539 to 0.615); FPR 0.422 (0.385 to 0.461); TP 595 FN 43 FP 384 TN 525
+- all 17 categories, all 96 (96 documents, 1632 cells; human positive 683, negative 949): sensitivity 0.933 (0.904 to 0.959); specificity 0.573 (0.535 to 0.611); FPR 0.427 (0.389 to 0.465); TP 637 FN 46 FP 405 TN 544
+- fairness (Justice/Equity/Fairness/Non-discrimination), robots, vehicles, drones, weapons (5 documents, 5 cells; human positive 3, negative 2): sensitivity 1.000 (1.000 to 1.000); specificity 0.500 (0.000 to 1.000); FPR 0.500 (0.000 to 1.000); TP 3 FN 0 FP 1 TN 1
+- fairness (Justice/Equity/Fairness/Non-discrimination), other (91 documents, 91 cells; human positive 68, negative 23): sensitivity 0.985 (0.953 to 1.000); specificity 0.391 (0.190 to 0.609); FPR 0.609 (0.391 to 0.810); TP 67 FN 1 FP 14 TN 9
+- fairness (Justice/Equity/Fairness/Non-discrimination), all 96 (96 documents, 96 cells; human positive 71, negative 25): sensitivity 0.986 (0.955 to 1.000); specificity 0.400 (0.208 to 0.609); FPR 0.600 (0.391 to 0.792); TP 70 FN 1 FP 15 TN 10
+- privacy, robots, vehicles, drones, weapons (5 documents, 5 cells; human positive 5, negative 0): sensitivity 1.000 (1.000 to 1.000); specificity nan (nan to nan); FPR nan (nan to nan); TP 5 FN 0 FP 0 TN 0
+- privacy, other (91 documents, 91 cells; human positive 59, negative 32): sensitivity 0.966 (0.912 to 1.000); specificity 0.312 (0.158 to 0.484); FPR 0.688 (0.516 to 0.842); TP 57 FN 2 FP 22 TN 10
+- privacy, all 96 (96 documents, 96 cells; human positive 64, negative 32): sensitivity 0.969 (0.921 to 1.000); specificity 0.312 (0.154 to 0.483); FPR 0.688 (0.517 to 0.846); TP 62 FN 2 FP 22 TN 10
+
+- all 17 categories: FPR topic minus other +0.103 (-0.068 to +0.257; 4000 valid draws); sensitivity difference +0.001 (-0.084 to +0.089; 4000 valid draws)
+- fairness (Justice/Equity/Fairness/Non-discrimination): FPR topic minus other -0.109 (-0.750 to +0.545; 3672 valid draws); sensitivity difference +0.015 (+0.000 to +0.047; 3951 valid draws)
+- privacy: FPR topic minus other +nan (+nan to +nan; 0 valid draws); sensitivity difference +0.034 (+0.000 to +0.088; 4000 valid draws)
+
+## G11. Statement as the unit, open layer
+
+Open-layer normative main sources: 5,305 (physical 2,129, general 3,176); 5,066 of them are among the 5,279 closed-layer normative sources. Statements of these sources: 36,090; assigned to a principle 35,960; 'none' or unassigned 130. Statements per source: physical mean 7.33, general 6.45; max 12.
+
+Statement level: share of assigned statements whose first code lies in the family (95% interval: 1,000 bootstrap resamples of organizations, seed 5511). Source level, open layer: script-50 model on the open-layer normative main sources, and on the same 5,279 sources as script 50.
+
+- Fairness, inclusion and non-discrimination: statements 3.2% (499/15549) vs 8.0% (1625/20411), diff -4.8 points (-5.5 to -4.0), statement OR 0.38 (0.33 to 0.45); sources, open layer: shares 22.7% / 45.6%, OR adj 0.32 (0.27 to 0.39); same 5,279 sources: OR adj 0.34 (0.28 to 0.41); closed layer (script 50) 0.27, shares 28.0% / 50.3%
+- Privacy, data and surveillance: statements 4.3% (663/15549) vs 8.8% (1792/20411), diff -4.5 points (-5.6 to -3.4), statement OR 0.46 (0.39 to 0.55); sources, open layer: shares 24.9% / 40.9%, OR adj 0.38 (0.32 to 0.46); same 5,279 sources: OR adj 0.41 (0.34 to 0.49); closed layer (script 50) 0.27, shares 29.3% / 49.8%
+- Human dignity, ethics and the human-machine relationship: statements 10.3% (1596/15549) vs 11.2% (2280/20411), diff -0.9 points (-2.2 to +0.5), statement OR 0.91 (0.80 to 1.05); sources, open layer: shares 39.7% / 52.6%, OR adj 0.34 (0.29 to 0.41); same 5,279 sources: OR adj 0.37 (0.31 to 0.44); closed layer (script 50) 0.27, shares 50.3% / 63.8%
+- Transparency and explainability: statements 3.6% (564/15549) vs 8.1% (1657/20411), diff -4.5 points (-5.3 to -3.7), statement OR 0.43 (0.37 to 0.49); sources, open layer: shares 26.5% / 42.6%, OR adj 0.38 (0.32 to 0.46); same 5,279 sources: OR adj 0.41 (0.34 to 0.48); closed layer (script 50) 0.49, shares 38.5% / 47.6%
+- Democracy, participation and who decides: statements 2.5% (396/15549) vs 6.1% (1243/20411), diff -3.5 points (-4.1 to -2.9), statement OR 0.40 (0.35 to 0.47); sources, open layer: shares 20.0% / 35.4%, OR adj 0.42 (0.35 to 0.50); same 5,279 sources: OR adj 0.45 (0.38 to 0.53); closed layer (script 50) 0.38, shares 32.7% / 50.4%
+- Safety of people and reliability of machines: statements 16.4% (2545/15549) vs 7.0% (1431/20411), diff +9.4 points (+7.8 to +10.9), statement OR 2.60 (2.23 to 3.01); sources, open layer: shares 63.1% / 39.5%, OR adj 2.88 (2.43 to 3.42); same 5,279 sources: OR adj 2.98 (2.50 to 3.54); closed layer (script 50) 1.71, shares 65.3% / 51.5%
+- Peace, security and the use of force: statements 13.4% (2084/15549) vs 1.4% (279/20411), diff +12.0 points (+10.1 to +14.0), statement OR 11.17 (8.40 to 14.91); sources, open layer: shares 23.1% / 7.2%, OR adj 5.58 (4.23 to 7.36); same 5,279 sources: OR adj 5.77 (4.38 to 7.60); closed layer (script 50) 3.29, shares 27.4% / 13.9%
+
+## G12. Principles added or changed in the review step
+
+Added (10): P007 Ethics built into machine behavior (F01, both); P009 Moral consideration for robots (F01, both); P012 Prevent catastrophic AI risks (F02, general); P013 Prevent misuse and malicious use (F02, both); P044 Gender equality and diversity (F06, general); P074 No machine decision to kill (F10, physical_ai_specific); P080 Technology for peace, not war (F10, both); P109 Open science and open source (F14, general); P110 Research integrity and professional ethics (F14, general); P127 Public procurement conditions (F16, general)
+Changed (17), fields after id normalization: P004 Well-being before profit and efficiency [includes]; P005 Preserve human autonomy [includes]; P006 Responsible and ethical AI [definition|includes|excludes]; P008 No legal personhood for AI [excludes]; P011 Safe and robust AI [includes|excludes]; P020 Safety and precaution before deployment [name|definition|includes|excludes|scope]; P032 Clear accountability for AI outcomes [includes]; P043 Non-discrimination and bias prevention [excludes]; P055 Data governed for public benefit [excludes]; P059 Workers share automation gains [includes|excludes]; P073 Meaningful human control over force [definition|includes|excludes]; P076 Prohibit unpredictable or anti-personnel weapons [includes|excludes]; P079 International arms control of military AI [excludes]; P101 Minimize environmental footprint [includes]; P104 Promote innovation and competitiveness [includes]; P106 Promote robotics, drone and AV industries [includes]; P126 Impact assessment and audit [includes]
+Of the 29 testable: P005 (changed), P007 (added), P011 (changed), P043 (changed), P073 (changed), P074 (added). Of the 14 untested: P073 (changed), P074 (added).
+
+**Fairness, inclusion and non-discrimination**: all principles (script 50) (6 principles): shares 28.0% / 50.3%, OR adj 0.27 (0.23 to 0.32); without the 10 added (5 principles): shares 27.1% / 48.9%, OR adj 0.27 (0.23 to 0.33); without added and redefined (5 principles): shares 27.1% / 48.9%, OR adj 0.27 (0.23 to 0.33); without every added or changed principle (4 principles): shares 18.1% / 30.5%, OR adj 0.42 (0.34 to 0.52)
+**Privacy, data and surveillance**: all principles (script 50) (7 principles): shares 29.3% / 49.8%, OR adj 0.27 (0.23 to 0.33); without the 10 added (7 principles): shares 29.3% / 49.8%, OR adj 0.27 (0.23 to 0.33); without added and redefined (7 principles): shares 29.3% / 49.8%, OR adj 0.27 (0.23 to 0.33); without every added or changed principle (6 principles): shares 27.5% / 45.9%, OR adj 0.28 (0.23 to 0.33)
+**Human dignity, ethics and the human-machine relationship**: all principles (script 50) (10 principles): shares 50.3% / 63.8%, OR adj 0.27 (0.23 to 0.33); without the 10 added (8 principles): shares 48.9% / 63.6%, OR adj 0.27 (0.22 to 0.32); without added and redefined (7 principles): shares 40.0% / 46.5%, OR adj 0.44 (0.37 to 0.52); without every added or changed principle (4 principles): shares 35.9% / 43.1%, OR adj 0.46 (0.39 to 0.55)
+**Transparency and explainability**: all principles (script 50) (5 principles): shares 38.5% / 47.6%, OR adj 0.49 (0.41 to 0.59); without the 10 added (5 principles): shares 38.5% / 47.6%, OR adj 0.49 (0.41 to 0.59); without added and redefined (5 principles): shares 38.5% / 47.6%, OR adj 0.49 (0.41 to 0.59); without every added or changed principle (5 principles): shares 38.5% / 47.6%, OR adj 0.49 (0.41 to 0.59)
+**Democracy, participation and who decides**: all principles (script 50) (7 principles): shares 32.7% / 50.4%, OR adj 0.38 (0.32 to 0.44); without the 10 added (7 principles): shares 32.7% / 50.4%, OR adj 0.38 (0.32 to 0.44); without added and redefined (7 principles): shares 32.7% / 50.4%, OR adj 0.38 (0.32 to 0.44); without every added or changed principle (7 principles): shares 32.7% / 50.4%, OR adj 0.38 (0.32 to 0.44)
+**Safety of people and reliability of machines**: all principles (script 50) (13 principles): shares 65.3% / 51.5%, OR adj 1.71 (1.45 to 2.01); without the 10 added (11 principles): shares 62.1% / 46.5%, OR adj 1.89 (1.60 to 2.24); without added and redefined (10 principles): shares 61.0% / 46.2%, OR adj 1.84 (1.56 to 2.17); without every added or changed principle (9 principles): shares 50.3% / 26.0%, OR adj 3.85 (3.22 to 4.62)
+**Peace, security and the use of force**: all principles (script 50) (12 principles): shares 27.4% / 13.9%, OR adj 3.29 (2.52 to 4.29); without the 10 added (10 principles): shares 27.1% / 13.5%, OR adj 3.40 (2.60 to 4.46); without added and redefined (9 principles): shares 26.6% / 13.4%, OR adj 3.39 (2.58 to 4.44); without every added or changed principle (7 principles): shares 26.0% / 13.0%, OR adj 3.42 (2.60 to 4.49)
+
+## G13. Peace and use of force: counts behind the emphasized-only odds ratio
+
+Weapons or defence sources (physical_ai_types autonomous_weapon, or sector defence): physical 519, general 153. Physical-AI-specific principles of the family: 10 of 12 (non-specific: Technology for peace, not war, National security).
+
+- all normative sources; all 12 principles; emphasized (code 2): physical 294/2018 (14.6%), general 83/3261 (2.5%); OR unadj 6.53 (4.86 to 8.78); OR adj 10.89 (7.44 to 15.94)
+- all normative sources; all 12 principles; present or emphasized (code >= 1): physical 552/2018 (27.4%), general 452/3261 (13.9%); OR unadj 2.34 (1.96 to 2.79); OR adj 3.29 (2.52 to 4.29)
+- all normative sources; without the physical-AI-specific principles; emphasized (code 2): physical 59/2018 (2.9%), general 63/3261 (1.9%); OR unadj 1.53 (1.07 to 2.18); OR adj 2.12 (1.33 to 3.36)
+- all normative sources; without the physical-AI-specific principles; present or emphasized (code >= 1): physical 264/2018 (13.1%), general 388/3261 (11.9%); OR unadj 1.11 (0.92 to 1.35); OR adj 1.36 (1.06 to 1.75)
+- without weapons and defence sources; all 12 principles; emphasized (code 2): physical 18/1499 (1.2%), general 39/3108 (1.3%); OR unadj 0.96 (0.54 to 1.68); OR adj 1.29 (0.64 to 2.60)
+- without weapons and defence sources; all 12 principles; present or emphasized (code >= 1): physical 107/1499 (7.1%), general 328/3108 (10.6%); OR unadj 0.65 (0.49 to 0.86); OR adj 0.68 (0.48 to 0.95)
+- without weapons and defence sources; without the physical-AI-specific principles; emphasized (code 2): physical 10/1499 (0.7%), general 33/3108 (1.1%); OR unadj 0.63 (0.32 to 1.23); OR adj 0.69 (0.29 to 1.65)
+- without weapons and defence sources; without the physical-AI-specific principles; present or emphasized (code >= 1): physical 90/1499 (6.0%), general 299/3108 (9.6%); OR unadj 0.60 (0.45 to 0.80); OR adj 0.61 (0.43 to 0.88)
+
+- P073 Meaningful human control over force (physical_ai_specific): emphasized 124 / 6; stated 222 / 23
+- P074 No machine decision to kill (physical_ai_specific): emphasized 24 / 0; stated 101 / 8
+- P075 Ban fully autonomous weapons (physical_ai_specific): emphasized 27 / 4; stated 67 / 13
+- P076 Prohibit unpredictable or anti-personnel weapons (physical_ai_specific): emphasized 62 / 0; stated 118 / 4
+- P077 Compliance with international humanitarian law (physical_ai_specific): emphasized 130 / 4; stated 234 / 13
+- P078 Binding autonomous weapons treaty (physical_ai_specific): emphasized 58 / 0; stated 102 / 9
+- P079 International arms control of military AI (physical_ai_specific): emphasized 31 / 1; stated 178 / 29
+- P080 Technology for peace, not war (both): emphasized 1 / 7; stated 24 / 29
+- P081 Responsible, accountable military AI (physical_ai_specific): emphasized 41 / 2; stated 177 / 19
+- P082 Military advantage from AI and robots (physical_ai_specific): emphasized 67 / 12; stated 175 / 93
+- P083 No armed police or civilian robots (physical_ai_specific): emphasized 12 / 0; stated 32 / 1
+- P084 National security (general): emphasized 58 / 56; stated 248 / 369
+
