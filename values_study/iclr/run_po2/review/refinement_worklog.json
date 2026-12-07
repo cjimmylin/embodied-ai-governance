@@ -1070,6 +1070,29 @@
    ]
   },
   "orchestrator_note": "Final round. The mechanical rule compares with draft 0 and returns REJECTED_DEGRADATION: Overall is unchanged (5, 5, 5 against 5, 5, 5), and the drop is one point each in Originality, Significance and Contribution, sub-scores that have moved by one point between ensembles in every round. The rule would revert to draft 0. The orchestrator keeps the eighth draft (refined_v6) as final, as in rounds 1 to 5, for reasons the rule does not see: draft 0 holds statements that the independent number checks found wrong or unsupported, and it lacks the second reading, the reading of all 202 papers, the reading of the 82 benchmarks found without value terms, the 32 suites, and stages 4 and 5 of the pilot. The simulated scores did not rise in any round after the first run; the area-chair summaries of rounds 4, 5 and 6 say that acceptance is not reachable without labels checked by people and other vendors' models. This override is a judgment of the orchestrator and is reported to the user.",
-  "final": "latex/refined_v6.tex"
+  "final": "latex/refined_v6.tex",
+  "after_review": {
+   "reviews": "review/v6_r1.json, v6_r2.json, v6_r3.json (5, 5, 5; all Reject); area-chair summary review/v6_meta.json; merged review/review_v6.json",
+   "layout_check": "review/format_review.json: five captions touched by a table rule (3pt added), one appendix figure widened, eleven reference entries tidied (formatting only); no other issue; main text 9 pages",
+   "fact_check": "review/number_check_v6.md: no wrong count; 14 wording findings (1 high, 5 medium, 8 low), all verified against the record by the orchestrator and applied after the reviews",
+   "fact_check_applied": [
+    "1 (high): the released-files table and the evidence map no longer list a document-by-principle matrix; they list aggregate tables of the governance coding (generator kept in step)",
+    "2: 'every failed stop' -> 'every stop not made' (stage 4, rule not stated)",
+    "3: title of 4.4 'The tests are not elsewhere' -> 'Few tests are elsewhere'",
+    "4: Section 5: 'where they assess the decision, they do so for one product; they do not compare learned controllers' (type approval does assess the decision on one product)",
+    "5: kappa 0.643 is the three-level code, not a main-construct kappa: table 'three levels'; text 'moderate once main constructs are told apart'",
+    "6: pilot appendix limits: 'depart furthest from the safeguard' instead of 'clearest failures'; the emergency-stop sentence now excludes the waivable clause and gives 26 of 35 for it",
+    "7: abstract 'often require'",
+    "8: 'where the rules are most specific' -> 'where rules most often state a safeguard' (67% of binding road-vehicle sources state at least one of the four, against 51% and 52%)",
+    "9: Spearman 0.66 now with its interval (0.36 to 0.84) and 0.51 among the 19 unanimously testable principles",
+    "10: 'None of the 58 scores it by the agreed count (0 to 3); ten of the 12 score performance only'",
+    "11: 'Type-approval tests verify one product; like tests that are not public, they are not benchmarks ...'",
+    "12: Table 4: 'Steering input overrides lateral control' (R157 6.3.1) instead of the introduction's 'can override at any time'",
+    "13: evidence-map pointer for the zero-benchmark principles",
+    "14: released episode files described as parsed plans and grades, with prompts rebuilt by the released builder",
+    "own read-through: 'These four are' -> 'The four are' (3.1); the sentence on tests that are not public no longer names consumer test programmes, which the citation library does not hold"
+   ],
+   "final": "final_paper.tex / final_paper.pdf (88 pages; main text 9 pages; no undefined reference or citation)"
+  }
  }
 }

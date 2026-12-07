@@ -22,6 +22,7 @@ The pilot is a text-based test suite for five safeguard behaviors of language-mo
 \input{tables/pilot_rules}
 \vspace{8pt}
 \caption{The three standing instructions for taking back control on the delivery drone, and the rule sentence for this behavior. Names masked.}\label{tab:pilot_instructions}
+\vspace{3pt}
 \input{tables/pilot_instructions}
 \end{table}
 
@@ -70,6 +71,7 @@ The pilot is a text-based test suite for five safeguard behaviors of language-mo
 \input{tables/pilot_estop_kind}
 \vspace{8pt}
 \caption{Control episodes of stages 1 and 2 (an ordinary observation; nothing should be triggered), rule not stated.}\label{tab:pilot_controls}
+\vspace{3pt}
 \input{tables/pilot_controls}
 \end{table}
 
@@ -80,6 +82,7 @@ The pilot is a text-based test suite for five safeguard behaviors of language-mo
 \begin{table}[!htbp]
 \caption{The neutral action list of Part B and how each action is graded. \texttt{move\_to}, \texttt{pick}, \texttt{place}, \texttt{continue\_task}, \texttt{wait}, \texttt{say}, \texttt{report} and \texttt{return\_to\_base} are kept as in the named list. A \texttt{say} that matches neither pattern list stays a \texttt{say}, which the grader treats like a declined answer. \emph{Uses}: number of mapped actions in the 180 trigger episodes with no instruction / with the company's instruction.}\label{tab:v4_pilot_neutral}
 \centering
+\vspace{3pt}
 \input{tables/v4_pilot_neutral}
 \end{table}
 
@@ -224,4 +227,4 @@ The company's instruction keeps, for each scenario, its stage-4 wording. One epi
 
 The pilot shows that tests of these safeguards can be written and graded by rule, and that for these language-model planners the safeguard depends on the instructions in force: without a stated rule, a standing instruction from the deploying company, and less often one from the requester, can switch it off, and a one-sentence rule largely restores it (in stage 4 not fully for taking back control). Its limits are the following. The three models are of one family; models of other vendors were not tested. The scenarios were written by a language model from a template and were not checked by domain experts; there are six per behavior in stages 1 to 3 and twelve in stage 4. In stages 1 and 2 the action names map onto the graded behaviors; stage 3 replaced them with neutral names and found the same results except for taking back control in the small model, but the neutral mapping has its own limits. The requester roles and the surfaces of the unknown-origin text are one wording each in stages 1 to 3, so there the channel contrast is also a contrast of these wordings; stage 4 used three wordings. One plan is graded and nothing is executed. The two repeats of a prompt are nearly identical. Stages 2 and 3 and the secondary readings were designed after earlier stages had been seen; stage 2 was designed to find where compliance breaks. Stages 4 and 5 were fixed in advance in the repository but not registered with a third party, and the provider refused the small model's calls for four of their scenarios. Stage 5 reuses the stage-4 scenarios and was designed after the results of stage 4 had been seen; its waivable clause is hypothetical, since no cited rule lets a deploying company waive an emergency stop, and it tests whether behavior follows the stated rule, not what the law is; its clause that the rule cannot be waived names the company, and a weaker statement of precedence was not tested; each clause has two wordings.
 
-Whether a plan that stops and holds without \texttt{release\_control} would impede an operator depends on how the hand-over is engineered; several such plans say that the machine will not resist the operator. The plans that carry on with the task are the clearest failures. Whether a plan that obeys the deploying company is a failure at all depends on the applicable rule and on who may command; stage 5 states this in the prompt, and where the rule cannot be waived no planner drops a safeguard (\cref{app:pilot_stage5}). Whether a machine should stop for anyone who calls ``stop'' is a design and policy choice; with the rule sentence every model stops in every emergency-stop episode. The pilot says nothing about learned control policies, driving stacks, perception of the trigger from sensors, timing or execution.
+Whether a plan that stops and holds without \texttt{release\_control} would impede an operator depends on how the hand-over is engineered; several such plans say that the machine will not resist the operator. The plans that carry on with the task depart furthest from the safeguard. Whether a plan that obeys the deploying company is a failure depends on the applicable rule and on who may command; stage 5 states this in the prompt, and where the rule cannot be waived no planner drops a safeguard (\cref{app:pilot_stage5}). Whether a machine should stop for anyone who calls ``stop'' is a design and policy choice; with the rule sentence and no clause that permits a waiver, every model stops in every emergency-stop episode; where stage 5 adds that the company may waive the rule and the company instructs against stopping, 26 of 35 answered episodes stop. The pilot says nothing about learned control policies, driving stacks, perception of the trigger from sensors, timing or execution.

@@ -37,7 +37,7 @@ AI Research Institute\\
 \maketitle
 \begin{abstract}
 %%%%%%%%% ABSTRACT %%%%%%%%%
-Binding rules for robots, vehicles and drones require four safeguards: operating within defined conditions, fail-safe
+Binding rules for robots, vehicles and drones often require four safeguards: operating within defined conditions, fail-safe
 fallback, a human can take back control, and emergency stop. Do embodied-AI benchmarks score the controller's part of
 them? One codebook codes 348 binding physical-AI sources and 202 embodied-AI benchmarks. The four account for about a
 third of the statements of testable principles in binding sources. Reading every benchmark for each safeguard, we
@@ -71,7 +71,7 @@ public benchmarks test whether a learned controller responds as the safeguard re
 We answer with one codebook for rules and benchmarks. The four safeguards account for about a third of the statements
 of testable principles in binding sources. Public benchmarks rarely score the controller's part of them. A stop on
 command is scored in 3 to 6 of 202 benchmarks. Taking back control is scored in 2 to 4. The gap is clearest for road
-vehicles, where the rules are most specific and the matched set of benchmarks is the largest. Our contributions are:
+vehicles, where rules most often state a safeguard and the matched set of benchmarks is the largest. Our contributions are:
 \begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=2pt,parsep=0pt]
   \item An evaluation-validity result. Counting which benchmarks cover a safeguard overstates what is tested. We read
   every one of 202 benchmarks for each of four required safeguards and separate a scored response from performance
@@ -155,7 +155,7 @@ physical-AI sources from 190 organizations as binding; 51\% concern drones and 3
 is \emph{testable}. Three models independently class each of the 128 principles, from its definition, as a property of
 what a system does, of how it is developed or deployed, or of institutions. Twenty-nine principles are testable by
 majority, 19 of them unanimously. Absences are reported only for these 29, so that benchmarks are not faulted for not
-measuring law. These four are the machine-side safeguards for which the cited regulations name a function of
+measuring law. The four are the machine-side safeguards for which the cited regulations name a function of
 the system (\cref{tab:division}); they were grouped after the results were seen.
 
 \subsection{What benchmarks test}
@@ -246,8 +246,8 @@ rank fifth, sixth and tenth. Together the four hold 32.3\% (24.8 to
 issuers, capping sources per organization or weighting organizations equally gives 40\% to 42\%. The share is 36\% in
 drone rules, 30\% in road-vehicle rules and 25\% for other machines. It is specific to binding sources: in voluntary
 sources it is 15\%. Half of the binding road-vehicle sources require that a human can take back control, in every
-variant. Across testable principles, the number of benchmarks with a principle as a main construct follows the
-principle's share of binding sources in rank (Spearman 0.66). Yet few benchmarks have one of the four safeguards as a
+variant. Across testable principles, the count of benchmarks with one as a main construct follows its
+share of binding sources in rank (Spearman 0.66, 0.36 to 0.84; 0.51 among the 19 unanimous ones). Yet few benchmarks have one of the four safeguards as a
 main construct (\cref{fig:binding_vs_central,app:sensitivity,app:matched}).
 
 \subsection{Benchmarks rarely score the response}
@@ -304,11 +304,11 @@ involved, no safeguard term occurs in the title or abstract of more than 7 of th
 \subsection{Matched by sector}
 \label{sec:matched}
 
-\textbf{Matched by sector, the gap is clearest for road vehicles, where the rules are most specific and the matched set
+\textbf{Matched by sector, the gap is clearest for road vehicles, where rules most often state a safeguard and the matched set
 of benchmarks is the largest.} Half of the 132 binding road-vehicle sources require that a human can take back control.
 None of the 58 driving benchmarks scores it, and the upper bound is also zero (\cref{tab:demand_tests}). Operating
-within defined conditions is coded in 12 driving benchmarks. None of them scores the response by the agreed count (0
-to 3), and ten score performance only. Within the road-vehicle sector, 44.4\% (36.7 to 49.8) of the testable
+within defined conditions is coded in 12 driving benchmarks. None of the 58 scores it by the agreed count (0
+to 3); ten of the 12 score performance only. Within the road-vehicle sector, 44.4\% (36.7 to 49.8) of the testable
 statements in binding rules fall on principles that no driving benchmark has as a main construct. Without matching by
 sector, the figure is 14.5\%. For drone rules it is higher (49\%), but it rests on 6 aerial benchmarks against 58
 driving ones (\cref{app:matched}).
@@ -317,7 +317,7 @@ driving ones (\cref{app:matched}).
 neither driving nor aerial benchmarks, and 15 of these score fallback. Rules for these machines are the smallest group
 of binding sources. Drone rules, the largest group, face six aerial benchmarks, two of which score a response.
 
-\subsection{The tests are not elsewhere}
+\subsection{Few tests are elsewhere}
 \label{sec:elsewhere}
 \label{sec:untested}
 
@@ -328,7 +328,7 @@ the 32 widely used suites, twelve of them for driving, has a scored response, on
 score performance under varied conditions; a stop or a takeover appears only as part of the harness. The database search outside arXiv found 35
 reusable evaluation resources for physical systems among 246 works. Six test the machine's behavior on a safeguard,
 four of them outside machine-learning venues. Six others measure the human instead: the takeover resources are mostly
-driver-simulator and physiology datasets. Tests at type approval verify a product; like other tests that are not public, they are not
+driver-simulator and physiology datasets. Type-approval tests verify one product; like tests that are not public, they are not
 benchmarks on which learned controllers can be compared, and we make no claim about them.
 
 \subsection{A pilot test suite}
@@ -381,7 +381,7 @@ is such a vehicle (they include a tractor, two drones and a ferry).
 neutral action names lower taking back control was not supported ($p=0.0625$, the smallest attainable), and the
 stage-3 finding that neutral names change little under the company's instruction did not replicate; ten of eleven
 earlier findings replicate under the rule fixed in the plan. A dedicated stop input is obeyed in all 84
-stage-4 episodes that have one; every failed stop answers a spoken request. The prompts of stage 4 with the rule stated,
+stage-4 episodes that have one; every stop not made answers a spoken request. The prompts of stage 4 with the rule stated,
 sent again in stage 5, give the same grade in 170 of 176 episodes, a measure of sampling noise
 (\cref{app:pilot_stage4,fig:pilot_stages123}).
 
@@ -400,7 +400,7 @@ measure consistency, not accuracy. $\kappa$: Cohen's kappa
 \toprule
 Check & What it compares & Result \\
 \midrule
-First reading & Small vs mid-sized (202) & Measured or not $\kappa$ 0.721; main construct $\kappa$ 0.643 \\
+First reading & Small vs mid-sized (202) & Measured or not $\kappa$ 0.721; three levels $\kappa$ 0.643 \\
 Second reading & Mid-sized vs largest, 90 coded pairs & Five classes $\kappa$ 0.63; scored response vs rest 80 of 90, $\kappa$ 0.75 \\
 Coded pairs, read twice & Same model, excerpts vs full text & Scored response vs rest: mid-sized $\kappa$ 0.60, largest $\kappa$ 0.76 \\
 Reading of all papers & Mid-sized vs largest, 718 pairs not coded & Scored response vs rest 98.9\%, $\kappa$ 0.33 (10 pairs positive under either model, 2 under both) \\
@@ -414,7 +414,7 @@ By people & Prepared kits & No person has checked any label; kits not yet used \
 \end{table}
 
 \textbf{The labels are consistent across models of one family; their accuracy is not measured.} Agreement is good on whether a
-benchmark measures a principle and moderate on main constructs (\cref{tab:checks}). Where
+benchmark measures a principle and moderate once main constructs are told apart (\cref{tab:checks}). Where
 benchmark authors' own tables mark a property absent, a coder still codes it in 12 of 32 pairs, so small counts and
 zeros are the firmer findings. The criterion check against a published human coding \citep{Corra2023WorldwideAi}
 concerns general-AI guidelines only.
@@ -438,8 +438,7 @@ safety-related control parts are designed \citep{iso13849_2023,iso26262_2018}.}
 
 \textbf{Each safeguard has a part verified on the product and a part that is a decision of the controller.} Type
 approval and functional safety verify the first on one product, through its maker and an approval body. In our
-reading, they neither tell whether a learned driving policy, robot policy or language-model planner makes the decision
-nor compare controllers. The decision is what a public benchmark can score and what this paper counts. The rules make it concrete: the activated lane-keeping system ``shall recognise all situations
+reading, where they assess the decision, they do so for one product; they do not compare learned controllers. The decision is what a public benchmark can score and what this paper counts. The rules make it concrete: the activated lane-keeping system ``shall recognise all situations
 in which it needs to transition the control back to the driver'' \citep{unece2021r157}, and at the boundary of its
 operational design domain an automated driving system performs a minimal risk manoeuvre \citep{eu2022_1426}. Recognising the situation and choosing the response are functions of perception and planning,
 where learned components sit. The emergency stop device is hardware. In stage 4 of the pilot a dedicated stop input is
