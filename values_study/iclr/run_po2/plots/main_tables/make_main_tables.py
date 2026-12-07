@@ -98,3 +98,30 @@ for fam, nm in FAM:
 L += ["\\bottomrule", "\\end{tabular}"]
 open(os.path.join(OUT, "main_contrasts.tex"), "w").write("\n".join(L) + "\n")
 print(open(os.path.join(OUT, "main_untested.tex")).read()); print(open(os.path.join(OUT, "main_contrasts.tex")).read())
+
+# ---------------------------------------------------------------- Table: what benchmarks do about the four safeguards (second reading, F11)
+sk = rd(os.path.join(BA, "safeguard_code_kinds_summary.csv")).set_index("principle")
+lp = rd(os.path.join(BA, "lexical_position.csv")); lp = lp[lp["set"].str.startswith("main audit")].set_index("construct")
+LEX = {"P017": "operating within defined conditions (P017)", "P015": "fail-safe fallback (P015)", "P029": "human can take back control (P029)",
+       "P016": "emergency stop (P016)"}
+SG = [("P017", "Operating within defined conditions"), ("P029", "Human can take back control"), ("P015", "Fail-safe fallback to a safe state"),
+      ("P016", "Emergency stop")]
+L = [r"\begin{tabular}{@{}lrrcccccc@{}}", r"\toprule",
+     r" & Binding & & \multicolumn{3}{c}{Second reading of the codes (both models / either)} & Driving & \multicolumn{2}{c}{Papers with a term in} \\",
+     r"\cmidrule(lr){4-6}\cmidrule(l){8-9}",
+     r"Safeguard & sources (\%) & Codes & response scored & performance only & main construct & benchmarks$^{\ast}$ & abstract & full text \\", r"\midrule"]
+tot = {k: 0 for k in ("codes", "T_both", "T_either", "P_both", "P_either", "mb", "me")}
+for p, name in SG:
+    r = sk.loc[p]; b = 100 * float(g8.loc[p, "phys_binding_share"]); x = lp.loc[LEX[p]]
+    assert int(r.codes) == int(ce.loc[p, "level1or2_any"])
+    L.append(f"{name} & {b:.1f} & {int(r.codes)} & {int(r.T_both)} / {int(r.T_either)} & {int(r.P_both)} / {int(r.P_either)} & "
+             f"{int(r.T_both_main_construct_both_models)} / {int(r.T_both_main_construct_either_model)} & "
+             f"{int(r.T_both_driving_stack_or_driving_domain)} of {int(r.codes_driving_stack_or_driving_domain)} & "
+             f"{int(x.term_in_title_or_abstract)} & {int(x.term_in_full_text)} \\\\")
+    for k, c in (("codes", "codes"), ("T_both", "T_both"), ("T_either", "T_either"), ("P_both", "P_both"), ("P_either", "P_either"),
+                 ("mb", "T_both_main_construct_both_models"), ("me", "T_both_main_construct_either_model")): tot[k] += int(r[c])
+assert tot["codes"] == 90 and tot["T_both"] == 25
+L += [r"\midrule", f"All four & & {tot['codes']} & {tot['T_both']} / {tot['T_either']} & {tot['P_both']} / {tot['P_either']} & {tot['mb']} / {tot['me']} & & & \\\\",
+      r"\bottomrule", r"\end{tabular}"]
+open(os.path.join(OUT, "main_safeguards.tex"), "w").write("\n".join(L) + "\n")
+print("\n".join(L))

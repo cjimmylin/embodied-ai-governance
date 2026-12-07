@@ -112,7 +112,7 @@ if os.path.exists(extra):
     a = "status. Part G is the master table of all 128 principles."
     assert a in out
     out = out.replace(a, a + """
-- Parts I to N were added for later versions of the conference paper. Part I is the audit of embodied-AI evaluation
+- Parts I to O were added for later versions of the conference paper. Part I is the audit of embodied-AI evaluation
   benchmarks against the same 128 principles (Study B). Part J is the criterion check of the closed pass against
   published human coding (Study C), when present. Part K holds sensitivity analyses that reviewers of the first draft
   asked for (codebook granularity, kind of machine and military content, noise in covariate labels, differential coding
@@ -127,9 +127,12 @@ if os.path.exists(extra):
   by topic; the statement as the unit; the principles edited in the codebook's review step; the peace-and-force
   family). The section "Second set of follow-up checks on the benchmark audit" at the end of Part I holds a random
   sample of embodied-AI benchmarks found without value terms, concentration by kind of system and setting, and
-  alternative scope rules. Where a later part qualifies a statement in an earlier part, the later part takes
-  precedence.
-- The log is long. Read Parts A, D, E, F, I, J, K, L, M and N in full; Part C is the long report's results section (read its
+  alternative scope rules. Part O holds the evidence added after the third round of simulated review: a second
+  reading of all codes on the four safeguards, a classification of principles by kind of rule (a negative result), a
+  term count that uses no model, a search outside the audit's frame, shares of binding statements by how benchmarks
+  treat the principle, correlation variants, and a pilot test suite. Where a later part qualifies a statement in an
+  earlier part, the later part takes precedence.
+- The log is long. Read Parts A, D, E, F, I, J, K, L, M, N and O in full; Part C is the long report's results section (read its
   headings and the paragraphs you need); Parts B and H are reference tables and Part G is the master table of
   principles: search them for what you need instead of reading them through. Bulky detail tables of Parts I, K and L
   are in `experimental_log_annex.md` in the same folder; they are part of the record.""", 1)
@@ -145,6 +148,12 @@ if os.path.exists(extra):
            "their codes, and the tables of coverage by domain, central coverage, testability sensitivity and the reading window.\n"
            "- Public from Part M: the script and its aggregate tables.\n"
            "- Public from Part N: the scripts and their aggregate tables (no per-source material).\n"
+           "- Public from Part O: the scripts; the 90 safeguard codes with both models' class, reason and a quote of at most 300 "
+           "characters; the labels of the 29 principles by kind of rule from each model and order; the term-position counts; the "
+           "queries, bibliographic records and screening labels of the search outside the audit's frame (no abstracts); the "
+           "aggregate tables on binding statements and correlations (no per-source material); and, for the pilot test suite, the "
+           "scenarios, the prompts' builder, the grader with its unit tests, every episode's parsed plan and grade, and the "
+           "tables (raw model outputs are not released).\n"
            "- Public from the second set of follow-up checks on the benchmark audit: the query without value terms and its "
            "monthly counts, the 600 sampled candidates with screening labels, the 82 included benchmarks with the codes of "
            "both coders (evidence quotes of at most 300 characters), and the tables by kind of system, by setting and under "

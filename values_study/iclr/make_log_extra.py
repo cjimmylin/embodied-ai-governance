@@ -234,6 +234,31 @@ The analyses' own summary follows unchanged except for heading levels.
 """
     parts.append(intro + "\n" + us(demote(open(N).read())))
 
+O_FILES = [("Benchmark audit: third set of follow-up checks (F11 to F14)", os.path.join(VS, "benchmark_audit", "results", "FOLLOWUP3.md")),
+           ("Governance sources: third set of follow-up analyses (H1 to H3)", os.path.join(VS, "results", "followup3", "SUMMARY.md")),
+           ("Pilot test suite for five safeguard behaviors of language-model planners (S1)", os.path.join(VS, "safeguard_probe", "results", "SUMMARY.md"))]
+if any(os.path.exists(f) for _, f in O_FILES):
+    intro = """# Part O. Evidence added after the third round of simulated review
+
+**Purpose.** The reviewers of the fourth draft asked what the codes on the safeguards actually are, whether the
+grouping of safeguards was more than a post hoc reading, whether tests of the safeguards live outside the audit's
+search, how certain the rank correlation is, and whether any of the proposed tests can be built. Part O holds: a
+second reading of all 90 codes on the four safeguards (F11); a classification of principles into outcome and function
+rules made without sight of the counts, with a negative result (F12); a count of where the safeguard terms occur in
+benchmark papers that uses no model (F13); a search of a bibliographic database outside the audit's frame (F14);
+shares of the statements in binding rules by how benchmarks treat the principle, correlation variants and the edited
+principles (H1 to H3); and a pilot test suite (S1), when present. Where Part O qualifies a statement in Parts A to N,
+Part O takes precedence. In particular: the claim is no longer that benchmarks test "outcomes" and neglect "required
+functions" in general (F12 does not support it); fail-safe fallback is tested more often than its central count
+suggested (F11); and the central counts are to be given together with the second reading of F11.
+
+The summaries follow unchanged except for heading levels.
+"""
+    body = []
+    for title, f in O_FILES:
+        if os.path.exists(f): body.append(us(demote(open(f).read())))
+    parts.append(intro + "\n" + "\n\n".join(body))
+
 open(os.path.join(HERE, "log_extra.md"), "w").write("\n\n".join(parts) + "\n")
 os.makedirs(os.path.join(HERE, "raw_materials2"), exist_ok=True)
 open(os.path.join(HERE, "raw_materials2", "experimental_log_annex.md"), "w").write(
