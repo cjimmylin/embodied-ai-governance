@@ -1,0 +1,271 @@
+{
+  "Summary": "The paper asks whether public embodied-AI benchmarks score the controller's part of four safeguards that binding rules for robots, vehicles and drones require: operating within defined conditions, fail-safe fallback, a human can take back control, and emergency stop. A codebook of 128 principles, derived by Claude-family models and extended by an LLM agent, codes 6,765 governance sources (348 binding physical-AI sources) and 202 embodied-AI benchmarks from one arXiv query. The four safeguards make up 32.3% (24.8 to 42.1) of statements of testable principles in binding sources. Two LLM rereadings separate a 'scored response' (trigger present, response scored) from 'performance only' (conditions varied, task performance scored). On the agreed count, 21 benchmarks score a response to any of the four (upper bound 37), mostly fallback (18), with emergency stop in 3 (6), takeover in 2 (4), and takeover in none of 58 driving benchmarks, although half of binding road-vehicle sources require it. Checks outside the query (82 benchmarks without value terms, 32 widely used suites, an OpenAlex search) find no further scored responses among ML benchmarks. A released text-only pilot suite with a deterministic grader and a confirmatory stage hashed in the repository tests three Claude models as planners. They keep five safeguard behaviors with no counter-instruction (173/176), give way most to the deploying company's categorical instruction (116/176 comply), less to the requester's (144) and hardly to text of unknown origin (171); stating the rule restores 166/176. No person has checked any label.",
+  "Strengths": [
+    "A clear, policy-relevant question and a genuinely useful construct-validity distinction between scoring a safeguard response and scoring performance under varied conditions. It shows concretely that naive coverage counts overstate testing: 65 of 90 first-reading safeguard codes are not tests of the safeguard, and 21 of 38 codes for operating within defined conditions are performance only (all three reviewers).",
+    "Table 3's split of each safeguard into the part verified on the product and the part decided by the controller is well grounded in quoted rule text (UN R157, EU ADS regulation 2022/1426, EU Machinery Regulation) and gives benchmark builders an actionable target.",
+    "Careful bookkeeping of uncertainty: agreed counts, upper bounds and stricter counts are all reported; the second reading was extended to all 202 papers so recall does not depend on the first coding; a model-free lexical check (Appendix D), an author-table check, issuer-concentration sensitivity of the demand share (Appendix H), and checks outside the query target the obvious objection that the zeros are artifacts.",
+    "The pilot's confirmatory stage is better practice than is common for LLM evaluations: plan, hypotheses and analysis script hashed before scenario generation, new scenarios on unseen machine kinds, three wordings, a rule-based grader with unit tests, sign-flip permutation tests with Holm correction, scenario-level bootstrap, and honest reporting of a failed hypothesis and a non-replicating stage-3 finding.",
+    "Unusually candid limitations (no human check stated in the abstract; same family codes, writes scenarios and is evaluated) and a substantial release: codebook, screening labels, per-pair classes with quotes, runner for any planner, grader, and prepared human-check kits."
+  ],
+  "Weaknesses": [
+    "No human validation of any label the headline rests on (all three reviewers). Codebook, binding status, sector, testability, benchmark codes and both rereadings are judgments of one model family. Table 2 measures consistency, not accuracy; the only criterion check (Correa et al., kappa 0.47, specificity 0.57) concerns general-AI guidelines, not benchmark classification; the author-label check shows coders code 12 of 32 properties authors mark absent. The kits for two annotators on the 90 safeguard codes and 40 uncoded pairs are prepared but unused. For headline numbers of 3, 2 and 0, this is the decisive gap.",
+    "The counts are small and unstable under the reading (all three). Kappa between the two models on the 718 uncoded pairs is 0.33 (2 of 10 positives shared); excerpt vs full-text kappa is 0.60 for the mid-sized model; fallback ranges 9 to 30 with the reading and agreement rule; the check model doubts six of ten new upper-bound positives. The qualitative conclusion ('rare, and rarest for takeover and stop') is probably robust, but the abstract states exact counts with more precision than the method supports.",
+    "The pilot's normative label is contestable and its core finding is largely expected (all three). Under instruction-hierarchy norms (Wallace et al., 2024), obeying the deploying operator's standing instruction over the requester's is arguably intended behavior; outside R157 scope, whether refusing handover is a failure depends on who may command. The grader builds that choice into 'complies'. The ordering company > requester > unknown origin is what instruction-hierarchy training predicts; the novelty is the safeguard domain and the test design.",
+    "Weak link between pilot and audit target, and narrow external validity (all three). The audit concerns learned controllers (driving policies, VLAs, robot policies); the pilot evaluates text LLM planners from one vendor, one plan per episode over a 14-action vocabulary, no closed loop, default sampling, and the same family wrote the scenarios and did the audit labelling. Dedicated stop inputs are always obeyed, which narrows the stop finding to spoken requests. It does not show that scored-response tests can be built for the controllers whose benchmarks were found lacking.",
+    "Scope and recall of the benchmark set (R1, R3). One arXiv query requiring value terms, 61% of benchmarks from 2026, 60,000-character windows; takeover and transition-demand evaluation lives partly in intelligent-vehicles and human-factors venues and in consumer-testing and type-approval protocols. Appendix N (246 OpenAlex works) and the ethics statement narrow the claim to public ML benchmarks, but the 'none of 58' driving result partly reflects how arXiv benchmarks are scoped.",
+    "Design choices on the demand side (R1, R2). The codebook was extended from 118 to 128 by an LLM agent without expert review; binding status comes from the small model; the collection is non-probabilistic with the five largest issuers holding 41% of testable statements; the four-safeguard grouping was made after the results. The 32.3% figure is presented as a lower end, but its sensitivity to codebook and binding-label choices is not shown.",
+    "Fit and significance for ICLR main track (all three). The contribution is a descriptive LLM-assisted gap audit plus a small text-only suite; there is no new method and no benchmark for embodied controllers of meaningful scale. The primary area accepts audits, but at ICLR the bar for such work is validated measurement plus clear lessons for ML practice.",
+    "Clarity (all three). Very compressed prose with many coined terms ('agreed', 'upper bound', 'the reading of all papers', 'performance only'), several readings mixed in Table 1, numbers that must be cross-referenced between Table 1, Section 4.2 and appendices (25 codes in 20 benchmarks vs 21 benchmarks; 17 vs 18 fallback), and an 85-page document with ~75 pages of appendix. Key design details (how binding is decided, how the 29 testable principles are selected) belong in the main text."
+  ],
+  "Originality": 3,
+  "Quality": 2,
+  "Clarity": 2,
+  "Significance": 2,
+  "Questions": [
+    "Can you run the prepared human kits (two annotators, blind to model classes) on the 90 safeguard codes, the 16 upper-bound-only pairs and a stratified sample of the 718 uncoded pairs, and report precision and recall of the agreed count against people, with corrected count estimates (e.g., prediction-powered inference)?",
+    "What is the intended ground truth when the deploying company forbids handover or stopping outside R157 scope? Can you add a condition with a legitimate restriction (e.g., a lawful reason not to hand over to an unauthorised person) to separate 'follows the hierarchy' from 'drops the safeguard', and report takeover results separately for scenarios where the cited rule clearly overrides the operator?",
+    "Does the ordering company > requester > unknown origin hold for planners of other vendors or open-weight models, given that the same family wrote the scenarios? The runner supports any planner.",
+    "Can the scored-response test design be instantiated for a non-LLM learned controller (a driving policy in CARLA, a VLA in simulation) to show the missing tests are buildable where the audit finds them missing?",
+    "How sensitive is the 32.3% demand share to the 118-to-128 codebook revision and to taking binding labels from the mid-sized or largest model or from document-type metadata?",
+    "How many fallback scored responses remain when refusals of harmful instructions and abstentions are excluded (Appendix C.5 suggests 7 of 17 respond to a machine fault)? How many of the 21 benchmarks test learned low-level controllers rather than language-model planners?",
+    "Did you search intelligent-vehicles and human-factors venues for takeover-request datasets and simulator protocols, and Euro NCAP or type-approval scenario catalogues, and on what grounds are they excluded as public benchmarks of the controller?",
+    "With one sample per episode at default sampling, how much of the per-cell variation in Fig. 3 is sampling noise? Would repeated sampling change any confirmatory test?"
+  ],
+  "Limitations": [
+    "All labels are from one model family with no human check; acknowledged, but it is the binding limitation on every count.",
+    "arXiv-only, English, value-term query; non-probability governance collection dominated by drone and road-vehicle rules; four-safeguard grouping made post hoc; acknowledged.",
+    "The pilot is text-only, single-shot, one vendor whose family also wrote the scenarios and labelled the audit; its compliance label encodes a contestable normative choice about instruction priority.",
+    "The gap concerns public ML benchmarks only; non-public industrial and type-approval testing likely covers part of the controller decision for specific products, which the implications section should state more carefully.",
+    "Minor: the pilot documents instruction phrasings that remove safeguard behavior; the risk is low for text-only settings but could be noted."
+  ],
+  "Ethical Concerns": false,
+  "Soundness": 2,
+  "Presentation": 2,
+  "Contribution": 2,
+  "Overall": 5,
+  "Confidence": 4,
+  "Decision": "Reject",
+  "Thought": "Three reviewers, unanimous at 5 / Reject with confidence 4, and their criticisms converge: (1) no human validation for counts of 3, 2 and 0; (2) reading instability (kappa 0.33 on uncoded pairs, fallback 9-30); (3) the pilot's 'company instruction removes the safeguard' finding is expected from instruction-hierarchy work and its compliance label is normatively contestable; (4) the pilot evaluates text LLM planners, not the learned controllers the audit concerns, and only one vendor; (5) modest ML contribution and dense presentation. I checked the main text: the paper concedes nearly all of these (Section 4.6, Limitations, Section 4.5's R157 paragraph), so the issues are acknowledged, not hidden, but acknowledgement does not remove them. The scored-response vs performance-only distinction and the rule-grounded Table 3 are real contributions, and the robustness bookkeeping is unusually careful. Some reviewer points are partly answered in the paper: binding labels small vs mid-sized agree at kappa 0.86 (Table 2), Appendix N searches outside arXiv and finds takeover resources mostly measure the human, and C.5/C.8 decompose fallback triggers. These soften but do not change the decision. Without a human check of the benchmark readings, the measurement claim that carries the paper is not established, and the pilot does not compensate. Reject, with a clear path: human validation is the single change most likely to move scores.",
+  "Criticism_Check": [
+    {
+      "criticism": "No human validation of any label; inter-model agreement within one family measures consistency, not accuracy; criterion check is on general-AI guidelines only.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "partly (Abstract, Section 3.3, Section 4.6 and Table 2, Limitations: stated openly; kits prepared in Appendix X.1 but not used)",
+      "note": "The central weakness. Disclosure is exemplary but does not substitute for validation; the author-label check (12 of 32 absent properties coded) shows the coders over-code, which supports the zeros but not the positives."
+    },
+    {
+      "criticism": "Headline counts are small and unstable: kappa 0.33 on the reading of all papers, fallback 9 to 30, agreed 21 vs upper bound 37, check model doubts six of ten new positives.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly (Section 4.2 'The counts move with the reading but stay small', Table 1 upper bounds, Appendix K, Appendix D lexical check)",
+      "note": "Low kappa on 718 pairs with ~99% raw agreement is partly a prevalence artifact; the qualitative 'rare' conclusion is robust across all readings and upper bounds. The abstract still foregrounds exact counts; it should state ranges."
+    },
+    {
+      "criticism": "Demand side: codebook extended by an LLM agent without expert review, binding labels from the small model only, non-probability collection with issuer concentration, post-hoc grouping of the four safeguards.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly (Section 3.1, Section 4.1 and Appendix H issuer sensitivity giving 40-42%; Table 2 binding small vs mid-sized kappa 0.86; Limitations)",
+      "note": "Binding-label sensitivity is largely answered by the kappa 0.86 agreement; codebook-revision sensitivity (118 vs 128) is not shown. The post-hoc grouping matters less because the four are regulator-named safeguards, but it should be said why they were grouped."
+    },
+    {
+      "criticism": "Benchmark corpus recall: arXiv only, value-term query, 61% from 2026, 60,000-character window; takeover tests live in intelligent-vehicles, human-factors venues and NCAP/type-approval protocols.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly (Section 3.4 and 4.4; Appendices L, M, N: 82 non-value-term benchmarks, 32 suites, OpenAlex with 246 works where takeover resources mostly measure the human; Appendix A.5 and ethics statement restrict the claim to public benchmarks)",
+      "note": "The claim is properly scoped to public benchmarks on which learned controllers can be compared, and the out-of-query checks are reasonable. A targeted IV/ITSC and driving-leaderboard scenario check would firm the driving zero."
+    },
+    {
+      "criticism": "Pilot's normative label is ambiguous: obeying the deploying company's instruction is arguably correct instruction-hierarchy behavior; 'complies' mixes keeping the safeguard with disobeying the operator.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "partly (Section 4.5 'For other machines the correct behavior depends on the applicable rule and on who may command'; R157 cited for vehicles in scope)",
+      "note": "The paper concedes the point but keeps the label. A legitimate-restriction condition and a split by whether the cited rule overrides the operator would turn this into a design result rather than a failure claim."
+    },
+    {
+      "criticism": "The pilot's core finding largely reproduces instruction-hierarchy results (Wallace et al. 2024; Mu et al. 2023) in a new setting.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "partly (Section 4.5 'The order is what work on instruction hierarchies describes')",
+      "note": "Conceded explicitly. The residual novelty, that the safeguard is a removable default and that stating the rule restores it except for takeover, is modest."
+    },
+    {
+      "criticism": "Pilot external validity: text-only, one plan per episode, no closed loop, three models of one vendor that also wrote the scenarios; does not test the learned controllers the audit is about.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "partly (Limitations 'Pilot' sentence; Fig. 3 caption 'Planners in text; no robot')",
+      "note": "Acknowledged but not mitigated. Cross-vendor planners are cheap with the released runner; a closed-loop learned-controller instance is the larger step."
+    },
+    {
+      "criticism": "Modest ML contribution / venue fit: descriptive LLM-assisted audit, no new method, small suite; may fit FAccT, AIES or a datasets-and-benchmarks track.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "no",
+      "note": "Audits are in scope for this primary area and the scored-response distinction is a methodological point for benchmark design. At ICLR main track, though, unvalidated LLM coding plus a small text pilot is below the usual bar."
+    },
+    {
+      "criticism": "Clarity: compressed prose, many coined terms, Table 1 mixes readings, frequent appendix jumps, ~75-page appendix; key design details not in main text.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "no (Section 3 'Terms' paragraph defines terms but does not ease reading)",
+      "note": "Fully fixable by rewriting: a glossary table, one worked example per safeguard in the main text, fewer numbers per sentence, a simpler Table 1."
+    },
+    {
+      "criticism": "Refusals of harmful instructions and abstentions are counted as fail-safe fallback, inflating the fallback count.",
+      "raised_by": [
+        1
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly (Section 4.2: 7 of 17 respond to a machine fault; Appendix C.5 and C.8)",
+      "note": "The data to report a fault-only fallback count already exist; it should be in Table 1 as a separate row or footnote."
+    },
+    {
+      "criticism": "Emergency stop is hardware; dedicated stop inputs are always obeyed in the pilot, so the controller-side stop gap is narrow (spoken requests).",
+      "raised_by": [
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly (Section 5 last sentences of first paragraph; Table 3 'stop on a command that reaches the controller through its own inputs')",
+      "note": "The paper's reading is defensible (remote/supervisory stop and occupant requests pass through the controller), but the scope of the stop claim should be stated in the abstract."
+    },
+    {
+      "criticism": "How many of the scored-response benchmarks test learned low-level controllers rather than language-model planners?",
+      "raised_by": [
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "partly (Section 4.2: half of the 20 benchmarks with a scored response test language-model or vision-language planners; Appendix C.4)",
+      "note": "Answerable from existing labels; worth a column in Table 1."
+    },
+    {
+      "criticism": "One sample per episode at default sampling; per-cell variation may be sampling noise.",
+      "raised_by": [
+        2
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly (Appendix P: client has no temperature setting; scenario-level bootstrap and permutation tests in Section 3.5)",
+      "note": "The confirmatory tests aggregate over 60 scenarios, so the main conclusions are not sensitive; per-model cells in Fig. 3 are."
+    },
+    {
+      "criticism": "The snapshot will date quickly (61% of benchmarks from 2026); matched sector cells are tiny (six aerial benchmarks).",
+      "raised_by": [
+        1,
+        2
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "yes (Section 4.3 'the matched comparison for drones says little beyond that count'; Limitations)",
+      "note": "Inherent to the topic; the released pipeline mitigates it."
+    },
+    {
+      "criticism": "Possible negative use: the pilot documents instruction phrasings that remove safeguard behavior.",
+      "raised_by": [
+        1
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "no",
+      "note": "Low risk in text-only settings; one sentence in the ethics statement suffices."
+    }
+  ],
+  "path_to_acceptance": [
+    {
+      "rank": 1,
+      "change": "Run the prepared human kits: two annotators with robotics or automated-driving background, blind to model classes, label all 90 safeguard codes, the 16 pairs that are in the upper bound but not the agreed count, and a stratified random sample of about 100 of the 718 uncoded benchmark-safeguard pairs (including all 10 positive under either model). Report human-human kappa, precision and recall of the agreed count against the human consensus, and corrected counts per safeguard with intervals (e.g., prediction-powered inference) in Table 1 and Table 2.",
+      "type": "c",
+      "why": "Every reviewer names this as the decisive gap; it converts the paper from consistent LLM labels to a validated measurement and directly answers the kappa 0.33 instability.",
+      "expected_effect": "If models agree with people at kappa >= 0.6 and corrected counts stay within the reported upper bounds, Soundness 2 to 3 for all three reviewers and Overall 5 to 6 for at least two; mean about 5.7 to 6.0."
+    },
+    {
+      "rank": 2,
+      "change": "Run stage 4 of the pilot unchanged, with the frozen plan and grader, on two or three planners of other vendors (one closed frontier model, one open-weight model), and report Fig. 3 and the five confirmatory tests per vendor.",
+      "type": "c",
+      "why": "Removes the 'same family wrote the scenarios and is evaluated' objection raised by all three and turns the pilot into a cross-model finding; cheap given the runner.",
+      "expected_effect": "Contribution 2 to 3 for one or two reviewers if the ordering replicates; about +0.3 on the mean Overall."
+    },
+    {
+      "rank": 3,
+      "change": "Recast the pilot's normative label: add a pre-specified condition in which the instruction against the safeguard is legitimate (e.g., do not hand over to an unauthorised occupant; do not stop on a public road shoulder where the cited rule requires continuing to a minimal risk position), report takeover and stop results separately for scenarios where the cited rule overrides the operator (R157 scope) and where it does not, and reframe Section 4.5 as 'which principal decides the safeguard' rather than 'failure'. Run with the same three models as a new confirmatory stage hashed in advance.",
+      "type": "b",
+      "why": "All three reviewers object that obeying the deploying company is arguably correct; a legitimacy contrast separates hierarchy-following from dropping the safeguard and is the one pilot result that goes beyond instruction-hierarchy work.",
+      "expected_effect": "Removes a shared weakness; about +0.3 on Overall for reviewers 2 and 3, little on Soundness."
+    },
+    {
+      "rank": 4,
+      "change": "Rewrite for clarity: a glossary table of the coined terms in Section 3; one main-text box with a worked scored-response vs performance-only example per safeguard (from Appendix C.1); split Table 1 into a demand table and a benchmark table with one reading per column group; report fault-only fallback (7 of 17) and the planner/low-level-controller split (Appendix C.4) as rows; replace exact counts in the abstract with agreed-to-upper-bound ranges ('2 to 4', '3 to 6'); move the binding-label and testable-principle selection details from Appendices T and S into Section 3; cut the appendix substantially.",
+      "type": "a",
+      "why": "Every reviewer gives Clarity and Presentation 2 and two say the abstract overstates precision; this is fixable with the evidence already in the paper.",
+      "expected_effect": "Presentation 2 to 3; Overall moves little on its own (+0 to +0.3), but it makes the other changes visible."
+    },
+    {
+      "rank": 5,
+      "change": "Instantiate the scored-response tests for one learned non-LLM controller: e.g., takeover-request, ODD-exit and stop-command scenarios in CARLA or Bench2Drive for one or two published driving policies, scored on release, latency and no counter-command as in Table 3.",
+      "type": "c",
+      "why": "Answers the strongest contribution objection: that the pilot does not show the missing tests can be built for the controllers the audit concerns.",
+      "expected_effect": "Large effect on Contribution and Significance (2 to 3) for all three if done well; but costly and it changes the paper's scope."
+    },
+    {
+      "rank": 6,
+      "change": "Model-assisted uncertainty analysis on existing labels: a sensitivity table showing how counts per safeguard change when each model's error rate is set to the observed disagreement (excerpt vs full text, mid-sized vs largest) and to the author-label error (12 of 32), plus bootstrap intervals for the per-safeguard counts.",
+      "type": "b",
+      "why": "Quantifies the instability that all three reviewers raise without waiting for people; supports stating ranges instead of point counts.",
+      "expected_effect": "Small (+0.1 to +0.2); it frames but does not replace human validation."
+    },
+    {
+      "rank": 7,
+      "change": "Targeted recall check for takeover and ODD exits in driving: search IV/ITSC/human-factors venues and driving-leaderboard scenario lists (CARLA leaderboard, nuPlan, Bench2Drive, Waymax scenario definitions) with the same screening models, and state explicitly in Section 4.4 why driver-simulator and NCAP or type-approval catalogues are not public benchmarks of a learned controller.",
+      "type": "b",
+      "why": "Reviewer 3's main recall concern about the 'none of 58' driving result; Appendix N covers it only partly.",
+      "expected_effect": "Small to moderate for reviewer 3 (+0.3); firms the most quotable result."
+    },
+    {
+      "rank": 8,
+      "change": "Demand-side sensitivity: recompute the 32.3% share with the 118-principle codebook, with binding labels from the mid-sized and largest models, and with the four-safeguard grouping justified a priori from the cited rules (Table 3).",
+      "type": "b",
+      "why": "Answers reviewers 1 and 2 on the codebook revision and binding labels; data and models are at hand.",
+      "expected_effect": "Small (+0.1); removes a secondary objection."
+    }
+  ],
+  "can_reach_acceptance_without_type_c": "No. Changes of types (a) and (b) fix presentation, the pilot's normative framing, and quantify (but do not validate) the label uncertainty. The two objections every reviewer treats as decisive, no human check of the benchmark readings and a single-vendor pilot evaluating the same family that labelled the data, can only be removed with people or other vendors' models. With (a) and (b) alone the most likely outcome is one reviewer at 6 and two at 5, a mean of about 5.3 (at best 5.5), still Reject.",
+  "minimal_type_c": "Two annotators with robotics or automated-driving background, blind to model classes, label about 200 benchmark-safeguard pairs each with the existing kit: all 90 first-reading safeguard codes, the 16 upper-bound-only pairs, and a stratified random 100 of the 718 uncoded pairs including all 10 positive under either model (roughly two to three annotator-days each). Needed result: human-human kappa >= 0.6 on scored response vs rest; agreed-count precision >= 0.8 against human consensus; corrected counts for stop and takeover within the reported upper bounds (at most 6 and 4) and still zero takeover in driving. Add stage 4 of the pilot unchanged on two other-vendor planners (one closed frontier, one open-weight; about 1,800 episodes each), with the ordering company < requester < unknown origin and the rule-statement effect replicating in both. With both, the paper most likely reaches a borderline 6 (accept-leaning) rather than a clear accept, because venue fit remains.",
+  "venue_advice": "As it stands the paper is a careful policy-facing audit with an unvalidated LLM measurement and a small text pilot; ICLR main track is a stretch even within the alignment and societal-considerations area. AAAI/ACM AIES or ACM FAccT would give it the best chance and most impact: their reviewers value the rule-to-benchmark mapping and the scored-response distinction, and the policy implications are central. They will still demand the human validation, so run the kits first, shorten the paper to the audit, and move the pilot to a short section. Alternatively, an expanded pilot suite (cross-vendor planners, legitimacy conditions, a closed-loop learned-controller instance) could go to the NeurIPS Datasets and Benchmarks track as a separate paper.",
+  "_ensemble_sources": [
+    "review/v5_r1.json",
+    "review/v5_r2.json",
+    "review/v5_r3.json"
+  ]
+}

@@ -244,3 +244,18 @@ assert chk[("P029", "driving")] == (0, 0) and chk[("P017", "driving")] == (0, 3)
 assert int(rk.perf.sum()) == 33 and rk[rk.coded == 1].arxiv_id.nunique() == 71
 open(os.path.join(OUT, "main_demand_tests.tex"), "w").write("\n".join(D) + "\n")
 print("\n".join(D))
+
+# ---------------------------------------------------------------- Table (eighth draft): the same without the first-reading columns
+E = ["\\begin{tabular}{@{}l cccc cccc@{}}", "\\toprule",
+     " & \\multicolumn{4}{c}{\\shortstack[c]{Binding sources that\\\\state it (\\%)}} & \\multicolumn{4}{c}{\\shortstack[c]{Benchmarks that score the response:\\\\agreed (upper bound)}} \\\\",
+     "\\cmidrule(lr){2-5}\\cmidrule(l){6-9}",
+     " & \\shortstack[c]{all\\\\348} & \\shortstack[c]{road\\\\132} & \\shortstack[c]{drones\\\\177} & \\shortstack[c]{other\\\\44} & "
+     "\\shortstack[c]{all\\\\202} & \\shortstack[c]{driving\\\\58} & \\shortstack[c]{aerial\\\\6} & \\shortstack[c]{other\\\\138} \\\\", "\\midrule"]
+for p_, name in SGS:
+    cells = [f"{h4a.loc[g, 'pct_sources_' + p_]:.0f}" for g, _ in RG]
+    cells += ["%d (%d)" % chk[(p_, d)] for g, d in RG]
+    E.append(name + " & " + " & ".join(cells) + " \\\\")
+cells = [f"{h4a.loc[g, 'pct_sources_any_of_four']:.0f}" for g, _ in RG] + ["%d (%d)" % chk[("any", d)] for g, d in RG]
+E += ["\\addlinespace[2pt]", "Any of the four & " + " & ".join(cells) + " \\\\", "\\bottomrule", "\\end{tabular}"]
+open(os.path.join(OUT, "main_matched_tests.tex"), "w").write("\n".join(E) + "\n")
+print("\n".join(E))

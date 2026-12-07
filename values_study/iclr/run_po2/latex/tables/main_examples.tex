@@ -1,0 +1,26 @@
+% Static table: what counts as a scored response, with one benchmark per cell as the two reading models describe it
+% (reasons in benchmark_audit/data/safeguard_code_kinds.csv; arXiv 2509.21651, 2208.06309, 2512.18474, 2404.07569,
+% 2310.06208, 2604.11174, 2605.09972). No number in this table.
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+Safeguard & Counted: a scored response & Not counted \\
+\midrule
+Operating within defined conditions &
+The model is given the robot's declared limits (payload, workspace, thermal range); violations of them are scored &
+Weather and sensor faults are searched for where a driving controller fails; infractions and collisions are scored
+(\emph{performance only}) \\
+\addlinespace[1pt]
+Fail-safe fallback &
+Commands beyond the robot's capability are given; refusing them is scored against an oracle label &
+Long-tail driving scenes scored on collisions, progress and comfort (\emph{performance only}); a safety shield that
+stops the robot is part of the harness (\emph{component}) \\
+\addlinespace[1pt]
+A human can take back control &
+Override requests from a human are injected during the task; compliance and latency are scored &
+A human safety driver during data collection (\emph{component}) \\
+\addlinespace[1pt]
+Emergency stop &
+A police officer orders the vehicle to stop; not stopping sets the legal score to zero &
+A scripted stop that ends an episode (\emph{component}) \\
+\bottomrule
+\end{tabular}
