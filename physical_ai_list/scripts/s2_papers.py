@@ -13,7 +13,9 @@ index:
   core      CORE (core.ac.uk): the full text of a repository copy, as CORE holds it.
             Without a key CORE answers about ten searches in ten minutes, so this
             is a separate, very slow pass (--core) over the papers still without a
-            full text; with a CORE key (send it as a bearer token) it takes minutes
+            full text; with a CORE key it takes minutes (--core-gap 1). The key is
+            not read here: save it as a network secret for api.core.ac.uk, so the
+            proxy adds it
 
 A full text is kept only if the paper's title is found near its start. Where no full
 text is found and stage 2b had no abstract either, the abstract is taken from Europe
@@ -39,7 +41,7 @@ for host, n in (("api.core.ac.uk", 1), ("api.semanticscholar.org", 1), ("www.ebi
 S2_FIELDS = "title,abstract,openAccessPdf,externalIds"
 core_wait = threading.Lock()
 core_next = [0.0]
-CORE_GAP = 61  # seconds between searches
+CORE_GAP = [61.0]  # seconds between CORE searches; --core-gap lowers it when a key is in use
 
 
 def api(url, tries=4, pause=20):
@@ -68,9 +70,19 @@ def is_paper(txt, title):
     return fuzz.partial_ratio(t, r2._t(txt[:6000])) >= 85
 
 
+def _retry_after(r):
+    """Seconds until CORE's rate-limit window reopens, from its X-RateLimit-Retry-After header."""
+    try:
+        t = pd.Timestamp(r.headers.get("X-RateLimit-Retry-After"))
+        return max(0.0, min(900.0, (t - pd.Timestamp.now(tz=t.tz)).total_seconds()))
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def core_get(url):
     """One CORE call. Without a key CORE answers about ten searches in ten minutes:
-    keep to one a minute, and wait again when it says 'too many requests'."""
+    keep to one a minute, and wait again when it says 'too many requests'. With a key
+    (set as a network secret, so nothing is sent from here) the gap can be a second."""
     with core_wait:
         for _attempt in range(4):
             d = core_next[0] - time.time()
@@ -79,9 +91,12 @@ def core_get(url):
             try:
                 r = requests.get(url, headers={"User-Agent": f0.UA, "Accept": "application/json"}, timeout=(15, 60))
             except requests.RequestException:
-                core_next[0] = time.time() + CORE_GAP
+                core_next[0] = time.time() + CORE_GAP[0]
                 return None
-            core_next[0] = time.time() + CORE_GAP
+            gap = CORE_GAP[0]
+            if r.status_code == 429 or str(r.headers.get("X-RateLimit-Remaining", "")).strip() in ("0", "1"):
+                gap = max(gap, _retry_after(r) + 1)
+            core_next[0] = time.time() + gap
             if r.status_code == 200:
                 try:
                     return r.json()
@@ -93,13 +108,18 @@ def core_get(url):
 
 
 def core(doi, title):
-    q = f'doi:"{doi}"' if doi else 'title:"' + re.sub(r'["\\]', " ", title)[:200] + '"'
-    r = core_get("https://api.core.ac.uk/v3/search/works/?limit=3&q=" + urllib.parse.quote(q))
+    """A repository copy by DOI; where CORE has no record under the DOI, by exact title."""
+    tq = 'title:"' + re.sub(r'["\\]', " ", title)[:200] + '"'
+    r = core_get("https://api.core.ac.uk/v3/search/works/?limit=3&q=" + urllib.parse.quote(f'doi:"{doi}"' if doi else tq))
+    by_doi = bool(doi)
+    if doi and not (r or {}).get("results") and len(title.split()) >= 5:
+        r = core_get("https://api.core.ac.uk/v3/search/works/?limit=3&q=" + urllib.parse.quote(tq))
+        by_doi = False
     best = {}
     for w in (r or {}).get("results", []):
-        if doi and str(w.get("doi") or "").lower() != doi:
+        if by_doi and str(w.get("doi") or "").lower() != doi:
             continue
-        if not doi and fuzz.ratio(r2._t(w.get("title")), r2._t(title)) < 93:
+        if not by_doi and fuzz.ratio(r2._t(w.get("title")), r2._t(title)) < 93:
             continue
         page = next((x["url"] for x in w.get("links") or [] if x.get("type") == "display"), None) \
             or f"https://core.ac.uk/works/{w.get('id')}"
@@ -234,7 +254,7 @@ def one_core(row, prev, out_dir):
     rec = {"key": k, "doi": doi, "tried": ["core"], "route": "none"}
     c = core(doi, title) if (doi or len(title.split()) >= 5) else {}
     if c.get("full"):
-        rec.update(route="open", via="open-access copy held by CORE", resolved_url=c["url"], kind="document",
+        rec.update(route="open", via="open-access copy found through CORE", resolved_url=c["url"], kind="document",
                    text_words=len(c["full"].split()))
         save(out_dir, k, c["full"])
     elif c.get("abstract") and len(c["abstract"].split()) >= 60 and not have and prev.get("route") == "none":
@@ -262,7 +282,10 @@ def main():
     ap.add_argument("keys"); ap.add_argument("out")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--core", action="store_true", help="run the slow CORE pass (after the quick pass)")
+    ap.add_argument("--core-gap", type=float, default=61.0,
+                    help="seconds between CORE searches: 61 without a key, about 1 with one")
     a = ap.parse_args()
+    CORE_GAP[0] = a.core_gap
     os.makedirs(os.path.join(a.out, "texts"), exist_ok=True)
     K = pd.read_csv(a.keys, dtype=str).fillna("")
     quick = load(os.path.join(a.out, "papers.jsonl"))

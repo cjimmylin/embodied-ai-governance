@@ -1,38 +1,38 @@
 {
  "links": 24032,
  "by_list_all_links": {
-  "X": 20173,
-  "A": 1566,
-  "B": 1029,
-  "C": 814,
-  "D": 450
+  "X": 20180,
+  "A": 1586,
+  "B": 1012,
+  "C": 826,
+  "D": 428
  },
  "documents_after_merging_duplicates": {
-  "A": 1463,
-  "B": 1001,
-  "C": 793,
-  "D": 450
+  "A": 1483,
+  "B": 984,
+  "C": 805,
+  "D": 428
  },
  "A_by_role": {
+  "governance_analysis": 570,
   "instrument": 565,
-  "governance_analysis": 550,
   "official_guidance": 201,
   "position": 147
  },
  "A_by_basis": {
-  "2 of 2 readers": 1309,
-  "2 of 3 readers, confirmed by the stronger reader": 143,
+  "2 of 2 readers": 1325,
+  "2 of 3 readers, confirmed by the stronger reader": 147,
   "readers split; decided by the stronger reader": 11
  },
  "A_by_weight": {
-  "central": 1228,
+  "central": 1248,
   "relevant": 235
  },
  "A_by_form": {
-  "paper": 513,
+  "paper": 532,
   "regulation": 153,
+  "report": 133,
   "guideline": 132,
-  "report": 132,
   "other": 114,
   "web_page": 102,
   "statute": 99,
@@ -46,20 +46,20 @@
   "court_decision": 3
  },
  "A_by_legal_force": {
-  "not_applicable": 791,
+  "not_applicable": 811,
   "binding": 292,
   "voluntary": 287,
   "draft_or_consultation": 93
  },
  "A_by_issuer_type": {
+  "academic": 434,
   "government_executive": 417,
-  "academic": 415,
   "regulator": 167,
   "legislature": 162,
   "international_body": 121,
   "subnational_government": 45,
   "other": 27,
-  "unknown": 26,
+  "unknown": 27,
   "standards_body": 21,
   "think_tank": 18,
   "professional_body": 15,
@@ -70,7 +70,7 @@
  },
  "A_by_catalogue_type": {
   "Government": 515,
-  "Research paper": 395,
+  "Research paper": 415,
   "International body": 239,
   "PDF, issuer to confirm": 159,
   "Unclear": 153,
@@ -78,42 +78,42 @@
   "Civil society or think tank": 1
  },
  "A_by_region": {
-  "Middle East": 87,
-  "Latin America and Caribbean": 92,
-  "Europe": 648,
-  "Oceania": 74,
+  "Middle East": 88,
+  "Latin America and Caribbean": 93,
+  "Europe": 658,
+  "Oceania": 75,
   "Asia": 364,
   "Canada and Greenland": 70,
-  "USA": 213,
+  "USA": 223,
   "Global": 44,
-  "Africa": 102
+  "Africa": 103
  },
  "A_by_system": {
-  "drone": 507,
-  "road_vehicle": 452,
-  "robots_in_general": 436,
+  "drone": 513,
+  "road_vehicle": 454,
+  "robots_in_general": 447,
   "other": 23,
-  "autonomous_weapon": 303,
-  "industrial_robot": 172,
-  "farm_robot": 30,
-  "service_robot": 180,
-  "surgical_or_medical_robot": 129,
-  "humanoid": 67,
-  "maritime_or_rail": 61,
-  "care_or_companion_robot": 136,
-  "police_or_security_robot": 28,
+  "autonomous_weapon": 309,
+  "industrial_robot": 173,
+  "farm_robot": 31,
+  "service_robot": 183,
+  "surgical_or_medical_robot": 131,
+  "humanoid": 69,
+  "maritime_or_rail": 62,
+  "care_or_companion_robot": 142,
+  "police_or_security_robot": 30,
   "space_or_extreme": 9,
-  "exoskeleton_or_prosthetic": 50,
+  "exoskeleton_or_prosthetic": 52,
   "embodied_ai": 59
  },
  "A_jurisdictions": 114,
  "A_link_status": {
   "opens": 1273,
-  "refuses automated readers (should open in a browser)": 118,
+  "refuses automated readers (should open in a browser)": 137,
   "opens, but gives an automated reader no text": 21,
   "opens (text built by script)": 20,
   "no answer (timeout or connection error)": 13,
-  "page not found": 9,
+  "page not found": 10,
   "no answer to the automated reader; search engines still list the address": 6,
   "site error (HTTP 502)": 1,
   "site error (HTTP 521)": 1,
@@ -125,6 +125,7 @@
   "the team's saved copy": 41,
   "open-access copy (OpenAlex)": 32,
   "the earlier pass's fetch of 5 December 2026 (made with a browser-like identity)": 24,
+  "open-access copy found through CORE": 20,
   "PubMed Central open-access copy": 16,
   "another official address, found by web search": 15,
   "page rendered with JavaScript (same crawler identity)": 14,
@@ -140,15 +141,15 @@
   "EU Publications Office (CELLAR), found by title": 1
  },
  "B_by_reason": {
-  "Only a summary, abstract or record of the document could be read; the document itself was not found": 431,
-  "Paper behind a paywall: only its abstract is open": 415,
+  "Only a summary, abstract or record of the document could be read; the document itself was not found": 429,
+  "Paper behind a paywall: only its abstract is open": 400,
   "Standard sold by ISO: only its catalogue record is open": 124,
   "The link opens a landing page; the document itself was not found": 21,
   "Verified in the team's saved copy, but the link did not answer and no other copy was found: check it in a browser": 6,
   "Only part of the document could be read": 4
  },
  "D_by_unlock": {
-  "Subscription or library access (no open copy or abstract in open indexes)": 163,
+  "Subscription or library access (no open copy or abstract in open indexes)": 142,
   "Open it in a browser (the site turns automated readers away or builds its text by script). A web search found no other copy that the automated reader could open": 85,
   "Open it in a browser (the site turns automated readers away or builds its text by script)": 48,
   "Find the document again: the link is dead and a web search found no new address": 37,
@@ -163,11 +164,11 @@
   "Use the Internet Archive copy (located, not read here)": 4,
   "Open it in a browser (search engines still list the address). An Internet Archive copy also exists (located, not read here). A web search found no other copy that the automated reader could open": 3,
   "Use the Internet Archive copy (located, not read here). A web search found no other copy that the automated reader could open": 2,
-  "Subscription or library access (no open copy or abstract in open indexes). An Internet Archive copy also exists (located, not read here)": 2
+  "Subscription or library access (no open copy or abstract in open indexes). An Internet Archive copy also exists (located, not read here)": 1
  },
  "D_by_type": {
   "Government": 188,
-  "Research paper": 180,
+  "Research paper": 158,
   "PDF, issuer to confirm": 36,
   "Standards body": 17,
   "International body": 14,
@@ -175,12 +176,12 @@
   "Company": 1
  },
  "D_by_priority": {
-  "2 medium": 336,
+  "2 medium": 314,
   "3 lower:": 112,
   "1 high: ": 2
  },
  "team_saved_text_of_300_words_or_more": {
-  "B": 102,
+  "B": 101,
   "D": 4
  },
  "X_by_reason": {
@@ -193,8 +194,8 @@
   "Not about physical AI": 296,
   "News, press or promotional item": 215,
   "The link opens an error page, a menu or an unrelated page": 179,
+  "Technical or scientific work without governance content (judged from its abstract)": 106,
   "Same document as another link on list A (kept once)": 103,
-  "Technical or scientific work without governance content (judged from its abstract)": 101,
   "Physical AI is mentioned only in passing (judged from its abstract)": 80,
   "Physical AI is mentioned only in passing (judged from the copy the team saved)": 56,
   "Not about physical AI (judged from its abstract)": 48,
@@ -210,14 +211,14 @@
   "Not a document about governance": 16,
   "Physical AI is mentioned only in passing (judged from the page as a browser builds it)": 15,
   "Physical AI is mentioned only in passing (judged from an official copy)": 14,
-  "Technical or scientific work without governance content (judged from an open-access copy)": 13,
+  "Technical or scientific work without governance content (judged from an open-access copy)": 14,
   "Physical AI is mentioned only in passing (judged from another copy)": 11,
   "Not about physical AI (judged from the copy the team saved)": 10,
   "The link opens an error page, a menu or an unrelated page (judged from the page as a browser builds it)": 8,
   "Not about physical AI (judged from another copy)": 8,
   "Technical or scientific work without governance content (judged from the copy the team saved)": 8,
   "The link opens an error page, a menu or an unrelated page (judged from the copy the team saved)": 8,
-  "Physical AI is mentioned only in passing (judged from an open-access copy)": 6,
+  "Physical AI is mentioned only in passing (judged from an open-access copy)": 7,
   "Physical AI is mentioned only in passing (judged from its catalogue record)": 6,
   "News, press or promotional item (judged from the page as a browser builds it)": 5,
   "No governance content about physical AI (judged from its catalogue record)": 5,
@@ -261,8 +262,9 @@
   "dead link replaced by the Internet Archive copy (not read here)": 92,
   "dead link replaced by the record the abstract was read from": 41,
   "dead link replaced by a new address found by web search": 29,
-  "dead link replaced by open-access copy (OpenAlex)": 8,
+  "dead link replaced by open-access copy (OpenAlex)": 7,
   "dead link replaced by another official address, found by web search": 4,
+  "dead link replaced by open-access copy found through CORE": 1,
   "dead link replaced by a repository copy, found by web search": 1
  },
  "E_framework": {
@@ -302,15 +304,21 @@
    "C": 0,
    "X": 0
   },
+  "abstract from CORE": {
+   "A": 0,
+   "B": 12,
+   "C": 0,
+   "X": 5
+  },
   "abstract from Crossref": {
    "A": 0,
-   "B": 37,
+   "B": 34,
    "C": 0,
    "X": 14
   },
   "abstract from Europe PMC": {
    "A": 0,
-   "B": 6,
+   "B": 5,
    "C": 0,
    "X": 4
   },
@@ -326,6 +334,12 @@
    "C": 3,
    "X": 0
   },
+  "open-access copy found through CORE": {
+   "A": 20,
+   "B": 1,
+   "C": 12,
+   "X": 2
+  },
   "open-access full text in Europe PMC": {
    "A": 3,
    "B": 0,
@@ -334,7 +348,7 @@
   },
   "the earlier pass's fetch of 5 December 2026 (made with a browser-like identity)": {
    "A": 25,
-   "B": 8,
+   "B": 7,
    "C": 14,
    "X": 44
   },

@@ -17,24 +17,24 @@ link-level data and stay out of the repository.
 
 | List | What it holds | Links | Documents |
 |---|---|---:|---:|
-| A. Verified | Read in full; specific governance content on physical AI; quotes checked | 1,566 | 1,463 |
-| B. Full text not open | On topic, but only an abstract, catalogue record or landing page could be read | 1,029 | 1,001 |
-| C. Relevant but general | Read in full; physical-AI governance only in general terms | 814 | 793 |
-| D. Could not be read | The listing points to physical-AI governance; no text could be obtained | 450 | 450 |
+| A. Verified | Read in full; specific governance content on physical AI; quotes checked | 1,586 | 1,483 |
+| B. Full text not open | On topic, but only an abstract, catalogue record or landing page could be read | 1,012 | 984 |
+| C. Relevant but general | Read in full; physical-AI governance only in general terms | 826 | 805 |
+| D. Could not be read | The listing points to physical-AI governance; no text could be obtained | 428 | 428 |
 | E. Framework instruments | Instruments that at least three list-A sources cite, held in the collection | | 111 |
 | F. Cited but not held | The same, not in the collection | | 73 |
-| X. Excluded | Everything else, each with a reason | 20,173 | |
+| X. Excluded | Everything else, each with a reason | 20,180 | |
 
 These are the figures after the second pass (below). Before it: A 1,449 links, B 953,
 C 763, D 784.
 
 List A by perspective: 565 instruments (laws, regulations, standards, treaty texts),
-550 governance analyses, 201 pieces of official guidance, 147 stakeholder positions.
-It covers 114 jurisdictions. By system (a document can cover several): drones 507,
-road vehicles 452, robots in general 436, autonomous weapons 303, service robots 180,
-industrial robots 172, care and companion robots 136, surgical and medical robots 129,
-humanoids 67, vessels and rail 61, embodied AI 59, exoskeletons 50, farm robots 30,
-police and security robots 28.
+570 governance analyses, 201 pieces of official guidance, 147 stakeholder positions.
+It covers 114 jurisdictions. By system (a document can cover several): drones 513,
+road vehicles 454, robots in general 447, autonomous weapons 309, service robots 183,
+industrial robots 173, care and companion robots 142, surgical and medical robots 131,
+humanoids 69, vessels and rail 62, embodied AI 59, exoskeletons 52, farm robots 31,
+police and security robots 30.
 
 Of the 73 instruments on list F, 19 are specifically about physical AI. An official
 address was found for 70 of the 73, and each address was fetched and read like any
@@ -45,7 +45,7 @@ and say little that is specific to physical AI, 11 gave only a landing page or s
 18 refuse automated readers or are sold, and 3 have no address. Two of the 12 turned
 out to be in the collection under another address.
 
-No link on list A is dead: 20 dead links were replaced by a working copy or a new
+No link on list A is dead: 21 dead links were replaced by a working copy or a new
 address, and the remaining links that an automated reader cannot open were read from
 another copy that the list names.
 
@@ -56,7 +56,7 @@ another copy that the list names.
 | 0 | `s0_fetch.py`, `s0_reextract.py` | Fetches every link with a crawler that says what it is; keeps text and HTML. 15,379 links gave readable text. |
 | 1 | `s1_triage.py`, `s2_features.py` | Screens every listing (title, issuer, type) for physical AI, so a link that does not open still counts. Counts physical-AI terms in each text (about 40 languages). Routes each link: 6,390 texts to the readers; 8,989 opened but show no sign of physical AI; 2,360 have no text but a listing that may matter, and go to repair; 6,293 have no text and nothing in the listing that points to physical-AI governance. |
 | 2 | `s2_repair.py`, `s2_render.py`, `s2_follow.py` | Looks for another copy, only for links that matter (2,479 tried): official mirrors (EU Publications Office, UN documents, govinfo, Federal Register, Japan e-Gov) 112; open-access copies 110; abstracts 611; ISO catalogue records 183; Internet Archive copies located 457; pages built by script rendered 173 of 321; landing pages followed to their document 309 of 520. A web search for 130 dead links found a working new address for 31. |
-| 2, second pass | `s2_repair.py` (new routes), `s2_papers.py` | For what was still unread: official open-data services asked for the document directly (European Parliament open data by document number, EU Publications Office by title, govinfo for parts of the US Code of Federal Regulations), open scholarly indexes (Europe PMC, Semantic Scholar, Crossref) asked for an open copy or an abstract of each closed paper, the team's own saved copies, and texts the earlier pass had fetched. See "Second pass". |
+| 2, second pass | `s2_repair.py` (new routes), `s2_papers.py`, `s2_core_address.py` | For what was still unread: official open-data services asked for the document directly (European Parliament open data by document number, EU Publications Office by title, govinfo for parts of the US Code of Federal Regulations), open scholarly indexes (Europe PMC, Semantic Scholar, Crossref) asked for an open copy or an abstract of each closed paper, the CORE index of university repositories searched for a deposited copy, the team's own saved copies, and texts the earlier pass had fetched. See "Second pass". |
 | 3 | `s3_read.py` | Two readers from different model families read each text and must quote it. The script checks every quote against the text. |
 | 4 | `s4_decide.py` | Agreement of the two settles a source. A third reader breaks ties. A stronger reader, shown more of the text, has the final word wherever a 2-to-1 vote put a source on the list, or kept it off against a vote in favour (493 sources). |
 | 5 | `s5_assemble.py`, `cite_cluster.py`, `cite_match.py` | Merges links to the same document, builds the lists, and mines the instruments that list-A sources cite (lists E and F). |
@@ -82,12 +82,13 @@ quote check.
 | Route | Links | Outcome |
 |---|---:|---|
 | The team's saved copies | 230 | 41 to list A, 33 to B, 33 to C, 123 excluded as off topic |
-| Texts from the earlier pass's fetch of 5 December (browser-like identity) | 91 | 25 to list A, 8 to B, 14 to C, 44 excluded as off topic |
+| Texts from the earlier pass's fetch of 5 December (browser-like identity) | 90 | 25 to list A, 7 to B, 14 to C, 44 excluded as off topic |
 | Another official address, found by web search | 28 | 24 to list A, 1 to B, 3 to C |
 | A republication or repository copy, found by web search | 19 | 19 to list A; the list names the copy |
 | Official open-data services | 6 | 5 to list A, 1 excluded |
 | Open full text of a paper (Europe PMC) | 5 | 3 to list A, 1 to C, 1 excluded |
-| Abstract of a closed paper (Crossref, Semantic Scholar, Europe PMC) | 107 | 67 to list B, 40 excluded as off topic |
+| Repository copy of a paper, found through CORE | 35 | 20 to list A, 1 to B, 12 to C, 2 excluded as off topic |
+| Abstract of a closed paper (Crossref, Semantic Scholar, Europe PMC, CORE) | 120 | 75 to list B, 45 excluded as off topic |
 
 The table counts each link under the text that decided it.
 
@@ -116,13 +117,21 @@ none, 1 stayed unclear. With so low a yield, further searching is unlikely to fi
 many more.
 
 The open indexes were asked about 649 papers (284 with no text, 365 with an abstract
-only): 5 open full texts and 109 new abstracts. CORE was tried too, but without a key
-it answers about ten searches in ten minutes, so it was left out.
+only): 5 open full texts and 109 new abstracts.
 
-The stronger reader also read every one of the 117 links the second pass added to list
-A. It agreed on all 51 found by web search, open-data services and open indexes. It
-overruled 3 of 41 verdicts the two readers had agreed on for the saved copies, and 1 of
-22 for the 5 December texts; its verdict was used.
+The CORE index of university repositories was then searched, with a key, for the 571
+papers still unread (165) or known only from an abstract (406): by DOI and, where CORE
+has no record under the DOI, by exact title (`s2_papers.py --core`, then
+`s2_core_address.py`). It held a
+deposited full text for 35 and an abstract for 17. The texts were read through CORE's
+interface. For such a copy the list gives the repository's own page where that page
+answered the crawler and showed the same title (28 of the 52); otherwise it gives
+CORE's page, which opens in a browser but asks automated readers for a check.
+
+The stronger reader also read every one of the 137 links the second pass added to list
+A. It agreed on all 51 found by web search, open-data services and Europe PMC. It
+overruled 3 of 41 verdicts the two readers had agreed on for the saved copies, 1 of 22
+for the 5 December texts and 1 of 17 for the CORE copies; its verdict was used.
 
 Each second-pass set lives in `<work>/second/<name>/` (`items.jsonl`, `info.csv` with
 key, kind of text, address and route, the readers' answers and `dec.pkl`), and
@@ -149,7 +158,7 @@ document about physical AI by either of its two readers. Of those 825, 583 are o
 A here, 114 on list C, 7 on lists B and D, and 121 are excluded, most of them because
 physical AI is mentioned only in passing.
 
-List A has 983 links the earlier pass did not select. 514 never reached its readers
+List A has 1,003 links the earlier pass did not select. 534 never reached its readers
 because the link failed an access filter. 469 were read and judged about physical AI
 but not a governance document: mostly scholarly analyses (335) and stakeholder
 positions (89). This list keeps them, marked by perspective, so they can be filtered
@@ -161,10 +170,10 @@ out.
   archived copies are located but not read: such entries are on list D with their
   archive address. Reading another public web archive was not permitted there either.
 - 222 list-D links should open in a browser but refuse automated readers or answer
-  with nothing (14 of them at a candidate new address); 165 are papers with no open
+  with nothing (14 of them at a candidate new address); 143 are papers with no open
   copy or abstract; 57 are dead with no copy found; 6 have only an archived copy. Each
   row says what would unlock it and how strongly the listing points to a governance
-  document (2 high, 336 medium, 112 lower).
+  document (2 high, 314 medium, 112 lower).
 - 153 links still on list D are marked as searched without success.
 - A paper that moved to list B on its abstract is on topic, but its full text is
   still unread.
@@ -173,8 +182,8 @@ out.
   official text before citing.
 - Where a saved copy is cut at 20,000 characters, a long document was read only in
   its first part.
-- The CORE repository index was not searched: without a key it answers about ten
-  searches in ten minutes.
+- CORE was searched by DOI and by exact title, so a paper deposited under another
+  title would be missed.
 - "No answer" from a site is not proof the link is dead: some sites drop connections
   from data-centre networks.
 - For long texts the readers see the start and passages around physical-AI terms
@@ -188,9 +197,9 @@ out.
 
 ## Cost
 
-About 43 US dollars of model calls through OpenRouter: listing screen 3.30, two first
+About 44 US dollars of model calls through OpenRouter: listing screen 3.30, two first
 readers 13.59, third reader 2.60, stronger reader 10.99, audits 5.77, citation mining
-1.01, pilots and the recovered addresses 0.48, and about 5 for the second pass and
+1.01, pilots and the recovered addresses 0.48, and about 6 for the second pass and
 the reading of list F.
 
 ## Reproduce
@@ -212,6 +221,8 @@ python3 -I scripts/s6_audit.py sample work && python3 -I scripts/s6_audit.py sco
 # second pass: each set goes to work/second/<name>/ and is read and decided like stage 3 and 4
 python3 -I scripts/s2_repair.py second_keys.csv work/second/official/repair       # official open-data routes
 python3 -I scripts/s2_papers.py paper_keys.csv work/papers                        # open scholarly indexes
+python3 -I scripts/s2_papers.py paper_keys.csv work/papers --core --core-gap 0.8  # CORE, with a key (see the docstring)
+python3 -I scripts/s2_core_address.py work/second/core                            # a repository page that answers, for each CORE copy
 python3 -I scripts/s3_read.py work/second/<name>/items.jsonl work/second/<name>/read_luna.jsonl --model openai/gpt-6-luna
 python3 -I scripts/s4_decide.py work/second/<name>/items.jsonl work/second/<name>/dec read_luna.jsonl read_haiku.jsonl
 python3 -I scripts/s5_assemble.py work work/out --cite work/cite --audit work/out/audit.json --gapread work/gapread
