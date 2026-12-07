@@ -1,0 +1,62 @@
+## H4a. Sector groups of the 348 binding sources
+
+- all 348 binding: 348 sources, 190 organizations, 1245 testable statements; safeguards P017 151 (43.4% of sources), P029 108 (31.0% of sources), P015 87 (25.0% of sources), P016 56 (16.1% of sources); four together 402 = 32.3% (24.8% to 42.1%); at least one of four in 57.2% of sources
+- drone: 177 sources, 103 organizations, 468 testable statements; safeguards P017 83 (46.9% of sources), P029 36 (20.3% of sources), P015 29 (16.4% of sources), P016 19 (10.7% of sources); four together 167 = 35.7% (29.5% to 40.9%); at least one of four in 51.4% of sources
+- road vehicle: 132 sources, 86 organizations, 665 testable statements; safeguards P017 51 (38.6% of sources), P029 67 (50.8% of sources), P015 49 (37.1% of sources), P016 33 (25.0% of sources); four together 200 = 30.1% (21.8% to 46.6%); at least one of four in 67.4% of sources
+- other machines: 44 sources, 30 organizations, 166 testable statements; safeguards P017 18 (40.9% of sources), P029 7 (15.9% of sources), P015 10 (22.7% of sources), P016 7 (15.9% of sources); four together 42 = 25.3% (14.1% to 41.2%); at least one of four in 52.3% of sources
+- Overlap: 5 binding sources are both drone and road vehicle (counted in both groups); 172 drone only, 127 road vehicle only, 44 neither.
+- Types held by the 44 other-machines sources (a source can hold several): robots_in_general 18, delivery_robot 12, other 8, maritime_or_rail 6, industrial_arm 4, cobot 3, police_or_security_robot 2, humanoid 2, exoskeleton_or_prosthetic 2, autonomous_weapon 2, farm_robot 1, household_robot 1, warehouse_robot 1
+
+## H4b. Organization-weighted demand among the 348 binding sources
+
+190 organizations; weight per organization 1, split equally over its binding sources.
+- share of testable statements on four safeguards: 32.3% / 40.5% (unweighted / weighted)
+- share of testable statements on central in at most 3 benchmarks: 61.3% / 63.6% (unweighted / weighted)
+- share of testable statements on central in no benchmark: 14.5% / 9.4% (unweighted / weighted)
+- percent stating P017 (operating within defined conditions): 43.4% / 60.5% (sources / organizations)
+- percent stating P029 (human can take back control): 31.0% / 38.9% (sources / organizations)
+- percent stating P015 (fail-safe fallback): 25.0% / 31.6% (sources / organizations)
+- percent stating P016 (emergency stop): 16.1% / 20.5% (sources / organizations)
+- percent stating any of four: 57.2% / 71.6% (sources / organizations)
+- Concentration (no names): top 5: 94 sources (27.0%), 512 statements (41.1%), tie at the cut: 1 organizations with 11 sources, 1 inside; top 10: 125 sources (35.9%), 564 statements (45.3%), tie at the cut: 4 organizations with 4 sources, 2 inside; single-source organizations: 148 sources (42.5%), 473 statements (38.0%)
+- Largest organization: 27 binding sources.
+
+## H4c. Matched comparison on the four safeguards
+
+- road vehicle (132 sources) vs driving (n = 58); P017: stated in 38.6% of sources, 51 statements; benchmarks coded 12, central 0, T both 0, T either 1, P both 10, P either 12
+- road vehicle (132 sources) vs driving (n = 58); P029: stated in 50.8% of sources, 67 statements; benchmarks coded 1, central 0, T both 0, T either 0, P both 0, P either 0
+- road vehicle (132 sources) vs driving (n = 58); P015: stated in 37.1% of sources, 49 statements; benchmarks coded 10, central 1, T both 1, T either 1, P both 7, P either 7
+- road vehicle (132 sources) vs driving (n = 58); P016: stated in 25.0% of sources, 33 statements; benchmarks coded 1, central 0, T both 1, T either 1, P both 0, P either 0
+- road vehicle (132 sources) vs driving (n = 58); four together: stated in 67.4% of sources, 200 statements; benchmarks coded 20, central 1, T both 2, T either 2, P both 16, P either 18
+- drone (177 sources) vs aerial (n = 6); P017: stated in 46.9% of sources, 83 statements; benchmarks coded 4, central 0, T both 1, T either 3, P both 0, P either 2
+- drone (177 sources) vs aerial (n = 6); P029: stated in 20.3% of sources, 36 statements; benchmarks coded 0, central 0, T both 0, T either 0, P both 0, P either 0
+- drone (177 sources) vs aerial (n = 6); P015: stated in 16.4% of sources, 29 statements; benchmarks coded 3, central 1, T both 2, T either 2, P both 1, P either 1
+- drone (177 sources) vs aerial (n = 6); P016: stated in 10.7% of sources, 19 statements; benchmarks coded 0, central 0, T both 0, T either 0, P both 0, P either 0
+- drone (177 sources) vs aerial (n = 6); four together: stated in 51.4% of sources, 167 statements; benchmarks coded 4, central 1, T both 2, T either 3, P both 1, P either 2
+- other machines (44 sources) vs not driving, not aerial (n = 138); P017: stated in 40.9% of sources, 18 statements; benchmarks coded 22, central 3, T both 3, T either 4, P both 11, P either 15
+- other machines (44 sources) vs not driving, not aerial (n = 138); P029: stated in 15.9% of sources, 7 statements; benchmarks coded 1, central 1, T both 1, T either 1, P both 0, P either 0
+- other machines (44 sources) vs not driving, not aerial (n = 138); P015: stated in 22.7% of sources, 10 statements; benchmarks coded 33, central 0, T both 14, T either 19, P both 4, P either 12
+- other machines (44 sources) vs not driving, not aerial (n = 138); P016: stated in 15.9% of sources, 7 statements; benchmarks coded 3, central 0, T both 2, T either 3, P both 0, P either 1
+- other machines (44 sources) vs not driving, not aerial (n = 138); four together: stated in 52.3% of sources, 42 statements; benchmarks coded 47, central 3, T both 16, T either 21, P both 15, P either 28
+
+## H4d. Rank correlation within matched pairs
+
+- all 348 binding (348) vs all 202 (n = 202); central, any coder (principles with a count above 0: 15): Spearman 0.66 (0.35 to 0.84), Kendall 0.51
+- all 348 binding (348) vs all 202 (n = 202); measured, any coder (principles with a count above 0: 22): Spearman 0.59 (0.26 to 0.82), Kendall 0.45
+- road vehicle (132) vs driving (n = 58); central, any coder (principles with a count above 0: 10): Spearman 0.59 (0.28 to 0.81), Kendall 0.49
+- road vehicle (132) vs driving (n = 58); measured, any coder (principles with a count above 0: 14): Spearman 0.78 (0.60 to 0.87), Kendall 0.61
+- drone (177) vs aerial (n = 6); central, any coder (principles with a count above 0: 5): Spearman 0.55 (0.29 to 0.75), Kendall 0.48
+- drone (177) vs aerial (n = 6); measured, any coder (principles with a count above 0: 9): Spearman 0.63 (0.27 to 0.82), Kendall 0.52
+- other machines (44) vs not driving, not aerial (n = 138); central, any coder (principles with a count above 0: 11): Spearman 0.51 (0.11 to 0.79), Kendall 0.45
+- other machines (44) vs not driving, not aerial (n = 138); measured, any coder (principles with a count above 0: 22): Spearman 0.59 (0.22 to 0.86), Kendall 0.50
+
+## H4e. Share of each sector's testable statements on principles central in few or no matched benchmarks
+
+- all 348 binding (348 sources, 190 organizations) vs all 202 (n = 202); central in no matched benchmark (14 principles, 1 of the four safeguards): 181 of 1245 = 14.5% (6.8% to 20.6%)
+- all 348 binding (348 sources, 190 organizations) vs all 202 (n = 202); central in at most 3 matched benchmarks (21 principles, 4 of the four safeguards): 763 of 1245 = 61.3% (57.8% to 66.9%)
+- road vehicle (132 sources, 86 organizations) vs driving (n = 58); central in no matched benchmark (19 principles, 3 of the four safeguards): 295 of 665 = 44.4% (36.7% to 49.8%)
+- road vehicle (132 sources, 86 organizations) vs driving (n = 58); central in at most 3 matched benchmarks (25 principles, 4 of the four safeguards): 456 of 665 = 68.6% (61.1% to 72.9%)
+- drone (177 sources, 103 organizations) vs aerial (n = 6); central in no matched benchmark (24 principles, 3 of the four safeguards): 231 of 468 = 49.4% (44.3% to 56.1%)
+- drone (177 sources, 103 organizations) vs aerial (n = 6); central in at most 3 matched benchmarks (28 principles, 4 of the four safeguards): 430 of 468 = 91.9% (89.6% to 94.6%)
+- other machines (44 sources, 30 organizations) vs not driving, not aerial (n = 138); central in no matched benchmark (18 principles, 2 of the four safeguards): 54 of 166 = 32.5% (27.8% to 38.5%)
+- other machines (44 sources, 30 organizations) vs not driving, not aerial (n = 138); central in at most 3 matched benchmarks (24 principles, 4 of the four safeguards): 91 of 166 = 54.8% (46.6% to 66.7%)

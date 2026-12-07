@@ -159,3 +159,29 @@ L = [r"\begin{tabular}{@{}lccccc@{}}", r"\toprule",
      r"\bottomrule", r"\end{tabular}"]
 open(os.path.join(OUT, "main_safeguards.tex"), "w").write("\n".join(L) + "\n")
 print("\n".join(L))
+
+# ---------------------------------------------------------------- Table: demand and tests matched by sector (H4c)
+h4 = pd.read_csv(os.path.join(VS, "results", "followup4", "H4c_matched_safeguards.csv"))
+SEC = [("road vehicle", "driving"), ("drone", "aerial"), ("other machines", None)]
+ROWS = [("P017", "Operating within defined conditions"), ("P029", "A human can take back control"), ("P015", "Fail-safe fallback"), ("P016", "Emergency stop")]
+M = ["\\begin{tabular}{@{}l cc cc cc@{}}", "\\toprule"]
+hdr1, hdr2 = [], []
+for sec, _ in SEC:
+    r0 = h4[h4.sector == sec].iloc[0]
+    name = {"road vehicle": "Road vehicles", "drone": "Drones", "other machines": "Other machines"}[sec]
+    bname = {"road vehicle": "driving", "drone": "aerial", "other machines": "other"}[sec]
+    hdr1.append(f"\\multicolumn{{2}}{{c}}{{{name}}}")
+    hdr2 += [f"\\shortstack[c]{{rules\\\\($n$ = {int(r0.sector_sources)})}}", f"\\shortstack[c]{{{bname} benchmarks\\\\($n$ = {int(r0.matched_benchmarks)})}}"]
+M += [" & " + " & ".join(hdr1) + " \\\\", "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}", " & " + " & ".join(hdr2) + " \\\\", "\\midrule"]
+tot_chk = 0
+for p, name in ROWS:
+    cells = []
+    for sec, _ in SEC:
+        r = h4[(h4.sector == sec) & (h4.principle == p)].iloc[0]
+        cells += [f"{float(r.pct_sources_stating):.0f}\\%", f"{int(r.bench_coded)} / {int(r.bench_T_both)} / {int(r.bench_P_both)}"]
+        tot_chk += int(r.bench_T_both)
+    M.append(name + " & " + " & ".join(cells) + " \\\\")
+assert tot_chk == 25, tot_chk
+M += ["\\bottomrule", "\\end{tabular}"]
+open(os.path.join(OUT, "main_matched.tex"), "w").write("\n".join(M) + "\n")
+print("\n".join(M))

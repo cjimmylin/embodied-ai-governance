@@ -259,6 +259,27 @@ The summaries follow unchanged except for heading levels.
         if os.path.exists(f): body.append(us(demote(open(f).read())))
     parts.append(intro + "\n" + "\n\n".join(body))
 
+P_FILES = [("Governance sources: demand matched by sector and weighted by organization (H4)", os.path.join(VS, "results", "followup4", "SUMMARY.md")),
+           ("Benchmark audit: the four safeguards outside the audit's query (F15, F16)", os.path.join(VS, "benchmark_audit", "results", "FOLLOWUP4.md")),
+           ("Pilot test suite, stage 3: channel of the instruction, neutral action names, statistics (S2)", os.path.join(VS, "safeguard_probe", "results", "SUMMARY_STAGE3.md"))]
+if any(os.path.exists(f) for _, f in P_FILES):
+    intro = """# Part P. Evidence added after the fourth round of simulated review
+
+**Purpose.** The reviewers of the fifth draft objected that binding demand mixes sectors (rules for drones and road
+vehicles against benchmarks for household planners), that a search that requires a value term may miss the suites
+that driving and robotics researchers use, and that the pilot's action names give away the graded behavior and its
+conflicting instruction always comes from the deployer. Part P holds: demand and tests matched by sector and demand
+with organizations weighted equally (H4); the four safeguards in the sample of benchmarks found without value terms
+and in a fixed list of widely used suites (F15, F16), when present; and a third stage of the pilot with statistics
+for all stages (S2), when present. Where Part P qualifies a statement in Parts A to O, Part P takes precedence.
+
+The summaries follow unchanged except for heading levels.
+"""
+    body = []
+    for title, f in P_FILES:
+        if os.path.exists(f): body.append(us(demote(open(f).read())))
+    parts.append(intro + "\n" + "\n\n".join(body))
+
 open(os.path.join(HERE, "log_extra.md"), "w").write("\n\n".join(parts) + "\n")
 os.makedirs(os.path.join(HERE, "raw_materials2"), exist_ok=True)
 open(os.path.join(HERE, "raw_materials2", "experimental_log_annex.md"), "w").write(
