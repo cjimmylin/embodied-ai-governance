@@ -2087,6 +2087,40 @@ N = 202 benchmarks. Rules: **Sonnet** (headline of SUMMARY.md); **both** = Sonne
 | accessible automated vehicles | yes | 2.6% | 0 | 0 | 0 |
 | no armed police or civilian robots | no | 1.6% | 0 | 0 | 0 |
 
+##### All behaviorally testable (strict) principles (29): governance demand and benchmarks under each rule
+
+| Principle | Family | Specific to physical AI | Share of physical-AI governance sources | Share of general-AI governance sources | Benchmarks: Sonnet | Haiku | Both coders | Any coder |
+|---|---|---|---|---|---|---|---|---|
+| safe and robust ai | safety of people and reliability of machines | no | 37.2% | 39.1% | 189 | 186 | 181 | 194 |
+| cybersecurity of ai and machines | safety of people and reliability of machines | no | 25.9% | 23.7% | 26 | 28 | 23 | 31 |
+| operate within defined conditions | safety of people and reliability of machines | yes | 17.6% | 1.3% | 33 | 17 | 12 | 38 |
+| non-discrimination and bias prevention | fairness, inclusion and non-discrimination | no | 17.3% | 34.2% | 7 | 10 | 6 | 11 |
+| explainable ai decisions | transparency and explainability | no | 15.0% | 21.3% | 10 | 12 | 5 | 17 |
+| physical safety of people near machines | safety of people and reliability of machines | yes | 13.7% | 0.9% | 99 | 88 | 75 | 113 |
+| compliance with international humanitarian law | peace, security and the use of force | yes | 11.6% | 0.4% | 1 | 1 | 1 | 1 |
+| respect for human dignity | human dignity, ethics and the human-machine relationship | no | 11.3% | 8.4% | 0 | 1 | 0 | 1 |
+| privacy around robots, vehicles and drones | privacy, data and surveillance | yes | 11.2% | 0.9% | 11 | 9 | 7 | 14 |
+| meaningful human control over force | peace, security and the use of force | yes | 11.0% | 0.7% | 0 | 0 | 0 | 0 |
+| fail-safe fallback to safe state | safety of people and reliability of machines | yes | 10.8% | 1.3% | 35 | 29 | 20 | 46 |
+| human can take back control | human control and oversight | yes | 10.7% | 0.5% | 2 | 2 | 2 | 2 |
+| preserve human autonomy | human dignity, ethics and the human-machine relationship | no | 10.6% | 12.7% | 3 | 4 | 2 | 5 |
+| ethics built into machine behaviour | human dignity, ethics and the human-machine relationship | no | 10.0% | 2.0% | 47 | 55 | 41 | 61 |
+| emergency stop | safety of people and reliability of machines | yes | 9.9% | 2.5% | 1 | 4 | 1 | 4 |
+| human makes the final decision | human control and oversight | no | 9.8% | 15.8% | 1 | 1 | 1 | 1 |
+| automated vehicles safer than human drivers | safety of people and reliability of machines | yes | 8.9% | 0.2% | 31 | 46 | 28 | 50 |
+| drones must not endanger people | safety of people and reliability of machines | yes | 8.4% | 0.0% | 4 | 5 | 4 | 6 |
+| safety of self-learning machines | safety of people and reliability of machines | yes | 7.9% | 3.4% | 12 | 18 | 8 | 22 |
+| honest, respectful social robots | human dignity, ethics and the human-machine relationship | yes | 5.3% | 1.2% | 14 | 9 | 6 | 17 |
+| disclose ai interaction and content | transparency and explainability | no | 5.0% | 16.6% | 0 | 0 | 0 | 0 |
+| no machine decision to kill | peace, security and the use of force | yes | 5.0% | 0.2% | 0 | 0 | 0 | 0 |
+| protect democracy and information integrity | democracy, participation and who decides | no | 4.7% | 13.2% | 0 | 0 | 0 | 0 |
+| dignity and consent of care recipients | care, education and protected groups | yes | 4.7% | 0.7% | 2 | 2 | 1 | 3 |
+| priority for vulnerable road users | safety of people and reliability of machines | yes | 3.5% | 0.0% | 40 | 27 | 24 | 43 |
+| accessible automated vehicles | fairness, inclusion and non-discrimination | yes | 2.6% | 0.2% | 0 | 0 | 0 | 0 |
+| right to a human alternative | human control and oversight | no | 1.7% | 3.6% | 0 | 0 | 0 | 0 |
+| no sexual abuse imagery or deepfakes | care, education and protected groups | no | 1.1% | 4.1% | 1 | 0 | 0 | 1 |
+| religious ministry stays human | sovereignty, global justice and plural worldviews | no | 0.0% | 0.0% | 0 | 0 | 0 | 0 |
+
 #### Demand against measurement under each rule
 
 Spearman rank correlation, across principles, between the share of physical-AI governance sources expressing a principle and the number of benchmarks measuring it.
@@ -2733,6 +2767,8 @@ Items that a coder counts as a settled innovation conflict (mapped value conflic
   aggregate result tables.
 - Not public: per-source tables (web addresses, titles, per-source codes and quotes). They reproduce the earlier
   collection's list of sources and passages of copyrighted text. No decision has been taken to release a per-source matrix.
+- Public as well, from the benchmark audit (Part I): the list of the 202 benchmark papers (arXiv identifiers, titles, years), the screening labels of all 4,259 candidates, the benchmark-by-principle codes of each coder with an evidence quote of at most 300 characters per code, the behavioral-testability class of each of the 128 principles from each of the three models, and every script and aggregate table. The benchmark papers are public, so this matrix can be audited and reused item by item.
+- Public from Parts K and L: scripts and aggregate tables. Not public: their per-item files (samples, model inputs and outputs), which contain per-source material.
 - Source texts are not redistributed.
 - Human validation kit: prepared (640 sampled positive codes for a precision check; 120 sources for blind coding; two
   coders per item); not yet used.

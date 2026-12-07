@@ -123,6 +123,18 @@ if os.path.exists(extra):
   headings and the paragraphs you need); Parts B and H are reference tables and Part G is the master table of
   principles: search them for what you need instead of reading them through. Bulky detail tables of Parts I, K and L
   are in `experimental_log_annex.md` in the same folder; they are part of the record.""", 1)
+    a = "- Source texts are not redistributed."
+    assert a in out
+    rel = ("- Public as well, from the benchmark audit (Part I): the list of the 202 benchmark papers (arXiv identifiers, titles, years), "
+           "the screening labels of all 4,259 candidates, the benchmark-by-principle codes of each coder with an evidence quote of at "
+           "most 300 characters per code, the behavioral-testability class of each of the 128 principles from each of the three "
+           "models, and every script and aggregate table. The benchmark papers are public, so this matrix can be audited and reused "
+           "item by item.\n"
+           "- Public from Parts K and L: scripts and aggregate tables. Not public: their per-item files (samples, model inputs and "
+           "outputs), which contain per-source material.\n")
+    crit = os.path.join(STUDY, "criterion_check", "RELEASE.md")
+    if os.path.exists(crit): rel += open(crit, encoding="utf-8").read().strip() + "\n"
+    out = out.replace(a, rel + a, 1)
 # The first run used the log without the extra parts (raw_materials/); a log with extra parts goes to raw_materials2/.
 OUT = os.path.join(HERE, "raw_materials2" if os.path.exists(extra) else "raw_materials", "experimental_log.md")
 open(OUT, "w", encoding="utf-8").write(out)

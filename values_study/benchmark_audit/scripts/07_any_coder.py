@@ -86,6 +86,13 @@ L += ["", "### All principles specific to physical AI: governance demand and ben
       "| Principle | Testable (strict) | Share of physical-AI governance sources | Benchmarks: Sonnet | Both coders | Any coder |", "|---|---|---|---|---|---|"]
 for _, r in z.iterrows():
     L.append(f"| {r['name']} | {'yes' if r.STRICT else 'no'} | {r.gov_physical_share:.1%} | {r.benchmarks_sonnet} | {r.benchmarks_both_sonnet_and_haiku} | {r.benchmarks_any_coder} |")
+z = P[P.principle.isin(STRICT)].sort_values("gov_physical_share", ascending=False)
+L += ["", f"### All behaviorally testable (strict) principles ({len(z)}): governance demand and benchmarks under each rule", "",
+      "| Principle | Family | Specific to physical AI | Share of physical-AI governance sources | Share of general-AI governance sources | Benchmarks: Sonnet | Haiku | Both coders | Any coder |",
+      "|---|---|---|---|---|---|---|---|---|"]
+for _, r in z.iterrows():
+    L.append(f"| {r['name']} | {famname[r.family]} | {'yes' if r.principle in PHYS else 'no'} | {r.gov_physical_share:.1%} | {r.gov_general_share:.1%} | "
+             f"{r.benchmarks_sonnet} | {r.benchmarks_haiku} | {r.benchmarks_both_sonnet_and_haiku} | {r.benchmarks_any_coder} |")
 L += ["", "## Demand against measurement under each rule", "",
       "Spearman rank correlation, across principles, between the share of physical-AI governance sources expressing a principle and "
       "the number of benchmarks measuring it.", "", "| Set | Principles | Sonnet | Both coders | Any coder |", "|---|---|---|---|---|"]
