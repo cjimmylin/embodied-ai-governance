@@ -44,6 +44,8 @@ axL.set_xlim(0, 46); axL.set_xticks([0, 20, 40])
 axL.set_xlabel("% of sources\nstating it", labelpad=2)
 axL.set_ylim(-0.5, n - 0.5); axL.set_yticks(y)
 axL.set_yticklabels(list(t.name)); axL.tick_params(axis="y", length=0, pad=3)
+for lab, pid in zip(axL.get_yticklabels(), list(t.principle)):   # the four safeguards in bold
+    if pid in ("P017", "P029", "P015", "P016"): lab.set_fontweight("bold"); lab.set_color("black")
 
 f = lambda v: np.sqrt(np.clip(v, 0, None)); fi = lambda v: np.square(v)
 axR.set_xscale("function", functions=(f, fi)); axR.set_xlim(0, 202)
