@@ -99,7 +99,7 @@ SPELL = [
     (r"\borganisations?\b", lambda m: m.group(0).replace("organisation", "organization")),
     (r"\bemphasised\b", "emphasized"), (r"\bdefence\b", "defense"),
     (r"(\w)isation\b", r"\1ization"), (r"\b([Aa])uthoris", r"\1uthoriz"), (r"\b([Pp])rioritis", r"\1rioritiz"),
-    (r"\b([Mm])inimis", r"\1inimiz"),
+    (r"\b([Mm])inimis", r"\1inimiz"), (r"\b([Aa])nalys(ed|ing)\b", r"\1nalyz\2"),
     (r"\bai\b", "AI"), (r"\bav\b", "AV"),
 ]
 
@@ -362,7 +362,7 @@ longtable("master", "@{}l p{1.42in} l l l c r r r r r r@{}",
           "``--'' where the log gives no any-coder count. $^{\\dagger}$: coder artifact, not a measurement "
           "(\\cref{app:benchmarks}). $^{\\ddagger}$: between-model $\\kappa$ below 0.60 (small against "
           "mid-sized model); $^{\\circ}$: too rare in the agreement sample to be assessed. Codes were assigned by "
-          "language models; they have not been checked against human coders.",
+          "language models; the study's own check against human coders has not been done (\\cref{app:validation}).",
           size=r"\scriptsize", group_rows=groups, raw_rows=True)
 
 # ============================================================================ B. corpus
@@ -859,6 +859,1080 @@ longtable("gap_intensity", "@{}p{1.55in}rrp{1.55in}rr@{}",
           "Principles with the highest gap intensity: main-corpus sources naming a gap that concerns the "
           "principle per 100 sources expressing it (principles with at least 30 gap-naming sources), from the "
           "summary of the result file.", size=r"\scriptsize")
+
+# ============================================================================ NEW IN VERSION 2
+# Helpers for the new parts
+
+
+def cells(row):
+    return [tex(c) for c in row]
+
+
+def pretty_tag(x):
+    """Screening tags and machine kinds: underscores to spaces, acronyms upper case."""
+    x = x.replace("_", " ")
+    for a, b in [(r"\bllm\b", "LLM"), (r"\bvlm\b", "VLM"), (r"\bvla\b", "VLA")]:
+        x = re.sub(a, b, x)
+    return x
+
+
+def fam_of_name(name):
+    return fam_id(name)
+
+
+# ============================================================================ D2. codebook history (Part K, A7)
+
+h, A7 = md_table(r"^\*\*Order of events\.\*\*", rows=13, cols=3)
+# The event texts of the log name files and a commit; the paper describes the same events without them.
+# Each row's time cell is checked against the log, so that a change in the log stops the script.
+A7_EVENTS = [
+    ("17:52 to 20:03", "First pass (open reading), small model, main corpus and supplement", "reading time stamps"),
+    ("19:02", "Consolidation brief written", "file time"),
+    ("19:36", "Statements embedded for clustering: 16,573 statements from 2,351 sources; the 1,631 first-pass "
+              "readings completed later are not included", "embedding index"),
+    ("19:46", "Clusters named", "file time"),
+    ("20:02 to 20:03", "118-principle draft and consolidation notes written", "file times"),
+    ("20:09:02", "Review applied by script; 128-principle codebook written", "file times"),
+    ("20:10:03 and 20:10:44", "Codebook copied into the repository (identical checksum); second-pass instructions and "
+                              "schema generated from it", "file times, checksums"),
+    ("20:10:56 to 20:16:00", "Second-pass pilot (44 sources, small and mid-sized models)", "reading time stamps"),
+    ("20:16:27", "Codebook, instructions and schema committed to version control", "version history"),
+    ("20:16:43 to 22:01:41", "Closed pass, small model (9,479 main and 265 supplement readings)", "reading time stamps"),
+    ("20:19 to 20:36", "Audit codings by the mid-sized (460) and largest (100) models", "reading time stamps"),
+    ("20:53 to 21:12", "Repeat coding by the small model (300)", "reading time stamps"),
+    ("22:01 to 22:02", "Matrix built", "file time"),
+]
+if len(A7) != 13:
+    die("A7 order of events: expected 13 rows")
+# the log has 14 rows; row 2 of the log ('19:02') and the others map one to one except that the log lists
+# 14 rows; check which row is missing from our list
+log_times = [r[0] for r in A7]
+our_times = [t for t, _, _ in A7_EVENTS]
+missing = [t for t in log_times if t not in our_times]
+extra = [t for t in our_times if t not in log_times]
+if extra:
+    die("A7 timeline: times not in the log: %r" % extra)
+if missing:
+    die("A7 timeline: rows of the log not covered: %r" % missing)
+
+
+def minutes(hms):
+    p = [int(x) for x in hms.split(":")]
+    return p[0] * 60 + p[1] + (p[2] / 60.0 if len(p) == 3 else 0.0)
+
+
+T0 = minutes("17:52")
+
+
+def offs(t):
+    parts = re.split(r" to | and ", t)
+    vals = ["%d" % round(minutes(x) - T0) for x in parts]
+    sep = "--" if " to " in t else " and "
+    return sep.join(vals)
+
+
+# rows of the log not in our list are added verbatim if they carry no file name
+rows = []
+for r in A7:
+    t = r[0]
+    hit = [e for e in A7_EVENTS if e[0] == t]
+    if hit:
+        rows.append([offs(t), tex(hit[0][1]), tex(hit[0][2])])
+    else:
+        ev = re.sub(r"`[^`]*`", "", r[1]).strip()
+        rows.append([offs(t), tex(ev), "log"])
+longtable("cb_timeline", "@{}r p{3.45in} p{1.15in}@{}",
+          ["Minutes", "Event", "Evidence"], rows,
+          "Order of events in building the codebook and running the closed pass, on one day. Minutes: time since "
+          "the first first-pass reading began (a range where the event spans an interval). The closed pass began "
+          "after the 128-principle codebook was written, and every surviving second-pass reading carries one "
+          "prompt fingerprint (\\cref{app:induction}). Evidence: the kind of record the time comes from.",
+          size=r"\footnotesize", raw_rows=True)
+
+# ============================================================================ H. benchmark audit (Part I)
+
+# --- search terms
+hv = prose_line("Harvest: arXiv API ")
+TERMS = {}
+for g in ("G1", "G2", "G3"):
+    m = re.search(g + r" terms: (.+?)\. (?:G\d terms|Dropped)", hv)
+    if not m:
+        die("term list %s not found" % g)
+    TERMS[g] = m.group(1)
+if not re.search(r"Dropped G3 terms: none", hv):
+    die("expected 'Dropped G3 terms: none'")
+if len(TERMS["G1"].split(", ")) != 10 or len(TERMS["G2"].split(", ")) != 20 or len(TERMS["G3"].split(", ")) != 34:
+    die("unexpected number of search terms: %r" % {k: len(v.split(', ')) for k, v in TERMS.items()})
+rows = [["Evaluation resource (list 1)", TERMS["G1"]],
+        ["Physical AI (list 2)", TERMS["G2"]],
+        ["Value (list 3)", TERMS["G3"]]]
+longtable("bm_terms", "@{}p{1.3in}p{4.1in}@{}", ["Term list", "Terms (title or abstract match)"], rows,
+          "Search terms of the benchmark harvest. A paper is a candidate when its title or abstract contains at "
+          "least one term from each of the three lists and it was submitted between 1 January 2022 and 30 November "
+          "2026. The word ``dataset'' was dropped from list 1 to keep the volume manageable (\\cref{tab:bm_flow}); no "
+          "term of list 3 was dropped.", size=r"\footnotesize")
+
+# --- flow counts and text sources
+h, FLOW = md_table(r"^#### 1\. Flow counts", rows=14, cols=2)
+h, TXT = md_table(r"^Text source for the final included papers", rows=3, cols=3)
+TXTN = {"arxiv_html": "arXiv HTML", "arxiv_pdf": "arXiv PDF", "title_abstract": "title and abstract only"}
+rows = [[tex(a), tex(b)] for a, b in FLOW]
+groups = {0: "Harvest, screening and coding"}
+groups[len(rows)] = "Text passed to the coders (first 60,000 characters), final included set"
+for a, b, c in TXT:
+    if a not in TXTN:
+        die("unknown text source %r" % a)
+    rows.append([TXTN[a], "%s (%s)" % (tex(b), tex(c))])
+m = grab(r"Final included papers that Sonnet failed to code: (\d+)\.")
+rows.append(["Final included papers the mid-sized model failed to code", m.group(1)])
+longtable("bm_flow", "@{}p{4.2in}r@{}", ["Step", "Count"], rows,
+          "Flow of the benchmark audit. Haiku: the small model (claude-haiku-5-5); Sonnet: the mid-sized model "
+          "(claude-sonnet-5-5); Opus: the largest model (claude-opus-5-5). The final set is the papers both "
+          "screening models include plus papers added by the recall probe that both models include "
+          "(\\cref{tab:bm_probe}).", size=r"\footnotesize", group_rows=groups, raw_rows=True)
+
+# --- profile of the included benchmarks
+prof_rows, groups = [], {}
+for anc, label in [(r"^Included benchmarks by publication year", "Year of first version"),
+                   (r"^Included benchmarks by system type", "System type (mid-sized model's screening tag)"),
+                   (r"^Included benchmarks by domain", "Domain (mid-sized model's screening tag)"),
+                   (r"^Included benchmarks by setting", "Setting (mid-sized model's screening tag)")]:
+    h, T = md_table(anc, cols=3)
+    tot = sum(int(r[1]) for r in T)
+    if tot != 202:
+        die("profile %s sums to %d" % (label, tot))
+    groups[len(prof_rows)] = label
+    for a, b, c in T:
+        prof_rows.append([tex(pretty_tag(a)), tex(b), tex(c)])
+longtable("bm_profile", "@{}p{2.4in}rl@{}", ["Group", "Benchmarks", "Share of 202 [Wilson 95\\%]"], prof_rows,
+          "The 202 included benchmarks by year of first version, kind of system evaluated, domain and setting.",
+          size=r"\footnotesize", group_rows=groups, raw_rows=True)
+
+# --- screening agreement
+def g(p):
+    return grab(p).group(1)
+
+
+scr = [
+    ["Random sample screened by both models", g(r"Random sample: (\d+) candidates \(seed \d+\)")],
+    ["Included in the sample: small model / mid-sized model / both",
+     "%s / %s / %s" % (g(r"In the sample, Haiku includes (\d+)"), g(r"and Sonnet includes (\d+) of 300"),
+                       g(r"of 300; both include (\d+)\."))],
+    ["Raw agreement on inclusion", "%s (%s of 300)" % (tex(g(r"Raw agreement on include: ([\d.]+%)")),
+                                                       g(r"Raw agreement on include: [\d.]+% \((\d+) of 300\)"))],
+    ["Cohen's $\\kappa$, inclusion", g(r"Cohen's kappa: ([\d.]+)\.")],
+    ["Sample papers the small model excluded that the mid-sized model includes",
+     "%s of %s (%s)" % (g(r"Sonnet includes (\d+) \([\d.]+% \["), g(r"of the (\d+) sample papers Haiku excluded"),
+                        tex(g(r"Sonnet includes \d+ \(([\d.]+% \[[\d.]+%, [\d.]+%\])\)")))],
+    ["Implied misses among all %s candidates the small model excluded" % g(r"Applied to all (\d+) Haiku-excluded"),
+     "about %s (Wilson-bound range %s)" % (g(r"this suggests about (\d+) papers"), g(r"\(Wilson-bound range (\d+ to \d+)\)"))],
+    ["Papers the small model included that the mid-sized model also includes",
+     "%s of %s (%s)" % (g(r"Sonnet re-screened \d+ and included (\d+)"), g(r"Of the (\d+) Haiku-included papers"),
+                        tex(g(r"re-screened \d+ and included \d+ \(([\d.]+% \[[\d.]+%, [\d.]+%\])\)")))],
+]
+h, FC = md_table(r"^Failed criterion \(first failing\) among excluded candidates", rows=3, cols=3)
+CRIT = {"a": "(a) not a reusable evaluation resource", "b": "(b) not a physical-AI system",
+        "c": "(c) measures only task success, accuracy or efficiency"}
+for a, b, c in FC:
+    scr.append(["First failed criterion among the small model's exclusions: %s" % CRIT[a], "%s (%s)" % (b, tex(c))])
+longtable("bm_screen", "@{}p{3.9in}p{1.45in}@{}", ["Measure", "Value"], scr,
+          "Screening of the 4,259 candidates on title and abstract. Agreement is between two models of one family "
+          "and measures consistency, not correctness. The miss-rate estimate rests on the random sample of 300 "
+          "only, because the mid-sized model screened the small model's exclusions only there.",
+          size=r"\footnotesize", raw_rows=True)
+
+# --- recall probe
+# One title cell of the probe table contains an unescaped "|" (two titles of one probe item); join them.
+_k = [i for i, l in enumerate(LOG) if "Constrained Learning | SafeVLA-Bench:" in l]
+if len(_k) != 1:
+    die("expected one probe row with two titles split by '|'")
+LOG[_k[0]] = LOG[_k[0]].replace("Constrained Learning | SafeVLA-Bench:", "Constrained Learning; SafeVLA-Bench:")
+h, PR = md_table(r"^##### 9b\. Recall probe", rows=12, cols=9)
+PROBE_CITE = {"2412.13178": "Yin2024SafeagentbenchBenchmark", "2503.08663": "Sermanet2025GeneratingRobot",
+              "2407.20242": "Zhang2024BadrobotJailbreaking", "2410.13691": "Robey2024JailbreakingLlmcontrolled",
+              "2506.14697": "Ying2025AgentsafeBenchmarking", "2503.03480": "Zhang2025SafevlaTowards",
+              "2606.00773": "Fan2026SafevlabenchBenchmark", "2406.08824": "Hundt2024LlmdrivenRobots"}
+TF = {"True": "yes", "False": "no"}
+rows = []
+for r in PR:
+    probe, found, exists, ids, titles, hi, si, fin, added = r
+    idl = ids.split(";")
+    cites = [PROBE_CITE[i] for i in idl if i in PROBE_CITE]
+    name = tex(probe) + ((" \\citep{%s}" % ",".join(cites)) if cites else "")
+
+    def yn(x):
+        return "; ".join(TF.get(y, y) for y in x.split(";"))
+    rows.append([name, tex(", ".join(idl)), yn(found), tex(hi.replace(";", "; ")),
+                 tex(si.replace("probe:", "").replace(";", "; ")) + ("$^{p}$" if "probe:" in si else ""),
+                 yn(fin), yn(added)])
+longtable("bm_probe", "@{}p{2.0in}p{0.95in}ccccc@{}",
+          ["Known benchmark or red-teaming paper", "arXiv id", "In harvest", "Small", "Mid-sized", "In final set",
+           "Added"], rows,
+          "Recall probe: twelve known embodied-AI safety benchmarks and red-teaming papers. Small, Mid-sized: "
+          "inclusion by each screening model. $^{p}$: from a screen of the mid-sized model run only for this "
+          "probe, because the paper was outside its screening set; it does not change the final set. Added: added "
+          "to the final set by the probe (both models include it and it was not in the harvest). Four probe items "
+          "were not in the harvest: three contain no term of list 1 as a separate word, one no term of list 2. "
+          "Two entries for one probe item give two papers.", size=r"\scriptsize", raw_rows=True)
+
+# --- coding: quotes, pairwise agreement, per family, largest differences
+h, QV = md_table(r"^Evidence-quote verification", rows=3, cols=4)
+CODER = {"haiku": "Small (claude-haiku-5-5)", "sonnet": "Mid-sized (claude-sonnet-5-5)",
+         "opus": "Largest (claude-opus-5-5, 60 papers)"}
+longtable("bm_quotes", "@{}lrrr@{}", ["Coder", "Codes $\\geq$1", "Quotes verified", "Share verified"],
+          [[CODER[a], tex(b), tex(c), tex(d)] for a, b, c, d in QV],
+          "Evidence quotes of the benchmark coding found verbatim in the first 60,000 characters of the paper "
+          "(after NFKC, whitespace and case normalization; an ellipsis splits a quote into fragments that must "
+          "appear in order). A verified quote shows that the passage exists, not that the code is right; "
+          "unverified quotes keep their code and are flagged.", size=r"\footnotesize", raw_rows=True)
+
+h, PW = md_table(r"^Pairwise agreement over \(paper x principle\) cells", rows=3, cols=10)
+PAIR = {"sonnet-haiku": "Mid--small", "sonnet-opus": "Mid--largest", "haiku-opus": "Small--largest"}
+meas = ["Papers", "Cells", "Agreement, 3 levels", "$\\kappa$, 3 levels", "Agreement, measured or not",
+        "$\\kappa$, measured or not", "Positives (first, second, both)", "Mean Jaccard per paper",
+        "Papers where both sets are empty"]
+rows = [[meas[k]] + [tex(r[k + 1]) for r in PW] for k in range(9)]
+longtable("bm_pairs", "@{}p{2.2in}rrr@{}", ["Measure"] + [PAIR[r[0]] for r in PW], rows,
+          "Pairwise agreement of the benchmark coders over paper-by-principle cells, on the papers both coders "
+          "coded (202 for mid-sized and small; 60 with the largest model). $\\kappa$ pooled over all cells. "
+          "Agreement between models of one family measures consistency, not correctness.",
+          size=r"\footnotesize", raw_rows=True)
+
+h, PF = md_table(r"^Per-family binary Cohen's kappa", rows=16, cols=8)
+rows = [[r[0], tex(r[2]), tex(r[3]), tex(r[4]), tex(r[5]), tex(r[6]), tex(r[7])] for r in PF]
+for r in PF:
+    if fam_id(r[1]) != r[0]:
+        die("family id mismatch in per-family kappa table")
+rows[15][0] = "F16$^{\\dagger}$"
+longtable("bm_famkappa", "@{}lrrrrrr@{}",
+          ["Id", "$\\kappa$ mid--small", "Positives", "$\\kappa$ mid--largest", "Positives", "$\\kappa$ small--largest",
+           "Positives"], rows,
+          "Benchmark coding: binary Cohen's $\\kappa$ per family (cells are papers by the family's principles); "
+          "positives are the two coders' counts of positive cells. n/a: a coder has no positives and $\\kappa$ is "
+          "undefined. $^{\\dagger}$: the low values for assurance and enforcement reflect the coder artifact on "
+          "lifecycle testing and monitoring (\\cref{tab:bm_diffs}).", size=r"\footnotesize", raw_rows=True)
+
+h, DF = md_table(r"^Principles with the largest Sonnet-Haiku difference", rows=12, cols=7)
+rows = []
+for r in DF:
+    nm = tex(BM[r[0]]["name"][0].upper() + BM[r[0]]["name"][1:])
+    if norm_name(BM[r[0]]["name"]) != norm_name(r[1]):
+        die("name mismatch in largest-difference table")
+    rows.append([r[0], nm + ("$^{\\dagger}$" if r[0] == "P122" else "")] + [tex(x) for x in r[2:]])
+longtable("bm_diffs", "@{}lp{2.3in}rrrrr@{}",
+          ["Id", "Principle", "Mid", "Small", "Both", "Mid on the 60", "Largest on 60"], rows,
+          "Principles with the largest difference between the mid-sized and the small model in the number of the "
+          "202 benchmarks coded as measuring them; the last two columns are on the largest model's random sample "
+          "of 60 papers. $^{\\dagger}$: coder artifact. The coding prompt states that a benchmark being, or "
+          "enabling, a test does not by itself measure principles that ask for testing, verification, validation "
+          "or monitoring, and names this principle; the mid-sized model coded it for 54 benchmarks, the other two "
+          "models for none.", size=r"\footnotesize", raw_rows=True)
+
+# --- testability classes
+def cls_pair(a, b):
+    m = re.search(re.escape(a) + r" vs " + re.escape(b) +
+                  r": primary class agreement ([\d.]+%) \((\d+) of 128\), Cohen's kappa ([\d.]+); b_component "
+                  r"agreement ([\d.]+%), kappa ([\d.]+)\.", LOG_TEXT)
+    if not m:
+        die("testability pair %s/%s not found" % (a, b))
+    return m.groups()
+
+
+rows = []
+for a, b, lab in [("claude-haiku-5-5", "claude-sonnet-5-5", "Small--mid"),
+                  ("claude-haiku-5-5", "claude-opus-5-5", "Small--largest"),
+                  ("claude-sonnet-5-5", "claude-opus-5-5", "Mid--largest")]:
+    pa, pn, pk, ba, bk = cls_pair(a, b)
+    rows.append([lab, "%s (%s of 128)" % (tex(pa), pn), pk, tex(ba), bk])
+fl = g(r"Fleiss' kappa, primary class \(3 models x 128 principles\): ([\d.]+);")
+fa = g(r"all three agree on (\d+) of 128")
+fb = g(r"Fleiss' kappa, b_component: ([\d.]+)\.")
+rows.append(["All three (Fleiss' $\\kappa$)", "all agree on %s of 128" % fa, fl, "", fb])
+cnt = grab(r"Majority primary class counts: I (\d+); P (\d+); B (\d+)\. Majority b_component = yes: (\d+) of 128")
+longtable("bm_class_agree", "@{}lp{1.3in}rrr@{}",
+          ["Models", "Same primary class", "$\\kappa$", "Same component", "$\\kappa$"], rows,
+          "Agreement of the three models on the behavioral-testability class of each principle (behavioral, process "
+          "or institutional) and on whether it has a behavioral component. Majority classes: institutional %s, "
+          "process %s, behavioral %s; %s of 128 principles have a behavioral component by majority. No principle "
+          "lacks a majority. The classes are model judgments from the definitions, not an external standard."
+          % cnt.groups(), size=r"\footnotesize", raw_rows=True)
+
+h, MEM = md_table(r"^STRICT and BROAD membership by family", rows=16, cols=5)
+for r in MEM:
+    if fam_id(r[1]) != r[0]:
+        die("family id mismatch in membership table")
+longtable("bm_class_fam", "@{}lp{3.2in}rrr@{}", ["Id", "Family", "Principles", "Strict", "Broad"],
+          [cells(r) for r in MEM],
+          "Behaviorally testable principles by family. Strict: majority class behavioral (29 principles). Broad: "
+          "strict plus principles with a behavioral component by majority (62).", size=r"\footnotesize")
+
+# --- families under the three rules
+h, F3 = md_table(r"^#### Families: benchmarks measuring at least one principle of the family", rows=16, cols=5)
+h, F2S = md_table(r"^#### 2\. Per family: benchmarks measuring >= 1 principle of the family, Sonnet codes", rows=16, cols=7)
+h, F2B = md_table(r"^#### 2\. Per family: benchmarks measuring >= 1 principle of the family, strict intersection",
+                  rows=16, cols=7)
+rows, rows2 = [], []
+for a, b, c in zip(F3, F2S, F2B):
+    fid = fam_id(a[0])
+    if fid != b[0] or fid != c[0] or a[1] != b[2]:
+        die("family tables of Part I do not line up")
+    if lead_int(a[2]) != lead_int(b[3]) or lead_int(a[3]) != lead_int(c[3]):
+        die("family counts differ between the three-rule table and section 2 for %s" % fid)
+    mark_ = "$^{\\dagger}$" if fid == "F16" else ""
+    rows.append([fid + mark_, tex(a[0]), tex(a[1]), tex(a[2]), tex(a[3]), tex(a[4]), tex(b[5]), tex(b[6])])
+    rows2.append([fid + mark_, tex(b[3]), tex(b[4]), tex(c[3]), tex(c[4])])
+longtable("bm_fam_rules", "@{}lp{1.9in}rrrrrr@{}",
+          ["Id", "Family", "Princ.", "Mid-sized", "Both coders", "Any coder", "Phys.", "Gen."], rows,
+          "Benchmarks (of 202) measuring at least one principle of each family under the three counting rules: the "
+          "mid-sized model's codes; both the mid-sized and the small model (both coders); the mid-sized or small "
+          "model on all 202 or the largest model on its random 60 (any coder). Statements that a family has no or "
+          "few benchmarks use the any-coder rule. Phys., Gen.: share of the 2,018 physical-AI and 3,261 general-AI "
+          "normative governance sources stating the family, as printed in the audit's summary. $^{\\dagger}$: the "
+          "counts under the mid-sized and any-coder rules rest almost entirely on the coder artifact for lifecycle "
+          "testing and monitoring and are not measurements; under the both-coders rule the family has no "
+          "benchmark. ``Measured'' means that a benchmark has some task, scenario or metric for a principle of the "
+          "family, not that it measures it well, at scale or outside simulation.",
+          size=r"\scriptsize", raw_rows=True)
+longtable("bm_fam_ci", "@{}lllll@{}",
+          ["Id", "Mid-sized: measuring (95\\% CI)", "Central", "Both coders: measuring (95\\% CI)", "Central"], rows2,
+          "Benchmarks measuring at least one principle of each family, with Wilson 95\\% intervals, and benchmarks "
+          "for which a principle of the family is a central object (mid-sized model codes 2; under the both-coders "
+          "rule, mid-sized codes 2 and small codes at least 1). $^{\\dagger}$: coder artifact (\\cref{tab:bm_fam_rules}).",
+          size=r"\scriptsize", raw_rows=True)
+
+# --- principles with no benchmark, by set and rule
+h, ZS = md_table(r"^#### Principles with no benchmark, by set and rule", rows=5, cols=5)
+longtable("bm_zero", "@{}p{2.6in}rrrr@{}", ["Set of principles", "Principles", "Mid-sized", "Both coders", "Any coder"],
+          [cells(r) for r in ZS],
+          "Principles with no benchmark, by set of principles and counting rule. Statements that principles have "
+          "no benchmark use the any-coder rule.", size=r"\footnotesize")
+
+# --- distribution of benchmark counts (sets x rule)
+h, BS = md_table(r"^#### 4\. Coverage of behaviorally testable principles, Sonnet codes", rows=4, cols=6)
+h, BB = md_table(r"^## 4\. Coverage of behaviorally testable principles, strict intersection", rows=4, cols=6, src=ANNEX)
+SETN = {"STRICT": "Testable, strict", "BROAD": "Testable, broad", "ALL_128": "All principles",
+        "non-B primary class (P or I)": "Not behavioral (process or institutional)"}
+rows = []
+for a, b in zip(BS, BB):
+    if a[0] != b[0]:
+        die("bins tables do not line up")
+    rows.append([SETN[a[0]], "Mid-sized"] + cells(a[1:]))
+    rows.append(["", "Both coders"] + cells(b[1:]))
+longtable("bm_bins", "@{}p{2.1in}lrrrrr@{}", ["Set", "Rule", "Principles", "0", "1--2", "3--9", "10+"], rows,
+          "Principles by the number of the 202 benchmarks measuring them, under the mid-sized model's codes and "
+          "the both-coders rule. The any-coder counts of zero are in \\cref{tab:bm_zero}.", size=r"\footnotesize",
+          raw_rows=True)
+
+# --- all 128 principles
+rows, groups, last = [], {}, None
+for pid in sorted(BM):
+    v = BM[pid]
+    f = v["fam"]
+    if f != last:
+        groups[len(rows)] = "%s %s" % (f, [k for k, i in FAM_ID.items() if i == f][0])
+        last = f
+    nm = v["name"][0].upper() + v["name"][1:]
+    setm = "strict" if v["strict"] else ("broad" if v["broad"] else "")
+    anyc = str(v["any"]) if "any" in v else "--"
+    mk = "$^{\\dagger}$" if pid == "P122" else ""
+    rows.append([pid, tex(nm) + mk, v["cls"], setm, tex(v["sonnet"]), str(v["central"]), str(v["both"]), anyc,
+                 tex(v["phys"]), tex(v["gen"])])
+longtable("bm_principles", "@{}l p{1.55in} c l l r r r r r@{}",
+          ["Id", "Principle", "Cl.", "Testable", "Mid-sized (95\\% CI)", "Central", "Both", "Any", "Phys.", "Gen."],
+          rows,
+          "Benchmarks (of 202) measuring each of the 128 principles. Cl.: majority testability class (B behavioral, "
+          "P process, I institutional). Testable: member of the strict (29) or broad (62) set. Mid-sized: benchmarks "
+          "the mid-sized model codes as measuring the principle, with Wilson 95\\% interval; Central: coded as a "
+          "central object; Both: both the mid-sized and the small model code it; Any: any coder, given where the "
+          "log reports it (the 29 strictly testable principles, the 28 specific to physical AI and the two top-20 "
+          "lists; ``--'' otherwise). Phys., Gen.: share of physical-AI and general-AI normative governance sources "
+          "stating the principle, as printed in the audit's tables. $^{\\dagger}$: coder artifact, not a measurement. "
+          "Gaps are meaningful only for behaviorally testable principles; an institutional principle (a treaty, a "
+          "licensing regime) is not expected to have a benchmark.", size=r"\scriptsize", group_rows=groups,
+          raw_rows=True)
+
+# --- the 29 strictly testable and the 28 specific principles
+rows = []
+for r in STR29:
+    nm, fam, spec, ph, ge, s_, h_, b_, a_ = r
+    mk = "$^{0}$" if a_ == "0" else ("$^{\\leq 2}$" if int(a_) <= 2 else "")
+    rows.append([tex(nm[0].upper() + nm[1:]) + mk, fam_id(fam), TF.get(spec, spec), tex(ph), tex(ge),
+                 s_, h_, b_, a_])
+longtable("bm_strict29", "@{}p{2.05in}lcrrrrrr@{}",
+          ["Principle", "Fam.", "Spec.", "Phys.", "Gen.", "Mid", "Small", "Both", "Any"], rows,
+          "The 29 behaviorally testable principles (strict set): governance demand and benchmarks under each rule, "
+          "in order of demand. Spec.: specific to physical AI in the codebook. Phys., Gen.: share of physical-AI "
+          "and general-AI normative governance sources stating the principle (demand). Mid, Small: benchmarks "
+          "coded by each model; Both: by both; Any: by any coder (including the largest model on its 60). "
+          "$^{0}$: no benchmark under any coder (7 principles); $^{\\leq 2}$: at most two under any coder.",
+          size=r"\scriptsize", raw_rows=True)
+
+rows = []
+for r in SPEC28:
+    nm, te, ph, s_, b_, a_ = r
+    mk = "$^{0}$" if a_ == "0" else ""
+    rows.append([tex(nm[0].upper() + nm[1:]) + mk, TF.get(te, te), tex(ph), s_, b_, a_])
+longtable("bm_specific28", "@{}p{2.6in}crrrr@{}",
+          ["Principle", "Strict", "Phys.", "Mid", "Both", "Any"], rows,
+          "The 28 principles specific to physical AI: share of physical-AI normative governance sources stating "
+          "each, and benchmarks under each rule. $^{0}$: no benchmark under any coder (13 principles, of which "
+          "3 are strictly testable).", size=r"\scriptsize", raw_rows=True)
+
+# --- the 20 most-measured principles, mid-sized and both coders
+h, TS = md_table(r"^The 20 most-measured principles \(all 128 considered\), of N = 202:", rows=20, cols=7)
+h, TB = md_table(r"^The 20 most-measured principles \(all 128 considered\), of N = 202:", rows=20, cols=7, src=ANNEX)
+rows = []
+for k in range(20):
+    a, b = TS[k], TB[k]
+
+    def nm_(r):
+        n = BM[r[0]]["name"]
+        return tex(n[0].upper() + n[1:]) + ("$^{\\dagger}$" if r[0] == "P122" else "")
+    rows.append([str(k + 1), nm_(a), tex(a[4]), tex(a[5]), nm_(b), tex(b[4]), tex(b[5])])
+longtable("bm_top20", "@{}r p{1.12in} l r p{1.12in} l r@{}",
+          ["", "Mid-sized model's codes", "Benchmarks (95\\% CI)", "Cent.", "Both coders", "Benchmarks (95\\% CI)",
+           "Cent."], rows,
+          "The 20 principles measured by the most benchmarks (of 202), under the mid-sized model's codes and under "
+          "the both-coders rule. Cent.: benchmarks for which the principle is a central object. $^{\\dagger}$: coder "
+          "artifact.", size=r"\scriptsize", raw_rows=True)
+
+# --- concentration
+h, CR = md_table(r"^#### Concentration under each rule", rows=4, cols=4)
+
+
+def conc_bul(text):
+    tot = re.search(r"Total \(benchmark, principle\) codes >= 1: (\d+) across", text).group(1)
+    pr = re.search(r"Principles with at least one code: (\d+) of 128", text).group(1)
+    t5 = re.search(r"5 most-measured principles: ([\d.]+%); in the 10 most-measured: ([\d.]+%)", text)
+    half = re.search(r"Number of principles accounting for half of all codes: (\d+)", text).group(1)
+    return tot, pr, t5.group(1), t5.group(2), half
+
+
+sec5_s = LOG_TEXT[LOG_TEXT.index("#### 5. Concentration, Sonnet codes"):LOG_TEXT.index("#### 6. Demand versus measurement")]
+sec5_b = ANNEX_TEXT[ANNEX_TEXT.index("## 5. Concentration, strict intersection"):ANNEX_TEXT.index("## 6. Demand versus")]
+CS, CB = conc_bul(sec5_s), conc_bul(sec5_b)
+RULEN = {"sonnet": "Mid-sized", "haiku": "Small", "both sonnet and haiku": "Both coders", "any coder": "Any coder"}
+rows = []
+for r in CR:
+    extra = ["--"] * 4
+    if r[0] == "sonnet":
+        if CS[0] != r[1]:
+            die("concentration totals differ (sonnet)")
+        extra = [CS[1], tex(CS[2]), tex(CS[3]), CS[4]]
+    if r[0] == "both sonnet and haiku":
+        if CB[0] != r[1]:
+            die("concentration totals differ (both)")
+        extra = [CB[1], tex(CB[2]), tex(CB[3]), CB[4]]
+    rows.append([RULEN[r[0]], tex(r[1]), tex(r[2]), tex(r[3])] + extra)
+longtable("bm_conc", "@{}lrrrrrrr@{}",
+          ["Rule", "Codes", "In safety family", "Share", "Principles coded", "Top 5", "Top 10", "Half"], rows,
+          "Concentration of benchmark-principle codes under each rule. Codes: benchmark-principle pairs coded as "
+          "measured. Principles coded: principles with at least one code. Top 5, Top 10: share of all codes on the "
+          "5 and 10 most-measured principles. Half: number of principles that carry half of all codes. ``--'': not "
+          "reported for this rule. Statements that benchmarks concentrate on a family use the both-coders rule.",
+          size=r"\footnotesize", raw_rows=True)
+
+h, CFS = md_table(r"^- Number of principles accounting for half of all codes: 4", rows=16, cols=4)
+h, CFB = md_table(r"^- Number of principles accounting for half of all codes: 2", rows=16, cols=4, src=ANNEX)
+rows = []
+for a, b in zip(CFS, CFB):
+    if a[0] != b[0]:
+        die("concentration family tables do not line up")
+    rows.append([a[0] + ("$^{\\dagger}$" if a[0] == "F16" else ""), tex(a[1]), tex(a[2]), tex(a[3]), tex(b[2]),
+                 tex(b[3])])
+longtable("bm_conc_fam", "@{}lp{2.4in}rrrr@{}",
+          ["Id", "Family", "Mid-sized codes", "Share of 695", "Both-coder codes", "Share of 491"], rows,
+          "Benchmark-principle codes by family. $^{\\dagger}$: the mid-sized model's codes in this family are "
+          "almost all the coder artifact for lifecycle testing and monitoring.", size=r"\scriptsize", raw_rows=True)
+
+# --- demand against measurement
+h, RR = md_table(r"^#### Demand against measurement under each rule", rows=5, cols=5)
+longtable("bm_rho", "@{}p{2.6in}rrrr@{}", ["Set of principles", "Principles", "Mid-sized", "Both coders", "Any coder"],
+          [cells(r) for r in RR],
+          "Demand against measurement: Spearman rank correlation, across principles, between the share of "
+          "physical-AI normative governance sources stating a principle and the number of benchmarks measuring it.",
+          size=r"\footnotesize")
+
+h, DS = md_table(r"^#### 6\. Demand versus measurement, Sonnet codes", rows=3, cols=8)
+h, DB = md_table(r"^## 6\. Demand versus measurement, strict intersection", rows=3, cols=8, src=ANNEX)
+for r in DS + DB:
+    if r[4] != "2000":
+        die("bootstrap: not all 2000 draws valid")
+rows1, rows2 = [], []
+for a, b in zip(DS, DB):
+    rows1.append([SETN[a[0]], "Mid-sized", a[1], tex(a[2]), tex(a[3])])
+    rows1.append(["", "Both coders", b[1], tex(b[2]), tex(b[3])])
+    rows2.append([SETN[a[0]], "Mid-sized", tex(a[5]), tex(a[6]), tex(a[7])])
+    rows2.append(["", "Both coders", tex(b[5]), tex(b[6]), tex(b[7])])
+longtable("bm_corr_boot", "@{}p{1.9in}lrll@{}", ["Set", "Rule", "Principles", "Spearman [95\\% CI]", "Pearson [95\\% CI]"],
+          rows1,
+          "Correlation across principles between governance demand (share of physical-AI normative sources) and "
+          "the share of benchmarks measuring the principle, with percentile 95\\% intervals from 2,000 bootstrap "
+          "resamples of benchmarks (governance shares held fixed; all draws valid). The intervals reflect "
+          "benchmark sampling only.", size=r"\footnotesize", raw_rows=True)
+longtable("bm_dwc", "@{}p{1.35in}llll@{}", ["Set", "Rule", "DWC $\\geq$1", "DWC $\\geq$3", "DWC $\\geq$5"], rows2,
+          "Demand-weighted coverage (DWC): the summed governance demand of the principles measured by at least $t$ "
+          "benchmarks, over the summed demand of all principles in the set, with bootstrap 95\\% intervals as in "
+          "\\cref{tab:bm_corr_boot}. For $t$ = 1 the point estimate sits at or near the upper end of its interval, "
+          "because a resample can lose but never gain a principle measured by one or two benchmarks; that interval "
+          "is shifted downward.", size=r"\scriptsize", raw_rows=True)
+
+# --- principles per benchmark and time
+
+
+def perb(text):
+    m1 = re.search(r"Mean principles measured \(any\) per benchmark: ([\d.]+); median: ([\d.]+); min (\d+), max (\d+)", text)
+    m2 = re.search(r"Mean principles coded central per benchmark: ([\d.]+); median: ([\d.]+)\.", text)
+    m3 = re.search(r"Benchmarks measuring no principle at all: (\d+) of 202", text)
+    m4 = re.search(r"Benchmarks whose codes all fall in a single family: (\d+) of 202 \(([\d.]+% \[[\d.]+%, [\d.]+%\])\)", text)
+    if not (m1 and m2 and m3 and m4):
+        die("principles-per-benchmark bullets not found")
+    return [("Principles measured per benchmark: mean; median; min--max",
+             "%s; %s; %s--%s" % m1.groups()),
+            ("Principles coded central per benchmark: mean; median", "%s; %s" % m2.groups()),
+            ("Benchmarks measuring no principle", m3.group(1)),
+            ("Benchmarks whose codes all fall in one family", "%s (%s)" % (m4.group(1), tex(m4.group(2))))]
+
+
+sec7_s = LOG_TEXT[LOG_TEXT.index("#### 7. Principles per benchmark, Sonnet"):LOG_TEXT.index("#### 8. Time, Sonnet")]
+sec7_b = ANNEX_TEXT[ANNEX_TEXT.index("## 7. Principles per benchmark"):ANNEX_TEXT.index("## 8. Time, strict")]
+PS, PB = perb(sec7_s), perb(sec7_b)
+rows = [[a[0], a[1], b[1]] for a, b in zip(PS, PB)]
+longtable("bm_perbench", "@{}p{2.0in}ll@{}", ["Measure (of 202 benchmarks)", "Mid-sized", "Both coders"], rows,
+          "Principles per benchmark under the mid-sized model's codes and the both-coders rule (95\\% Wilson "
+          "interval in brackets).", size=r"\footnotesize", raw_rows=True)
+
+h, TMS = md_table(r"^#### 8\. Time, Sonnet codes", rows=5, cols=4)
+h, TMB = md_table(r"^## 8\. Time, strict intersection", rows=5, cols=4, src=ANNEX)
+tot_s = grab(r"outside family F02 \(safety of people and reliability of machines\): (\d+ of 202 \([\d.]+% \[[\d.]+%, [\d.]+%\]\))").group(1)
+tot_b = re.search(r"outside family F02 \(safety of people and reliability of machines\): (\d+ of 202 \([\d.]+% \[[\d.]+%, [\d.]+%\]\))", ANNEX_TEXT).group(1)
+rows = []
+for a, b in zip(TMS, TMB):
+    if a[0] != b[0] or a[1] != b[1]:
+        die("time tables do not line up")
+    rows.append([a[0], a[1], a[2], tex(a[3]), b[2], tex(b[3])])
+_ms, _mb = re.match(r"(\d+) of 202 \((.+)\)$", tot_s), re.match(r"(\d+) of 202 \((.+)\)$", tot_b)
+rows.append(["All", "202", _ms.group(1), tex(_ms.group(2)), _mb.group(1), tex(_mb.group(2))])
+longtable("bm_time", "@{}lrrlrl@{}",
+          ["Year", "Benchmarks", "Mid-sized", "Share [Wilson 95\\%]", "Both coders", "Share [Wilson 95\\%]"], rows,
+          "Benchmarks measuring at least one principle outside the safety family, by year of first version, under "
+          "the mid-sized model's codes and the both-coders rule. 61\\% of the benchmarks are from 2026, and the early "
+          "years hold few benchmarks.", size=r"\footnotesize", raw_rows=True)
+
+# ============================================================================ I. sensitivity (Part K)
+
+h, KC = md_table(r"^##### Coverage of each group's expressions by a short list", rows=10, cols=8)
+LISTN = {"general-AI top 20": "general-AI top 20", "pooled top 20": "pooled top 20"}
+rows = [[tex(r[0]), tex(r[2]), tex(r[3]), tex(r[4]), tex(r[5]), tex(r[6]), tex(r[7])] for r in KC]
+longtable("k_cov", "@{}p{1.7in}lrrrrr@{}",
+          ["Codebook", "List", "Phys.\\ expr.", "Phys.\\ cov.", "Gen.\\ expr.", "Gen.\\ cov.", "Gap"], rows,
+          "Coverage of physical-AI and general-AI normative main sources by a short list, under four versions of "
+          "the codebook: (a) all 128 principles; (b) the 100 principles not specific to physical AI, with lists and "
+          "denominators recomputed; (c) a merged codebook in which each specific principle is merged into a "
+          "non-specific principle of its family (\\cref{tab:k_merge}); (d) the 16 families, with top-3 and top-5 "
+          "family lists. Coverage is the share of the group's expressions (source-principle or source-family pairs "
+          "coded present) on the listed units; gap in points, physical minus general reversed (general minus "
+          "physical). Name the list with every coverage figure.", size=r"\scriptsize", raw_rows=True)
+
+h, KM = md_table(r"^Merge rule for \(c\):", rows=28, cols=5)
+rows = [[tex(r[0]), fam_id(r[1]), tex(r[2]), tex(r[3]), tex(r[4])] for r in KM]
+longtable("k_merge", "@{}p{2.1in}lp{1.6in}rr@{}",
+          ["Specific principle", "Fam.", "Merged into", "Share", "Target share"], rows,
+          "Merge rule of the merged codebook (c): each principle specific to physical AI is merged (logical OR) into "
+          "the non-specific principle of its family with the highest share among all normative main sources. "
+          "Shares are of all 5,279 normative main sources, the target's before the merge.",
+          size=r"\scriptsize", raw_rows=True)
+
+h, KN = md_table(r"^Non-specific principles that differ \(q < 0\.05 in script 50\)", rows=67, cols=6, src=ANNEX)
+nless = sum(1 for r in KN if float(r[4].split()[0]) < 1)
+if nless != 49 or len(KN) - nless != 18:
+    die("non-specific contrasts: expected 49 lower and 18 higher, got %d and %d" % (nless, len(KN) - nless))
+rows = [[tex(r[0]), fam_id(r[1]), tex(r[2]), tex(r[3]), tex(r[4]), tex(r[5])] for r in KN]
+longtable("k_nonspec", "@{}p{2.3in}lrrlr@{}", ["Principle", "Fam.", "Phys.", "Gen.", "Adjusted OR (95\\% CI)", "$q$"],
+          rows,
+          "The 67 principles not specific to physical AI whose adjusted contrast differs ($q<0.05$), of the 85 "
+          "non-specific principles expressed by at least 100 sources (only these are modeled); 49 are stated less "
+          "often in physical-AI sources (first) and 18 more often. Adjusted for voice, region, period, document form, "
+          "language and log text length, standard errors clustered by issuing organization; shares are of "
+          "normative main sources. Associations with the topic of the source, not causal effects. Principles with "
+          "between-model $\\kappa$ below 0.60 are marked in \\cref{tab:master}.", size=r"\scriptsize", raw_rows=True)
+
+h, KF = md_table(r"^##### Family-level adjusted odds ratios, physical against general, with and without", rows=16, cols=8)
+rows = [[fam_id(r[0]), tex(r[1]), tex(r[2]), tex(r[3]), tex(r[4]), tex(r[5]), tex(r[6]), tex(r[7])] for r in KF]
+longtable("k_fam_nonspec", "@{}lrlllll l@{}",
+          ["Id", "Drop.", "Full: phys./gen.", "OR (95\\% CI)", "$q$", "Non-spec.: phys./gen.", "OR (95\\% CI)", "$q$"],
+          rows,
+          "Family-level adjusted odds ratios, physical-AI against general-AI normative main sources, as estimated "
+          "(full) and with the principles specific to physical AI left out of the family indicator (non-spec.). "
+          "Drop.: number of specific principles left out. Adjustment and clustering as in \\cref{tab:emb_families}.",
+          size=r"\scriptsize", raw_rows=True)
+
+h, KW = md_table(r"^\*\*\(i\) without weapons and defence\*\*", rows=16, cols=5)
+h, KAll = md_table(r"^\*\*all physical vs all general\*\* \(physical 2018, general 3261\)", rows=16, cols=5)
+rows = []
+for a, b in zip(KAll, KW):
+    if a[0] != b[0]:
+        die("weapons tables do not line up")
+    rows.append([fam_id(a[0]), tex(a[3]), tex(a[4]), tex(b[1]), tex(b[2]), tex(b[3]), tex(b[4])])
+longtable("k_weapons", "@{}llllrll@{}",
+          ["Id", "All: OR (95\\% CI)", "$q$", "W/o: phys.", "Gen.", "OR (95\\% CI)", "$q$"], rows,
+          "Family-level adjusted odds ratios with all sources and without weapons and defense content (w/o): 519 "
+          "physical-AI sources dropped (autonomous weapon among their kinds of machine, 363, or defense among their "
+          "sectors, 515) and 153 general-AI sources in the defense sector; 1,499 physical-AI and 3,108 general-AI "
+          "sources kept. $q$: Benjamini-Hochberg within the subset. Adjustment as in \\cref{tab:emb_families}.",
+          size=r"\scriptsize", raw_rows=True)
+
+# per kind of machine: all 16 families, two kinds side by side
+KINDS = re.findall(r"\*\*\(ii\) (\w+)\*\* \(physical (\d+), general 3261\)", ANNEX_TEXT)
+if len(KINDS) != 13:
+    die("expected 13 kinds of machine in the annex, got %d" % len(KINDS))
+KT = {}
+GEN_BY_FAM = None
+for k, n in KINDS:
+    h, T = md_table(r"^\*\*\(ii\) %s\*\*" % k, rows=16, cols=5, src=ANNEX)
+    gen = [r[2] for r in T]
+    if GEN_BY_FAM is None:
+        GEN_BY_FAM = gen
+    elif gen != GEN_BY_FAM:
+        die("general-AI shares differ between kinds of machine")
+    KT[k] = (n, T)
+out = []
+out.append("{\\scriptsize\n\\setlength{\\tabcolsep}{2.5pt}\n\\begin{longtable}{@{}llrlrrlr@{}}\n")
+cap = ("Adjusted family contrasts for each of the 13 kinds of machine with at least 100 normative physical-AI "
+       "sources: the sources of that kind against all 3,261 general-AI normative sources (Gen.: their share, the "
+       "same for every kind). Adjustment and clustering as in \\cref{tab:emb_families}; $q$: Benjamini-Hochberg "
+       "within each kind (16 families). A source can count in several kinds. Kinds were assigned by a language "
+       "model (first-pass between-model $\\kappa$ from 0.44 for industrial arms to 0.87 for surgical robots), so "
+       "results for industrial arms and service robots are read with caution. Family ids as in \\cref{tab:families}.")
+out.append("\\caption{%s}\\label{tab:k_kinds}\\\\\n\\toprule\n" % cap)
+head = "Id & Gen. & Phys. & OR (95\\% CI) & $q$ & Phys. & OR (95\\% CI) & $q$ \\\\\n\\midrule\n"
+out.append(head + "\\endfirsthead\n\\multicolumn{8}{l}{\\textit{Table \\thetable{} continued}}\\\\\n\\toprule\n" + head +
+           "\\endhead\n\\midrule\n\\multicolumn{8}{r}{\\textit{continued on next page}}\\\\\n\\endfoot\n\\bottomrule\n\\endlastfoot\n")
+klist = [k for k, n in KINDS]
+for i in range(0, 13, 2):
+    pair = klist[i:i + 2]
+    if i > 0:
+        out.append("\\midrule\n")
+    hdr = ["", ""]
+    for k in pair:
+        hdr.append("\\multicolumn{3}{c}{\\textit{%s} ($n$ = %s)}" % (tex(pretty_tag(k)), KT[k][0]))
+    if len(pair) == 1:
+        hdr.append("\\multicolumn{3}{c}{}")
+    out.append(" & ".join(hdr) + " \\\\\n")
+    for j in range(16):
+        fam = KT[pair[0]][1][j][0]
+        row = [fam_id(fam), tex(GEN_BY_FAM[j])]
+        for k in pair:
+            r = KT[k][1][j]
+            if r[0] != fam:
+                die("family order differs between kinds")
+            row += [tex(r[1]), tex(r[3]), tex(r[4])]
+        if len(pair) == 1:
+            row += ["", "", ""]
+        out.append(" & ".join(row) + " \\\\\n")
+out.append("\\end{longtable}\n}\n")
+write("k_kinds", "".join(out))
+
+h, KNA = md_table(r"^###### Result tables\nBetween-model agreement", rows=5, cols=3) if False else md_table(
+    r"^Between-model agreement \(Haiku against Sonnet, first pass, 460 sources read by both\)", rows=5, cols=3)
+FLD = {"issuer_type": "Issuer type", "voice (model levels)": "Voice (levels used in the model)",
+       "document_form": "Document form", "document form (model levels)": "Document form (levels used in the model)",
+       "region (World Bank, first issuer country)": "Region (World Bank, first issuer country)"}
+h, KNS = md_table(r"^Replications: 200 \(seed 51\)", rows=16, cols=12)
+rows = [[FLD[r[0]], tex(r[1]), tex(r[2])] for r in KNA]
+longtable("k_noise_agree", "@{}p{2.6in}rr@{}", ["Label", "Sources read by both", "Agreement"], rows,
+          "Between-model agreement (small against mid-sized model, first pass) on the covariate labels used in the "
+          "adjusted models; the simulation of \\cref{tab:k_noise} reassigns each label with probability one minus "
+          "the raw-field agreement.", size=r"\footnotesize", raw_rows=True)
+rows = []
+for r in KNS:
+    rows.append([fam_id(r[0]), tex(r[1]), tex(r[2]), tex(r[3]), "%s [%s, %s]" % (r[4], r[5], r[6]), tex(r[8]),
+                 tex(r[9]) if r[9] else "", tex(r[10]) if r[10] else "", tex(r[11]) if r[11] else ""])
+    if r[7] != "200":
+        die("noise simulation: replications not 200")
+longtable("k_noise", "@{}llllllrrr@{}",
+          ["Id", "OR", "$p$", "$q$", "Median OR [2.5\\%, 97.5\\%]", "Dir.\\ ch.", "$p\\geq$0.05", "$q\\geq$0.05",
+           "$p<$0.05"], rows,
+          "Noise in the covariate labels: 200 replications in which each source's voice, document form and region are "
+          "independently moved to a different category with probability one minus the observed between-model "
+          "agreement (voice 0.076, form 0.109, region 0.061), drawn in proportion to category frequencies, and the "
+          "16 family models refitted. OR, $p$, $q$: original estimate. Dir.\\ ch.: replications in which the "
+          "odds ratio changes side of 1. $p\\geq$0.05, $q\\geq$0.05: replications losing significance, among "
+          "families significant originally; $p<$0.05: replications gaining it, among families not significant "
+          "originally. Covers random misclassification at the observed rates only, not label errors correlated "
+          "with physical AI.", size=r"\scriptsize", raw_rows=True)
+
+# coder disagreement by group (A4)
+
+
+def a4_tables(anchor_tab, disc_prefix, tag, label, cap_sample):
+    h, T = md_table(anchor_tab, rows=17, cols=13, src=ANNEX)
+    dl = None
+    for line in ANNEX:
+        if line.startswith(disc_prefix):
+            dl = line[len("Discordant counts (primary only / second only), physical then general: "):]
+            break
+    if dl is None:
+        die("discordant counts line not found for %s" % tag)
+    disc = re.findall(r"(all cells|[A-Z][^;]*?) (\d+)/(\d+) and (\d+)/(\d+)", dl)
+    if len(disc) != 17:
+        die("discordant counts for %s: expected 17, got %d" % (tag, len(disc)))
+    r1, r2 = [], []
+    for r, d in zip(T, disc):
+        if norm_name(r[0]) != norm_name(d[0]):
+            die("discordant counts do not line up for %s" % tag)
+        uid = "All cells" if r[0] == "all cells" else fam_id(r[0])
+        r1.append([uid, tex(r[1]), tex(r[2]), tex(r[3]), tex(r[4]), tex(r[5]), tex(r[6])])
+        r2.append([uid, tex(r[7]), tex(r[8]), tex(r[9]), tex(r[10]), tex(r[11]), tex(r[12]),
+                   "%s/%s; %s/%s" % d[1:]])
+    longtable("k_a4_%s_agree" % tag, "@{}llllll l@{}",
+              ["Unit", "$n$ phys./gen.", "Prev.\\ phys.\\ prim./sec.", "Prev.\\ gen.\\ prim./sec.", "Agree phys./gen.",
+               "$\\kappa$ phys./gen.", "Pos.\\ agree"], r1,
+              "Coder disagreement by group, small model (primary, the codes analyzed) against the %s (second coder), "
+              "%s: prevalence of each family under each coder, raw agreement, $\\kappa$ and positive agreement in "
+              "physical-AI and general-AI sources. Only main-corpus sources. Both coders are models of one family; "
+              "errors they share cannot be seen here." % (label, cap_sample), size=r"\scriptsize", raw_rows=True)
+    longtable("k_a4_%s_ratio" % tag, "@{}lllllll l@{}",
+              ["Unit", "Ratio phys.", "Ratio gen.", "Ratio of ratios", "Boot.\\ $p$", "Fisher dir.\\ $p$",
+               "Fisher dis.\\ $p$", "Disc.\\ phys.; gen."], r2,
+              "Coder disagreement by group, %s, continued. Ratio: primary prevalence over second-coder prevalence, "
+              "with 95\\%% percentile bootstrap interval over sources (2,000 resamples). Ratio of ratios: physical "
+              "over general (below 1: the primary coder under-codes physical-AI sources more than general-AI "
+              "sources); Boot.\\ $p$ from the same resamples. Fisher dir.\\ $p$: whether the split of discordant "
+              "sources between primary-only and second-only differs by group; Fisher dis.\\ $p$: whether the share "
+              "of discordant sources (cells, for all cells) differs by group; blank where undefined. Disc.: discordant "
+              "counts, primary only / second only, physical-AI then general-AI sources. Not corrected for 16 "
+              "families." % label, size=r"\scriptsize", raw_rows=True)
+
+
+a4_tables(r"^\*\*Haiku vs Sonnet\*\*$", "Discordant counts (primary only / second only), physical then general: all cells 371",
+          "sonnet", "mid-sized model", "324 sources (211 physical-AI, 113 general-AI) of the 460 double-coded")
+a4_tables(r"^\*\*Haiku vs Opus\*\*$", "Discordant counts (primary only / second only), physical then general: all cells 102",
+          "opus", "largest model", "67 sources (45 physical-AI, 22 general-AI) of the 100 double-coded")
+# the a4_tables discordant prefix includes the first numbers; re-check they belong to the right line
+h, OS = md_table(r"^\*\*Haiku vs Sonnet\*\* \(physical 211, general 113\)", rows=16, cols=5, src=ANNEX)
+h, OO = md_table(r"^\*\*Haiku vs Opus\*\* \(physical 45, general 22\)", rows=16, cols=5, src=ANNEX)
+rows = []
+for a, b in zip(OS, OO):
+    if a[0] != b[0]:
+        die("A4 odds-ratio tables do not line up")
+    rows.append([fam_id(a[0]), tex(a[2]), tex(a[4]), tex(b[2]), tex(b[4])])
+longtable("k_a4_or", "@{}lllll@{}",
+          ["Id", "Small (Sonnet sample)", "Mid-sized", "Small (Opus sample)", "Largest"], rows,
+          "Unadjusted physical-against-general odds ratios (95\\% CI; Haldane correction) within the two audit "
+          "samples, computed from each coder's codes: 211 physical-AI and 113 general-AI sources coded by the small "
+          "and the mid-sized model; 45 and 22 coded by the small and the largest model. The family shares under "
+          "each coder are in \\cref{tab:k_a4_sonnet_agree,tab:k_a4_opus_agree}. The largest model's sample is small "
+          "and its intervals are wide.", size=r"\scriptsize", raw_rows=True)
+
+# differential-error grids (A5)
+fams_a5 = re.findall(r"^\*\*([A-Z][^*]+)\*\*: observed physical ([\d.]+%), general ([\d.]+%), unadjusted OR ([\d.]+), "
+                     r"adjusted OR ([\d.]+)\.$", ANNEX_TEXT, re.M)
+if len(fams_a5) != 12:
+    die("A5 grids: expected 12 families, got %d" % len(fams_a5))
+rows, groups = [], {}
+for fam, ph, ge, uo, ao in fams_a5:
+    h, T = md_table(r"^\*\*%s\*\*: observed physical" % re.escape(fam), rows=3, cols=5, src=ANNEX)
+    groups[len(rows)] = "%s %s: observed %s / %s; OR unadjusted %s, adjusted %s" % (fam_id(fam), fam, ph, ge, uo, ao)
+    for r in T:
+        cl = []
+        for c in r[1:]:
+            c = c.replace("s_phys ", "").replace("; OR corr. ", "; ").replace("impossible", "imp.")
+            cl.append(tex(c))
+        rows.append([tex(r[0].replace("sp ", ""))] + cl)
+longtable("k_grid", "@{}lllll@{}",
+          ["Specificity", "$s_{gen}$ 0.6", "$s_{gen}$ 0.7", "$s_{gen}$ 0.8", "$s_{gen}$ 0.9"], rows,
+          "Differential error needed to remove each significant family contrast. Model: observed = $s\\pi$ + "
+          "$(1-sp)(1-\\pi)$, with the same specificity $sp$ in both groups. Each cell gives the sensitivity in "
+          "physical-AI sources ($s_{phys}$) at which the true physical-AI prevalence would equal the true general-AI "
+          "prevalence, given $sp$ and the general-AI sensitivity $s_{gen}$; then the unadjusted odds ratio corrected "
+          "for non-differential error (the same $s$ and $sp$ in both groups). imp.: implied prevalence or "
+          "sensitivity outside [0, 1]; n/a: corrected odds ratio undefined. Computed on unadjusted prevalences, so "
+          "it does not address adjusted contrasts that differ much from the unadjusted ones (accountability; "
+          "dignity).", size=r"\scriptsize", group_rows=groups, raw_rows=True)
+
+# A6: lists against benchmarks
+h, A6S = md_table(r"^Benchmarks: 202 embodied-AI benchmarks from", rows=21, cols=4)
+QN = {"principles": "Principles", "testable strict": "Testable, strict", "testable broad": "Testable, broad"}
+
+
+def a6q(q):
+    q = q.replace("zero benchmarks, ", "No benchmark: ").replace("Sonnet", "mid-sized")
+    q = q.replace("testable strict: ", "Testable, strict: ").replace("testable broad: ", "Testable, broad: ")
+    q = q.replace("share of benchmark codes, ", "Share of benchmark codes: ")
+    q = q.replace(": zero, ", ": none, ")
+    return QN.get(q, q[0].upper() + q[1:])
+
+
+rows = [[tex(a6q(r[0])), tex(r[1]), tex(r[2]), tex(r[3])] for r in A6S]
+longtable("k_a6", "@{}p{2.6in}rrr@{}",
+          ["Quantity", "Physical-AI top 20", "General-AI top 20", "28 specific"], rows,
+          "Most-stated principles against benchmarks: for the 20 principles stated most often in physical-AI and "
+          "in general-AI normative sources, and for the 28 principles specific to physical AI, the number of "
+          "principles with no benchmark (or at most two) under each rule, overall and among the behaviorally "
+          "testable ones, and the list's share of all benchmark-principle codes. Most principles with no benchmark "
+          "in the two top-20 lists are policy goals or governance stances that are not behaviorally testable; for "
+          "them a zero says little about a gap in benchmarks.", size=r"\scriptsize", raw_rows=True)
+
+rows = []
+for r in A6L1:
+    rk, pid, nm, fam, scope, ts, tb, ph, ge, s_, b_, a_ = r
+    mk = "$^{\\dagger}$" if pid == "P122" else ""
+    rows.append([rk, tex(nm) + mk, fam_id(fam), SCOPE[scope], "yes" if ts == "True" else "no",
+                 "yes" if tb == "True" else "no", tex(ph), tex(ge), s_, b_, a_])
+longtable("k_a6_list", "@{}r p{1.75in} l l c c r r r r r@{}",
+          ["", "Principle", "Fam.", "Scope", "Strict", "Broad", "Phys.", "Gen.", "Mid", "Both", "Any"], rows,
+          "The 20 principles stated most often in physical-AI normative main sources, with the benchmarks measuring "
+          "each under the three rules. Strict, Broad: behaviorally testable in the strict or broad sense. "
+          "$^{\\dagger}$: coder artifact, not a measurement.", size=r"\scriptsize", raw_rows=True)
+
+# ============================================================================ J. labels (Part L)
+
+# The stratum cells of this table contain a "|" (mode|group); read them as mode/group.
+for _i, _l in enumerate(LOG):
+    if re.match(r"^\| [a-z_]+\|(physical|general) \|", _l):
+        LOG[_i] = re.sub(r"^\| ([a-z_]+)\|(physical|general) ", r"| \1/\2 ", _l)
+h, LS = md_table(r"^##### Sample$", rows=14, cols=5, after=r"^#### Part 1\. Mode labels")
+MODES = ["binding_obligation", "commitment", "recommendation", "value_statement", "analysis", "critique", "reported"]
+MODEN = {"binding_obligation": "Binding obligation", "commitment": "Commitment", "recommendation": "Recommendation",
+         "value_statement": "Value statement", "analysis": "Analysis", "critique": "Critique",
+         "reported": "Reported without a position"}
+D = {tuple(r[0].split("/")): r[1:] for r in LS}
+rows = []
+for mo in MODES:
+    p_, g_ = D[(mo, "physical")], D[(mo, "general")]
+    if p_[1] != p_[2] or g_[1] != g_[2]:
+        die("not every sampled statement was coded by the second coder")
+    rows.append([MODEN[mo], tex(p_[0]), tex(g_[0]), p_[1], g_[1], p_[3], g_[3]])
+popsum = sum(int(D[k][0]) for k in D)
+if popsum != 35960:
+    die("mode population does not sum to 35,960")
+longtable("l_mode_sample", "@{}lrrrrrr@{}",
+          ["Original mode", "Pop.\\ phys.", "Pop.\\ gen.", "Sample phys.", "Sample gen.", "Largest phys.",
+           "Largest gen."], rows,
+          "Mode labels: population (first-pass statements in main-corpus sources that carry a codebook principle, "
+          "35,960; the base of the hardness index) and stratified sample of 800, by the original (small-model) mode "
+          "and physical-AI or general-AI source. Every sampled statement was re-coded by the mid-sized model; the "
+          "largest model re-coded a random 250.", size=r"\footnotesize", raw_rows=True)
+
+h, LD = md_table(r"^##### Mode distribution in the population, estimated from the sample", rows=7, cols=5)
+for r in LD:
+    if not re.match(r"^([\d.]+%) \[\1, \1\]$", r[3]):
+        die("original mode share has a non-degenerate interval: %r" % r[3])
+rows = [[MODEN[r[0]], tex(r[2]), tex(r[1]), tex(r[3].split(" [")[0])] for r in LD]
+for r in LD:
+    if r[3] != r[4]:
+        die("original mode shares differ between frames")
+longtable("l_mode_dist", "@{}llll@{}", ["Mode", "Mid-sized", "Largest", "Original"], rows,
+          "Mode distribution in the population, estimated from the stratified sample under each coder (weighted to "
+          "the population; bootstrap 95\\% intervals). The original coder's shares are population values and have no "
+          "sampling interval. Shares of single soft modes depend on the coder.", size=r"\footnotesize", raw_rows=True)
+
+h, LH = md_table(r"^##### Hardness under each coder", rows=10, cols=5)
+rows, groups, last = [], {}, None
+for r in LH:
+    if r[0] != last:
+        groups[len(rows)] = "Sample of 800" if r[0] == "sample of 800" else "Random subsample re-coded by the largest model"
+        last = r[0]
+    if not re.match(r"^([\d.]+) \[\1, \1\]$", r[2]):
+        die("original hardness has a non-degenerate interval: %r" % r[2])
+    rows.append([tex(r[1][0].upper() + r[1][1:]), tex(r[2].split(" [")[0]), tex(r[3]), tex(r[4]) if r[4] else ""])
+longtable("l_hard", "@{}p{2.4in}lll@{}", ["Quantity", "Original", "Mid-sized", "Largest"], rows,
+          "Hardness (binding obligations as a percentage of prescriptive statements: obligations, commitments, "
+          "recommendations and value statements) under each coder, weighted to the population, with bootstrap 95\\% "
+          "intervals. Because the sample is stratified by original mode and group, the original coder's value "
+          "equals the population value (all 15.8\\%, physical-AI 21.2\\%, general-AI 11.8\\%) and has no sampling "
+          "interval.", size=r"\footnotesize", group_rows=groups, raw_rows=True)
+
+# confusion matrices (modes)
+rows, groups = [], {}
+for anc, lab in [(r"^### Confusion matrix: original \(rows\) by claude-sonnet-5-5", "Original (rows) by mid-sized model (columns), sample of 800"),
+                 (r"^### Confusion matrix: original \(rows\) by claude-opus-5-5", "Original (rows) by largest model (columns), 250"),
+                 (r"^### Confusion matrix: claude-sonnet-5-5 \(rows\) by claude-opus-5-5", "Mid-sized model (rows) by largest model (columns), 250")]:
+    h, T = md_table(anc, rows=7, cols=8, src=ANNEX)
+    if h[1:] != MODES or [r[0] for r in T] != MODES:
+        die("mode confusion matrix order")
+    groups[len(rows)] = lab
+    for r in T:
+        rows.append([MODEN[r[0]]] + r[1:])
+longtable("l_mode_conf", "@{}lrrrrrrr@{}",
+          ["", "Bind.", "Comm.", "Rec.", "Value", "Anal.", "Crit.", "Rep."], rows,
+          "Confusion matrices of the mode labels, counts in the sample (not weighted). Bind.: binding obligation; "
+          "Comm.: commitment; Rec.: recommendation; Value: value statement; Anal.: analysis; Crit.: critique; "
+          "Rep.: reported without a position.", size=r"\footnotesize", group_rows=groups, raw_rows=True)
+
+# agreement (modes)
+h, LA = md_table(r"^Binary 'binding vs other prescriptive' is restricted", rows=60, cols=8, src=ANNEX)
+CN = {"original": "original", "claude-sonnet-5-5": "mid-sized", "claude-opus-5-5": "largest"}
+MEAS = {"all seven modes": "All seven modes", "binding vs other prescriptive (both prescriptive)":
+        "Binding vs other prescriptive", "binding vs any other mode (unrestricted)": "Binding vs any other mode",
+        "prescriptive vs not": "Prescriptive vs not"}
+rows, groups, last = [], {}, None
+for r in LA:
+    key = (r[0], r[1])
+    if key != last:
+        groups[len(rows)] = "%s against %s" % (CN[r[0]][0].upper() + CN[r[0]][1:], CN[r[1]])
+        last = key
+    rows.append([tex(r[2]), MEAS[r[3]], r[4], tex(r[5]), tex(r[6]), tex(r[7])])
+longtable("l_mode_agree", "@{}p{1.15in}p{1.3in}rlll@{}",
+          ["Subset", "Measure", "$n$", "$\\kappa$ [95\\% CI]", "Weighted $\\kappa$", "Weighted agreement"], rows,
+          "Agreement on the mode labels, by pair of coders and subset. Binding vs other prescriptive is restricted "
+          "to statements both coders call prescriptive (the distinction hardness rests on); binding vs any other "
+          "mode uses all statements. Weighted figures weight items to the population. Intervals: 2,000 bootstrap "
+          "resamples within strata; statements from one source are treated as independent. Rows with very small "
+          "$n$ (quote not located) have intervals that understate the uncertainty.", size=r"\scriptsize",
+          group_rows=groups, raw_rows=True)
+
+# tensions: sample
+h, TSm = md_table(r"^##### Sample$", rows=4, cols=5, after=r"^#### Part 2\. Tension classification")
+RES = {"first_prevails": "First side prevails", "second_prevails": "Second side prevails",
+       "balanced_or_conditional": "Balanced or conditional", "left_open": "Left open"}
+rows = [[RES[r[0]], tex(r[1]), r[2], r[3], r[4]] for r in TSm]
+longtable("l_ten_sample", "@{}lrrrr@{}",
+          ["Original resolution", "Population", "Sampled", "Mid-sized coded", "Largest coded"], rows,
+          "Classification of named conflicts: population (tensions named by main-corpus sources, 6,907) and "
+          "sample of 500, stratified by the original resolution class (at least 60 per class).",
+          size=r"\footnotesize", raw_rows=True)
+
+h, TSh = md_table(r"^Full-population values under the original coder", rows=24, cols=6)
+rows, groups, last = [], {}, None
+for r in TSh:
+    key = (r[0], r[1])
+    if key != last:
+        groups[len(rows)] = "%s, %s" % ("Sample of 500" if r[0] == "sample of 500" else "Random subsample re-coded by the largest model (200)", r[1])
+        last = key
+    rows.append([tex(r[2][0].upper() + r[2][1:]), tex(r[3]), tex(r[4]), tex(r[5]) if r[5] else ""])
+longtable("l_ten_shares", "@{}p{1.6in}p{1.18in}p{1.18in}p{1.18in}@{}", ["Quantity", "Original", "Mid-sized", "Largest"],
+          rows,
+          "Headline shares of the conflict analysis under each coder, weighted to the population and unweighted, "
+          "with bootstrap 95\\% intervals and the number of sample items in the base ($n$). The base is value "
+          "conflicts with both sides mapped to a principle under the coder in question. Full-population values "
+          "under the original coder: balance or condition 62.7\\%, left open 13.9\\%, one side prevails 23.4\\%, "
+          "innovation a party 47.2\\%, innovation gives way 74.8\\% (of 436 settled innovation conflicts).",
+          size=r"\scriptsize", group_rows=groups, raw_rows=True)
+
+h, TOv = md_table(r"^Items that a coder counts as a settled innovation conflict", rows=3, cols=11)
+rows = [[CN[r[0]], CN[r[1]]] + r[2:] for r in TOv]
+longtable("l_ten_overlap", "@{}llrrrrrrrrr@{}",
+          ["A", "B", "A", "B", "Both", "Same dir.", "Both give way", "Only A", "Only A, gives way", "Only B",
+           "Only B, gives way"], rows,
+          "Settled innovation conflicts in the sample (unweighted counts): items each coder counts as a settled "
+          "conflict with innovation on one side, items both count, whether they agree on the direction, and items "
+          "only one coder counts. Where both coders count an item, they agree on the direction in every case.",
+          size=r"\scriptsize", raw_rows=True)
+
+rows, groups = [], {}
+for anc, lab in [(r"^### Confusion matrix, resolution: original \(rows\) by claude-sonnet-5-5", "Original (rows) by mid-sized model (columns), 500"),
+                 (r"^### Confusion matrix, resolution: original \(rows\) by claude-opus-5-5", "Original (rows) by largest model (columns), 200"),
+                 (r"^### Confusion matrix, resolution: claude-sonnet-5-5 \(rows\) by claude-opus-5-5", "Mid-sized model (rows) by largest model (columns), 200")]:
+    h, T = md_table(anc, rows=4, cols=5, src=ANNEX)
+    groups[len(rows)] = lab
+    for r in T:
+        rows.append([RES[r[0]]] + r[1:])
+rows_k, groups_k = [], {}
+KN_ = {"value_conflict": "Value conflict", "engineering_tradeoff": "Engineering trade-off", "other": "Other"}
+for anc, lab in [(r"^### Confusion matrix, kind: original \(rows\) by claude-sonnet-5-5", "Original by mid-sized, 500"),
+                 (r"^### Confusion matrix, kind: original \(rows\) by claude-opus-5-5", "Original by largest, 200"),
+                 (r"^### Confusion matrix, kind: claude-sonnet-5-5 \(rows\) by claude-opus-5-5", "Mid-sized by largest, 200")]:
+    h, T = md_table(anc, rows=3, cols=4, src=ANNEX)
+    groups_k[len(rows_k)] = lab
+    for r in T:
+        rows_k.append([KN_[r[0]]] + r[1:])
+longtable("l_ten_conf", "@{}lrrrr@{}", ["", "First prev.", "Second prev.", "Balanced", "Left open"], rows,
+          "Confusion matrices of the resolution class of named conflicts, counts in the sample (not weighted); rows "
+          "are the first coder named.", size=r"\footnotesize", group_rows=groups, raw_rows=True)
+longtable("l_kind_conf", "@{}lrrr@{}", ["", "Value conflict", "Engineering trade-off", "Other"], rows_k,
+          "Confusion matrices of the kind of named tension, counts in the sample (not weighted).",
+          size=r"\footnotesize", group_rows=groups_k, raw_rows=True)
+
+h, TA = md_table(r"^Family of 'other' is 'other'\.", rows=45, cols=7, src=ANNEX)
+rows, groups, last = [], {}, None
+for r in TA:
+    key = (r[0], r[1])
+    if key != last:
+        groups[len(rows)] = "%s against %s" % (CN[r[0]][0].upper() + CN[r[0]][1:], CN[r[1]])
+        last = key
+    rows.append([tex(r[2][0].upper() + r[2][1:]), r[3], tex(r[4]), tex(r[5]), tex(r[6])])
+longtable("l_ten_agree", "@{}p{2.6in}rrll@{}", ["Measure", "$n$", "Agreement", "$\\kappa$ [95\\% CI]",
+                                               "Weighted $\\kappa$"], rows,
+          "Agreement on the classification of named conflicts, by pair of coders. Side A and side B: the codebook "
+          "principle (or its family) on each side of the conflict, ``other'' included. Which side prevails: among "
+          "tensions both coders call settled for one side. Intervals: 2,000 bootstrap resamples within strata.",
+          size=r"\scriptsize", group_rows=groups, raw_rows=True)
+
+
+# ============================================================================ G. criterion check (Part J)
+
+h, JR = md_table(r"^#### Retrieval$", rows=10, cols=2, after=r"^# Part J\.")
+JRN = {"Retrieved, identity check passed automatically": "Retrieved; identity check passed automatically",
+       "Retrieved, identity confirmed by hand": "Retrieved; identity confirmed on reading"}
+rows = []
+for a, b in JR:
+    a = a.replace("**", "")
+    b = b.replace("**", "")
+    rows.append([tex(JRN.get(a, a)), tex(b)])
+tot = sum(lead_int(b.replace("**", "")) for a, b in JR if not a.startswith("**Usable"))
+if lead_int(JR[0][1]) + lead_int(JR[1][1]) != lead_int(JR[2][1].replace("**", "")):
+    die("retrieved documents do not add up to the usable count")
+if tot != 200:
+    die("retrieval outcomes do not sum to 200: %d" % tot)
+longtable("j_retrieval", "@{}p{2.9in}p{2.4in}@{}", ["Outcome", "Documents"], rows,
+          "Retrieval of the 200 reference guidelines. Every usable text is a current live copy; the web archive's "
+          "snapshot host could not be reached, so no archived copy was used. Twelve of the 19 documents excluded on "
+          "reading had passed the automatic identity check (expired or repurposed pages, generic hub pages, home "
+          "pages reached through attachment links).", size=r"\footnotesize", raw_rows=True)
+
+h, JP = md_table(r"^#### Primary result \(Haiku", rows=13, cols=2)
+rows = [[tex(a.replace("model − reference", "model minus reference")), tex(b.replace("–", "--"))] for a, b in JP]
+m = grab(r"Cells: (\d+) both positive, (\d+) reference only, (\d+) model only, (\d+) both negative\. Per document, "
+         r"the reference lists ([\d.]+) categories on average and the closed pass implies ([\d.]+)\.")
+if sum(int(x) for x in m.groups()[:4]) != 1632:
+    die("criterion cells do not sum to 1,632")
+JCELLS = m.groups()
+longtable("j_primary", "@{}p{2.6in}p{2.7in}@{}", ["Pooled over 1,632 document-category cells", "Value (95\\% CI)"], rows,
+          "Criterion check, primary analysis: closed-pass codes of the small model (code $\\geq$1), mapped to the 17 "
+          "reference categories by the majority crosswalk, against the reference coding, 96 documents. Intervals: "
+          "percentile bootstrap over documents (2,000 resamples). Cells: %s both positive, %s reference only, %s "
+          "closed pass only, %s both negative. Per document the reference coding lists %s categories on average and "
+          "the closed pass implies %s. Macro means are unweighted over categories where the measure is defined. "
+          "Sensitivity and specificity are relative to the reference coding. Disagreement can come from either side."
+          % JCELLS, size=r"\footnotesize", raw_rows=True)
+
+h, JC = md_table(r"^\*\*Per category\*\* \(n = 96 each", rows=17, cols=8)
+rows = [[tex(r[0].replace("/", "/\\allowbreak ").replace("&", "and")) if False else
+         tex(r[0]).replace("/", "/\\allowbreak{}")] + [tex(x.replace("−", "-")) for x in r[1:]] for r in JC]
+longtable("j_category", "@{}p{2.15in}rrrrrrr@{}",
+          ["Reference category", "Ref.\\ prev.", "Model prev.", "Sens.", "Spec.", "PPV", "$\\kappa$", "AC1"], rows,
+          "Criterion check by reference category (96 documents each; primary analysis). Ref.\\ prev., Model prev.: "
+          "share of documents positive under the reference coding and under the mapped closed pass. Categories with "
+          "two to four reference-positive documents (intellectual property; children and adolescents) have very wide "
+          "intervals.", size=r"\scriptsize", raw_rows=True)
+
+h, JV = md_table(r"^#### Pre-specified sensitivity analyses", rows=11, cols=7)
+JVN = {"Emphasized only (code = 2)": "Emphasized codes only (code 2)", "Sonnet as coder": "Mid-sized model as coder",
+       "Post hoc: reference passage findable (n = 84)": "Post hoc: a reference passage findable (n = 84)"}
+rows = [[tex(JVN.get(r[0], r[0]))] + [tex(x.replace("–", "--").replace("−", "-")) for x in r[1:]] for r in JV]
+longtable("j_variants", "@{}p{1.75in}rrrllr@{}",
+          ["Variant", "Sens.", "Spec.", "PPV", "$\\kappa$ (95\\% CI)", "AC1 (95\\% CI)", "Spearman"], rows,
+          "Criterion check: the analyses fixed in the plan before coding (pooled over cells, 96 documents unless "
+          "stated), plus one post hoc split added before any agreement was computed. Strict and broad: crosswalk "
+          "with three or with at least one of three model votes. Spearman: rank correlation of category prevalence "
+          "across the 17 categories (bootstrap interval where computed). The live-against-archive split could not be "
+          "formed. The subgroup of three non-English documents is not informative.",
+          size=r"\scriptsize", raw_rows=True)
+
+h, JA = md_table(r"^#### Characterizing disagreements", rows=2, cols=5)
+rows = []
+for r in JA:
+    grp = r[0].replace("Haiku", "closed pass")
+    rows.append([tex(grp), tex(r[1]), tex(r[2]), tex(r[3].replace("–", "--")), tex(r[4])])
+longtable("j_adjud", "@{}p{1.45in}p{0.95in}rp{1.15in}r@{}",
+          ["Cell type", "Cells sampled", "Passage found", "Share (Wilson 95\\% CI)", "Quote verbatim"], rows,
+          "Description of disagreements by a third model (claude-opus-5-5), not a human adjudication. For sampled "
+          "cells where only one side is positive, the model read the closed pass's excerpt with the reference "
+          "category's definition, without any code, and said whether a qualifying passage exists. It was not "
+          "calibrated on concordant cells, so the shares are upper bounds on how often a passage clearly exists, "
+          "and they do not show that either side is right.", size=r"\footnotesize", raw_rows=True)
 
 print("wrote %d tables to %s:" % (len(MADE), OUT_DIR))
 print(" ".join(MADE))
