@@ -120,8 +120,10 @@ The matrix answers the questions an alignment researcher asks of a candidate tar
 ## What the paper contributes (ranked by importance for this reader)
 
 1. **A measured target for embodied AI, and what in it differs from the canonical one after the obvious explanations
-   are removed.** Physical-AI sources state fairness, privacy, transparency, participation and (for most kinds of
-   machine) dignity and ethics much less often than general-AI sources. This holds after adjustment for issuer, region,
+   are removed.** Physical-AI sources state fairness, privacy, transparency and participation much less often than
+   general-AI sources. (Dignity and ethics is lower overall, 0.27, but significantly lower for only 7 of 13 kinds of
+   machine, and higher for care and companion robots: do not list it among the robust contrasts without this
+   qualification.) This holds after adjustment for issuer, region,
    period, document form, language and length; with the 28 principles written for physical AI removed; without weapons
    and defense documents; and, for fairness, for 12 of 13 kinds of machine (Part K). What physical-AI sources add is
    stated in principles specific to machines (operating within defined conditions, physical safety near machines,
