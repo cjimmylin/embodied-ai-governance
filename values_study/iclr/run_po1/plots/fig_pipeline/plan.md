@@ -53,3 +53,17 @@ wording compression).
   (boxes, arrows, text) or #999999 (human-validation box, dashed). Box fill white; rounded corners, 0.8 pt edges.
 - Stage numbers in bold at the start of each box title.
 - Text placed with a measured fit check in plot.py: the script fails if any text line exceeds its box.
+
+## Final layout (after critic rounds; supersedes the column table above where they differ)
+
+- C1 (1.27 in): 1 Collection; 2 Analysis set; green dashed Supplement. Elbow arrows from 2 (grey) and the supplement
+  (green dashed) into 3.
+- C2 (1.56 in): 3 Open pass over 4 Codebook.
+- C3 (1.47 in): 6 Audit (top, dotted link to 3 and to 5), 5 Closed pass (middle, arrow from 4), 7 Human validation
+  (bottom, dashed grey, no arrows; "prepared, not yet done" in #4D4D4D).
+- C4 (0.81 in): Matrix M (arrow from 5) above Questions.
+- Saved at exactly 5.5 x 2.38 in (no tight bbox, so no rescaling at print); plot.py fails if any text line comes
+  within 0.02 in of a box edge or boxes overlap.
+- Wording compressed to fit 8 pt: "independent" (screens) and the origin of the open layer (statements of 3 assigned to
+  the codebook of 4) are carried by the caption, not the image. Abbreviated "N x 128, cells 0, 1, 2" stands for
+  M in {0,1,2}^(N x 128) (a superscript would fall below 8 pt).

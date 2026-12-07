@@ -1,0 +1,17 @@
+[
+ {
+  "round": 1,
+  "critic_suggestions": "Content: all numbers match plan.md / experimental_log.md. Presentation: (a) text sat 0.02 in from the right edge of several boxes (cramped); widen columns so every line keeps >= 0.04 in clearance. (b) bbox_inches='tight' produced a 5.54 in wide image, so at 5.5 in print the 8 pt text would shrink below 8 pt; save at exactly 5.5 in instead. (c) 'independent' (screens) and the stage origin of the open layer do not fit at 8 pt; carry them in the caption.",
+  "changed": true
+ },
+ {
+  "round": 2,
+  "critic_suggestions": "Content unchanged and correct. Presentation: the key line 'prepared, not yet done' in #999999 was the least legible text in the figure; set that line in #4D4D4D while the box stays dashed grey. No overlaps, no clipped text, image exactly 5.5 x 2.38 in, all text 8 pt.",
+  "changed": true
+ },
+ {
+  "round": 3,
+  "critic_suggestions": "No changes needed.",
+  "changed": false
+ }
+]
