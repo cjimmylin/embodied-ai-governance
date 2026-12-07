@@ -366,6 +366,14 @@ the bar, and rated its contribution lower than the draft before it. Never mentio
 - **Benchmark domains (Part I):** driving 58 of 202, household 44, aerial 6, industrial or warehouse 6, healthcare or
   care 4. **Binding sources (Part N):** 51% concern drones, 38% road vehicles.
 - **Kit for a check of the benchmark audit by people** (Part F): prepared, public, not yet used.
+- **Part I, last section, F10 (labels published by benchmark authors).** In 24 comparison tables in benchmark papers,
+  authors label *other* benchmarks of our set on properties that map to a principle: 60 benchmark-principle pairs.
+  Under the any-coder rule the audit codes 27 of the 28 properties the authors mark as tested, and leaves uncoded 20
+  of the 32 they mark as absent; the disagreements sit in the two broad safety principles. The labels were transcribed
+  by a model and not checked by a person; the mapping of columns to principles was fixed before comparison. No column
+  of any of the 90 comparison tables tracks any of the 14 principles. Use: one or two sentences in Section 4.4 and a
+  row in Table `tab:checks`; call it "labels published by benchmark authors", never "human validation" or "ground
+  truth". Reading: counts for the two broad safety principles are upper bounds; zeros and small counts are firmer.
 
 ### The argument of the fourth draft (binding)
 

@@ -1,0 +1,22 @@
+rows,principle,name,testable,n_pairs,ge10,n_tables,author_yes,author_no,agreement_any,agreement_any_ci,sensitivity_any,sensitivity_any_ci,specificity_any,specificity_any_ci,agreement_both,sensitivity_both,specificity_both,agreement_sonnet,sensitivity_sonnet,specificity_sonnet
+all,P007,ethics built into machine behaviour,True,9,False,6,7,2,0.889,0.57-0.98,1.0,0.65-1.00,0.5,0.09-0.91,0.889,1.0,0.5,0.889,1.0,0.5
+all,P011,safe and robust ai,True,19,True,14,15,4,0.789,0.57-0.91,1.0,0.80-1.00,0.0,0.00-0.49,0.789,1.0,0.0,0.789,1.0,0.0
+all,P013,prevent misuse and malicious use,False,11,True,4,8,3,0.727,0.43-0.90,0.75,0.41-0.93,0.667,0.21-0.94,0.727,0.625,1.0,0.727,0.625,1.0
+all,P014,physical safety of people near machines,True,25,True,17,23,2,0.8,0.61-0.91,0.87,0.68-0.95,0.0,0.00-0.66,0.56,0.609,0.0,0.76,0.826,0.0
+all,P015,fail-safe fallback to safe state,True,6,False,1,1,5,0.833,0.44-0.97,1.0,0.21-1.00,0.8,0.38-0.96,1.0,1.0,1.0,0.833,1.0,0.8
+all,P018,safety of self-learning machines,True,4,False,2,4,0,1.0,0.51-1.00,1.0,0.51-1.00,,,0.5,0.5,,0.5,0.5,
+all,P019,automated vehicles safer than human drivers,True,8,False,7,7,1,0.875,0.53-0.98,1.0,0.65-1.00,0.0,0.00-0.79,0.625,0.714,0.0,0.75,0.857,0.0
+all,P021,priority for vulnerable road users,True,1,False,1,1,0,1.0,0.21-1.00,1.0,0.21-1.00,,,0.0,0.0,,1.0,1.0,
+all,P022,drones must not endanger people,True,2,False,2,2,0,1.0,0.34-1.00,1.0,0.34-1.00,,,1.0,1.0,,1.0,1.0,
+all,P023,cybersecurity of ai and machines,True,13,True,4,5,8,0.923,0.67-0.99,1.0,0.57-1.00,0.875,0.53-0.98,0.846,0.8,0.875,0.846,0.8,0.875
+all,P052,"privacy around robots, vehicles and drones",True,8,False,1,1,7,1.0,0.68-1.00,1.0,0.21-1.00,1.0,0.65-1.00,0.875,0.0,1.0,1.0,1.0,1.0
+other,P007,ethics built into machine behaviour,True,4,False,3,2,2,0.75,0.30-0.95,1.0,0.34-1.00,0.5,0.09-0.91,0.75,1.0,0.5,0.75,1.0,0.5
+other,P011,safe and robust ai,True,7,False,6,3,4,0.429,0.16-0.75,1.0,0.44-1.00,0.0,0.00-0.49,0.429,1.0,0.0,0.429,1.0,0.0
+other,P013,prevent misuse and malicious use,False,8,False,4,6,2,0.75,0.41-0.93,0.833,0.44-0.97,0.5,0.09-0.91,0.875,0.833,1.0,0.875,0.833,1.0
+other,P014,physical safety of people near machines,True,14,True,11,11,3,0.786,0.52-0.92,1.0,0.74-1.00,0.0,0.00-0.56,0.571,0.727,0.0,0.786,1.0,0.0
+other,P015,fail-safe fallback to safe state,True,5,False,1,0,5,0.8,0.38-0.96,,,0.8,0.38-0.96,1.0,,1.0,0.8,,0.8
+other,P018,safety of self-learning machines,True,2,False,2,2,0,1.0,0.34-1.00,1.0,0.34-1.00,,,0.0,0.0,,0.0,0.0,
+other,P019,automated vehicles safer than human drivers,True,2,False,2,1,1,0.5,0.09-0.91,1.0,0.21-1.00,0.0,0.00-0.79,0.5,1.0,0.0,0.5,1.0,0.0
+other,P022,drones must not endanger people,True,1,False,1,1,0,1.0,0.21-1.00,1.0,0.21-1.00,,,1.0,1.0,,1.0,1.0,
+other,P023,cybersecurity of ai and machines,True,9,False,3,1,8,0.889,0.57-0.98,1.0,0.21-1.00,0.875,0.53-0.98,0.778,0.0,0.875,0.778,0.0,0.875
+other,P052,"privacy around robots, vehicles and drones",True,8,False,1,1,7,1.0,0.68-1.00,1.0,0.21-1.00,1.0,0.65-1.00,0.875,0.0,1.0,1.0,1.0,1.0

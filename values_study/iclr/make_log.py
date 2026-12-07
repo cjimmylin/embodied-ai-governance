@@ -149,6 +149,8 @@ if os.path.exists(extra):
            "monthly counts, the 600 sampled candidates with screening labels, the 82 included benchmarks with the codes of "
            "both coders (evidence quotes of at most 300 characters), and the tables by kind of system, by setting and under "
            "alternative scope rules.\n"
+           "- Public from the check against labels published by benchmark authors: the transcribed table cells (short "
+           "headings and marks only), the column-to-principle mapping and the script.\n"
            "- Kit for a check of the benchmark audit by people: prepared and public (`benchmark_audit/validation_kit/`), not yet "
            "used by any person. It holds 100 benchmark-principle codes on which both coders agree, to be verified against the "
            "papers (30 on the two most-coded principles, 30 on other safety principles, 40 on other families); 186 "
