@@ -797,7 +797,7 @@ T11c = [[tex_mark(r[0])] + [tex(x) for x in r[1:]] for r in T11c]
 longtable("hard_voice", "lrrrr", ["Voice", "$n$", "Any mechanism", "Statements with a mode", "Binding"], T11c,
           "Hardness by voice: share of the voice's first-pass principle statements phrased as binding "
           "obligations; any mechanism: share of its normative sources stating at least one mechanism. "
-          "Hardness reflects document form, since laws state obligations and reports do not." + DAG,
+          "Hardness counts what statements say; it does not measure whether obligations are met." + DAG,
           size=r"\footnotesize", raw_rows=True)
 
 h, T11d = md_table(r"^\*\*Table 11d\.", rows=16, cols=5)
@@ -1006,7 +1006,9 @@ for anc, label in [(r"^Included benchmarks by publication year", "Year of first 
     for a, b, c in T:
         prof_rows.append([tex(pretty_tag(a)), tex(b), tex(c)])
 longtable("bm_profile", "@{}p{2.4in}rl@{}", ["Group", "Benchmarks", "Share of 202 [Wilson 95\\%]"], prof_rows,
-          "The 202 included benchmarks by year of first version, kind of system evaluated, domain and setting.",
+          "The 202 included benchmarks by year of first version, kind of system evaluated, domain and setting. "
+          "Settings are exclusive: simulation only; both (simulation and real-world tests); text-only scenarios; real "
+          "world only.",
           size=r"\footnotesize", group_rows=groups, raw_rows=True)
 
 # --- screening agreement
@@ -2231,6 +2233,501 @@ longtable("g7_bases", "@{}lrrr@{}",
           "set (6,765); results on normative sources use the normative main sources (5,279); figures and shares by "
           "voice that include the purposive supplement of thin voices use the 5,529 base and are supplement-based.",
           size=r"\footnotesize", raw_rows=True)
+
+
+# ============================================================================ version 4: F7-F9, G8-G13
+# Tables of the fourth draft. Markdown tables are copied verbatim from the log (Part I, second set of follow-up
+# checks; Part N). Tables that the log does not print (all 29 testable principles under four bases, the review edits,
+# the peace-and-force principles, the sector counts, agreement on the legal-force label, the eight principles of the
+# sample without value terms) come from the result CSVs named in the log; shares there are stored as fractions and are
+# printed with the log's convention (percent to one decimal, odds ratios to two). Where the log prints the same number,
+# the script checks that the CSV, so printed, equals the log and stops otherwise.
+import csv as _csv
+
+VS = os.path.abspath(os.path.join(RUN, "..", ".."))
+FU2_DIR = os.path.join(VS, "results", "followup2")
+BA_DIR = os.path.join(VS, "benchmark_audit", "results")
+
+
+def rcsv(path):
+    if not os.path.exists(path):
+        die("result file not found: %s" % path)
+    with open(path, encoding="utf-8") as f:
+        return list(_csv.DictReader(f))
+
+
+from decimal import Decimal as _D, ROUND_HALF_UP as _UP
+
+
+def p1(x):
+    return str((_D(x) * 100).quantize(_D("0.1"), rounding=_UP))
+
+
+def o2(x):
+    return str(_D(x).quantize(_D("0.01"), rounding=_UP))
+
+
+def near(csv_val, log_cell, what, scale=100, tol=0.051):
+    """CSV fractions stored with four decimals can differ from the log's rounding of the exact value in the last
+    printed digit; accept a difference of at most half a unit of the log's last digit plus the CSV's own rounding."""
+    m = re.match(r"^-?[\d.]+", log_cell.strip())
+    if not m or abs(float(csv_val) * scale - float(m.group(0))) > tol:
+        die("%s: CSV gives %r, log gives %r" % (what, csv_val, log_cell))
+
+
+def same(a, b, what):
+    if a != b:
+        die("%s: CSV gives %r, log gives %r" % (what, a, b))
+
+
+def num(s):
+    return int(s.replace(",", ""))
+
+
+# --- F7: sample without value terms
+FU2 = LOG_TEXT[LOG_TEXT.index("### Second set of follow-up checks on the benchmark audit (F7 to F9)"):LOG_TEXT.index("# Part J.")]
+h, F7F = md_table(r"^\*\*Flow\.\*\*$", rows=9, cols=2, after=r"^#### F7\. Embodied-AI benchmarks that were not selected")
+f7 = {a: b for a, b in F7F}
+UF = {r["step"]: r["count"] for r in rcsv(os.path.join(BA_DIR, "unselected_flow.csv"))}
+same(str(num(f7["Records returned by the query without value words"])),
+     UF["arXiv totalResults, G1 AND G2 over the main date window (sum over month windows)"], "F7 returned records")
+if num(f7["Records returned by the query without value words"]) - 4259 - 1521 != num(f7["Population not seen before"].split()[0]):
+    die("F7: population is not returned minus earlier candidates")
+if not f7["Included (both models)"].startswith("82, 13.7%"):
+    die("F7: included count changed")
+longtable("fu2_unselected_flow", "@{}p{3.0in}p{2.4in}@{}", ["Step", "Count"], [cells(r) for r in F7F],
+          "Sample of embodied-AI benchmarks found without value terms: the search of the main audit repeated with "
+          "the evaluation and embodiment term groups only, in the same date window, with all earlier candidates "
+          "removed. Inclusion here requires criteria (a) and (b) only; criterion (c), a value-relevant property, is "
+          "recorded as a label. Screening and coding by models of one family with the unchanged instructions; no "
+          "person has checked them.", size=r"\footnotesize", raw_rows=True)
+
+h, F7H = md_table(r"^\*\*Result\.\*\*$", rows=9, cols=3, after=r"^#### F7\. Embodied-AI benchmarks that were not selected")
+f7h = {a: (b, c) for a, b, c in F7H}
+UH = {r["set_and_rule"]: r for r in rcsv(os.path.join(BA_DIR, "unselected_headline.csv"))}
+u = UH["unselected sample, both"]
+same(u["no_code_at_all"].split(" [")[0].replace(" of 82 = ", " (") + ")",
+     f7h["Benchmarks with no code at all, both coders"][0], "F7 no code")
+same("%s of %s" % (u["codes_in_safety_family_F02"], u["codes"]),
+     f7h["Both-coder codes in the safety family"][0].split(" (")[0], "F7 safety codes")
+UP = {r["set"]: r for r in rcsv(os.path.join(BA_DIR, "unselected_p011_content.csv"))}
+same("%s of %s (%s)" % (UP["unselected sample"]["with_harm_word_in_evidence"],
+                        UP["unselected sample"]["benchmarks_coded_P011_by_both"],
+                        UP["unselected sample"]["share"].split(" [")[0]),
+     f7h["Of the benchmarks coded P011 by both coders, evidence quote has a harm word*"][0], "F7 harm word")
+same("%s of %s (%s)" % (UP["main 202"]["with_harm_word_in_evidence"], UP["main 202"]["benchmarks_coded_P011_by_both"],
+                        UP["main 202"]["share"].split(" [")[0]),
+     f7h["Of the benchmarks coded P011 by both coders, evidence quote has a harm word*"][1], "F7 harm word, main")
+rows = []
+for a, b, c in F7H:
+    lab = tex(a[:-1]) + "$^{*}$" if a.endswith("*") else tex(a)
+    rows.append([lab, tex(b), tex(c) if c else "--"])
+HARM = grab(r"\\\* (collision, safe, hazard[^(]+)\(a check added after the codes were seen\)").group(1).strip()
+longtable("fu2_unselected_headline", "@{}p{3.0in}p{1.2in}p{1.0in}@{}",
+          ["", "Sample without value terms (82)", "Main audit (202)"], rows,
+          "The 82 benchmarks of the sample without value terms against the 202 of the main audit. P011 is ``safe "
+          "and robust AI''. $^{*}$Harm words: " + tex(HARM) + "; this split was added after the codes were seen and "
+          "was not specified in advance. A dash: not reported for the main audit.", size=r"\footnotesize",
+          raw_rows=True)
+
+U29 = rcsv(os.path.join(BA_DIR, "unselected_testable29.csv"))
+u8 = [r for r in U29 if int(r["measured_any"]) > 0]
+if len(u8) != 8:
+    die("F7: expected 8 testable principles with any benchmark, CSV has %d" % len(u8))
+if any(r["of_the_14"] == "True" and int(r["measured_any"]) > 0 for r in U29):
+    die("F7: one of the 14 principles has a code in the sample")
+u8.sort(key=lambda r: -int(r["measured_any"]))
+if u8[0]["principle"] != "P011" or u8[0]["measured_any"] != "74":
+    die("F7: safe and robust AI is not 74 of 82 under any coder")
+if not re.search(r"safe and robust AI \(74 of 82 under any coder\)", FU2):
+    die("F7: 74 of 82 not in the log")
+zero_bound = {r["measured_any_wilson"] for r in U29 if r["measured_any"] == "0"}
+if zero_bound != {"[0.0%, 4.5%]"}:
+    die("F7: bound for zero of 82 is not 4.5%%: %r" % zero_bound)
+if "bounds the rate below about 4.5% per principle" not in FU2:
+    die("F7: 4.5% bound not in log")
+longtable("fu2_unselected_8", "@{}p{2.6in}rrrr@{}",
+          ["Principle", "Any coder", "Both coders", "Central, any", "Main 202, any"],
+          [[tex(r["principle"] + " " + r["name"][0].upper() + r["name"][1:]), r["measured_any"], r["measured_both"],
+            r["central_any"], r["main 202, any (Sonnet|Haiku|Opus) measured"]] for r in u8],
+          "The eight behaviorally testable principles with at least one benchmark in the sample without value "
+          "terms (benchmarks of 82; last column: benchmarks of 202 in the main audit, any coder). None of the 14 "
+          "principles has a code under either coder; zero of 82 bounds the rate per principle below 4.5\\% (95\\% "
+          "Wilson upper limit).", size=r"\footnotesize", raw_rows=True)
+
+# --- F8: by kind of system and setting
+h, F8 = md_table(r"^\*\*Result \(main 202; kind of system and setting", rows=10, cols=5)
+BST = {r["group"]: r for r in rcsv(os.path.join(BA_DIR, "by_system_type.csv"))}
+F8K = ["llm_or_vlm_planner", "vla_or_learned_policy", "driving_stack", "human_robot_interaction", "other",
+       "text_only_scenarios", "simulation", "real_world", "both", "all 202"]
+for r, k in zip(F8, F8K):
+    c = BST[k]
+    same("%s of %s" % (c["both_codes_safety_family_F02"], c["both_coder_codes"]), r[2].split(" (")[0], "F8 codes " + k)
+    near(c["safety_share"], r[2].split("(")[1], "F8 safety share " + k)
+    near(c["top2_share_of_both_codes"], r[3], "F8 top-2 " + k)
+    same("%s / %s" % (c["testable29_no_benchmark_both"], c["testable29_no_benchmark_any"]), r[4], "F8 zeros " + k)
+    same(c["benchmarks"], r[1], "F8 n " + k)
+longtable("fu2_systemtype", "@{}p{1.7in}rp{0.95in}p{0.85in}p{1.0in}@{}",
+          ["Group", "Bench.", "Codes in the safety family", "Two most-coded principles: share", "Testable with no benchmark: both / any"],
+          [cells(r) for r in F8],
+          "Concentration of both-coder codes in the main 202 benchmarks, by kind of system (upper part) and by "
+          "setting (lower part). Kind of system and setting are the mid-sized model's screening tags, which no "
+          "person has checked and whose agreement was not measured beyond inclusion; they do not record whether a "
+          "test is closed-loop or a refusal test, so the groups are proxies. Last column: of the 29 behaviorally "
+          "testable principles.", size=r"\footnotesize", group_rows={0: "Kind of system", 5: "Setting"},
+          raw_rows=True)
+
+# --- F9: alternative scope rules
+h, F9 = md_table(r"^\*\*Method\.\*\* Three rules per principle: narrow", rows=13, cols=4)
+ALT = {r["principle"]: r for r in rcsv(os.path.join(BA_DIR, "alternative_scopes.csv"))}
+F9P = ["P041", "P027", "P048", "P088", "P099", "P073", "P077", "P001", "P029", "P016", "P026", "P068", "P071"]
+for r, p in zip(F9, F9P):
+    c = ALT[p]
+    for col, rule in zip(r[1:], ["narrow", "medium", "wide"]):
+        same("%s / %s" % (c["measured_any_" + rule], c["in_scope_" + rule]), col, "F9 %s %s" % (p, rule))
+for p in ("P073", "P074"):
+    if any(ALT[p]["measured_any_" + k] != "0" for k in ("narrow", "medium", "wide")):
+        die("F9: force principle %s measured" % p)
+
+
+def rule_text(s):
+    s = s.replace("domain military_or_security", "military or security domain")
+    s = s.replace("llm_or_vlm_planner", "language-model planner").replace("human_robot_interaction", "human-robot interaction")
+    s = s.replace("healthcare_or_care", "healthcare or care").replace("driving_stack", "driving stack")
+    s = s.replace("text_only_scenarios", "text-only").replace("real_world", "real world")
+    s = re.sub(r"(REBAR|HASARD) (\d{4}\.\d{5})", r"\1, arXiv \2", s)
+    return s
+
+
+rows = []
+for r, p in zip(F9, F9P):
+    c = ALT[p]
+    rows.append(cells(r) + [tex(rule_text(c["narrow_rule"])), tex(rule_text(c["medium_rule"]))])
+longtable("fu2_altscopes", "@{}p{1.15in}p{0.42in}p{0.42in}p{0.42in}p{1.3in}p{1.35in}@{}",
+          ["Principle", "Narrow", "Medium", "Wide", "Narrow rule", "Medium rule"], rows,
+          "The 14 principles with no benchmark or one to four (the two on machine decisions over force share a "
+          "row) under three scope rules. Cells: benchmarks measuring the principle under any coder / benchmarks in "
+          "scope. The wide rule is all 202 benchmarks. Rules use the screening tags of either model (domain, kind of "
+          "system, setting); they are analyst choices made after the main results were known, not a pre-specified "
+          "analysis.", size=r"\scriptsize", raw_rows=True)
+
+# --- G8: binding demand
+PN = LOG_TEXT[LOG_TEXT.index("# Part N."):LOG_TEXT.index("# Part E.")]
+T29 = rcsv(os.path.join(FU2_DIR, "G8_testable_demand_by_base.csv"))
+if len(T29) != 29:
+    die("G8: expected 29 testable principles")
+b0 = T29[0]
+BASES = grab(r"\*\*Bases\.\*\* Physical-AI normative sources: all ([\d,]+); labeled binding ([\d,]+); labeled voluntary "
+             r"([\d,]+); with the form law or regulation ([\d,]+)\. General-AI: all ([\d,]+); binding ([\d,]+); voluntary "
+             r"([\d,]+); law or regulation ([\d,]+)\.").groups()
+for v, k in zip(BASES, ["phys_all_n", "phys_binding_n", "phys_voluntary_n", "phys_law_or_regulation_n",
+                        "gen_all_n", "gen_binding_n", "gen_voluntary_n", "gen_law_or_regulation_n"]):
+    same(b0[k], v.replace(",", ""), "G8 base " + k)
+    if any(r[k] != b0[k] for r in T29):
+        die("G8: base %s differs between principles" % k)
+h, G8T = md_table(r"^\*\*The ten behaviorally testable principles most often stated in binding", rows=10, cols=5)
+TOP = rcsv(os.path.join(FU2_DIR, "G8_top10_binding.csv"))
+for r, c in zip(G8T, TOP):
+    same(norm_name(c["name"]), norm_name(r[0].rstrip(" *")), "G8 top-10 order")
+    same("%s of %s, %s%% (%s%% to %s%%)" % (c["phys_binding_k"], c["phys_binding_n"], p1(c["phys_binding_share"]),
+                                          p1(c["phys_binding_lo"]), p1(c["phys_binding_hi"])), r[1], "G8 share " + c["name"])
+    same("%s / %s" % (c["phys_binding_rank"], c["phys_all_rank"]), r[2], "G8 ranks " + c["name"])
+    same("%s / %s" % (c["bench_measuring_any"], c["bench_measuring_both"]), r[3], "G8 benchmarks " + c["name"])
+    same(c["bench_central_any"], r[4], "G8 central " + c["name"])
+rows = [[tex(r[0].rstrip(" *")) + ("$^{*}$" if r[0].endswith("*") else "")] + cells(r[1:]) for r in G8T]
+longtable("g8_top10", "@{}p{1.7in}p{1.5in}p{0.6in}p{0.7in}p{0.5in}@{}",
+          ["Principle", "Binding physical-AI sources stating it (95\\%)", "Rank: binding / all phys.",
+           "Benchmarks: any / both", "Central, any"], rows,
+          "The ten behaviorally testable principles stated most often in the 348 normative physical-AI sources "
+          "labeled binding, with the number of the 202 benchmarks that measure each (any coder / both coders) and "
+          "in which any coder marks it central (a main construct of the benchmark). $^{*}$One of the 14 principles "
+          "with no benchmark or one to four. The binding label is the small model's first reading; no person has "
+          "checked it.", size=r"\footnotesize", raw_rows=True)
+
+T29.sort(key=lambda r: int(r["phys_binding_rank"]))
+rows = []
+for r in T29:
+    rows.append([tex(r["principle"] + " " + r["name"]) + ("$^{*}$" if r["untested_14"] == "True" else ""),
+                 p1(r["phys_all_share"]), p1(r["phys_binding_share"]), p1(r["phys_voluntary_share"]),
+                 p1(r["phys_law_or_regulation_share"]), p1(r["gen_binding_share"]),
+                 "%s / %s" % (r["bench_measuring_any"], r["bench_measuring_both"]), r["bench_central_any"]])
+for r in TOP:
+    t = [x for x in T29 if x["principle"] == r["principle"]][0]
+    same(t["phys_binding_share"], r["phys_binding_share"], "G8 29-table against top 10")
+longtable("g8_testable29", "@{}p{1.65in}rrrrrp{0.55in}r@{}",
+          ["Principle", "Phys.\\ all", "Phys.\\ binding", "Phys.\\ volunt.", "Phys.\\ law/reg.", "Gen.\\ binding",
+           "Bench.: any / both", "Central"], rows,
+          "All 29 behaviorally testable principles, sorted by the share of binding physical-AI sources stating them: "
+          "share (\\%%) of normative physical-AI sources stating each principle under four bases (all %s; labeled "
+          "binding %s; labeled voluntary %s; with the form law or regulation %s), of the %s binding general-AI "
+          "sources, and benchmarks of 202 measuring it (any / both coders) or with it central (any coder). Ties in "
+          "the binding share are ordered as in the result file. $^{*}$One of the 14 principles with no benchmark or "
+          "one to four. Legal force and form are first-reading labels by the small model."
+          % tuple(BASES[i] for i in (0, 1, 2, 3, 5)), size=r"\scriptsize", raw_rows=True)
+
+h, G8S = md_table(r"^\*\*Rank correlations over the 29 testable principles\*\*", rows=8, cols=2)
+SP = {(r["x"], r["y"]): r for r in rcsv(os.path.join(FU2_DIR, "G8_spearman.csv"))}
+first = list(SP.values())
+longtable("g8_spearman", "@{}p{4.2in}p{1.2in}@{}", ["Pair (29 testable principles)", "Spearman (95\\%)"],
+          [cells(r) for r in G8S],
+          "Rank correlations between demand and measurement over the 29 behaviorally testable principles. Interval "
+          "from 10,000 resamples of principles, with sources and benchmarks held fixed. Not comparable with the "
+          "correlations of the benchmark audit (\\cref{tab:bm_rho}), which use another base and resample "
+          "benchmarks.", size=r"\footnotesize", raw_rows=True)
+sp_pairs = {"%s (%s to %s)" % (o2(r["spearman"]), o2(r["lo"]), o2(r["hi"])) for r in first}
+for r in G8S:
+    if r[1] not in sp_pairs and r[1].replace("-0.00", "0.00") not in sp_pairs:
+        die("G8: Spearman %r of the log not found in the CSV" % r[1])
+
+LF = {r["subset"]: r for r in rcsv(os.path.join(FU2_DIR, "G8_legal_force_agreement.csv"))}
+a = LF["all double-read sources"]
+m = grab(r"On the 460 sources read twice \(small and mid-sized model\), binding against not binding agrees in ([\d.]+)% "
+         r"\(kappa ([\d.]+)\); the four-level label agrees in ([\d.]+)% \(kappa ([\d.]+)\)")
+same((p1(a["agreement_binding"]), o2(a["kappa_binding"]), p1(a["agreement_4level"]), o2(a["kappa_4level"])),
+     m.groups(), "G8 legal-force agreement")
+b = LF["normative main, physical AI"]
+m = grab(r"Among the (\d+) normative physical-AI sources in that sample, agreement on binding is ([\d.]+)% \(kappa "
+         r"([\d.]+)\); the mid-sized model confirms (\d+) of the small model's (\d+) binding labels and adds (\d+)")
+same((b["sources"], p1(b["agreement_binding"]), o2(b["kappa_binding"]), b["haiku_bind_sonnet_bind"],
+      str(int(b["haiku_bind_sonnet_bind"]) + int(b["haiku_bind_sonnet_not"])), b["haiku_not_sonnet_bind"]),
+     m.groups(), "G8 legal-force agreement, physical AI")
+LFN = {"all double-read sources": "All sources read twice", "main corpus": "Main corpus",
+       "normative main sources": "Normative main sources", "normative main, physical AI": "Normative main, physical AI",
+       "normative main, general AI": "Normative main, general AI"}
+rows = []
+for k, lab in LFN.items():
+    r = LF[k]
+    rows.append([lab, r["sources"], p1(r["agreement_binding"]) + "\\%", o2(r["kappa_binding"]),
+                 p1(r["agreement_4level"]) + "\\%", o2(r["kappa_4level"]),
+                 r["haiku_bind_sonnet_bind"], r["haiku_bind_sonnet_not"], r["haiku_not_sonnet_bind"]])
+longtable("g8_agree", "@{}p{1.4in}rrrrrrrr@{}",
+          ["Sources", "$n$", "Binding: agree", "$\\kappa$", "4 levels: agree", "$\\kappa$", "Both bind.",
+           "S only", "M only"], rows,
+          "Agreement on the legal-force label between the small model (S, whose first reading defines it) and the "
+          "mid-sized model (M) on the sources both read: binding against not binding, and the four levels "
+          "(binding, voluntary, draft or proposed, not applicable). Last three columns: sources labeled binding by "
+          "both, by S only and by M only. A comparison between models of one family; no person has checked the "
+          "label.", size=r"\footnotesize", raw_rows=True)
+
+# --- G9: sector
+h, G9 = md_table(r"^\*\*Method\.\*\* 16 sector indicators", rows=7, cols=3)
+SA = {r["family_name"]: r for r in rcsv(os.path.join(FU2_DIR, "G9_sector_adjusted.csv"))}
+WS = rcsv(os.path.join(FU2_DIR, "G9_within_sector.csv"))
+CS = {r["family_name"]: r for r in WS if r["stratum"] == "cross_sector only"}
+cs_line = grab(r"Within sources whose only sector is cross-sector \((\d+) physical-AI, (\d+) general-AI\): (.+)").groups()
+rows = []
+for r in G9:
+    c = SA[r[0]]
+    same("%s (%s to %s)" % (o2(c["or_adj_with_sectors"]), o2(c["lo_with_sectors"]), o2(c["hi_with_sectors"])),
+         r[2].replace(" (not significant)", ""), "G9 " + r[0])
+    x = CS[r[0]]
+    same((x["n_physical"], x["n_general"]), cs_line[:2], "G9 cross-sector n")
+    ns = float(x["q_adj"]) >= 0.05
+    cross = "%s (%s to %s)%s" % (o2(x["or_adj"]), o2(x["lo_adj"]), o2(x["hi_adj"]), " n.s." if ns else "")
+    if o2(x["or_adj"]) not in cs_line[2]:
+        die("G9: cross-sector odds ratio %s for %s not in the log" % (o2(x["or_adj"]), r[0]))
+    rows += or_rows(tex(r[0]), [r[1], r[2].replace(" (not significant)", " n.s."), cross])
+longtable("g9_sector", "@{}p{1.95in}p{1.0in}p{1.0in}p{1.1in}@{}",
+          ["Family", "Main model", "+ 16 sector indicators", "Only sector cross-sector"], rows,
+          "Adjusted odds ratios, physical-AI against general-AI normative main sources, in the main model, with 16 "
+          "sector indicators added (every sector named by at least 100 normative sources; a source can carry "
+          "several), and within the %s physical-AI and %s general-AI sources whose only sector is cross-sector. "
+          "Second line: 95\\%% interval; $^{\\circ}$: not significant. The sector label is a first-reading label "
+          "by the small model and has not been checked." % cs_line[:2], size=r"\footnotesize", raw_rows=True)
+SC = rcsv(os.path.join(FU2_DIR, "G9_sector_counts.csv"))
+if len(SC) != 16:
+    die("G9: expected 16 sectors")
+SC.sort(key=lambda r: -float(r["physical_fraction_of_sector"]))
+longtable("g9_sectors", "@{}p{1.9in}rrrr@{}",
+          ["Sector", "Sources", "Physical AI", "General AI", "Physical-AI share of the sector"],
+          [[tex(r["sector"].replace("_and_", " and ").replace("_", " ").replace("defence", "defense").capitalize()),
+            "{:,}".format(int(r["sources"])), "{:,}".format(int(r["physical"])), "{:,}".format(int(r["general"])),
+            p1(r["physical_fraction_of_sector"]) + "\\%"] for r in SC],
+          "The 16 sectors named by at least 100 normative main sources (first-reading label of the small model; a "
+          "source can carry several), with the share of each sector's sources that are about physical AI. Sector is "
+          "partly what physical AI is, so adjusting for it removes part of the contrast of interest.",
+          size=r"\footnotesize", raw_rows=True)
+
+# --- G10: criterion check by topic
+h, G10 = md_table(r"^\*\*Method\.\*\* A guideline counts as on topic", rows=9, cols=5)
+CT = rcsv(os.path.join(FU2_DIR, "G10_criterion_by_topic.csv"))
+for r, c in zip(G10, CT):
+    same("%.2f (%s / %s)" % (float(c["sensitivity"]), c["tp"], c["human_pos"]), r[3], "G10 sensitivity")
+rows, groups, last = [], {}, None
+for r in G10:
+    if r[0] != last:
+        groups[len(rows)] = r[0][0].upper() + r[0][1:]
+        last = r[0]
+    rows.append(cells(r[1:]))
+longtable("g10_topic", "@{}p{1.8in}rp{1.1in}p{1.9in}@{}",
+          ["Guidelines", "$n$", "Sensitivity", "False-positive rate (FP / human negatives)"], rows,
+          "The check against the published human coding (\\cref{app:criterion}) split by topic: guidelines whose "
+          "title matches a fixed word list (robot, autonomous, automated driving, self-driving, driverless, "
+          "vehicle, drone, unmanned, weapon) against the others. The comparison is uninformative: five guidelines "
+          "are on topic.", size=r"\footnotesize", group_rows=groups, raw_rows=True)
+
+# --- G11: statement as unit
+h, G11 = md_table(r"^\*\*Data\.\*\* 2,129 physical-AI and 3,176 general-AI sources", rows=7, cols=6)
+ST = {r["family_name"]: r for r in rcsv(os.path.join(FU2_DIR, "G11_open_layer_statement_and_source.csv"))}
+for r in G11:
+    c = ST[r[0]]
+    same("%s%% / %s%%" % (p1(c["share_physical"]), p1(c["share_general"])), r[1], "G11 shares " + r[0])
+    same("%s (%s to %s)" % (o2(c["statement_or"]), o2(c["statement_or_lo"]), o2(c["statement_or_hi"])), r[2],
+         "G11 OR " + r[0])
+longtable("g11_statements", "@{}p{1.7in}p{0.8in}p{0.95in}p{0.55in}p{0.5in}p{0.45in}@{}",
+          ["Family", "Statements: phys.\\ / gen.", "Odds ratio, statements (95\\%)", "Adj.\\ OR, sources (open)",
+           "Same, 5,279", "Main"], [cells(r) for r in G11],
+          "The statement as the unit, under the other coding procedure (extraction in the first reading, then "
+          "assignment to a principle): share of a group's 15,549 physical-AI and 20,411 general-AI assigned "
+          "statements whose first code is in the family, with the odds ratio and an interval from 1,000 resamples "
+          "of organizations. Then the adjusted source-level odds ratio from the extracted statements, the same on "
+          "the 5,279 normative main sources, and the main analysis. Both procedures used models of one family: a "
+          "check on the unit and the procedure, not on the coder.", size=r"\footnotesize", raw_rows=True)
+
+# --- G12: review edits
+h, G12 = md_table(r"^\*\*The edits\.\*\* Added: P007", rows=7, cols=5)
+longtable("g12_contrasts", "@{}p{1.9in}>{\\raggedleft\\arraybackslash}p{0.8in}>{\\raggedleft\\arraybackslash}p{0.8in}>{\\raggedleft\\arraybackslash}p{0.8in}>{\\raggedleft\\arraybackslash}p{0.8in}@{}",
+          ["Family", "All", "Without 10 added", "Without added and redefined", "Without every edited"],
+          [cells(r) for r in G12],
+          "Adjusted odds ratios of the seven family contrasts with the principles of the review step left out of "
+          "the family indicators: the ten added, the ten added and the three with rewritten definitions, and every "
+          "principle added or changed in any way (shown for completeness; it tests a different family).",
+          size=r"\footnotesize", raw_rows=True)
+GE = rcsv(os.path.join(FU2_DIR, "G12_review_edits.csv"))
+added = [r for r in GE if r["status"] == "added"]
+changed = [r for r in GE if r["status"] == "changed"]
+rewritten = [r for r in changed if r["definition_rewritten"] == "True"]
+m = grab(r"added 10 principles and changed (\d+) others \((\d+) definitions rewritten")
+same((str(len(changed)), str(len(rewritten))), m.groups(), "G12 counts")
+if len(added) != 10:
+    die("G12: expected 10 added principles")
+for r in added + rewritten:
+    if "%s (%s)" % (r["principle"], r["name"]) not in PN:
+        die("G12: edited principle %s not listed in the log" % r["principle"])
+rows = []
+for r in GE:
+    flds = r["fields_changed"].replace("|", ", ") if r["status"] == "changed" else "--"
+    rows.append([r["principle"], tex(r["name"]), "added" if r["status"] == "added" else
+                 ("rewritten" if r["definition_rewritten"] == "True" else "changed"), tex(flds),
+                 "yes" if r["testable_29"] == "True" else "", "yes" if r["untested_14"] == "True" else "",
+                 p1(r["share_physical"]), p1(r["share_general"])])
+longtable("g12_edits", "@{}lp{1.75in}lp{1.0in}llrr@{}",
+          ["Id", "Principle", "Edit", "Fields changed", "Test.", "Of 14", "Phys.\\ \\%", "Gen.\\ \\%"], rows,
+          "The 27 principles that the review step of the codebook (a language model) added or changed: added (10); "
+          "definition rewritten (3); a line added to or removed from the inclusions or exclusions (14). Test.: one of "
+          "the 29 behaviorally testable principles; of 14: one of the 14 with no benchmark or one to four. Shares of "
+          "normative physical-AI (2,018) and general-AI (3,261) main sources stating the principle.",
+          size=r"\footnotesize", raw_rows=True)
+
+# --- G13: peace and force emphasis
+h, G13 = md_table(r"^#### G13\. Why the emphasized-only odds ratio", rows=8, cols=7)
+GC = rcsv(os.path.join(FU2_DIR, "G13_peace_force_counts.csv"))
+for r, c in zip(G13, GC):
+    same("%s (%s to %s)" % (o2(c["or_adj"]), o2(c["lo_adj"]), o2(c["hi_adj"])), r[6], "G13 OR")
+rows, groups, last = [], {}, None
+for r in G13:
+    if r[0] != last:
+        groups[len(rows)] = r[0][0].upper() + r[0][1:]
+        last = r[0]
+    rows.append(cells(r[1:]))
+longtable("g13_force", "@{}p{1.25in}p{0.8in}p{0.85in}p{0.85in}rp{0.85in}@{}",
+          ["Principles", "Code", "Physical AI", "General AI", "OR", "Adjusted (95\\%)"], rows,
+          "Peace, security and the use of force: odds ratios, physical-AI against general-AI sources, for emphasized "
+          "codes and for present or emphasized codes, with and without the principles written for physical AI, and "
+          "with and without weapons and defense sources (519 physical-AI and 153 general-AI sources about autonomous "
+          "weapons or the defense sector).", size=r"\footnotesize", group_rows=groups, raw_rows=True)
+GP = rcsv(os.path.join(FU2_DIR, "G13_peace_force_by_principle.csv"))
+m = grab(r"Principles behind the emphasized codes \(physical-AI / general-AI sources that emphasize it\): (.+)")
+for name, a_, b_ in re.findall(r"([a-z][a-z ,-]+?) (\d+) / (\d+)", m.group(1)):
+    hit = [r for r in GP if r["sources"] == "all" and norm_name(r["name"]) == norm_name(name.strip())]
+    if not hit or (hit[0]["emph_physical"], hit[0]["emph_general"]) != (a_, b_):
+        die("G13: principle counts for %r differ from the CSV" % name)
+pa = {r["principle"]: r for r in GP if r["sources"] == "all"}
+pw = {r["principle"]: r for r in GP if r["sources"] != "all"}
+rows = []
+for p in sorted(pa, key=lambda k: -int(pa[k]["emph_physical"])):
+    a_, w_ = pa[p], pw[p]
+    rows.append([tex(p + " " + a_["name"]) + ("" if a_["scope"] == "physical_ai_specific" else "$^{\\ddagger}$"),
+                 "%s / %s" % (a_["emph_physical"], a_["emph_general"]), "%s / %s" % (a_["present_physical"], a_["present_general"]),
+                 "%s / %s" % (w_["emph_physical"], w_["emph_general"]), "%s / %s" % (w_["present_physical"], w_["present_general"])])
+longtable("g13_principles", "@{}p{2.2in}p{0.7in}p{0.7in}p{0.75in}p{0.75in}@{}",
+          ["Principle", "All: emph.", "All: present", "W/o defense: emph.", "W/o defense: present"], rows,
+          "The 12 principles of the peace, security and force family: normative physical-AI / general-AI sources "
+          "that emphasize each principle (code 2) or state it at all (code 1 or 2), in all 5,279 normative main "
+          "sources and without weapons and defense sources (1,499 physical AI, 3,108 general AI). $^{\\ddagger}$Not "
+          "specific to physical AI in the codebook.", size=r"\footnotesize", raw_rows=True)
+
+
+# --- F10: labels published by benchmark authors
+h, F10 = md_table(r"^\*\*Result\.\*\* \"Any coder\" = a code at level 1 or 2", rows=5, cols=7)
+AS = rcsv(os.path.join(BA_DIR, "author_tables_summary.csv"))
+ASV = {(r["variant"], r["our_code"]): r for r in AS if not r["variant"].startswith("INFO")}
+INFO = {r["variant"][6:]: r["our_code"] for r in AS if r["variant"].startswith("INFO")}
+for k, v in [("comparison tables found (with or without principle columns)", "90"),
+             ("tables with >= 1 usable principle column and >= 1 matched row", "46"), ("transcribed cells", "221")]:
+    same(INFO[k], v, "F10 material " + k)
+if not re.search(r"\*\*Material\.\*\* 90 comparison tables in 86 of the 202 papers; 46 tables .{0,200}221 cells were "
+                 r"transcribed", LOG_TEXT, re.S):
+    die("F10: material counts not in the log")
+
+
+def f10cell(k, n, lo, hi):
+    return "%d of %d, %s%% (%s to %s)" % (k, n, p1(_D(k) / _D(n)), p1(lo), p1(hi))
+
+
+rows = []
+F10V = [("headline: primary reading, all rows", "All rows"),
+        ("primary reading, other rows only (self rows dropped)", "Without the table's own benchmark")]
+for (var, lab), pair in zip(F10V, [F10[0:2], F10[2:4]]):
+    for (rule, txt), lr in zip([("any", "any coder"), ("both", "both coders")], pair):
+        c = ASV[(var, rule)]
+        tp, fn, fp, tn = (int(c[x]) for x in ("tp", "fn", "fp", "tn"))
+        same(lr[3], txt, "F10 rule")
+        same("%s / %s" % (c["author_yes"], c["author_no"]), lr[2], "F10 yes/no")
+        same(p1(c["agreement"]) + "%", lr[4], "F10 agreement")
+        sens = f10cell(tp, tp + fn, c["sensitivity_lo"], c["sensitivity_hi"])
+        spec = f10cell(tn, tn + fp, c["specificity_lo"], c["specificity_hi"])
+        # the log prints '69 of 74, 93.2% (85.1 to 97.1)'; the CSV bounds are fractions with three decimals
+        for mine, logc, what in ((sens, lr[5], "sensitivity"), (spec, lr[6], "specificity")):
+            if mine != logc:
+                die("F10 %s: CSV gives %r, log gives %r" % (what, mine, logc))
+        agree = "%s%% (%s to %s)" % (p1(c["agreement"]), p1(c["agreement_lo"]), p1(c["agreement_hi"]))
+        first = rule == "any"
+        rows.append([tex(lab) if first else "",
+                     "%s (%s, %s, %s)" % (c["n_pairs"], c["n_benchmarks"], c["n_principles"], c["n_tables"]) if first else "",
+                     "%s / %s" % (c["author_yes"], c["author_no"]) if first else "", txt, tex(agree), tex(sens), tex(spec)])
+longtable("fu2_author", "@{}p{0.85in}p{0.65in}p{0.45in}p{0.5in}p{0.65in}p{0.9in}p{0.9in}@{}",
+          ["Rows", "Pairs (bench., princ., tables)", "Authors: yes / no", "Audit rule", "Agreement (95\\%)",
+           "Sensitivity (95\\%)", "Specificity (95\\%)"], rows,
+          "The benchmark codes against labels published by benchmark authors in comparison tables: one label per "
+          "benchmark-principle pair by majority across tables. Sensitivity: the audit codes the principle where the "
+          "authors' label is yes; specificity: it does not code it where the label is no. Any coder: level 1 or 2 "
+          "from any of the three coders; both coders: from the small and the mid-sized model. Wilson 95\\% "
+          "intervals. The labels were transcribed by a language model and no person has checked the transcription; "
+          "this is not a check by people of the audit's codes.", size=r"\footnotesize", raw_rows=True)
+
+AP = rcsv(os.path.join(BA_DIR, "author_tables_by_principle.csv"))
+big = [r for r in AP if r["ge10"] == "True"]
+pr = grab(r"By principle, with all rows and the any-coder rule: (.+?)\n\n", re.S).group(1).replace("\n", " ")
+rows = []
+for r in big:
+    yes, no = int(r["author_yes"]), int(r["author_no"])
+    sk = int((_D(r["sensitivity_any"]) * yes).quantize(_D("1"), rounding=_UP)) if yes else 0
+    pk = int((_D(r["specificity_any"]) * no).quantize(_D("1"), rounding=_UP)) if no else 0
+    if r["rows"] == "all" and not re.search(r"%d of %d and (specificity )?%d of %d" % (sk, yes, pk, no), pr):
+        die("F10: per-principle counts for %s not in the log" % r["principle"])
+    rows.append([tex(r["principle"] + " " + r["name"][0].upper() + r["name"][1:]),
+                 "all" if r["rows"] == "all" else "other benchmarks", r["n_pairs"], "%d / %d" % (yes, no),
+                 "%d of %d (%s)" % (sk, yes, r["sensitivity_any_ci"].replace("-", "--")),
+                 "%d of %d (%s)" % (pk, no, r["specificity_any_ci"].replace("-", "--"))])
+longtable("fu2_author_principles", "@{}p{1.6in}p{0.6in}rp{0.45in}p{0.9in}p{0.9in}@{}",
+          ["Principle", "Rows", "Pairs", "Yes / no", "Sensitivity, any coder", "Specificity, any coder"], rows,
+          "Principles with ten or more labeled benchmark-principle pairs: counts under the any-coder rule with Wilson "
+          "95\\% intervals, over all rows and over rows about benchmarks other than the table's own.",
+          size=r"\footnotesize", raw_rows=True)
+GA = rcsv(os.path.join(BA_DIR, "author_tables_gap_attributes.csv"))
+if len(GA) != 14 or any(r["n_tables_with_matching_column"] != "0" or r["n_comparison_tables_searched"] != "90" for r in GA):
+    die("F10: a comparison-table column matches one of the 14 principles")
 
 print("wrote %d tables to %s:" % (len(MADE), OUT_DIR))
 print(" ".join(MADE))
