@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); VS = os.path.dirname(HERE)
 
 
 def demote(text, by=2):
+    if not by: return text
     out, fence = [], False
     for line in text.split("\n"):
         if line.startswith("```"):
@@ -31,6 +32,31 @@ def us(text):
                  ("human-centred", "human-centered"), ("Human-centred", "Human-centered"), ("judgement", "judgment")):
         text = text.replace(a, b)
     return text
+
+
+ANNEX = []
+
+
+def cut(text, start, end, title, keep=None):
+    """Move the lines from the first line containing `start` up to (not including) the next line containing `end` into
+    the annex under `title`, leaving a pointer. `keep` (a function of the moved lines) may return lines to leave in place."""
+    L = text.split("\n")
+    i = next(k for k, x in enumerate(L) if start in x)
+    j = next(k for k in range(i + 1, len(L)) if end in L[k])
+    moved = L[i:j]; kept = keep(moved) if keep else []
+    ANNEX.append("## " + title + "\n\n" + "\n".join(moved).strip())
+    return "\n".join(L[:i] + kept + ["", f"*[Detail tables moved to `experimental_log_annex.md`, section \"{title}\". Numbers there may be cited.]*", ""] + L[j:])
+
+
+def keep_blocks(prefixes):
+    """For A5: keep the per-family blocks whose bold title starts with one of `prefixes`."""
+    def f(moved):
+        out, on = [], False
+        for x in moved:
+            if x.startswith("**"): on = any(x.startswith("**" + q) for q in prefixes)
+            if on: out.append(x)
+        return out
+    return f
 
 
 parts = []
@@ -94,6 +120,10 @@ The audit's own summary follows unchanged except for heading levels and spelling
 """
     s = open(os.path.join(A, "SUMMARY.md")).read()
     c = open(os.path.join(A, "COVERAGE_RULES.md")).read()
+    s = cut(s, "3. Per principle (128)", "4. Coverage of behaviourally testable principles, Sonnet codes",
+            "Part I: number of benchmarks measuring each of the 128 principles (mid-sized model's codes and both coders)")
+    s = cut(s, "4. Coverage of behaviourally testable principles, strict intersection", "9. Reliability",
+            "Part I: sections 4 to 8 of the benchmark audit under the both-coders rule (the table 'Coverage under three rules' in the log has the main figures)")
     parts.append(intro + "\n" + us(demote(s)) + "\n\n" + us(demote(c.replace("# Coverage under three rules", "# Coverage under three rules (families, sets of principles, demand, concentration)"))))
 
 C = os.path.join(VS, "criterion_check", "results", "SUMMARY.md")
@@ -108,6 +138,16 @@ it is not a validation of the 128-code matrix, and the human validation planned 
 The study's own summary follows unchanged except for heading levels and spelling.
 """
     parts.append(intro + "\n" + us(demote(open(C).read())))
+else:
+    parts.append("""# Part J. Study C: the closed pass against published human coding (criterion check)
+
+**Status: running; results are not available yet and will replace this note before the paper is written.** The
+unchanged closed pass is being run on a published set of 200 AI-ethics guidelines that another research team coded by
+hand into 17 categories, with a crosswalk from the 128 principles to those categories fixed before any comparison.
+Plan for it: one or two sentences in the method, one row group in the table of checks on the coding, one short
+paragraph in the results on reliability, and one appendix section. Write no number and no outcome for this study until
+this part holds its summary.
+""")
 
 K = os.path.join(VS, "results", "sensitivity", "SUMMARY.md")
 if os.path.exists(K):
@@ -122,7 +162,17 @@ wording.
 
 The analyses' own summary follows unchanged except for heading levels and spelling.
 """
-    parts.append(intro + "\n" + us(demote(open(K).read())))
+    k = open(K).read()
+    k = cut(k, "Non-specific principles that differ (q < 0.05 in script 50)", "##### Family-level adjusted odds ratios",
+            "Part K, A1: adjusted contrasts of the non-specific principles that differ (q < 0.05)")
+    k = cut(k, "**(ii) robots_in_general**", "Compact view, adjusted odds ratios",
+            "Part K, A2: all 16 family contrasts for each kind of machine (the compact view in the log has the ten main families)")
+    i4 = k.index("## A4."); h4, t4 = k[:i4], k[i4:]
+    k = h4 + cut(t4, "#### Result tables", "## A5.", "Part K, A4: coder agreement by group, full tables (the prose in the log states the main figures)")
+    i5 = k.index("## A5."); head, tail = k[:i5], k[i5:]
+    tail = cut(tail, "**Human dignity, ethics", "## A6.", "Part K, A5: differential-error grids for every family with a significant contrast",
+               keep=keep_blocks(("Fairness", "Privacy")))
+    parts.append(intro + "\n" + us(demote(head + tail)))
 
 L = os.path.join(VS, "results", "reliability_modes_tensions", "SUMMARY.md")
 if os.path.exists(L):
@@ -135,7 +185,18 @@ family measures consistency, not accuracy.
 
 The study's own summary follows unchanged except for heading levels and spelling.
 """
-    parts.append(intro + "\n" + us(demote(open(L).read())))
+    l = open(L).read()
+    l = cut(l, "### Confusion matrix: original (rows) by claude-sonnet-5-5", "### Agreement", "Part L: confusion matrices of the mode labels")
+    l = cut(l, "### Confusion matrix, resolution: original (rows) by claude-sonnet-5-5", "### Agreement", "Part L: confusion matrices of the conflict classification")
+    l = cut(l, "### Agreement", "### Mode distribution in the population", "Part L: agreement tables for the mode labels (the section 'What the numbers show' in the log states the main figures)")
+    i2 = l.index("## Part 2."); l = l[:i2] + cut(l[i2:], "### Agreement", "### Headline shares under each coder",
+                                             "Part L: agreement tables for the conflict classification (the section 'What the numbers show' in the log states the main figures)")
+    parts.append(intro + "\n" + us(demote(l)))
 
 open(os.path.join(HERE, "log_extra.md"), "w").write("\n\n".join(parts) + "\n")
+os.makedirs(os.path.join(HERE, "raw_materials2"), exist_ok=True)
+open(os.path.join(HERE, "raw_materials2", "experimental_log_annex.md"), "w").write(
+    "# Annex to the experimental log: detail tables\n\nThese tables were moved out of Parts I, K and L of `experimental_log.md` to keep "
+    "the log readable. They are part of the record: any number here may be cited, and the appendix should be built from them by script.\n\n"
+    + us(demote("\n\n".join(ANNEX), 0)) + "\n")
 print("parts:", len(parts), "| words:", sum(len(p.split()) for p in parts))

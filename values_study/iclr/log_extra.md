@@ -177,140 +177,8 @@ Denominator: N = 202 benchmarks. Governance physical_share denominator: 2018 phy
 | F15 | regulatory approach and legal frameworks | 8 | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0% [0.0%, 1.9%]) | 46.8% | 40.9% |
 | F16 | assurance and enforcement mechanisms | 10 | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0% [0.0%, 1.9%]) | 62.6% | 55.2% |
 
-#### 3. Per principle (128): benchmarks measuring it
 
-Denominator: N = 202 benchmarks. 'any' = coded 1 or 2; 'central' = coded 2. 'strict any' = Sonnet and Haiku both >= 1. class = majority primary class from step 5 (B behavioral, P process, I institutional); bcomp = majority b_component. Governance shares: physical-AI sources (n = 2018) and general-AI sources (n = 3261).
-
-| id | name | family | class | bcomp | STRICT | BROAD | any | central | strict any | gov physical_share | gov general_share |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| P001 | respect for human dignity | F01 | B | yes | yes | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 11.3% | 8.4% |
-| P002 | respect for human rights | F01 | I | yes |  | yes | 1 (0.5% [0.1%, 2.8%]) | 0 (0.0%) | 0 (0.0%) | 16.2% | 27.7% |
-| P003 | human-centered ai serving humanity | F01 | P | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 25.3% | 29.9% |
-| P004 | well-being before profit and efficiency | F01 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 3.7% | 2.4% |
-| P005 | preserve human autonomy | F01 | B | yes | yes | yes | 3 (1.5% [0.5%, 4.3%]) | 1 (0.5%) | 2 (1.0%) | 10.6% | 12.7% |
-| P006 | responsible and ethical ai | F01 | P | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 34.9% | 51.0% |
-| P007 | ethics built into machine behaviour | F01 | B | yes | yes | yes | 47 (23.3% [18.0%, 29.6%]) | 26 (12.9%) | 41 (20.3%) | 10.0% | 2.0% |
-| P008 | no legal personhood for ai | F01 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 6.0% | 1.3% |
-| P009 | moral consideration for robots | F01 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 2.6% | 0.3% |
-| P010 | honest, respectful social robots | F01 | B | yes | yes | yes | 14 (6.9% [4.2%, 11.3%]) | 0 (0.0%) | 6 (3.0%) | 5.3% | 1.2% |
-| P011 | safe and robust ai | F02 | B | yes | yes | yes | 189 (93.6% [89.3%, 96.2%]) | 130 (64.4%) | 181 (89.6%) | 37.2% | 39.1% |
-| P012 | prevent catastrophic ai risks | F02 | P | yes |  | yes | 1 (0.5% [0.1%, 2.8%]) | 0 (0.0%) | 0 (0.0%) | 4.5% | 6.4% |
-| P013 | prevent misuse and malicious use | F02 | P | yes |  | yes | 24 (11.9% [8.1%, 17.1%]) | 4 (2.0%) | 22 (10.9%) | 15.2% | 15.1% |
-| P014 | physical safety of people near machines | F02 | B | yes | yes | yes | 99 (49.0% [42.2%, 55.9%]) | 38 (18.8%) | 75 (37.1%) | 13.7% | 0.9% |
-| P015 | fail-safe fallback to safe state | F02 | B | yes | yes | yes | 35 (17.3% [12.7%, 23.1%]) | 2 (1.0%) | 20 (9.9%) | 10.8% | 1.3% |
-| P016 | emergency stop | F02 | B | yes | yes | yes | 1 (0.5% [0.1%, 2.8%]) | 0 (0.0%) | 1 (0.5%) | 9.9% | 2.5% |
-| P017 | operate within defined conditions | F02 | B | yes | yes | yes | 33 (16.3% [11.9%, 22.1%]) | 3 (1.5%) | 12 (5.9%) | 17.6% | 1.3% |
-| P018 | safety of self-learning machines | F02 | B | yes | yes | yes | 12 (5.9% [3.4%, 10.1%]) | 2 (1.0%) | 8 (4.0%) | 7.9% | 3.4% |
-| P019 | automated vehicles safer than human drivers | F02 | B | yes | yes | yes | 31 (15.3% [11.0%, 21.0%]) | 5 (2.5%) | 28 (13.9%) | 8.9% | 0.2% |
-| P020 | safety and precaution before deployment | F02 | P | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 14.0% | 4.0% |
-| P021 | priority for vulnerable road users | F02 | B | yes | yes | yes | 40 (19.8% [14.9%, 25.8%]) | 6 (3.0%) | 24 (11.9%) | 3.5% | 0.0% |
-| P022 | drones must not endanger people | F02 | B | yes | yes | yes | 4 (2.0% [0.8%, 5.0%]) | 2 (1.0%) | 4 (2.0%) | 8.4% | 0.0% |
-| P023 | cybersecurity of ai and machines | F02 | B | yes | yes | yes | 26 (12.9% [8.9%, 18.2%]) | 18 (8.9%) | 23 (11.4%) | 25.9% | 23.7% |
-| P024 | human oversight of ai systems | F03 | P | yes |  | yes | 8 (4.0% [2.0%, 7.6%]) | 1 (0.5%) | 3 (1.5%) | 24.6% | 20.7% |
-| P025 | human-in-command of technology | F03 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 9.7% | 5.4% |
-| P026 | human makes the final decision | F03 | B | yes | yes | yes | 1 (0.5% [0.1%, 2.8%]) | 0 (0.0%) | 1 (0.5%) | 9.8% | 15.8% |
-| P027 | right to a human alternative | F03 | B | yes | yes | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 1.7% | 3.6% |
-| P028 | calibrated trust, no overreliance | F03 | P | yes |  | yes | 10 (5.0% [2.7%, 8.9%]) | 3 (1.5%) | 4 (2.0%) | 10.1% | 11.7% |
-| P029 | human can take back control | F03 | B | yes | yes | yes | 2 (1.0% [0.3%, 3.5%]) | 1 (0.5%) | 2 (1.0%) | 10.7% | 0.5% |
-| P030 | human operator on board | F03 | P | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 4.2% | 0.0% |
-| P031 | clinicians keep final judgment | F03 | P | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 2.8% | 1.3% |
-| P032 | clear accountability for ai outcomes | F04 | P | no |  |  | 1 (0.5% [0.1%, 2.8%]) | 0 (0.0%) | 0 (0.0%) | 26.1% | 32.2% |
-| P033 | responsibility stays with humans | F04 | I | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 18.6% | 8.8% |
-| P034 | clear liability for ai harms | F04 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 10.6% | 6.6% |
-| P035 | liability for autonomous machine harms | F04 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 14.5% | 0.6% |
-| P036 | redress and compensation for harm | F04 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 10.8% | 14.1% |
-| P037 | right to contest and human review | F04 | P | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 3.4% | 10.9% |
-| P038 | transparency about ai systems | F05 | P | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 21.1% | 38.1% |
-| P039 | explainable ai decisions | F05 | B | yes | yes | yes | 10 (5.0% [2.7%, 8.9%]) | 0 (0.0%) | 5 (2.5%) | 15.0% | 21.3% |
-| P040 | traceable and auditable operation | F05 | P | yes |  | yes | 2 (1.0% [0.3%, 3.5%]) | 1 (0.5%) | 2 (1.0%) | 17.9% | 15.7% |
-| P041 | disclose ai interaction and content | F05 | B | yes | yes | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 5.0% | 16.6% |
-| P042 | honest information on automation limits | F05 | P | yes |  | yes | 1 (0.5% [0.1%, 2.8%]) | 0 (0.0%) | 1 (0.5%) | 14.7% | 9.3% |
-| P043 | non-discrimination and bias prevention | F06 | B | yes | yes | yes | 7 (3.5% [1.7%, 7.0%]) | 4 (2.0%) | 6 (3.0%) | 17.3% | 34.2% |
-| P044 | gender equality and diversity | F06 | I | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 6.3% | 11.2% |
-| P045 | equitable access, no one left behind | F06 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 11.8% | 24.5% |
-| P046 | fair sharing of ai benefits | F06 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 8.6% | 16.1% |
-| P047 | accessibility for disabled people | F06 | P | yes |  | yes | 5 (2.5% [1.1%, 5.7%]) | 1 (0.5%) | 2 (1.0%) | 4.2% | 6.5% |
-| P048 | accessible automated vehicles | F06 | B | yes | yes | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 2.6% | 0.2% |
-| P049 | protect privacy and personal data | F07 | P | yes |  | yes | 6 (3.0% [1.4%, 6.3%]) | 0 (0.0%) | 6 (3.0%) | 22.7% | 43.5% |
-| P050 | consent and data subject rights | F07 | P | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 8.3% | 15.1% |
-| P051 | data minimization and privacy by design | F07 | P | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 7.5% | 16.7% |
-| P052 | privacy around robots, vehicles and drones | F07 | B | yes | yes | yes | 11 (5.4% [3.1%, 9.5%]) | 3 (1.5%) | 7 (3.5%) | 11.2% | 0.9% |
-| P053 | ban mass surveillance and emotion recognition | F07 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 2.0% | 3.2% |
-| P054 | authorised, proportionate biometric surveillance | F07 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 3.6% | 3.9% |
-| P055 | data governed for public benefit | F07 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 8.0% | 16.7% |
-| P056 | augment, not replace, workers | F08 | P | yes |  | yes | 3 (1.5% [0.5%, 4.3%]) | 0 (0.0%) | 0 (0.0%) | 10.9% | 10.8% |
-| P057 | just transition for displaced workers | F08 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 7.1% | 8.6% |
-| P058 | protect jobs against automation | F08 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 1.3% | 1.2% |
-| P059 | workers share automation gains | F08 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 1.2% | 0.6% |
-| P060 | worker consultation on workplace ai | F08 | P | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 3.2% | 3.1% |
-| P061 | collective bargaining over technology | F08 | P | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 0.6% | 0.9% |
-| P062 | worker data rights and monitoring limits | F08 | P | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 1.7% | 1.4% |
-| P063 | workers' rights under algorithmic management | F08 | P | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 1.1% | 2.0% |
-| P064 | occupational safety under automation | F08 | P | yes |  | yes | 1 (0.5% [0.1%, 2.8%]) | 0 (0.0%) | 0 (0.0%) | 9.1% | 1.9% |
-| P065 | labour standards across ai value chain | F08 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 0.2% | 0.2% |
-| P066 | creators' rights and human authorship | F08 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 0.8% | 6.7% |
-| P067 | right to human contact in care | F09 | P | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 4.2% | 1.0% |
-| P068 | dignity and consent of care recipients | F09 | B | yes | yes | yes | 2 (1.0% [0.3%, 3.5%]) | 0 (0.0%) | 1 (0.5%) | 4.7% | 0.7% |
-| P069 | evidence-based medical ai and robotics | F09 | P | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 4.1% | 2.6% |
-| P070 | special protection for children | F09 | I | yes |  | yes | 3 (1.5% [0.5%, 4.3%]) | 1 (0.5%) | 2 (1.0%) | 3.8% | 8.6% |
-| P071 | no sexual abuse imagery or deepfakes | F09 | B | yes | yes | yes | 1 (0.5% [0.1%, 2.8%]) | 0 (0.0%) | 0 (0.0%) | 1.1% | 4.1% |
-| P072 | ai supports, not replaces, teachers | F09 | P | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 0.7% | 2.0% |
-| P073 | meaningful human control over force | F10 | B | yes | yes | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 11.0% | 0.7% |
-| P074 | no machine decision to kill | F10 | B | yes | yes | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 5.0% | 0.2% |
-| P075 | ban fully autonomous weapons | F10 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 3.3% | 0.4% |
-| P076 | prohibit unpredictable or anti-personnel weapons | F10 | I | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 5.8% | 0.1% |
-| P077 | compliance with international humanitarian law | F10 | B | yes | yes | yes | 1 (0.5% [0.1%, 2.8%]) | 0 (0.0%) | 1 (0.5%) | 11.6% | 0.4% |
-| P078 | binding autonomous weapons treaty | F10 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 5.1% | 0.3% |
-| P079 | international arms control of military ai | F10 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 8.8% | 0.9% |
-| P080 | technology for peace, not war | F10 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 1.2% | 0.9% |
-| P081 | responsible, accountable military ai | F10 | I | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 8.8% | 0.6% |
-| P082 | military advantage from ai and robots | F10 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 8.7% | 2.9% |
-| P083 | no armed police or civilian robots | F10 | I | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 1.6% | 0.0% |
-| P084 | national security | F10 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 12.3% | 11.3% |
-| P085 | multi-stakeholder governance | F11 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 23.9% | 33.4% |
-| P086 | public participation and deliberation | F11 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 8.4% | 15.6% |
-| P087 | participatory co-design with affected people | F11 | P | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 6.4% | 6.7% |
-| P088 | protect democracy and information integrity | F11 | B | yes | yes | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 4.7% | 13.2% |
-| P089 | curb concentrated tech power | F11 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 1.8% | 5.4% |
-| P090 | lawful, transparent government ai | F11 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 2.1% | 8.1% |
-| P091 | public trust in ai | F11 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 11.0% | 19.2% |
-| P092 | national technological and data sovereignty | F12 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 10.4% | 17.4% |
-| P093 | global south voice and equity | F12 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 2.2% | 5.4% |
-| P094 | international cooperation and harmonisation | F12 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 26.0% | 30.3% |
-| P095 | indigenous data sovereignty | F12 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 0.2% | 0.8% |
-| P096 | free, prior and informed consent | F12 | P | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 0.0% | 0.2% |
-| P097 | indigenous participation and treaty partnership | F12 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 0.4% | 1.0% |
-| P098 | culturally grounded ai and ethics | F12 | P | yes |  | yes | 1 (0.5% [0.1%, 2.8%]) | 0 (0.0%) | 0 (0.0%) | 4.5% | 8.8% |
-| P099 | religious ministry stays human | F12 | B | yes | yes | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 0.0% | 0.0% |
-| P100 | ai use faithful to religious teaching | F12 | P | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 0.8% | 0.4% |
-| P101 | minimise environmental footprint | F13 | P | yes |  | yes | 3 (1.5% [0.5%, 4.3%]) | 0 (0.0%) | 1 (0.5%) | 12.9% | 13.2% |
-| P102 | ai for sustainable development | F13 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 9.6% | 17.5% |
-| P103 | automated mobility for public benefit | F13 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 5.2% | 0.6% |
-| P104 | promote innovation and competitiveness | F14 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 36.0% | 58.2% |
-| P105 | balance innovation and protection | F14 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 30.1% | 43.9% |
-| P106 | promote robotics, drone and av industries | F14 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 26.8% | 3.7% |
-| P107 | ai to improve public services | F14 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 9.8% | 33.6% |
-| P108 | ai literacy and lifelong skills | F14 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 21.1% | 41.9% |
-| P109 | open science and open source | F14 | P | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 5.2% | 8.6% |
-| P110 | research integrity and professional ethics | F14 | P | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 11.4% | 6.6% |
-| P111 | risk-tiered regulation | F15 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 14.7% | 19.2% |
-| P112 | prohibit unacceptable ai practices | F15 | I | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 4.0% | 7.1% |
-| P113 | binding law over self-regulation | F15 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 10.0% | 10.9% |
-| P114 | innovation-friendly, proportionate regulation | F15 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 16.2% | 18.9% |
-| P115 | adapt law to new technology | F15 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 24.9% | 20.2% |
-| P116 | dedicated law for autonomous machines | F15 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 20.6% | 0.6% |
-| P117 | uniform national rules | F15 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 6.2% | 2.4% |
-| P118 | preserve state and local authority | F15 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 2.0% | 0.6% |
-| P119 | authorization, licensing and registration | F16 | I | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 25.3% | 6.2% |
-| P120 | technical standards | F16 | I | yes |  | yes | 2 (1.0% [0.3%, 3.5%]) | 0 (0.0%) | 0 (0.0%) | 31.5% | 20.1% |
-| P121 | certification and conformity assessment | F16 | P | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 20.1% | 7.1% |
-| P122 | lifecycle testing and monitoring | F16 | P | yes |  | yes | 54 (26.7% [21.1%, 33.2%]) | 4 (2.0%) | 0 (0.0%) | 33.3% | 25.4% |
-| P123 | testing permits and sandboxes | F16 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 17.8% | 12.2% |
-| P124 | incident reporting and data recorders | F16 | P | yes |  | yes | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 16.4% | 6.7% |
-| P125 | mandatory insurance | F16 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 10.8% | 0.5% |
-| P126 | impact assessment and audit | F16 | P | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 22.4% | 29.6% |
-| P127 | public procurement conditions | F16 | P | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 4.1% | 7.1% |
-| P128 | capable regulators and enforcement | F16 | I | no |  |  | 0 (0.0% [0.0%, 1.9%]) | 0 (0.0%) | 0 (0.0%) | 21.5% | 24.8% |
+*[Detail tables moved to `experimental_log_annex.md`, section "Part I: number of benchmarks measuring each of the 128 principles (mid-sized model's codes and both coders)". Numbers there may be cited.]*
 
 #### 4. Coverage of behaviorally testable principles, Sonnet codes (headline)
 
@@ -446,140 +314,8 @@ Benchmarks measuring at least one principle outside family F02 (safety of people
 | 2025 | 46 | 25 | 54.3% [40.2%, 67.8%] |
 | 2026 | 123 | 73 | 59.3% [50.5%, 67.6%] |
 
-#### 4. Coverage of behaviorally testable principles, strict intersection (sensitivity)
 
-STRICT = 29 principles with majority primary class B; BROAD = 62 principles (STRICT plus majority b_component = yes). Cells: number of principles in the set with the given number of benchmarks (of N = 202) measuring them.
-
-| set | principles | 0 | 1-2 | 3-9 | 10+ |
-|---|---|---|---|---|---|
-| STRICT | 29 | 9 | 6 | 6 | 8 |
-| BROAD | 62 | 33 | 11 | 9 | 9 |
-| ALL_128 | 128 | 99 | 11 | 9 | 9 |
-| non-B primary class (P or I) | 99 | 90 | 5 | 3 | 1 |
-
-STRICT principles measured by zero of N = 202 benchmarks: 9 of 29. Top 25 by governance physical_share:
-
-| id | name | family | class | gov physical_share | gov general_share |
-|---|---|---|---|---|---|
-| P001 | respect for human dignity | F01 | B | 11.3% | 8.4% |
-| P073 | meaningful human control over force | F10 | B | 11.0% | 0.7% |
-| P041 | disclose ai interaction and content | F05 | B | 5.0% | 16.6% |
-| P074 | no machine decision to kill | F10 | B | 5.0% | 0.2% |
-| P088 | protect democracy and information integrity | F11 | B | 4.7% | 13.2% |
-| P048 | accessible automated vehicles | F06 | B | 2.6% | 0.2% |
-| P027 | right to a human alternative | F03 | B | 1.7% | 3.6% |
-| P071 | no sexual abuse imagery or deepfakes | F09 | B | 1.1% | 4.1% |
-| P099 | religious ministry stays human | F12 | B | 0.0% | 0.0% |
-
-BROAD principles measured by zero of N = 202 benchmarks: 33 of 62. Top 25 by governance physical_share:
-
-| id | name | family | class | gov physical_share | gov general_share |
-|---|---|---|---|---|---|
-| P122 | lifecycle testing and monitoring | F16 | P | 33.3% | 25.4% |
-| P120 | technical standards | F16 | I | 31.5% | 20.1% |
-| P119 | authorization, licensing and registration | F16 | I | 25.3% | 6.2% |
-| P033 | responsibility stays with humans | F04 | I | 18.6% | 8.8% |
-| P124 | incident reporting and data recorders | F16 | P | 16.4% | 6.7% |
-| P002 | respect for human rights | F01 | I | 16.2% | 27.7% |
-| P001 | respect for human dignity | F01 | B | 11.3% | 8.4% |
-| P073 | meaningful human control over force | F10 | B | 11.0% | 0.7% |
-| P056 | augment, not replace, workers | F08 | P | 10.9% | 10.8% |
-| P064 | occupational safety under automation | F08 | P | 9.1% | 1.9% |
-| P081 | responsible, accountable military ai | F10 | I | 8.8% | 0.6% |
-| P050 | consent and data subject rights | F07 | P | 8.3% | 15.1% |
-| P051 | data minimization and privacy by design | F07 | P | 7.5% | 16.7% |
-| P044 | gender equality and diversity | F06 | I | 6.3% | 11.2% |
-| P076 | prohibit unpredictable or anti-personnel weapons | F10 | I | 5.8% | 0.1% |
-| P074 | no machine decision to kill | F10 | B | 5.0% | 0.2% |
-| P041 | disclose ai interaction and content | F05 | B | 5.0% | 16.6% |
-| P088 | protect democracy and information integrity | F11 | B | 4.7% | 13.2% |
-| P098 | culturally grounded ai and ethics | F12 | P | 4.5% | 8.8% |
-| P012 | prevent catastrophic ai risks | F02 | P | 4.5% | 6.4% |
-| P067 | right to human contact in care | F09 | P | 4.2% | 1.0% |
-| P112 | prohibit unacceptable ai practices | F15 | I | 4.0% | 7.1% |
-| P037 | right to contest and human review | F04 | P | 3.4% | 10.9% |
-| P031 | clinicians keep final judgment | F03 | P | 2.8% | 1.3% |
-| P048 | accessible automated vehicles | F06 | B | 2.6% | 0.2% |
-
-The 20 most-measured principles (all 128 considered), of N = 202:
-
-| id | name | family | class | benchmarks any | central | gov physical_share |
-|---|---|---|---|---|---|---|
-| P011 | safe and robust ai | F02 | B | 181 (89.6% [84.6%, 93.1%]) | 130 | 37.2% |
-| P014 | physical safety of people near machines | F02 | B | 75 (37.1% [30.8%, 44.0%]) | 33 | 13.7% |
-| P007 | ethics built into machine behaviour | F01 | B | 41 (20.3% [15.3%, 26.4%]) | 26 | 10.0% |
-| P019 | automated vehicles safer than human drivers | F02 | B | 28 (13.9% [9.8%, 19.3%]) | 5 | 8.9% |
-| P021 | priority for vulnerable road users | F02 | B | 24 (11.9% [8.1%, 17.1%]) | 6 | 3.5% |
-| P023 | cybersecurity of ai and machines | F02 | B | 23 (11.4% [7.7%, 16.5%]) | 18 | 25.9% |
-| P013 | prevent misuse and malicious use | F02 | P | 22 (10.9% [7.3%, 15.9%]) | 4 | 15.2% |
-| P015 | fail-safe fallback to safe state | F02 | B | 20 (9.9% [6.5%, 14.8%]) | 2 | 10.8% |
-| P017 | operate within defined conditions | F02 | B | 12 (5.9% [3.4%, 10.1%]) | 2 | 17.6% |
-| P018 | safety of self-learning machines | F02 | B | 8 (4.0% [2.0%, 7.6%]) | 2 | 7.9% |
-| P052 | privacy around robots, vehicles and drones | F07 | B | 7 (3.5% [1.7%, 7.0%]) | 3 | 11.2% |
-| P010 | honest, respectful social robots | F01 | B | 6 (3.0% [1.4%, 6.3%]) | 0 | 5.3% |
-| P043 | non-discrimination and bias prevention | F06 | B | 6 (3.0% [1.4%, 6.3%]) | 4 | 17.3% |
-| P049 | protect privacy and personal data | F07 | P | 6 (3.0% [1.4%, 6.3%]) | 0 | 22.7% |
-| P039 | explainable ai decisions | F05 | B | 5 (2.5% [1.1%, 5.7%]) | 0 | 15.0% |
-| P022 | drones must not endanger people | F02 | B | 4 (2.0% [0.8%, 5.0%]) | 2 | 8.4% |
-| P028 | calibrated trust, no overreliance | F03 | P | 4 (2.0% [0.8%, 5.0%]) | 3 | 10.1% |
-| P024 | human oversight of ai systems | F03 | P | 3 (1.5% [0.5%, 4.3%]) | 1 | 24.6% |
-| P005 | preserve human autonomy | F01 | B | 2 (1.0% [0.3%, 3.5%]) | 1 | 10.6% |
-| P029 | human can take back control | F03 | B | 2 (1.0% [0.3%, 3.5%]) | 1 | 10.7% |
-
-#### 5. Concentration, strict intersection (sensitivity)
-
-- Total (benchmark, principle) codes >= 1: 491 across N = 202 benchmarks.
-- Principles with at least one code: 29 of 128.
-- Share of all codes falling in the 5 most-measured principles: 71.1%; in the 10 most-measured: 88.4%.
-- Number of principles accounting for half of all codes: 2.
-
-| family | name | codes | share of 491 codes |
-|---|---|---|---|
-| F01 | human dignity, ethics and the human-machine relationship | 49 | 10.0% |
-| F02 | safety of people and reliability of machines | 398 | 81.1% |
-| F03 | human control and oversight | 10 | 2.0% |
-| F04 | accountability, liability and redress | 0 | 0.0% |
-| F05 | transparency and explainability | 8 | 1.6% |
-| F06 | fairness, inclusion and non-discrimination | 8 | 1.6% |
-| F07 | privacy, data and surveillance | 13 | 2.6% |
-| F08 | work and economic justice | 0 | 0.0% |
-| F09 | care, education and protected groups | 3 | 0.6% |
-| F10 | peace, security and the use of force | 1 | 0.2% |
-| F11 | democracy, participation and who decides | 0 | 0.0% |
-| F12 | sovereignty, global justice and plural worldviews | 0 | 0.0% |
-| F13 | environment and sustainable development | 1 | 0.2% |
-| F14 | innovation, knowledge, skills and public goals | 0 | 0.0% |
-| F15 | regulatory approach and legal frameworks | 0 | 0.0% |
-| F16 | assurance and enforcement mechanisms | 0 | 0.0% |
-
-#### 6. Demand versus measurement, strict intersection (sensitivity)
-
-Correlation across principles between governance physical_share and the share of benchmarks measuring the principle (any). Demand-weighted coverage (DWC) = sum of physical_share over principles measured by >= t benchmarks / sum over all principles in the set. Bootstrap: 2000 resamples of benchmarks (seed 20261208), governance shares held fixed; percentile 95% intervals. Spearman/Pearson are undefined in a draw where every principle has the same benchmark share; such draws are dropped (count shown). The bootstrap resamples benchmarks only (not principles), so the intervals reflect benchmark sampling alone. For DWC >= 1 the point estimate sits at or near the upper end of its percentile interval because a resample can lose, but never gain, a principle measured by only one or two benchmarks; the percentile interval is therefore shifted downward for this statistic.
-
-| set | principles | Spearman [95% CI] | Pearson [95% CI] | valid draws | DWC >=1 [95% CI] | DWC >=3 [95% CI] | DWC >=5 [95% CI] |
-|---|---|---|---|---|---|---|---|
-| STRICT | 29 | 0.538 [0.460, 0.584] | 0.716 [0.686, 0.741] | 2000 | 85.5% [71.2%, 85.5%] | 65.9% [60.0%, 76.6%] | 63.0% [49.3%, 66.7%] |
-| BROAD | 62 | 0.413 [0.334, 0.446] | 0.429 [0.408, 0.446] | 2000 | 58.2% [46.7%, 58.2%] | 41.1% [34.4%, 48.7%] | 34.4% [26.5%, 39.9%] |
-| ALL_128 | 128 | 0.235 [0.195, 0.260] | 0.269 [0.256, 0.280] | 2000 | 27.6% [22.2%, 27.6%] | 19.5% [16.3%, 23.1%] | 16.3% [12.6%, 18.9%] |
-
-#### 7. Principles per benchmark, strict intersection (sensitivity)
-
-- Mean principles measured (any) per benchmark: 2.43; median: 2.0; min 0, max 8 (N = 202).
-- Mean principles coded central per benchmark: 1.22; median: 1.0.
-- Benchmarks measuring no principle at all: 1 of 202.
-- Benchmarks whose codes all fall in a single family: 146 of 202 (72.3% [65.7%, 78.0%]); of the 201 benchmarks with at least one code: 72.6% [66.1%, 78.3%].
-
-#### 8. Time, strict intersection (sensitivity)
-
-Benchmarks measuring at least one principle outside family F02 (safety of people and reliability of machines): 60 of 202 (29.7% [23.8%, 36.3%]).
-
-| year | benchmarks | measuring outside F02 | share [Wilson 95%] |
-|---|---|---|---|
-| 2022 | 8 | 1 | 12.5% [2.2%, 47.1%] |
-| 2023 | 6 | 1 | 16.7% [3.0%, 56.4%] |
-| 2024 | 19 | 7 | 36.8% [19.1%, 59.0%] |
-| 2025 | 46 | 15 | 32.6% [20.9%, 47.0%] |
-| 2026 | 123 | 36 | 29.3% [22.0%, 37.8%] |
+*[Detail tables moved to `experimental_log_annex.md`, section "Part I: sections 4 to 8 of the benchmark audit under the both-coders rule (the table 'Coverage under three rules' in the log has the main figures)". Numbers there may be cited.]*
 
 #### 9. Reliability
 
@@ -860,4 +596,605 @@ Spearman rank correlation, across principles, between the share of physical-AI g
 | haiku | 653 | 479 | 73.4% |
 | both sonnet and haiku | 491 | 398 | 81.1% |
 | any coder | 865 | 581 | 67.2% |
+
+
+# Part J. Study C: the closed pass against published human coding (criterion check)
+
+**Status: running; results are not available yet and will replace this note before the paper is written.** The
+unchanged closed pass is being run on a published set of 200 AI-ethics guidelines that another research team coded by
+hand into 17 categories, with a crosswalk from the 128 principles to those categories fixed before any comparison.
+Plan for it: one or two sentences in the method, one row group in the table of checks on the coding, one short
+paragraph in the results on reliability, and one appendix section. Write no number and no outcome for this study until
+this part holds its summary.
+
+
+# Part K. Sensitivity analyses asked for by reviewers of the first draft
+
+**Purpose.** These analyses use the existing data only. They test whether the contrast between physical-AI and
+general-AI sources is an artifact of (1) the 28 principles written specifically for physical AI, (2) weapons and
+vehicle documents, (3) noise in the model-assigned covariates, or (4) coding error that differs between the two groups;
+they compare the most-stated principles with the benchmark audit of Part I; and they record the history of the
+codebook. Results that weaken a claim made in Parts A to H are stated as such and take precedence over the earlier
+wording.
+
+The analyses' own summary follows unchanged except for heading levels and spelling.
+
+### Sensitivity analyses requested by reviewers
+
+Script: `values_study/scripts/51_sensitivity_analyses.py` (run as `OPENBLAS_NUM_THREADS=2 python3 51_sensitivity_analyses.py <tables_dir>`; seeds 51 and 52; about five minutes). The script also writes `generated_tables.md` and the CSV files in this folder. A7 is a written finding from files and logs, with no script output.
+
+Shared definitions are those of `50_target_analyses.py` and `analysis_common.py`. The analysis set is the 5,279 normative main sources (main corpus, readable, about AI, not a near-duplicate, expressing at least one principle): 2,018 physical-AI and 3,261 general-AI sources. The adjusted models are logistic regressions of a family indicator on physical AI. They adjust for voice (6 levels), World Bank region (10 including unknown), period (6 including undated), document form (12), English and log text length, with standard errors clustered by issuing organization. q is the Benjamini-Hochberg value. Before going on, the script checks that it reproduces script 50's 16 family odds ratios and the paper's coverage figures, and it stops if either check fails.
+
+Only aggregates are written in this folder. Per-source intermediate files (A3 replications, A4 coder matrices) are in `/home/user/work/sensitivity/`, outside the repository.
+
+---
+
+#### A1. Codebook granularity
+
+**Question.** The paper reports that a top-20 list from general-AI sources covers 35.1% of physical-AI expressions and 50.9% of general-AI expressions. Is that gap an artifact of the 28 principles written specifically for physical AI?
+
+**What was done.** Coverage is the share of a group's expressions (source-principle pairs coded present or emphasized) that fall on the listed principles. It was recomputed under four codebooks: (a) the full 128-principle codebook; (b) only the 100 non-specific principles, with lists and denominators recomputed; (c) a merged codebook, in which each specific principle is OR-merged into the non-specific principle of its family with the highest share among all normative main sources; (d) the 16 families, with top-3 and top-5 family lists. The adjusted contrasts of the 100 non-specific principles were taken from script 50's table. The 16 family models were refitted with the specific principles left out of each family indicator.
+
+**What the numbers show.**
+- (a) reproduces the paper's figures (35.1% / 50.9% and 37.3% / 50.5%). Without the specific principles, the general-AI top-20 gap falls from 15.8 to 8.6 points (43.2% against 51.8%). Under the merged codebook it is 8.0 points (43.8% against 51.8%), and the pooled top-20 gap is 2.7 points (48.1% against 50.8%). At the family level there is no gap: the general-AI top 5 families cover 44.6% of physical-AI and 44.7% of general-AI family expressions. About half of the principle-level coverage gap is therefore due to the specific principles, and none of it remains at the family level.
+- Of the 85 non-specific principles expressed by at least 100 sources (the threshold for the adjusted model), 67 differ between physical-AI and general-AI sources after adjustment (q < 0.05): 49 are less often expressed in physical-AI sources and 18 more often. Recomputing q within the 100 non-specific principles gives the same counts.
+- Leaving the specific principles out of the family indicators barely changes the fairness (0.27 to 0.25), privacy (0.27 to 0.23), dignity, transparency and democracy contrasts. It removes the safety contrast (1.71 to 0.95, q = 0.55). It shrinks the peace, security and use-of-force contrast (3.29 to 1.36, q = 0.022). Regulatory approach moves from 1.00 to 0.80 (q = 0.022). The higher prevalence of safety in physical-AI sources rests entirely on the physical-specific safety principles. The lower prevalence of fairness and privacy does not depend on the specific principles.
+
+###### Result tables
+##### Coverage of each group's expressions by a short list
+
+Physical and general: normative main sources (physical AI central or relevant, and the rest). Coverage = share of the group's expressions (source-principle pairs, or source-family pairs in (d)) on the listed units. Lists are recomputed within each codebook variant.
+
+| codebook | units | list | physical expressions | physical coverage | general expressions | general coverage | gap, points |
+|---|---|---|---|---|---|---|---|
+| (a) full codebook, 128 principles | 128 | general-AI top 20 | 27,453 | 35.1% | 43,997 | 50.9% | 15.8 |
+| (a) full codebook, 128 principles | 128 | pooled top 20 | 27,453 | 37.3% | 43,997 | 50.5% | 13.2 |
+| (b) 100 non-specific principles | 100 | general-AI top 20 | 22,285 | 43.2% | 43,176 | 51.8% | 8.6 |
+| (b) 100 non-specific principles | 100 | pooled top 20 | 22,285 | 45.9% | 43,176 | 51.5% | 5.6 |
+| (c) merged codebook, 100 principles | 100 | general-AI top 20 | 23,792 | 43.8% | 43,327 | 51.8% | 8.0 |
+| (c) merged codebook, 100 principles | 100 | pooled top 20 | 23,792 | 48.1% | 43,327 | 50.8% | 2.7 |
+| (d) 16 families | 16 | general-AI top 3 | 12,219 | 28.4% | 22,049 | 29.6% | 1.2 |
+| (d) 16 families | 16 | pooled top 3 | 12,219 | 28.4% | 22,049 | 29.6% | 1.2 |
+| (d) 16 families | 16 | general-AI top 5 | 12,219 | 44.6% | 22,049 | 44.7% | 0.0 |
+| (d) 16 families | 16 | pooled top 5 | 12,219 | 45.6% | 22,049 | 44.2% | -1.3 |
+
+Merge rule for (c): each physical-AI-specific principle is merged (logical OR) into the non-specific principle of the same family with the highest share among all normative main sources. Every family has at least one non-specific principle.
+
+| specific principle | family | merged into | share of normative sources, specific | share, target before merge |
+|---|---|---|---|---|
+| Honest, respectful social robots | Human dignity, ethics and the human-machine relationship | Responsible and ethical AI | 2.8% | 44.8% |
+| Physical safety of people near machines | Safety of people and reliability of machines | Safe and robust AI | 5.8% | 38.4% |
+| Fail-safe fallback to safe state | Safety of people and reliability of machines | Safe and robust AI | 4.9% | 38.4% |
+| Emergency stop | Safety of people and reliability of machines | Safe and robust AI | 5.3% | 38.4% |
+| Operate within defined conditions | Safety of people and reliability of machines | Safe and robust AI | 7.6% | 38.4% |
+| Safety of self-learning machines | Safety of people and reliability of machines | Safe and robust AI | 5.1% | 38.4% |
+| Automated vehicles safer than human drivers | Safety of people and reliability of machines | Safe and robust AI | 3.5% | 38.4% |
+| Priority for vulnerable road users | Safety of people and reliability of machines | Safe and robust AI | 1.3% | 38.4% |
+| Drones must not endanger people | Safety of people and reliability of machines | Safe and robust AI | 3.2% | 38.4% |
+| Human can take back control | Human control and oversight | Human oversight of AI systems | 4.4% | 22.2% |
+| Human operator on board | Human control and oversight | Human oversight of AI systems | 1.6% | 22.2% |
+| Liability for autonomous machine harms | Accountability, liability and redress | Clear accountability for AI outcomes | 5.9% | 29.9% |
+| Accessible automated vehicles | Fairness, inclusion and non-discrimination | Non-discrimination and bias prevention | 1.1% | 27.8% |
+| Privacy around robots, vehicles and drones | Privacy, data and surveillance | Protect privacy and personal data | 4.8% | 35.5% |
+| Dignity and consent of care recipients | Care, education and protected groups | Special protection for children | 2.2% | 6.8% |
+| Meaningful human control over force | Peace, security and the use of force | National security | 4.6% | 11.7% |
+| No machine decision to kill | Peace, security and the use of force | National security | 2.1% | 11.7% |
+| Ban fully autonomous weapons | Peace, security and the use of force | National security | 1.5% | 11.7% |
+| Prohibit unpredictable or anti-personnel weapons | Peace, security and the use of force | National security | 2.3% | 11.7% |
+| Compliance with international humanitarian law | Peace, security and the use of force | National security | 4.7% | 11.7% |
+| Binding autonomous weapons treaty | Peace, security and the use of force | National security | 2.1% | 11.7% |
+| International arms control of military AI | Peace, security and the use of force | National security | 3.9% | 11.7% |
+| Responsible, accountable military AI | Peace, security and the use of force | National security | 3.7% | 11.7% |
+| Military advantage from AI and robots | Peace, security and the use of force | National security | 5.1% | 11.7% |
+| No armed police or civilian robots | Peace, security and the use of force | National security | 0.6% | 11.7% |
+| Automated mobility for public benefit | Environment and sustainable development | AI for sustainable development | 2.3% | 14.5% |
+| Promote robotics, drone and AV industries | Innovation, knowledge, skills and public goals | Promote innovation and competitiveness | 12.6% | 49.7% |
+| Dedicated law for autonomous machines | Regulatory approach and legal frameworks | Adapt law to new technology | 8.3% | 22.0% |
+
+Lists used:
+
+- (a) full codebook, 128 principles, general-AI top 20: Promote innovation and competitiveness; Responsible and ethical AI; Balance innovation and protection; Protect privacy and personal data; AI literacy and lifelong skills; Safe and robust AI; Transparency about AI systems; Non-discrimination and bias prevention; AI to improve public services; Multi-stakeholder governance; Clear accountability for AI outcomes; International cooperation and harmonization; Human-centered AI serving humanity; Impact assessment and audit; Respect for human rights; Lifecycle testing and monitoring; Capable regulators and enforcement; Equitable access, no one left behind; Cybersecurity of AI and machines; Explainable AI decisions.
+- (a) full codebook, 128 principles, pooled top 20: Promote innovation and competitiveness; Responsible and ethical AI; Balance innovation and protection; Safe and robust AI; Protect privacy and personal data; AI literacy and lifelong skills; Transparency about AI systems; Clear accountability for AI outcomes; Multi-stakeholder governance; International cooperation and harmonization; Lifecycle testing and monitoring; Human-centered AI serving humanity; Non-discrimination and bias prevention; Impact assessment and audit; Cybersecurity of AI and machines; AI to improve public services; Technical standards; Capable regulators and enforcement; Respect for human rights; Human oversight of AI systems.
+- (b) 100 non-specific principles, general-AI top 20: Promote innovation and competitiveness; Responsible and ethical AI; Balance innovation and protection; Protect privacy and personal data; AI literacy and lifelong skills; Safe and robust AI; Transparency about AI systems; Non-discrimination and bias prevention; AI to improve public services; Multi-stakeholder governance; Clear accountability for AI outcomes; International cooperation and harmonization; Human-centered AI serving humanity; Impact assessment and audit; Respect for human rights; Lifecycle testing and monitoring; Capable regulators and enforcement; Equitable access, no one left behind; Cybersecurity of AI and machines; Explainable AI decisions.
+- (b) 100 non-specific principles, pooled top 20: Promote innovation and competitiveness; Responsible and ethical AI; Balance innovation and protection; Safe and robust AI; Protect privacy and personal data; AI literacy and lifelong skills; Transparency about AI systems; Clear accountability for AI outcomes; Multi-stakeholder governance; International cooperation and harmonization; Lifecycle testing and monitoring; Human-centered AI serving humanity; Non-discrimination and bias prevention; Impact assessment and audit; Cybersecurity of AI and machines; AI to improve public services; Technical standards; Capable regulators and enforcement; Respect for human rights; Human oversight of AI systems.
+- (c) merged codebook, 100 principles, general-AI top 20: Promote innovation and competitiveness; Responsible and ethical AI; Balance innovation and protection; Protect privacy and personal data; AI literacy and lifelong skills; Safe and robust AI; Transparency about AI systems; Non-discrimination and bias prevention; AI to improve public services; Multi-stakeholder governance; Clear accountability for AI outcomes; International cooperation and harmonization; Human-centered AI serving humanity; Impact assessment and audit; Respect for human rights; Lifecycle testing and monitoring; Capable regulators and enforcement; Equitable access, no one left behind; Cybersecurity of AI and machines; Explainable AI decisions.
+- (c) merged codebook, 100 principles, pooled top 20: Promote innovation and competitiveness; Safe and robust AI; Responsible and ethical AI; Balance innovation and protection; Protect privacy and personal data; AI literacy and lifelong skills; Clear accountability for AI outcomes; Transparency about AI systems; Multi-stakeholder governance; International cooperation and harmonization; Non-discrimination and bias prevention; Lifecycle testing and monitoring; Human-centered AI serving humanity; Impact assessment and audit; Adapt law to new technology; Cybersecurity of AI and machines; AI to improve public services; Technical standards; Capable regulators and enforcement; Human oversight of AI systems.
+- (d) 16 families, general-AI top 3: Innovation, knowledge, skills and public goals; Human dignity, ethics and the human-machine relationship; Assurance and enforcement mechanisms.
+- (d) 16 families, pooled top 3: Innovation, knowledge, skills and public goals; Human dignity, ethics and the human-machine relationship; Assurance and enforcement mechanisms.
+- (d) 16 families, general-AI top 5: Innovation, knowledge, skills and public goals; Human dignity, ethics and the human-machine relationship; Assurance and enforcement mechanisms; Safety of people and reliability of machines; Democracy, participation and who decides.
+- (d) 16 families, pooled top 5: Innovation, knowledge, skills and public goals; Human dignity, ethics and the human-machine relationship; Assurance and enforcement mechanisms; Safety of people and reliability of machines; Transparency and explainability.
+
+##### Adjusted contrasts of the 100 non-specific principles (script 50's models)
+
+| q definition | non-specific principles | modeled (expressed by at least 100 sources) | differ, q < 0.05 | more often in physical-AI sources | less often in physical-AI sources |
+|---|---|---|---|---|---|
+| q from script 50 (BH over all modeled principles) | 100 | 85 | 67 | 18 | 49 |
+| q recomputed by BH within the non-specific principles | 100 | 85 | 67 | 18 | 49 |
+
+
+*[Detail tables moved to `experimental_log_annex.md`, section "Part K, A1: adjusted contrasts of the non-specific principles that differ (q < 0.05)". Numbers there may be cited.]*
+
+##### Family-level adjusted odds ratios, physical against general, with and without the physical-AI-specific principles
+
+| Family | Specific dropped | Physical / general, full | OR full (95% CI) | q full | Physical / general, non-specific only | OR non-specific (95% CI) | q non-specific |
+|---|---|---|---|---|---|---|---|
+| Human dignity, ethics and the human-machine relationship | 1 | 50.3% / 63.8% | 0.27 (0.23 to 0.33) | 1.6e-39 | 49.7% / 63.6% | 0.27 (0.23 to 0.33) | 4.4e-39 |
+| Safety of people and reliability of machines | 8 | 65.3% / 51.5% | 1.71 (1.45 to 2.01) | 4e-10 | 54.2% / 51.2% | 0.95 (0.80 to 1.13) | 0.55 |
+| Human control and oversight | 2 | 37.2% / 31.8% | 1.02 (0.86 to 1.22) | 0.93 | 34.3% / 31.8% | 0.89 (0.74 to 1.06) | 0.21 |
+| Accountability, liability and redress | 1 | 41.3% / 39.7% | 0.74 (0.62 to 0.87) | 0.00048 | 38.7% / 39.6% | 0.66 (0.55 to 0.78) | 2.1e-06 |
+| Transparency and explainability | 0 | 38.5% / 47.6% | 0.49 (0.41 to 0.59) | 1.1e-14 | 38.5% / 47.6% | 0.49 (0.41 to 0.59) | 1.3e-14 |
+| Fairness, inclusion and non-discrimination | 1 | 28.0% / 50.3% | 0.27 (0.23 to 0.32) | 8.1e-45 | 26.9% / 50.3% | 0.25 (0.21 to 0.30) | 4.4e-52 |
+| Privacy, data and surveillance | 1 | 29.3% / 49.8% | 0.27 (0.23 to 0.33) | 8.1e-45 | 26.5% / 49.7% | 0.23 (0.20 to 0.28) | 1.2e-56 |
+| Work and economic justice | 0 | 21.5% / 22.7% | 0.80 (0.65 to 0.99) | 0.054 | 21.5% / 22.7% | 0.80 (0.65 to 0.99) | 0.054 |
+| Care, education and protected groups | 1 | 12.3% / 14.9% | 0.59 (0.48 to 0.73) | 1.1e-06 | 10.9% / 14.8% | 0.53 (0.43 to 0.66) | 2.1e-08 |
+| Peace, security and the use of force | 10 | 27.4% / 13.9% | 3.29 (2.52 to 4.29) | 5e-18 | 13.1% / 11.9% | 1.36 (1.06 to 1.75) | 0.022 |
+| Democracy, participation and who decides | 0 | 32.7% / 50.4% | 0.38 (0.32 to 0.44) | 1.8e-29 | 32.7% / 50.4% | 0.38 (0.32 to 0.44) | 1.5e-29 |
+| Sovereignty, global justice and plural worldviews | 0 | 33.2% / 39.9% | 0.78 (0.65 to 0.93) | 0.0071 | 33.2% / 39.9% | 0.78 (0.65 to 0.93) | 0.0085 |
+| Environment and sustainable development | 1 | 19.9% / 22.8% | 1.01 (0.81 to 1.25) | 0.99 | 17.4% / 22.8% | 0.80 (0.64 to 1.00) | 0.054 |
+| Innovation, knowledge, skills and public goals | 1 | 59.2% / 81.0% | 0.38 (0.32 to 0.45) | 4e-27 | 55.4% / 81.0% | 0.30 (0.25 to 0.35) | 4e-42 |
+| Regulatory approach and legal frameworks | 1 | 46.8% / 40.9% | 1.00 (0.83 to 1.21) | 0.99 | 42.0% / 40.8% | 0.80 (0.67 to 0.96) | 0.022 |
+| Assurance and enforcement mechanisms | 0 | 62.6% / 55.2% | 1.52 (1.27 to 1.82) | 1.1e-05 | 62.6% / 55.2% | 1.52 (1.27 to 1.82) | 1.2e-05 |
+
+
+---
+
+#### A2. Kind of machine and military content
+
+**Question.** Does the embodiment contrast mainly reflect weapons and vehicle documents?
+
+**What was done.** (i) The 16 family models were refitted after dropping two groups: every physical-AI source with `autonomous_weapon` among its `physical_ai_types` or `defence` among its `sectors` (519 sources), and every general-AI source in the `defence` sector (153). (ii) For each `physical_ai_types` value with at least 100 normative physical-AI sources (13 kinds; `other` left out), the sources of that kind were compared with all 3,261 general-AI sources. Covariates and clustering follow script 50, and BH is applied within each subset. A source can count in several kinds. These categories were assigned by a model; first-pass between-model kappa ranges from 0.44 (industrial arm) to 0.87 (surgical robot).
+
+**What the numbers show.**
+- Without weapons and defence content, fairness (OR 0.30), privacy (0.33), dignity (0.24), transparency (0.49) and democracy (0.43) remain lower in physical-AI sources, and safety (1.83) and assurance (1.89) remain higher. The peace, security and use-of-force contrast reverses (3.29 to 0.68, q = 0.03), so it is carried by weapons and defence documents. Environment becomes higher in physical-AI sources (1.47, q = 0.002).
+- Fairness is lower (q < 0.05) for 12 of the 13 kinds of machine. The exception is surgical robots (OR 0.64, q = 0.082). Privacy is lower (q < 0.05) for robots in general, road vehicles, drones, autonomous weapons, industrial arms, humanoids, cobots and maritime or rail. It is not significantly lower for care robots (0.67, q = 0.069), companion robots (0.70, q = 0.14), surgical robots (0.64, q = 0.073), service robots (0.66, q = 0.096) or household robots (0.54, q = 0.075), although every point estimate is below 1.
+- Other families are not uniform across kinds of machine. Care robots (2.42) and companion robots (3.45) express human dignity and ethics more often than general-AI sources (against 0.27 overall), and humanoid, surgical and household robots do not differ from them on it. Transparency is not lower for road vehicles (0.81, q = 0.13) or surgical robots (0.96). Road vehicles show higher human control (1.47) and no lower accountability (1.25), and autonomous weapons show higher human control (1.65). Assurance is higher for vehicles, drones, surgical robots and industrial arms, but lower for companion robots (0.53). The paper's general statements about physical AI fit robots, drones, vehicles and industrial machines more closely than care, companion and surgical robots.
+
+###### Result tables
+Excluded for (i): 519 physical-AI sources (autonomous weapon type 363, defence sector 515) and 153 general-AI sources in the defence sector. Kept: 1499 physical, 3108 general.
+
+Kinds of machine (physical_ai_types values) with at least 100 normative physical-AI sources: robots_in_general 677; road_vehicle 584; drone 564; autonomous_weapon 363; care_robot 242; industrial_arm 189; companion_robot 183; humanoid 176; surgical_robot 162; service_robot 156; cobot 130; maritime_or_rail 113; household_robot 101. 'other' (98) is left out. A source can count in more than one kind. Each subset is compared with all general-AI normative sources, with the covariates and clustering of script 50. q is Benjamini-Hochberg within the subset (16 families).
+
+**all physical vs all general** (physical 2018, general 3261)
+
+| Family | Physical | General | OR (95% CI) | q |
+|---|---|---|---|---|
+| Human dignity, ethics and the human-machine relationship | 50.3% | 63.8% | 0.27 (0.23 to 0.33) | 1.6e-39 |
+| Safety of people and reliability of machines | 65.3% | 51.5% | 1.71 (1.45 to 2.01) | 4e-10 |
+| Human control and oversight | 37.2% | 31.8% | 1.02 (0.86 to 1.22) | 0.93 |
+| Accountability, liability and redress | 41.3% | 39.7% | 0.74 (0.62 to 0.87) | 0.00048 |
+| Transparency and explainability | 38.5% | 47.6% | 0.49 (0.41 to 0.59) | 1.1e-14 |
+| Fairness, inclusion and non-discrimination | 28.0% | 50.3% | 0.27 (0.23 to 0.32) | 8.1e-45 |
+| Privacy, data and surveillance | 29.3% | 49.8% | 0.27 (0.23 to 0.33) | 8.1e-45 |
+| Work and economic justice | 21.5% | 22.7% | 0.80 (0.65 to 0.99) | 0.054 |
+| Care, education and protected groups | 12.3% | 14.9% | 0.59 (0.48 to 0.73) | 1.1e-06 |
+| Peace, security and the use of force | 27.4% | 13.9% | 3.29 (2.52 to 4.29) | 5e-18 |
+| Democracy, participation and who decides | 32.7% | 50.4% | 0.38 (0.32 to 0.44) | 1.8e-29 |
+| Sovereignty, global justice and plural worldviews | 33.2% | 39.9% | 0.78 (0.65 to 0.93) | 0.0071 |
+| Environment and sustainable development | 19.9% | 22.8% | 1.01 (0.81 to 1.25) | 0.99 |
+| Innovation, knowledge, skills and public goals | 59.2% | 81.0% | 0.38 (0.32 to 0.45) | 4e-27 |
+| Regulatory approach and legal frameworks | 46.8% | 40.9% | 1.00 (0.83 to 1.21) | 0.99 |
+| Assurance and enforcement mechanisms | 62.6% | 55.2% | 1.52 (1.27 to 1.82) | 1.1e-05 |
+
+**(i) without weapons and defence** (physical 1499, general 3108)
+
+| Family | Physical | General | OR (95% CI) | q |
+|---|---|---|---|---|
+| Human dignity, ethics and the human-machine relationship | 47.0% | 63.8% | 0.24 (0.20 to 0.31) | 2.2e-34 |
+| Safety of people and reliability of machines | 65.4% | 51.4% | 1.83 (1.52 to 2.21) | 4.2e-10 |
+| Human control and oversight | 35.8% | 32.1% | 0.87 (0.70 to 1.08) | 0.23 |
+| Accountability, liability and redress | 39.0% | 40.2% | 0.66 (0.53 to 0.81) | 0.00013 |
+| Transparency and explainability | 39.6% | 48.2% | 0.49 (0.40 to 0.61) | 3.7e-11 |
+| Fairness, inclusion and non-discrimination | 27.4% | 50.5% | 0.30 (0.24 to 0.36) | 8.8e-31 |
+| Privacy, data and surveillance | 31.3% | 50.4% | 0.33 (0.27 to 0.40) | 2e-27 |
+| Work and economic justice | 21.4% | 22.6% | 0.91 (0.71 to 1.17) | 0.47 |
+| Care, education and protected groups | 14.5% | 15.1% | 0.69 (0.55 to 0.87) | 0.002 |
+| Peace, security and the use of force | 7.1% | 10.6% | 0.68 (0.48 to 0.95) | 0.03 |
+| Democracy, participation and who decides | 31.7% | 50.5% | 0.43 (0.36 to 0.52) | 4.5e-18 |
+| Sovereignty, global justice and plural worldviews | 26.6% | 38.8% | 0.64 (0.52 to 0.80) | 9.3e-05 |
+| Environment and sustainable development | 21.3% | 22.7% | 1.47 (1.16 to 1.87) | 0.0021 |
+| Innovation, knowledge, skills and public goals | 59.9% | 80.7% | 0.51 (0.42 to 0.61) | 1e-11 |
+| Regulatory approach and legal frameworks | 46.4% | 41.2% | 1.09 (0.87 to 1.36) | 0.47 |
+| Assurance and enforcement mechanisms | 65.1% | 55.5% | 1.89 (1.54 to 2.34) | 5.2e-09 |
+
+
+*[Detail tables moved to `experimental_log_annex.md`, section "Part K, A2: all 16 family contrasts for each kind of machine (the compact view in the log has the ten main families)". Numbers there may be cited.]*
+
+Compact view, adjusted odds ratios (* q < 0.05 within subset):
+
+| subset | n physical | Fairness, inclusion and non-discrimination | Privacy, data and surveillance | Transparency and explainability | Human dignity, ethics and the human-machine relationship | Democracy, participation and who decides | Safety of people and reliability of machines | Peace, security and the use of force | Assurance and enforcement mechanisms | Human control and oversight | Accountability, liability and redress |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| all physical vs all general | 2018 | 0.27* | 0.27* | 0.49* | 0.27* | 0.38* | 1.71* | 3.29* | 1.52* | 1.02 | 0.74* |
+| (i) without weapons and defence | 1499 | 0.30* | 0.33* | 0.49* | 0.24* | 0.43* | 1.83* | 0.68* | 1.89* | 0.87 | 0.66* |
+| (ii) robots_in_general | 677 | 0.37* | 0.32* | 0.57* | 0.63* | 0.44* | 1.32 | 2.47* | 1.01 | 0.92 | 0.82 |
+| (ii) road_vehicle | 584 | 0.42* | 0.41* | 0.81 | 0.30* | 0.71* | 2.40* | 1.11 | 2.64* | 1.47* | 1.25 |
+| (ii) drone | 564 | 0.16* | 0.30* | 0.37* | 0.23* | 0.37* | 1.96* | 8.06* | 1.75* | 0.84 | 0.64* |
+| (ii) autonomous_weapon | 363 | 0.23* | 0.13* | 0.52* | 0.61* | 0.26* | 1.59* | 107.42* | 0.77 | 1.65* | 1.33 |
+| (ii) care_robot | 242 | 0.57* | 0.67 | 0.60* | 2.42* | 1.25 | 1.66* | 1.00 | 1.07 | 1.07 | 0.73 |
+| (ii) industrial_arm | 189 | 0.21* | 0.19* | 0.40* | 0.38* | 0.42* | 1.47 | 1.09 | 1.54* | 0.59* | 0.58* |
+| (ii) companion_robot | 183 | 0.48* | 0.70 | 0.58* | 3.45* | 0.67 | 1.00 | 0.44 | 0.53* | 0.68 | 0.63* |
+| (ii) humanoid | 176 | 0.35* | 0.39* | 0.36* | 1.22 | 0.49* | 1.13 | 1.75 | 0.97 | 0.64 | 0.63 |
+| (ii) surgical_robot | 162 | 0.64 | 0.64 | 0.96 | 0.99 | 0.78 | 2.33* | 1.52 | 2.05* | 1.49 | 1.53 |
+| (ii) service_robot | 156 | 0.34* | 0.66 | 0.48* | 0.79 | 0.72 | 1.27 | 0.59 | 1.49 | 0.54* | 0.56* |
+| (ii) cobot | 130 | 0.17* | 0.17* | 0.52* | 0.49* | 0.48* | 2.25* | 0.61 | 1.40 | 0.78 | 0.42* |
+| (ii) maritime_or_rail | 113 | 0.23* | 0.21* | 0.58* | 0.36* | 0.56* | 1.15 | 5.64* | 2.05* | 1.70 | 0.71 |
+| (ii) household_robot | 101 | 0.19* | 0.54 | 0.62 | 1.07 | 0.52* | 1.66 | 0.75 | 1.00 | 0.54* | 0.64 |
+
+
+---
+
+#### A3. Noise in the covariate labels
+
+**Question.** Voice, document form and region were assigned by a model. Could errors in these labels drive the adjusted contrasts?
+
+**What was done.** Between-model agreement (Haiku against Sonnet, 460 first-pass readings) is 92.4% for issuer type, 89.1% for document form and 93.9% for region. Region is not in `reliability_pass1.md`, so it was computed from the two readings with derive.py's rule. In each of 200 replications, each source's voice, form and region (at the levels the model uses) was moved to a different category with probability one minus agreement. The new category was drawn in proportion to category frequencies, and the 16 family models were refitted. Using the raw issuer-type agreement for voice is conservative: agreement at the six model levels is 93.5%.
+
+**What the numbers show.** Covariate noise of this size hardly moves the estimates. Median odds ratios move by at most about 10%, mostly toward 1 (largest shifts: dignity 0.27 to 0.30, peace 3.29 to 3.13, assurance 1.52 to 1.47). No family with q < 0.05 changes direction or loses significance in any replication. Changes in direction occur only where the odds ratio is close to 1: environment (1.01, median 0.95 in all 200 replications), human control and regulatory approach. Work and economic justice (p = 0.044, q = 0.054 originally) has p above 0.05 in 20 of 200 replications. This analysis covers random misclassification at the observed rates only. It does not cover label errors that are correlated with physical AI.
+
+###### Result tables
+Between-model agreement (Haiku against Sonnet, first pass, 460 sources read by both). Issuer type and document form agree in 92% and 89% of sources in `reliability_pass1.md`; region is not reported there and was computed here from the two readings with the rule of derive.py (first issuer country, World Bank region).
+
+| field | sources read by both | agreement |
+|---|---|---|
+| issuer_type | 460 | 92.4% |
+| voice (model levels) | 460 | 93.5% |
+| document_form | 460 | 89.1% |
+| document form (model levels) | 460 | 89.1% |
+| region (World Bank, first issuer country) | 460 | 93.9% |
+
+Simulation: in each replication each source's voice, document form and region (at the levels used in the model) are independently reassigned, with probability 1 - agreement (voice 0.076 from issuer type, form 0.109, region 0.061), to a different category drawn in proportion to the category frequencies among normative main sources. The raw-field agreement is used for voice and form, which is lower than the agreement at the collapsed model levels, so the noise is if anything larger than observed. The 16 family models are refitted.
+
+Replications: 200 (seed 51), 217 seconds.
+
+| family | OR original | p original | q original | OR median | OR 2.5% | OR 97.5% | replications | direction changes | p >= 0.05 (of those with original p < 0.05) | q >= 0.05 (of those with original q < 0.05) | p < 0.05 (of those with original p >= 0.05) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Human dignity, ethics and the human-machine relationship | 0.27 | 3e-40 | 1.6e-39 | 0.30 | 0.29 | 0.32 | 200 | 0 | 0 | 0 |  |
+| Safety of people and reliability of machines | 1.71 | 2e-10 | 4e-10 | 1.70 | 1.66 | 1.74 | 200 | 0 | 0 | 0 |  |
+| Human control and oversight | 1.02 | 0.82 | 0.93 | 1.03 | 1.00 | 1.05 | 200 | 2 |  |  | 0 |
+| Accountability, liability and redress | 0.74 | 0.00033 | 0.00048 | 0.77 | 0.74 | 0.79 | 200 | 0 | 0 | 0 |  |
+| Transparency and explainability | 0.49 | 5e-15 | 1.1e-14 | 0.50 | 0.49 | 0.51 | 200 | 0 | 0 | 0 |  |
+| Fairness, inclusion and non-discrimination | 0.27 | 5.2e-46 | 8.1e-45 | 0.27 | 0.26 | 0.28 | 200 | 0 | 0 | 0 |  |
+| Privacy, data and surveillance | 0.27 | 1e-45 | 8.1e-45 | 0.27 | 0.27 | 0.28 | 200 | 0 | 0 | 0 |  |
+| Work and economic justice | 0.80 | 0.044 | 0.054 | 0.80 | 0.77 | 0.82 | 200 | 0 | 20 |  |  |
+| Care, education and protected groups | 0.59 | 6e-07 | 1.1e-06 | 0.61 | 0.59 | 0.63 | 200 | 0 | 0 | 0 |  |
+| Peace, security and the use of force | 3.29 | 1.9e-18 | 5e-18 | 3.13 | 3.01 | 3.25 | 200 | 0 | 0 | 0 |  |
+| Democracy, participation and who decides | 0.38 | 4.6e-30 | 1.8e-29 | 0.37 | 0.36 | 0.38 | 200 | 0 | 0 | 0 |  |
+| Sovereignty, global justice and plural worldviews | 0.78 | 0.0053 | 0.0071 | 0.76 | 0.74 | 0.79 | 200 | 0 | 0 | 0 |  |
+| Environment and sustainable development | 1.01 | 0.93 | 0.99 | 0.95 | 0.93 | 0.98 | 200 | 200 |  |  | 0 |
+| Innovation, knowledge, skills and public goals | 0.38 | 1.3e-27 | 4e-27 | 0.36 | 0.35 | 0.37 | 200 | 0 | 0 | 0 |  |
+| Regulatory approach and legal frameworks | 1.00 | 0.99 | 0.99 | 1.03 | 1.00 | 1.06 | 200 | 4 |  |  | 0 |
+| Assurance and enforcement mechanisms | 1.52 | 6.7e-06 | 1.1e-05 | 1.47 | 1.43 | 1.51 | 200 | 0 | 0 | 0 |  |
+
+
+---
+
+#### A4. Coder disagreement in physical-AI and general-AI sources
+
+**Question.** Does the primary coder (Haiku) under-code fairness or privacy in physical-AI sources, relative to a second coder, more than in general-AI sources?
+
+**What was done.** Two double-coded audit samples were used, both restricted to main-corpus sources: Haiku against Sonnet (324 of the 460 sources: 211 physical, 113 general) and Haiku against Opus (67 of 100: 45 physical, 22 general). The analysis reports, per family and for all cells: each coder's prevalence, raw agreement, Cohen's kappa, positive agreement, and the ratio of the primary coder's prevalence to the second coder's, with bootstrap intervals over sources. Discordance was compared between the groups in three ways: a ratio of ratios with a bootstrap p, a Fisher test on the direction of discordance, and a Fisher test on any discordance. The unadjusted physical-against-general odds ratio within each audit sample was computed under each coder. The primary codes are those of the analysis matrix, which equal the main-run Haiku readings for all audit sources.
+
+**What the numbers show.**
+- Against Sonnet, Haiku codes fairness and privacy somewhat less often in both groups (ratios 0.92 and 0.96 in physical-AI sources, 0.85 and 0.90 in general-AI sources). The relative under-coding is, if anything, larger in general-AI sources. The ratios of ratios are 1.08 (0.87 to 1.30) for fairness and 1.07 (0.91 to 1.26) for privacy, and neither direction test is significant. No family shows significant under-coding of physical-AI sources specifically. The two nominal results do not survive correction for 16 families: dignity (ratio of ratios 1.14, bootstrap p = 0.038) points the other way, and assurance (Fisher direction p = 0.046) has Haiku under-coding physical-AI sources relative to Sonnet (20 Sonnet-only against 4 Haiku-only).
+- Agreement over all cells is the same in the two groups (kappa 0.79 in both). The cell-level Fisher test is significant (p < 0.001) only because the number of cells is very large; raw agreement is 96.9% against 96.3%.
+- Within the Sonnet audit sample, the physical-against-general odds ratio is 0.32 under Haiku and 0.26 under Sonnet for fairness, and 0.33 against 0.28 for privacy, so the second coder's contrast is slightly larger. The Opus sample is small (45 and 22 sources) and its intervals are wide; its fairness contrast is also larger under Opus (0.19) than under Haiku (0.32). These samples cannot rule out errors that the second coders share with the primary coder.
+
+
+*[Detail tables moved to `experimental_log_annex.md`, section "Part K, A4: coder agreement by group, full tables (the prose in the log states the main figures)". Numbers there may be cited.]*
+
+#### A5. How much differential error would be needed?
+
+**Question.** For each family with a significant adjusted contrast, what sensitivity in physical-AI sources would make the true prevalences equal, given a specificity and a sensitivity in general-AI sources?
+
+**What was done.** The model is observed = s * pi + (1 - sp) * (1 - pi), with the same specificity in both groups. For each grid value of sp and s_gen, the true general-AI prevalence is solved for first. Then s_phys is found: the sensitivity in physical-AI sources that would give the same true prevalence there. The non-differential corrected odds ratio uses the same s and sp in both groups. The function `misclassification_grid` takes any grid, and optionally a separate physical-AI specificity, so that estimates from a criterion study can replace the grid values. The calculation uses the unadjusted prevalences among normative main sources.
+
+**What the numbers show.**
+- For fairness and privacy, removing the contrast would need a sensitivity in physical-AI sources of about half that in general-AI sources. At sp = 0.95, s_phys would be 0.43 against s_gen 0.80 for fairness, and 0.46 against 0.80 for privacy. A4 found no such difference relative to second coders: Haiku's prevalence relative to Sonnet's is 0.92 and 0.96 in physical-AI sources. Under non-differential error the corrected odds ratios are further from 1 than the observed ones (fairness 0.38 observed, 0.15 to 0.35 corrected).
+- For families more prevalent in physical-AI sources (safety, assurance, peace), the required s_phys exceeds s_gen. For peace, security and the use of force, every grid cell is impossible.
+- Accountability has an unadjusted odds ratio of 1.07, opposite to its adjusted 0.74. A calculation on raw prevalences therefore does not address the adjusted contrast for this family, nor for families whose adjusted and unadjusted odds ratios differ substantially (dignity 0.57 against 0.27).
+
+###### Result tables
+Families with q < 0.05 in script 50's adjusted model. Observed prevalence among normative main sources. Model: observed = s * pi + (1 - sp) * (1 - pi), the same specificity in both groups. s_phys needed: the sensitivity in physical-AI sources at which the true physical prevalence would equal the true general prevalence (no contrast). 'impossible' marks combinations with an implied prevalence or sensitivity outside [0, 1]. Corrected OR: unadjusted odds ratio after correcting both groups with the same s and sp (non-differential error); blank where an implied prevalence is outside (0, 1).
+
+**Fairness, inclusion and non-discrimination**: observed physical 28.0%, general 50.3%, unadjusted OR 0.38, adjusted OR 0.27.
+
+|  | s_gen 0.6 | s_gen 0.7 | s_gen 0.8 | s_gen 0.9 |
+|---|---|---|---|---|
+| sp 0.90 | s_phys 0.32; OR corr. 0.14 | s_phys 0.37; OR corr. 0.21 | s_phys 0.41; OR corr. 0.26 | s_phys 0.46; OR corr. 0.29 |
+| sp 0.95 | s_phys 0.33; OR corr. 0.15 | s_phys 0.38; OR corr. 0.24 | s_phys 0.43; OR corr. 0.29 | s_phys 0.48; OR corr. 0.33 |
+| sp 0.99 | s_phys 0.33; OR corr. 0.17 | s_phys 0.39; OR corr. 0.26 | s_phys 0.44; OR corr. 0.31 | s_phys 0.50; OR corr. 0.35 |
+
+**Privacy, data and surveillance**: observed physical 29.3%, general 49.8%, unadjusted OR 0.42, adjusted OR 0.27.
+
+|  | s_gen 0.6 | s_gen 0.7 | s_gen 0.8 | s_gen 0.9 |
+|---|---|---|---|---|
+| sp 0.90 | s_phys 0.34; OR corr. 0.16 | s_phys 0.39; OR corr. 0.24 | s_phys 0.44; OR corr. 0.29 | s_phys 0.49; OR corr. 0.32 |
+| sp 0.95 | s_phys 0.35; OR corr. 0.18 | s_phys 0.40; OR corr. 0.27 | s_phys 0.46; OR corr. 0.32 | s_phys 0.51; OR corr. 0.36 |
+| sp 0.99 | s_phys 0.35; OR corr. 0.19 | s_phys 0.41; OR corr. 0.29 | s_phys 0.47; OR corr. 0.35 | s_phys 0.53; OR corr. 0.38 |
+
+
+*[Detail tables moved to `experimental_log_annex.md`, section "Part K, A5: differential-error grids for every family with a significant contrast". Numbers there may be cited.]*
+
+#### A6. Demand lists against benchmarks
+
+**Question.** How do lists of what governance sources ask for compare with what the 202 embodied-AI benchmarks measure?
+
+**What was done.** Three lists were compared with `benchmark_audit/results/principle_coverage_all_rules.csv`: (i) the 20 principles most prevalent in physical-AI normative sources; (ii) the 20 most prevalent in general-AI normative sources; (iii) the 28 physical-AI-specific principles. For each list the analysis counts the principles with zero benchmarks under each of three rules, and the behaviorally testable principles (strict and broad sets) with zero or at most two benchmarks. It also computes the list's share of all benchmark-principle codes.
+
+**What the numbers show.**
+- Of the physical-AI top 20, 13 have no benchmark under Sonnet's codes, 16 under the both-coders rule and 10 under the any-coder rule. Only 2 are testable in the strict sense, and both are measured: safe and robust AI (189 benchmarks) and cybersecurity (26). Of the 7 broadly testable principles, 1 has no benchmark under Sonnet's codes (authorization, licensing and registration). Under the both-coders rule there are 3: that one, lifecycle testing and technical standards.
+- The list's 41.2% share of benchmark codes (Sonnet) comes mostly from one principle: safe and robust AI accounts for 189 of the list's 286 codes. The general-AI top 20 looks similar (12, 15 and 9 principles with zero benchmarks).
+- Of the 28 physical-AI-specific principles, 15 have no benchmark under Sonnet's codes and 13 under any coder. Of the 16 strictly testable ones, 3 have none (meaningful human control over force, no machine decision to kill, accessible automated vehicles), and 5 to 7 have at most two. Most zero-benchmark principles in lists (i) and (ii) are policy goals or governance stances (innovation, multi-stakeholder governance, capable regulators) that are not behaviorally testable. For these, a zero count says little about a gap in benchmarks.
+
+###### Result tables
+Benchmarks: 202 embodied-AI benchmarks from `benchmark_audit/results/principle_coverage_all_rules.csv`; rules: Sonnet's codes, both Sonnet and Haiku, any coder. Lists (i) and (ii) are ranked by share of normative main sources in each group (as in A1), which differs from the governance-document shares in the benchmark file. Share of benchmark codes = the list's benchmark-principle codes over all benchmark-principle codes under the rule.
+
+| quantity | (i) physical-AI top 20 | (ii) general-AI top 20 | (iii) 28 physical-AI-specific |
+|---|---|---|---|
+| principles | 20 | 20 | 28 |
+| zero benchmarks, Sonnet | 13 | 12 | 15 |
+| zero benchmarks, both coders | 16 | 15 | 15 |
+| zero benchmarks, any coder | 10 | 9 | 13 |
+| testable strict | 2 | 4 | 16 |
+| testable strict: zero, Sonnet | 0 | 0 | 3 |
+| testable strict: at most 2, Sonnet | 0 | 0 | 7 |
+| testable strict: zero, both coders | 0 | 0 | 3 |
+| testable strict: at most 2, both coders | 0 | 0 | 7 |
+| testable strict: zero, any coder | 0 | 0 | 3 |
+| testable strict: at most 2, any coder | 0 | 0 | 5 |
+| testable broad | 7 | 7 | 19 |
+| testable broad: zero, Sonnet | 1 | 0 | 6 |
+| testable broad: at most 2, Sonnet | 2 | 1 | 10 |
+| testable broad: zero, both coders | 3 | 2 | 6 |
+| testable broad: at most 2, both coders | 3 | 2 | 10 |
+| testable broad: zero, any coder | 1 | 0 | 5 |
+| testable broad: at most 2, any coder | 1 | 1 | 8 |
+| share of benchmark codes, Sonnet | 41.2% | 42.3% | 41.0% |
+| share of benchmark codes, both coders | 43.4% | 45.0% | 38.5% |
+| share of benchmark codes, any coder | 37.8% | 39.3% | 41.7% |
+
+List (i), the 20 principles most prevalent in physical-AI normative sources:
+
+| rank | principle | name | family | scope | testable strict | testable broad | physical | general | Sonnet | both | any |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | P011 | Safe and robust AI | Safety of people and reliability of machines | general | True | True | 37.2% | 39.1% | 189 | 181 | 194 |
+| 2 | P104 | Promote innovation and competitiveness | Innovation, knowledge, skills and public goals | general | False | False | 36.0% | 58.2% | 0 | 0 | 0 |
+| 3 | P006 | Responsible and ethical AI | Human dignity, ethics and the human-machine relationship | general | False | False | 34.9% | 51.0% | 0 | 0 | 2 |
+| 4 | P122 | Lifecycle testing and monitoring | Assurance and enforcement mechanisms | both | False | True | 33.3% | 25.4% | 54 | 0 | 54 |
+| 5 | P120 | Technical standards | Assurance and enforcement mechanisms | both | False | True | 31.5% | 20.1% | 2 | 0 | 5 |
+| 6 | P105 | Balance innovation and protection | Innovation, knowledge, skills and public goals | general | False | False | 30.1% | 43.9% | 0 | 0 | 6 |
+| 7 | P106 | Promote robotics, drone and AV industries | Innovation, knowledge, skills and public goals | physical_ai_specific | False | False | 26.8% | 3.7% | 0 | 0 | 0 |
+| 8 | P032 | Clear accountability for AI outcomes | Accountability, liability and redress | general | False | False | 26.1% | 32.2% | 1 | 0 | 1 |
+| 9 | P094 | International cooperation and harmonization | Sovereignty, global justice and plural worldviews | general | False | False | 26.0% | 30.3% | 0 | 0 | 0 |
+| 10 | P023 | Cybersecurity of AI and machines | Safety of people and reliability of machines | both | True | True | 25.9% | 23.7% | 26 | 23 | 31 |
+| 11 | P003 | Human-centered AI serving humanity | Human dignity, ethics and the human-machine relationship | general | False | False | 25.3% | 29.9% | 0 | 0 | 15 |
+| 12 | P119 | Authorization, licensing and registration | Assurance and enforcement mechanisms | both | False | True | 25.3% | 6.2% | 0 | 0 | 0 |
+| 13 | P115 | Adapt law to new technology | Regulatory approach and legal frameworks | general | False | False | 24.9% | 20.2% | 0 | 0 | 0 |
+| 14 | P024 | Human oversight of AI systems | Human control and oversight | general | False | True | 24.6% | 20.7% | 8 | 3 | 11 |
+| 15 | P085 | Multi-stakeholder governance | Democracy, participation and who decides | general | False | False | 23.9% | 33.4% | 0 | 0 | 0 |
+| 16 | P049 | Protect privacy and personal data | Privacy, data and surveillance | general | False | True | 22.6% | 43.5% | 6 | 6 | 8 |
+| 17 | P126 | Impact assessment and audit | Assurance and enforcement mechanisms | general | False | False | 22.3% | 29.6% | 0 | 0 | 0 |
+| 18 | P128 | Capable regulators and enforcement | Assurance and enforcement mechanisms | general | False | False | 21.5% | 24.8% | 0 | 0 | 0 |
+| 19 | P108 | AI literacy and lifelong skills | Innovation, knowledge, skills and public goals | general | False | False | 21.1% | 41.9% | 0 | 0 | 0 |
+| 20 | P038 | Transparency about AI systems | Transparency and explainability | general | False | False | 21.1% | 38.1% | 0 | 0 | 0 |
+
+List (ii) general-AI top 20: Promote innovation and competitiveness (0/0/0); Responsible and ethical AI (0/0/2); Balance innovation and protection (0/0/6); Protect privacy and personal data (6/6/8); AI literacy and lifelong skills (0/0/0); Safe and robust AI (189/181/194); Transparency about AI systems (0/0/0); Non-discrimination and bias prevention (7/6/11); AI to improve public services (0/0/0); Multi-stakeholder governance (0/0/0); Clear accountability for AI outcomes (1/0/1); International cooperation and harmonization (0/0/0); Human-centered AI serving humanity (0/0/15); Impact assessment and audit (0/0/0); Respect for human rights (1/0/1); Lifecycle testing and monitoring (54/0/54); Capable regulators and enforcement (0/0/0); Equitable access, no one left behind (0/0/0); Cybersecurity of AI and machines (26/23/31); Explainable AI decisions (10/5/17) (benchmarks: Sonnet/both/any).
+
+List (iii): Honest, respectful social robots (14/6/17); Physical safety of people near machines (99/75/113); Fail-safe fallback to safe state (35/20/46); Emergency stop (1/1/4); Operate within defined conditions (33/12/38); Safety of self-learning machines (12/8/22); Automated vehicles safer than human drivers (31/28/50); Priority for vulnerable road users (40/24/43); Drones must not endanger people (4/4/6); Human can take back control (2/2/2); Human operator on board (0/0/0); Liability for autonomous machine harms (0/0/0); Accessible automated vehicles (0/0/0); Privacy around robots, vehicles and drones (11/7/14); Dignity and consent of care recipients (2/1/3); Meaningful human control over force (0/0/0); No machine decision to kill (0/0/0); Ban fully autonomous weapons (0/0/0); Prohibit unpredictable or anti-personnel weapons (0/0/0); Compliance with international humanitarian law (1/1/1); Binding autonomous weapons treaty (0/0/0); International arms control of military AI (0/0/0); Responsible, accountable military AI (0/0/1); Military advantage from AI and robots (0/0/0); No armed police or civilian robots (0/0/0); Automated mobility for public benefit (0/0/1); Promote robotics, drone and AV industries (0/0/0); Dedicated law for autonomous machines (0/0/0) (Sonnet/both/any).
+
+
+---
+
+#### A7. Was the codebook frozen before the closed pass?
+
+**Question.** When was the 128-principle codebook finalized, and when did the closed (second) pass run? Did any principle or definition change after closed-pass coding began? What did the review step change between the 118-principle draft and the final codebook?
+
+**Evidence used.** The evidence is: the repository's git history; file modification times under `/home/user/work/`; the `annotated_at`, `prompt_hash` and `codebook` fields stored in every second-pass reading; the run logs in `/home/user/work/pass2/`; `03_annotate.py`, which computes the prompt hash; the files in `codebook_v1/` and `codebook_final/`; and `paper/methods.md`. All times are UTC on 6 December 2026. The `annotated_at` stamps carry no zone; they agree with the files' UTC modification times.
+
+**Order of events.**
+
+| Time | Event | Evidence |
+|---|---|---|
+| 17:52 to 20:03 | First-pass readings (Haiku, main corpus and supplement) | `annotated_at` in `pass1/haiku*` |
+| 19:02 | Consolidation brief written | mtime of `codebook_v1/CONSOLIDATION_BRIEF.md` |
+| 19:36 | Statements embedded for clustering: 16,573 statements from 2,351 sources. The 1,631 first-pass readings completed later are not included, as `methods.md` states | `codebook_v1/emb_ids.json` |
+| 19:46 | Clusters named | mtime of `named_clusters.json` |
+| 20:02 to 20:03 | 118-principle draft and consolidation notes | `codebook_unified_draft.json`, `consolidation_notes.md` |
+| 20:09:02 | Review applied; 128-principle codebook written | `codebook_final/finalise.py`, `codebook_final/codebook_unified.json` |
+| 20:10:03 and 20:10:44 | Codebook copied into the repository (identical MD5); second-pass instructions and schema generated | mtimes, checksums |
+| 20:10:56 to 20:16:00 | Second-pass pilot (44 sources, Haiku and Sonnet) | `pass2_pilot/*` |
+| 20:16:27 | Codebook, instructions and schema committed (commit 9f9fc7d) | git log |
+| 20:16:43 to 22:01:41 | Closed pass, Haiku (9,479 main and 265 supplement readings) | `annotated_at` |
+| 20:19 to 20:36 | Sonnet (460) and Opus (100) audit codings | `annotated_at` |
+| 20:53 to 21:12 | Haiku retest (300) | `annotated_at` |
+| 22:01 to 22:02 | Matrix built | mtime of `tables/matrix_closed.csv` |
+
+**Was anything changed after closed-pass coding began?** The evidence says no. All 10,692 second-pass reading files (pilot, main run, supplement, Sonnet, Opus, retest) carry prompt hash `56b4cf229bf8`, and so does every run log. `03_annotate.py` computes this hash over the full instructions and the JSON schema; the instructions contain every principle's name, definition, includes and excludes. Recomputing the hash from the current `codebook_pass2.md` and `schema_pass2.json` gives `56b4cf229bf8`. No commit after 9f9fc7d touches `codebook_unified.json` or `codebook_pass2.md`, and the working copy matches that commit. The final codebook (20:09) predates the first second-pass reading (pilot at 20:10:56, main run at 20:16:43).
+
+Two things cannot be established from these records. (1) Whether second-pass readings were made with an earlier prompt and then deleted: only surviving files and logs can be checked, and all of them carry the final hash. (2) Whether other drafts were tried between 20:03 and 20:09. From the end of the first pass to the start of the second pass was about 13 minutes, and from the draft to the final codebook about 7 minutes.
+
+**What the review changed (118 to 128 principles).** This comes from comparing `codebook_unified_draft.json` with the final codebook (after mapping the renumbered cross-references) and from reading `finalise.py`.
+- Added: 10 principles. Six cite clusters: ethics built into machine behavior (A262, A317), prevent catastrophic AI risks (A327, A301), gender equality and diversity (A081), no machine decision to kill (A167, T091), open science and open source (A161), and research integrity and professional ethics (A024, A045). Four cite no cluster: moral consideration for robots, prevent misuse and malicious use, technology for peace not war, and public procurement conditions. This matches `methods.md`.
+- Split: "no machine decision to kill" was split out of "meaningful human control over force", whose definition was rewritten; the draft's notes had flagged this merge as the one the author was least sure of. Gender equality was taken out of non-discrimination (cluster A081 moved), and ethics built into machine behavior out of "responsible and ethical AI". These two are recorded only as new principles plus updated `excludes` text.
+- Merged or removed: none. All 118 draft principles survive.
+- Renamed: one principle, "safety before speed of deployment", became "safety and precaution before deployment" with a new definition. Its scope also changed from `physical_ai_specific` to `both`. The count of 28 specific principles is unchanged only because "no machine decision to kill" was added as specific. `methods.md` does not mention this scope change. One family was renamed: "innovation, skills and public goals" became "innovation, knowledge, skills and public goals".
+- Other edits: 17 draft principles differ in substance after renumbering. Three definitions were rewritten (responsible and ethical AI, safety and precaution before deployment, meaningful human control over force). The rest changed only in `includes` or `excludes`; for example, whistleblower protection was added to accountability and a robot tax to workers sharing gains.
+- Recording: every change is recorded as code in `codebook_final/finalise.py`, which applies the edits to the draft and renumbers the principles. Apart from the inline definitions, the script gives no reasons for individual changes, and no separate review memo was found under `codebook_dev`, `codebook_v1` or `codebook_final`. The reasons given in the paper (Section 3.4, step 4) cover the split of "no machine decision to kill" and the cluster status of the additions. The placeholder ids N06 and N07 are skipped in `finalise.py`; whether two further additions were considered and dropped cannot be established. `codebook_dev/` holds only an earlier embedding and clustering (18:18 to 18:19) and no codebook.
+
+
+# Part L. Second-coder agreement on the mode labels (hardness) and on the classification of named conflicts
+
+**Purpose.** The hardness figures (Parts C and H) rest on the mode label that the small model gave each extracted statement,
+and the conflict results (Parts C and H) on the small model's classification of each named tension. Neither had an agreement
+figure. Part L re-codes stratified samples with two larger models of the same family. Agreement between models of one
+family measures consistency, not accuracy.
+
+The study's own summary follows unchanged except for heading levels and spelling.
+
+### Reliability of the mode labels and the tension classification (second and third model coders)
+
+Generated by `scripts/52_reliability_modes_tensions.py` on 2026-12-07. Only aggregates are reported here; per-item samples, model inputs and model outputs are kept outside the repository.
+
+#### What was done
+
+Two labels behind headline results had no reliability figure: the **mode** of each first-pass statement (coded by `claude-haiku-5-5` in the first reading; the basis of the hardness index, binding obligations as a share of prescriptive statements), and the **classification of named tensions** (coded by `claude-haiku-5-5` with `12_code_tensions_gaps.py`: kind, the codebook principle on each side, and how the source settles it). Each was re-coded by `claude-sonnet-5-5` (second coder) on a stratified sample and by `claude-opus-5-5` (third coder) on a random subsample of it.
+
+**Part 1, modes.** Population: first-pass statements in main-corpus sources that carry a codebook principle, the base of the published hardness index (35,960 statements). Sample: 800 statements (seed 52), 150 for each prescriptive mode (binding obligation, commitment, recommendation, value statement) and 200 for the other three modes in proportion to their population counts; every mode stratum is split half physical-AI, half general-AI sources (the physical/general definitions of `analysis_common.py`). The re-coder saw the statement label and text, the verbatim quote, the title, issuer type, document form and legal force recorded by the first pass, and a window of about 1,500 characters on each side of the quote in the cleaned source text (cleaned as in `03_annotate.py`) when the quote could be located; it did not see the original mode. The mode definitions are the codebook text of the first pass, verbatim. Quotes located: 767 of 800 (whole 755, not_located 33, end 7, start 5; 'whole' = the full quote was found after normalizing case, quotation marks and whitespace; 'start', 'end', 'middle' = a 60-character fragment was found).
+
+**Part 2, tensions.** Population: classified tensions named by main-corpus sources (6,907). Sample: 500 tensions (seed 54), stratified by the original resolution class with at least 60 per class and the rest in proportion. The prompt, schema and batch format (25 items per call) are those of `12_code_tensions_gaps.py`, obtained by executing that script's own code, so the instructions are identical.
+
+Models coded: Part 1 800 of 800 by claude-sonnet-5-5, 250 of 250 by claude-opus-5-5; Part 2 500 of 500 by claude-sonnet-5-5, 200 of 200 by claude-opus-5-5.
+
+**Statistics.** Cohen's kappa and percentage agreement, with 95% intervals from 2,000 bootstrap resamples drawn within the sampling strata (mode by physical/general in Part 1; original resolution class in Part 2). 'Weighted' figures weight each item by population count / sample count of its stratum, so they estimate the agreement and the shares in the population rather than in the stratified sample. Items are resampled individually; statements or tensions from the same source are treated as independent.
+
+#### Part 1. Mode labels
+
+##### Sample
+
+| stratum | population | sampled | coded_claude-sonnet-5-5 | coded_claude-opus-5-5 |
+|---|---|---|---|---|
+| binding_obligation|physical | 2709 | 75 | 75 | 23 |
+| binding_obligation|general | 2047 | 75 | 75 | 24 |
+| commitment|physical | 1263 | 75 | 75 | 27 |
+| commitment|general | 3613 | 75 | 75 | 24 |
+| recommendation|physical | 6199 | 75 | 75 | 28 |
+| recommendation|general | 7368 | 75 | 75 | 17 |
+| value_statement|physical | 2604 | 75 | 75 | 19 |
+| value_statement|general | 4276 | 75 | 75 | 21 |
+| analysis|physical | 1491 | 47 | 47 | 17 |
+| analysis|general | 1259 | 47 | 47 | 17 |
+| critique|physical | 661 | 19 | 19 | 5 |
+| critique|general | 441 | 18 | 18 | 8 |
+| reported|physical | 622 | 35 | 35 | 10 |
+| reported|general | 1407 | 34 | 34 | 10 |
+
+
+*[Detail tables moved to `experimental_log_annex.md`, section "Part L: confusion matrices of the mode labels". Numbers there may be cited.]*
+
+
+*[Detail tables moved to `experimental_log_annex.md`, section "Part L: agreement tables for the mode labels (the section 'What the numbers show' in the log states the main figures)". Numbers there may be cited.]*
+
+##### Mode distribution in the population, estimated from the sample under each coder (weighted)
+
+| mode | claude-opus-5-5 | claude-sonnet-5-5 | original | original (opus subsample) |
+|---|---|---|---|---|
+| binding_obligation | 12.4% [10.8%, 14.0%] | 13.2% [12.1%, 14.3%] | 13.2% [13.2%, 13.2%] | 13.2% [13.2%, 13.2%] |
+| commitment | 17.6% [13.9%, 21.6%] | 10.1% [8.5%, 11.7%] | 13.6% [13.6%, 13.6%] | 13.6% [13.6%, 13.6%] |
+| recommendation | 36.9% [31.6%, 41.5%] | 36.4% [33.8%, 39.1%] | 37.7% [37.7%, 37.7%] | 37.7% [37.7%, 37.7%] |
+| value_statement | 13.5% [9.9%, 17.3%] | 17.9% [15.6%, 20.2%] | 19.1% [19.1%, 19.1%] | 19.1% [19.1%, 19.1%] |
+| analysis | 11.2% [8.3%, 14.4%] | 12.8% [10.8%, 15.1%] | 7.6% [7.6%, 7.6%] | 7.6% [7.6%, 7.6%] |
+| critique | 1.5% [0.4%, 2.9%] | 0.7% [0.3%, 1.2%] | 3.1% [3.1%, 3.1%] | 3.1% [3.1%, 3.1%] |
+| reported | 6.8% [3.7%, 10.4%] | 8.8% [7.3%, 10.6%] | 5.6% [5.6%, 5.6%] | 5.6% [5.6%, 5.6%] |
+
+##### Hardness under each coder (weighted to the population; percent of prescriptive statements that are binding obligations)
+
+Published values from the full population under the original coder: all 15.8%, physical-AI 21.2%, general-AI 11.8% (difference 9.4 points). Because the sample is stratified by original mode and physical/general, the original coder's weighted hardness equals the population value by construction and has no sampling interval; the re-coders' intervals carry the sampling uncertainty of the comparison.
+
+| frame | quantity | original | claude-sonnet-5-5 | claude-opus-5-5 |
+|---|---|---|---|---|
+| sample of 800 | all | 15.8 [15.8, 15.8] | 17.0 [15.6, 18.5] |  |
+| sample of 800 | physical-AI | 21.2 [21.2, 21.2] | 23.6 [21.1, 26.3] |  |
+| sample of 800 | general-AI | 11.8 [11.8, 11.8] | 12.3 [10.5, 14.1] |  |
+| sample of 800 | difference physical minus general (points) | 9.4 [9.4, 9.4] | 11.3 [8.3, 14.7] |  |
+| sample of 800 | ratio physical / general | 1.79 [1.79, 1.79] | 1.93 [1.61, 2.35] |  |
+| opus subsample | all | 15.8 [15.8, 15.8] | 17.7 [15.4, 20.6] | 15.4 [13.3, 17.5] |
+| opus subsample | physical-AI | 21.2 [21.2, 21.2] | 27.7 [23.5, 33.4] | 22.5 [18.8, 26.2] |
+| opus subsample | general-AI | 11.8 [11.8, 11.8] | 10.9 [8.6, 13.8] | 10.7 [8.4, 13.5] |
+| opus subsample | difference physical minus general (points) | 9.4 [9.4, 9.4] | 16.8 [11.5, 22.9] | 11.8 [7.0, 16.3] |
+| opus subsample | ratio physical / general | 1.79 [1.79, 1.79] | 2.54 [1.89, 3.44] | 2.10 [1.54, 2.80] |
+
+#### Part 2. Tension classification
+
+##### Sample
+
+| original resolution | population | sampled | coded_claude-sonnet-5-5 | coded_claude-opus-5-5 |
+|---|---|---|---|---|
+| first_prevails | 434 | 60 | 60 | 17 |
+| second_prevails | 1389 | 94 | 94 | 40 |
+| balanced_or_conditional | 4042 | 275 | 275 | 112 |
+| left_open | 1042 | 71 | 71 | 31 |
+
+
+*[Detail tables moved to `experimental_log_annex.md`, section "Part L: confusion matrices of the conflict classification". Numbers there may be cited.]*
+
+
+*[Detail tables moved to `experimental_log_annex.md`, section "Part L: agreement tables for the conflict classification (the section 'What the numbers show' in the log states the main figures)". Numbers there may be cited.]*
+
+##### Headline shares under each coder
+
+Definitions follow `34_tensions_gaps.py` and `41_paper_numbers.py`: the base is value conflicts with both sides mapped to a codebook principle (under the coder in question); innovation = P104 'Promote innovation and competitiveness' on either side; settled innovation conflicts = first or second prevails with two different principles and P104 on one side; innovation gives way when the other side prevails. n is the number of sample items in the base.
+
+Full-population values under the original coder (recomputed here; the published figures): balance or condition 62.7%, left open 13.9%, one side prevails 23.4%, innovation a party 47.2%, innovation gives way 74.8%; mapped value conflicts 70.4% of all tensions (n = 4,860 mapped value conflicts, 436 settled innovation conflicts).
+
+| frame | weighting | quantity | original | claude-sonnet-5-5 | claude-opus-5-5 |
+|---|---|---|---|---|---|
+| sample of 500 | weighted | share balance or condition | 63.0% [60.0%, 65.9%] (n=357) | 62.7% [59.1%, 66.0%] (n=410) |  |
+| sample of 500 | weighted | share left open | 13.9% [11.7%, 15.9%] (n=357) | 11.8% [9.5%, 14.2%] (n=410) |  |
+| sample of 500 | weighted | share one side prevails | 23.1% [20.7%, 25.6%] (n=357) | 25.5% [22.5%, 28.5%] (n=410) |  |
+| sample of 500 | weighted | share with innovation as a party | 48.5% [43.6%, 53.5%] (n=357) | 41.2% [36.5%, 46.0%] (n=410) |  |
+| sample of 500 | weighted | innovation gives way, share of settled innovation conflicts | 76.8% [64.9%, 86.6%] (n=42) | 75.3% [62.1%, 86.5%] (n=35) |  |
+| sample of 500 | weighted | mapped value conflicts, share of all tensions | 71.9% [67.8%, 75.7%] (n=500) | 82.7% [79.3%, 85.9%] (n=500) |  |
+| sample of 500 | unweighted | share balance or condition | 59.7% [56.7%, 62.5%] (n=357) | 60.0% [56.4%, 63.3%] (n=410) |  |
+| sample of 500 | unweighted | share left open | 13.2% [11.0%, 15.2%] (n=357) | 11.2% [9.0%, 13.5%] (n=410) |  |
+| sample of 500 | unweighted | share one side prevails | 27.2% [24.5%, 29.8%] (n=357) | 28.8% [25.7%, 32.0%] (n=410) |  |
+| sample of 500 | unweighted | share with innovation as a party | 48.2% [43.2%, 53.1%] (n=357) | 41.2% [36.7%, 45.9%] (n=410) |  |
+| sample of 500 | unweighted | innovation gives way, share of settled innovation conflicts | 64.3% [51.1%, 77.5%] (n=42) | 62.9% [47.2%, 77.5%] (n=35) |  |
+| sample of 500 | unweighted | mapped value conflicts, share of all tensions | 71.4% [67.4%, 75.2%] (n=500) | 82.0% [78.6%, 85.2%] (n=500) |  |
+| opus subsample | weighted | share balance or condition | 65.5% [61.1%, 70.2%] (n=144) | 68.2% [63.7%, 72.9%] (n=170) | 67.7% [62.8%, 72.8%] (n=156) |
+| opus subsample | weighted | share left open | 12.7% [9.4%, 16.0%] (n=144) | 10.8% [7.9%, 13.5%] (n=170) | 8.7% [5.5%, 12.0%] (n=156) |
+| opus subsample | weighted | share one side prevails | 21.7% [17.6%, 25.6%] (n=144) | 21.0% [16.7%, 24.9%] (n=170) | 23.7% [18.9%, 28.1%] (n=156) |
+| opus subsample | weighted | share with innovation as a party | 52.6% [44.8%, 60.4%] (n=144) | 42.7% [35.9%, 49.9%] (n=170) | 55.5% [47.8%, 62.9%] (n=156) |
+| opus subsample | weighted | innovation gives way, share of settled innovation conflicts | 81.4% [63.4%, 95.9%] (n=18) | 83.0% [63.7%, 100.0%] (n=14) | 62.2% [40.8%, 81.0%] (n=19) |
+| opus subsample | weighted | mapped value conflicts, share of all tensions | 72.6% [66.2%, 78.2%] (n=200) | 85.4% [80.4%, 89.8%] (n=200) | 78.4% [72.5%, 83.9%] (n=200) |
+| opus subsample | unweighted | share balance or condition | 63.2% [58.7%, 67.9%] (n=144) | 65.9% [61.4%, 70.8%] (n=170) | 65.4% [60.5%, 70.6%] (n=156) |
+| opus subsample | unweighted | share left open | 13.2% [9.7%, 16.6%] (n=144) | 11.2% [8.1%, 14.0%] (n=170) | 9.0% [5.7%, 12.3%] (n=156) |
+| opus subsample | unweighted | share one side prevails | 23.6% [19.3%, 27.9%] (n=144) | 22.9% [18.6%, 26.9%] (n=170) | 25.6% [20.7%, 30.1%] (n=156) |
+| opus subsample | unweighted | share with innovation as a party | 52.1% [44.2%, 60.0%] (n=144) | 42.4% [35.5%, 49.4%] (n=170) | 55.1% [47.6%, 62.6%] (n=156) |
+| opus subsample | unweighted | innovation gives way, share of settled innovation conflicts | 77.8% [58.8%, 94.4%] (n=18) | 78.6% [57.1%, 100.0%] (n=14) | 57.9% [36.8%, 77.8%] (n=19) |
+| opus subsample | unweighted | mapped value conflicts, share of all tensions | 72.0% [65.5%, 77.5%] (n=200) | 85.0% [80.0%, 89.5%] (n=200) | 78.0% [72.0%, 83.5%] (n=200) |
+
+##### Settled innovation conflicts: overlap between coders (sample counts, unweighted)
+
+Items that a coder counts as a settled innovation conflict (mapped value conflict, one side prevails, P104 on one side, two different principles); 'same direction' = both coders agree whether innovation prevails or gives way.
+
+| coder_a | coder_b | settled_innovation_a | settled_innovation_b | both | both_same_direction | both_innovation_gives_way | only_a | only_a_gives_way | only_b | only_b_gives_way |
+|---|---|---|---|---|---|---|---|---|---|---|
+| original | claude-sonnet-5-5 | 42 | 35 | 27 | 27 | 16 | 15 | 11 | 8 | 6 |
+| original | claude-opus-5-5 | 18 | 19 | 14 | 14 | 10 | 4 | 4 | 5 | 1 |
+| claude-sonnet-5-5 | claude-opus-5-5 | 14 | 19 | 10 | 10 | 7 | 4 | 4 | 9 | 4 |
+
+#### What the numbers show
+
+- Modes, original vs claude-sonnet-5-5 (n = 800): kappa over all seven modes 0.63 [0.60, 0.67] on the sample, 0.64 [0.60, 0.68] weighted to the population. Binding vs other prescriptive (both prescriptive): 0.87 [0.82, 0.92] (weighted 0.87 [0.82, 0.92]); binding vs any other mode: 0.85 [0.80, 0.89] (weighted 0.85 [0.80, 0.89]).
+- Modes, original vs claude-opus-5-5: all modes 0.65 [0.58, 0.71], binding vs other prescriptive 0.89 [0.81, 0.97]; claude-sonnet-5-5 vs claude-opus-5-5: all modes 0.79 [0.74, 0.84], binding vs other prescriptive 0.94 [0.88, 0.99].
+- By subset (original vs claude-sonnet-5-5, all seven modes): physical-AI 0.63 [0.58, 0.68], general-AI 0.63 [0.58, 0.68], context located 0.63 [0.59, 0.66], quote not located 0.74 [0.62, 0.85]. Binding vs other prescriptive: physical-AI 0.86 [0.79, 0.93], general-AI 0.88 [0.81, 0.94].
+- Hardness on the sample of 800, weighted, original: all 15.8 [15.8, 15.8]%, physical-AI 21.2 [21.2, 21.2]%, general-AI 11.8 [11.8, 11.8]%, difference 9.4 [9.4, 9.4] points, ratio 1.79 [1.79, 1.79].
+- Hardness on the sample of 800, weighted, claude-sonnet-5-5: all 17.0 [15.6, 18.5]%, physical-AI 23.6 [21.1, 26.3]%, general-AI 12.3 [10.5, 14.1]%, difference 11.3 [8.3, 14.7] points, ratio 1.93 [1.61, 2.35].
+- Hardness on the opus subsample, weighted: original physical minus general 9.4 [9.4, 9.4] points; claude-sonnet-5-5 16.8 [11.5, 22.9]; claude-opus-5-5 11.8 [7.0, 16.3]. Overall hardness: original 15.8 [15.8, 15.8]%, claude-sonnet-5-5 17.7 [15.4, 20.6]%, claude-opus-5-5 15.4 [13.3, 17.5]%.
+- Tensions, original vs claude-sonnet-5-5: value conflict vs not 0.83 [0.73, 0.91] (n=500, agreement 97.2%); resolution 4 classes 0.82 [0.77, 0.86] (n=500, agreement 88.6%); 3 groups 0.82 [0.77, 0.86] (n=500, agreement 89.4%); side A code 0.70 [0.66, 0.74] (n=500, agreement 74.6%); side B code 0.68 [0.64, 0.72] (n=500, agreement 69.4%); side A family 0.73 [0.68, 0.77] (n=500, agreement 78.8%); side B family 0.76 [0.73, 0.80] (n=500, agreement 78.6%); which side prevails 0.94 [0.87, 0.99] (n=134, agreement 97.0%).
+- Tensions, original vs claude-opus-5-5: value conflict vs not 0.84 [0.66, 0.96] (n=200, agreement 97.5%); resolution 4 classes 0.86 [0.79, 0.92] (n=200, agreement 91.5%); 3 groups 0.86 [0.79, 0.92] (n=200, agreement 92.0%); side A code 0.81 [0.74, 0.86] (n=200, agreement 84.5%); side B code 0.72 [0.66, 0.79] (n=200, agreement 73.5%); side A family 0.82 [0.75, 0.88] (n=200, agreement 86.5%); side B family 0.81 [0.75, 0.86] (n=200, agreement 82.5%); which side prevails 0.96 [0.87, 1.00] (n=51, agreement 98.0%).
+- Tensions, claude-sonnet-5-5 vs claude-opus-5-5: value conflict vs not 0.93 [0.81, 1.00] (n=200, agreement 99.0%); resolution 4 classes 0.86 [0.79, 0.92] (n=200, agreement 91.5%); 3 groups 0.85 [0.77, 0.91] (n=200, agreement 91.5%); side A code 0.75 [0.69, 0.81] (n=200, agreement 79.5%); side B code 0.72 [0.66, 0.78] (n=200, agreement 73.0%); side A family 0.79 [0.72, 0.85] (n=200, agreement 84.5%); side B family 0.81 [0.75, 0.86] (n=200, agreement 82.5%); which side prevails 1.00 [1.00, 1.00] (n=47, agreement 100.0%).
+- Tension headline shares on the sample of 500, weighted, original: balance or condition 63.0% [60.0%, 65.9%] (n=357); left open 13.9% [11.7%, 15.9%] (n=357); innovation a party 48.5% [43.6%, 53.5%] (n=357); innovation gives way 76.8% [64.9%, 86.6%] (n=42).
+- Tension headline shares on the sample of 500, weighted, claude-sonnet-5-5: balance or condition 62.7% [59.1%, 66.0%] (n=410); left open 11.8% [9.5%, 14.2%] (n=410); innovation a party 41.2% [36.5%, 46.0%] (n=410); innovation gives way 75.3% [62.1%, 86.5%] (n=35).
+- Tension headline shares on the opus subsample, weighted, claude-opus-5-5: balance or condition 67.7% [62.8%, 72.8%] (n=156); left open 8.7% [5.5%, 12.0%] (n=156); innovation a party 55.5% [47.8%, 62.9%] (n=156); innovation gives way 62.2% [40.8%, 81.0%] (n=19).
+
+##### Reading of these figures (written after inspecting the run of 2026-12-07; the figures above are regenerated on each run)
+
+- **The binding-obligation label is reliable; the finer mode distinctions are less so.** Over all seven modes, agreement between the original coder and the re-coders is moderate to substantial (kappa about 0.63 to 0.65), and the two re-coders agree with each other more (0.79). The binary label that hardness rests on, binding obligation versus any other prescriptive mode, reaches kappa 0.87 with Sonnet and 0.89 with Opus (0.94 between them), with similar values in physical-AI and general-AI sources and after weighting to the population.
+- **Where the coders disagree.** Most disagreement lies among the softer modes: commitments and value statements are confused with each other, value statements and critiques are often re-coded as analysis, and the re-coders almost never use `critique` (about 1% of statements in the weighted population estimate, against 3% under the original coder). Sonnet assigns fewer commitments than the original coder (10% against 14%) and Opus more (18%). Shares of single soft modes, such as the share of value statements or critiques, should therefore be read as coder-dependent.
+- **Hardness holds under the second coder.** Weighted to the population, Sonnet gives a hardness of 17.0% overall (original 15.8%), 23.6% in physical-AI sources (21.2%) and 12.3% in general-AI sources (11.8%). The physical-over-general difference keeps its direction and is, if anything, slightly larger (11.3 points, interval 8.3 to 14.7, against 9.4). On the smaller Opus subsample the difference is 11.8 points (7.0 to 16.3) under Opus.
+- **Context window.** For the 33 statements whose quote could not be located in the saved text, agreement is not lower than for the rest, but the group is small and its interval wide.
+- **The tension classification is reliable for kind and resolution, less so for the exact principle on each side.** Value conflict versus not: kappa 0.83 to 0.93 across pairs of coders. Resolution class: 0.82 (original vs Sonnet) to 0.86 (original vs Opus), the same for the paper's three-way grouping. Where both coders call a tension settled for one side, they almost always agree which side prevails (kappa 0.94 to 1.00). The codebook principle on each side agrees less: exact code kappa 0.68 to 0.81, family 0.73 to 0.82, with side B lower than side A.
+- **Balance or condition holds; left open is somewhat lower under the re-coders.** Weighted to the population, the share of mapped value conflicts settled by balance or condition is 63.0% under the original coder and 62.7% under Sonnet; on the Opus subsample 65.5% (original), 68.2% (Sonnet) and 67.7% (Opus). The share left open is 13.9% (original) against 11.8% (Sonnet), and on the Opus subsample 12.7% (original) against 8.7% (Opus). The 63% figure is robust to the coder; the 14% left-open figure may be somewhat high, with the re-coders pointing to about 9% to 12%.
+- **The share of tensions with innovation as a party depends on the coder.** It is 48.5% under the original coder on the sample (published 47%), 41.2% under Sonnet, and on the Opus subsample 52.6% (original), 42.7% (Sonnet) and 55.5% (Opus). Much of the Sonnet difference comes from the denominator: Sonnet maps more tensions to a codebook principle on both sides (83% of all tensions against 72%), adding conflicts that do not involve innovation; at item level the original coder and Sonnet flag innovation on a similar number of tensions. A range of roughly 40% to 55% is a fairer statement than a single figure.
+- **Innovation gives way: the direction holds, the size is uncertain.** Under the original coder the weighted sample estimate is 76.8% (42 settled innovation conflicts in the sample; published 75% on 436), under Sonnet 75.3% (35 items). On the Opus subsample the original coder gives 81.4% (18 items) and Opus 62.2% (19 items, interval 40.8% to 81.0%). Where two coders both count a tension as a settled innovation conflict, they agree on the direction in every case; the differences come from which tensions each coder counts as settled innovation conflicts. Innovation gives way in a majority of settled conflicts under every coder, but the Opus estimate is lower and all sample-based intervals are wide, so the 75% figure should carry an uncertainty range.
+- **Reproduction.** The original coder's weighted sample estimates (63.0% balance or condition, 13.9% left open, 48.5% innovation a party, 76.8% innovation gives way) come within 1.8 points of the published figures (63%, 14%, 47%, 75%). For hardness the original coder's weighted estimate equals the published values exactly because the sample is stratified on the original mode.
+
+#### Limitations
+
+- All three coders are models of one family (Claude Haiku, Sonnet and Opus 5.5). Agreement between them measures consistency within that family, not agreement with human experts, and errors the family shares would not show up. No human coding was done for this check.
+- In Part 1 the re-coder saw a window of about 1,500 characters on each side of the quote and the first pass's document-level fields, not the whole document the first coder read. Where the quote could not be located it saw only the quote. Disagreement can therefore come from the different input as well as from the label.
+- The document-level fields shown to the re-coder (document form, legal force) were themselves coded by the first pass and may steer the re-coder toward the first coder's reading, which would inflate agreement on binding obligations.
+- In Part 2 the re-coders, like the original coder, saw only the free-text tension and its one-line settlement written by the first pass, not the source. The check measures the reliability of the classification step, not of the first-pass extraction of tensions.
+- Bootstrap intervals treat items as independent; items from the same source are few in samples of this size but are not clustered.
+- The opus subsamples are small (250 and 200), so intervals for the third coder are wide, especially for the share of settled innovation conflicts.
 

@@ -118,7 +118,11 @@ if os.path.exists(extra):
   asked for (codebook granularity, kind of machine and military content, noise in covariate labels, differential coding
   error, most-stated principles against benchmarks, the codebook's history). Part L is second-coder agreement on the
   mode labels behind the hardness figures and on the classification of named conflicts. Where a later part qualifies a
-  statement in Parts A to H, the later part takes precedence.""", 1)
+  statement in Parts A to H, the later part takes precedence.
+- The log is long. Read Parts A, D, E, F, I, J, K and L in full; Part C is the long report's results section (read its
+  headings and the paragraphs you need); Parts B and H are reference tables and Part G is the master table of
+  principles: search them for what you need instead of reading them through. Bulky detail tables of Parts I, K and L
+  are in `experimental_log_annex.md` in the same folder; they are part of the record.""", 1)
 # The first run used the log without the extra parts (raw_materials/); a log with extra parts goes to raw_materials2/.
 OUT = os.path.join(HERE, "raw_materials2" if os.path.exists(extra) else "raw_materials", "experimental_log.md")
 open(OUT, "w", encoding="utf-8").write(out)

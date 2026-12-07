@@ -50,7 +50,8 @@ The matrix answers the questions an alignment researcher asks of a candidate tar
 
 - **Content and embodiment.** Which principles does the record contain, and how does the target change when the machine
   has a body? (Physical-AI against general-AI sources, with and without adjustment for who issued the document, where,
-  when and in what form.)
+  when and in what form; with and without the principles written for physical AI; by kind of machine; without weapons
+  documents.)
 - **Measurement.** Which of the principles asked of embodied systems does a published benchmark measure, which that a
   test of a system's behavior could measure have none, and how concentrated is what benchmarks measure?
 - **Voice and aggregation.** Who asked for each principle; how much of what each voice asks does a short "consensus"
@@ -88,7 +89,12 @@ The matrix answers the questions an alignment researcher asks of a candidate tar
    behavior (testable on the system), of the development process, or of institutions; coverage is reported for the
    behaviorally testable principles. Results are reported under three counting rules (one coder, both coders, any
    coder), and each claim is made under the rule least favorable to it.
-8. **Analyses.** Prevalence with intervals; group contrasts with multiple-testing control and organization-clustered
+8. **Checks asked for by reviewers of an earlier draft (Parts K and L of the log).** Contrasts and coverage with the
+   physical-AI-specific principles removed or merged; contrasts by kind of machine and without weapons and defense
+   sources; simulated noise in the model-assigned covariates; coder disagreement compared between physical-AI and
+   general-AI sources; the differential error that would be needed to remove a contrast; second- and third-coder
+   agreement on the mode labels (hardness) and on the classification of named conflicts.
+9. **Analyses.** Prevalence with intervals; group contrasts with multiple-testing control and organization-clustered
    regression; coverage of each group by short lists; pooled against voice-balanced ranking; binding force; tensions
    and their resolution; governance demand against number of benchmarks per principle.
 
@@ -113,10 +119,19 @@ The matrix answers the questions an alignment researcher asks of a candidate tar
 
 ## What the paper contributes (ranked by importance for this reader)
 
-1. **A measured target for embodied AI that differs from the canonical one.** Physical-AI sources ask more for safety,
-   control of force and assurance mechanisms, and much less for fairness, privacy, transparency and participation than
-   general-AI sources; the differences hold after adjustment for issuer, region, period, document form, language and
-   length. A list built from general-AI sources covers far less of what physical-AI sources express.
+1. **A measured target for embodied AI, and what in it differs from the canonical one after the obvious explanations
+   are removed.** Physical-AI sources state fairness, privacy, transparency, participation and (for most kinds of
+   machine) dignity and ethics much less often than general-AI sources. This holds after adjustment for issuer, region,
+   period, document form, language and length; with the 28 principles written for physical AI removed; without weapons
+   and defense documents; and, for fairness, for 12 of 13 kinds of machine (Part K). What physical-AI sources add is
+   stated in principles specific to machines (operating within defined conditions, physical safety near machines,
+   fail-safe fallback) and in instruments of permission and proof (authorization, certification, insurance, incident
+   reporting). Two contrasts that look like embodiment effects are not: the higher share of "peace, security and use of
+   force" is carried by weapons and defense documents and reverses without them, and the higher share of the safety
+   family rests entirely on the safety principles written for physical AI. A top-20 list from general-AI sources covers
+   35.1% of what physical-AI sources express against 50.9% for general-AI sources; about half of that gap remains
+   when the physical-AI-specific principles are removed, and none at the level of the 16 families: the two targets share
+   families and differ in principles. Care and companion robots do not follow the overall pattern.
 2. **The first audit of embodied-AI benchmarks against what is asked of embodied systems.** Benchmarks concentrate on a
    handful of safety principles; most stated principles, and several that a behavioral test could measure and that
    governance sources state often (human control over the use of force, a human's ability to take back control, an
@@ -165,8 +180,9 @@ principle, not that it measures it well; the per-source governance matrix is not
 - **For evaluation.** The principles that a behavioral test could measure and that no benchmark measures are a ranked
   agenda for benchmark builders; the principles specific to physical AI show what generic safety suites leave out.
   Reporting a single "safety" score hides which stated requirements were tested.
-- **For model specifications of embodied systems.** A specification built from generic AI-ethics lists omits what
-  physical-AI governance asks for most and imports principles it has, so far, asked for much less. The second gap is a
+- **For model specifications of embodied systems.** A specification built from generic AI-ethics lists names the right
+  families and misses the machine-specific principles inside them, and it carries principles (fairness, privacy,
+  participation) that physical-AI governance writing has, so far, stated much less. The second gap is a
   finding about governance writing, not a licence to drop those principles: embodied systems carry cameras into homes
   and workplaces.
 - **For pluralistic alignment.** The aggregation rule is a design decision with measurable consequences.

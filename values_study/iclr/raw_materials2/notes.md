@@ -70,6 +70,33 @@ The first draft covered only the governance record (Parts A to H of the log). Th
    done and recorded (Part K, item on the codebook's history, gives the facts), and say plainly that no human expert
    has reviewed the codebook line by line. (e) Do not rely on the reader opening the appendix for any headline claim.
 
+## What the new analyses changed (binding; Parts K and L take precedence over Parts A to H)
+
+- **Robust:** physical-AI sources state fairness, privacy, transparency and participation less often. These contrasts
+  survive adjustment, removal of the 28 physical-AI-specific principles, removal of weapons and defense sources, and
+  simulated noise in the covariates; fairness is lower for 12 of 13 kinds of machine; a second coder gives slightly
+  larger contrasts; removing them would need the coder to miss about twice as many statements in physical-AI sources
+  as in general-AI sources, and the second-coder comparison shows no such difference. Lead with these.
+- **Not an embodiment effect:** the higher share of the peace, security and use-of-force family (adjusted odds ratio
+  3.29) is carried by weapons and defense documents and reverses without them (0.68). Do not present it as what
+  embodiment changes. It can be reported as a fact about the corpus's composition.
+- **Depends on the codebook:** the higher share of the safety family (1.71) disappears when the safety principles
+  written for physical AI are left out (0.95). Say that physical-AI sources ask for safety in machine-specific terms,
+  not that they ask for safety more often.
+- **Coverage gap:** always give the three figures together: 15.8 points with the full codebook, 8.6 points on the 100
+  shared principles, none at the level of families.
+- **Kinds of machine differ.** Care and companion robots express dignity and ethics more often than general-AI sources;
+  privacy is not significantly lower for care, companion, surgical, service and household robots. General statements
+  about "physical AI" fit robots, drones, vehicles and industrial machines best; say so.
+- **Principle-level counts** use the threshold of at least 100 expressing sources (108 modeled; Part D). Do not use the
+  earlier "101 of 124".
+- **Hardness and conflicts (Part L):** report the second-coder agreement beside each figure. "Innovation gives way" rests
+  on few settled conflicts and the third coder's estimate is lower with a wide interval; state it with its base.
+- **Codebook history (Part K, A7):** the codebook was fixed before the closed pass began and all closed-pass readings
+  carry one prompt hash; the review that took the draft from 118 to 128 principles was done by the AI research
+  assistant in one step, recorded as code, without a separate rationale memo and without human expert review. Describe
+  it in those terms.
+
 ## Claims that must not be made (binding)
 
 1. **No claim that the coding is correct.** The coders were language models of one family. Agreement between models,
@@ -116,8 +143,9 @@ The first draft covered only the governance record (Parts A to H of the log). Th
 
 - The hook: before one can align, specify or evaluate a robot one needs to know what it is asked to value, and whether
   anything tests for it. The paper measures both with one codebook.
-- Headline results, in this order: (1) the target shifts with embodiment, and the shift is not an artifact of the
-  codebook or of weapons and vehicle documents (Parts D and K); (2) benchmarks measure a narrow part of what is asked:
+- Headline results, in this order: (1) what the target for physical AI lacks and adds relative to the general-AI
+  one, reported together with the checks that separate embodiment from codebook design and from weapons documents
+  (Parts D and K), including the two contrasts that did not survive; (2) benchmarks measure a narrow part of what is asked:
   concentration on a few safety principles, and behaviorally testable principles that are stated often and have no or
   almost no benchmark (Part I); (3) a pooled target mostly encodes two voices; (4) the target is soft and contested.
   Results (3) and (4) get less space than in the first draft: roughly half a page each, one figure between them at
@@ -139,10 +167,14 @@ redraw it to include the benchmark audit and the criterion check (its plotting c
 `/home/user/embodied-ai-governance/values_study/iclr/run_po1/plots/fig_pipeline/plot.py`) or move it to the appendix.
 
 - `fig_embodiment_families.png`: family-level odds ratios, physical-AI against general-AI sources, unadjusted and
-  adjusted. Main-text candidate.
+  adjusted. It does not show the Part K checks. Prefer a NEW main-text figure that shows, for each family, the adjusted
+  odds ratio (i) as estimated, (ii) with the physical-AI-specific principles left out of the family, (iii) without
+  weapons and defense sources (all three are in Part K); move the old figure to the appendix.
 - `fig_coverage_by_voice.png`: coverage of each group's expressions by the pooled top-20 and top-10/30. Main text or
   appendix.
 - `fig_force_and_tensions.png`: hardness by voice; how sources settle named conflicts. Main text (possibly reduced) or
   appendix.
-- `fig_principle_contrasts.png`, `fig_voice_balanced_ranks.png`: appendix.
+- `fig_principle_contrasts.png`, `fig_voice_balanced_ranks.png`: appendix. (`fig_principle_contrasts.png` shows
+  prevalences and unadjusted tests; if its caption is edited, do not attach adjusted results to principles expressed by
+  fewer than 100 sources.)
 - `fig_matrix.png`: the document-by-principle matrix itself; tall; appendix (cannot be redrawn from the log).
