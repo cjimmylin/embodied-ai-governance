@@ -9,10 +9,10 @@ Coverage of a list = the share of all coded principle expressions of a group of 
 | Units | List chosen on | Coverage, physical AI | Coverage, general AI | Gap (general minus physical, points) |
 |---|---|---|---|---|
 | 128 principles, top 20 | general-AI sources | 35.1% | 50.9% | +15.8 |
-| 128 principles, top 20 | physical-AI sources | 39.7% | 45.6% | +5.9 |
+| 128 principles, top 20 | physical-AI sources | 39.7% | 45.7% | +5.9 |
 | 100 non-specific principles, top 20 | general-AI sources | 43.2% | 51.8% | +8.6 |
 | 100 non-specific principles, top 20 | physical-AI sources | 48.3% | 46.8% | -1.6 |
-| 16 families, top 5 | general-AI sources | 44.6% | 44.6% | +0.0 |
+| 16 families, top 5 | general-AI sources | 44.6% | 44.7% | +0.0 |
 | 16 families, top 5 | physical-AI sources | 46.9% | 43.2% | -3.7 |
 
 Split-sample version (500 random halvings; the list is chosen on one half of a group and scored on the other half, so no source is scored by a list it helped to choose; halves are drawn by organization, and drawing them by source gives the same picture, see `G1_coverage_split_sample.csv`). Mean and central 95% range over the splits:
@@ -84,7 +84,7 @@ The criterion check (Part J) found that the coder marks 'present' far more readi
 | Family | Physical AI, emphasized | General AI, emphasized | Adjusted odds ratio, emphasized | Same, without the 28 physical-AI-specific principles | Adjusted odds ratio, present or emphasized (Part D) |
 |---|---|---|---|---|---|
 | Fairness | 8.3% (168) | 17.7% (578) | 0.38 (0.28 to 0.51) | 0.37 (0.27 to 0.50) | 0.27 |
-| Privacy | 10.4% (210) | 18.9% (618) | 0.37 (0.28 to 0.47) | 0.33 (0.26 to 0.43) | 0.27 |
+| Privacy | 10.4% (210) | 19.0% (618) | 0.37 (0.28 to 0.47) | 0.33 (0.26 to 0.43) | 0.27 |
 | Dignity and ethics | 17.0% (343) | 23.2% (758) | 0.44 (0.36 to 0.53) | 0.43 (0.36 to 0.52) | 0.27 |
 | Transparency | 10.2% (205) | 18.6% (605) | 0.41 (0.31 to 0.55) | 0.41 (0.31 to 0.55) | 0.49 |
 | Democracy and participation | 8.2% (165) | 14.0% (458) | 0.50 (0.39 to 0.64) | 0.50 (0.39 to 0.64) | 0.38 |
@@ -110,9 +110,11 @@ Model: observed share = s x true share + f x (1 - true share), with one sensitiv
 | Privacy, data and surveillance (family) | 29.3% / 49.8% | 0.80 | 20.5 | 17.1 | 20.5 |
 | Privacy, data and surveillance (family) | 29.3% / 49.8% | 0.93 | 20.5 | 15.6 | 19.1 |
 | Privacy, data and surveillance (family) | 29.3% / 49.8% | 1.00 | 20.5 | 14.8 | 17.7 |
-| Protect privacy and personal data (most common principle of the family) | 22.7% / 43.5% | 0.80 | 20.8 | 16.6 | 20.1 |
-| Protect privacy and personal data (most common principle of the family) | 22.7% / 43.5% | 0.93 | 20.8 | 15.1 | 17.7 |
-| Protect privacy and personal data (most common principle of the family) | 22.7% / 43.5% | 1.00 | 20.8 | 14.3 | 16.7 |
+| Protect privacy and personal data (most common principle of the family) | 22.6% / 43.5% | 0.80 | 20.8 | 16.6 | 20.1 |
+| Protect privacy and personal data (most common principle of the family) | 22.6% / 43.5% | 0.93 | 20.8 | 15.1 | 17.7 |
+| Protect privacy and personal data (most common principle of the family) | 22.6% / 43.5% | 1.00 | 20.8 | 14.3 | 16.7 |
+
+(When half of the contrast is taken on the odds scale, the smallest difference can be reached where both true shares are near zero; there a contrast in odds is a negligible difference in points, which is why that column can equal the whole-gap column.)
 
 No human-coded data in this study can exclude a difference of this size: the criterion check puts the false-positive rate against the human reference near 0.43 on general-AI guidelines and says nothing about physical-AI sources. The only direct evidence is between models. In the sources coded by a second model (main corpus), the share of the first coder's positives that the second coder did not confirm:
 

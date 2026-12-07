@@ -54,7 +54,7 @@ def say(s=""):
 
 
 def save(df, name):
-    df.round(4).to_csv(os.path.join(OUT, name), index=False)
+    df.round(6).to_csv(os.path.join(OUT, name), index=False)
 
 
 # ------------------------------------------------------------------ the model of script 50 (same definitions as script 51)

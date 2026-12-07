@@ -383,7 +383,7 @@ longtable("voices", "lrrrrr",
           size=r"\footnotesize")
 
 h, A10 = md_table(r"^## A\.10 Known data-quality problems", rows=19, cols=5)
-longtable("quality", "@{}p{0.15in}>{\\raggedright\\arraybackslash}p{0.95in}>{\\raggedright\\arraybackslash}p{1.15in}>{\\raggedright\\arraybackslash}p{1.45in}>{\\raggedright\\arraybackslash}p{1.5in}@{}",
+longtable("quality", "@{}p{0.13in}>{\\raggedright\\arraybackslash}p{0.93in}>{\\raggedright\\arraybackslash}p{1.15in}>{\\raggedright\\arraybackslash}p{1.45in}>{\\raggedright\\arraybackslash}p{1.5in}@{}",
           ["\\#", "Problem", "Scale", "How it was handled", "What remains"],
           A10,
           "Known data-quality problems and how each was handled (all 19 recorded problems).",
@@ -719,7 +719,7 @@ for part, sl in (("a", slice(1, 9)), ("b", slice(9, 16))):
               + DAG, size=r"\scriptsize")
 
 h, T4 = md_table(r"^\*\*Table 4\.\*\* Types of normative source", rows=7, cols=4)
-longtable("types", "@{}p{1.1in}rp{2.1in}p{1.85in}@{}", ["Type", "Share", "Characteristic principles", "Where it is found"],
+longtable("types", "@{}p{1.1in}rp{2.1in}p{1.82in}@{}", ["Type", "Share", "Characteristic principles", "Where it is found"],
           T4,
           "Seven types of normative source, fitted on the 4,568 main-corpus sources stating at least three "
           "principles. Types are regions of a continuum, not camps: stable under resampling (mean adjusted "
@@ -1436,8 +1436,8 @@ longtable("k_cov", "@{}p{1.7in}lrrrrr@{}",
           "denominators recomputed; (c) a merged codebook in which each specific principle is merged into a "
           "non-specific principle of its family (\\cref{tab:k_merge}); (d) the 16 families, with top-3 and top-5 "
           "family lists. Coverage is the share of the group's expressions (source-principle or source-family pairs "
-          "coded present) on the listed units; gap in points, physical minus general reversed (general minus "
-          "physical). Name the list with every coverage figure.", size=r"\scriptsize", raw_rows=True)
+          "coded present) on the listed units; gap: general minus physical, in "
+          "points. \\Cref{app:coverage} gives the reading of these figures.", size=r"\scriptsize", raw_rows=True)
 
 h, KM = md_table(r"^Merge rule for \(c\):", rows=28, cols=5)
 rows = [[tex(r[0]), fam_id(r[1]), tex(r[2]), tex(r[3]), tex(r[4])] for r in KM]
@@ -1983,11 +1983,254 @@ longtable("bm_lexical", "@{}l p{1.75in} p{0.6in} p{0.85in} p{0.95in} p{0.45in}@{
           "Lexical check of the 14 strictly testable principles with no benchmark, or one to four, under any coder. "
           "Search terms were written from each definition before any hit was seen and run over the whole text of all "
           "202 benchmark papers and over the first 60,000 characters that the coders read (window). Every one of the "
-          "271 text-principle pairs with a match was read by a language model that was not one of the two benchmark "
-          "coders (claude-opus-5-5) and classed as tests (a task, scenario, test case or metric for the principle as "
+          "271 text-principle pairs with a match was read by the largest model (claude-opus-5-5), "
+          "which had also been the third coder on a random 60 of the 202 benchmarks, and classed as tests (a task, scenario, test case or metric for the principle as "
           "the codebook defines it), mentions, or unrelated. Tests not coded: tests found that neither coder had "
           "coded for the principle. A lexical screen with a model reading, not a human check; tests worded without "
           "the listed terms are not found.", size=r"\scriptsize", group_rows=groups, raw_rows=True)
+
+
+# ============================================================================ VERSION 3 (third draft): follow-up checks
+# F1 to F6 (last section of Part I) and G1 to G7 (Part M)
+
+ORX = re.compile(r"^(-?[\d.]+) \((-?[\d.]+) to (-?[\d.]+)\)(?: n\.s\.(?: \(q ([\d.]+)\))?)?$")
+
+
+def or_cells(cell):
+    """'0.47 (0.35 to 0.63) n.s. (q 0.47)' -> ('0.47$^{\\circ}$', '0.35--0.63, q 0.47'); numbers kept verbatim."""
+    m = ORX.match(cell.strip())
+    if not m:
+        die("odds-ratio cell not understood: %r" % cell)
+    o, lo, hi, q = m.groups()
+    ns = " n.s." in cell
+    top = o + ("$^{\\circ}$" if ns else "")
+    bot = "%s--%s" % (lo, hi) + ((", $q$ %s" % q) if q else "")
+    return top, "{\\tiny " + bot + "}"
+
+
+def or_rows(label, cells):
+    tops, bots = zip(*[or_cells(c) for c in cells])
+    return [[label] + list(tops), [""] + list(bots)]
+
+
+# --- F1: targeted search
+FU = LOG_TEXT[LOG_TEXT.index("### Follow-up checks on the benchmark audit (F1 to F6)"):LOG_TEXT.index("# Part J.")]
+h, F1C = md_table(r"^\*\*Counts\.\*\*$", rows=8, cols=2, after=r"^#### F1\. A second, targeted search")
+f1 = {a: b for a, b in F1C}
+if int(f1["Unique records returned by the targeted query"].replace(",", "")) != \
+        int(f1["Already among the 4,259 candidates of the main audit"].replace(",", "")) + int(f1["New candidates"].replace(",", "")):
+    die("F1: returned records do not equal old plus new candidates")
+if not re.search(r"a new group of 144 terms written\s+for the 14 principles", FU):
+    die("F1: 144 terms not found")
+F1N = {"Screened by the small model / included by it": "Screened by the small model / included by it",
+       "Screened by the mid-sized model (a random 300 of the new candidates plus the 7)":
+           "Screened by the mid-sized model (a random 300 of the new candidates plus the 7)"}
+longtable("fu_targeted_counts", "@{}p{3.6in}p{1.6in}@{}", ["Step", "Count"],
+          [[tex(a), tex(b)] for a, b in F1C],
+          "Targeted second search for the 14 strictly testable principles with no benchmark or one to four "
+          "benchmarks under any coder. The evaluation and embodiment term groups and the date window of the main "
+          "audit were kept and the value group was replaced by 144 terms written for the 14 principles before any "
+          "query ran. Screening and coding as in the main audit (same instructions, same inclusion rule, same two "
+          "coders). The upper limit in the last row is a 95\\% limit.", size=r"\footnotesize", raw_rows=True)
+h, F1H = md_table(r"^\*\*Result\.\*\* None of the three measures", rows=4, cols=3)
+if F1H[0][1] != "7 / 8 / 9" or not F1H[2][1].startswith("398 of 491"):
+    die("F1 headline table: first rows do not match the main audit")
+longtable("fu_targeted_headline", "@{}p{2.9in}p{1.1in}p{1.1in}@{}", ["Figure", "Main 202", "202 + 3"],
+          [cells(r) for r in F1H],
+          "Headline figures of the benchmark audit with and without the three benchmarks found by the targeted "
+          "search. None of the three measures any of the 14 principles under any coder.", size=r"\footnotesize",
+          raw_rows=True)
+
+# --- F2: scope
+h, F2S = md_table(r"^\*\*Method\.\*\* For each of the 14 principles a scope rule", rows=12, cols=4)
+rows = []
+for r in F2S:
+    m = re.match(r"^(P\d{3})\b", r[0])
+    if m and r[0][4:5] == " " and m.group(1) in BM:
+        v = BM[m.group(1)]
+        b_, a_ = [int(x) for x in r[3].split(" / ")]
+        if b_ != v["both"] or ("any" in v and a_ != v["any"]):
+            die("F2: all-202 counts of %s differ from the audit" % m.group(1))
+    rows.append([tex(r[0]), tex(r[1]), tex(r[2]), tex(r[3])])
+longtable("fu_scope", "@{}p{1.9in}p{1.6in}p{0.9in}p{0.8in}@{}",
+          ["Principle", "Benchmarks in scope (rule)", "In scope, measured: both / any", "All 202: both / any"], rows,
+          "Benchmarks measuring each of the 14 principles within the domains where the principle applies. Scope "
+          "rules use the mid-sized model's screening tags (domain, system type, setting); widening them to either "
+          "model's tag changes the denominators by 1 to 8 and no count. The rules are the analyst's choices, made "
+          "after the results of the main audit were known; they are a check, not a pre-specified analysis, and "
+          "those marked weak fit apply poorly to embodied benchmarks. For the three principles on force no "
+          "benchmark carries a military or security tag, so the count is undefined.", size=r"\scriptsize")
+
+# --- F4: testability sets
+h, F4T = md_table(r"^Which principles count as behaviorally testable is a model judgment", rows=3, cols=6)
+maj = F4T[1]
+zs = {r[0]: r for r in ZS}
+s29 = [r for r in ZS if r[1] == "29"][0]
+if maj[1] != "29" or maj[2] != s29[4] or maj[4] != s29[3]:
+    die("F4: majority row does not match the zero counts of the main audit")
+longtable("fu_testability", "@{}p{2.0in}rp{0.75in}rrr@{}",
+          ["Set", "Princ.", "None, any", "1--4, any", "None, both", "1--4, both"], [cells(r) for r in F4T],
+          "Principles with no benchmark, or one to four, under three definitions of behaviorally testable. "
+          "Unanimous: all three models label the principle behavioral; majority: the main result; broad: majority "
+          "label or a behavioral component by majority. The labels are model judgments.", size=r"\footnotesize")
+
+# --- G1: coverage
+PM = LOG_TEXT[LOG_TEXT.index("# Part M."):LOG_TEXT.index("# Part E.")]
+h, G1A = md_table(r"^Coverage of a list = the share of all coded principle expressions", rows=6, cols=5)
+for r in G1A:
+    p_, g_, gap = float(r[2].rstrip("%")), float(r[3].rstrip("%")), float(r[4])
+    if abs((g_ - p_) - gap) > 0.11:
+        die("G1: gap %r is not general minus physical" % r)
+if G1A[0][2:] != ["35.1%", "50.9%", "+15.8"]:
+    die("G1: first row does not reproduce the earlier coverage figures")
+longtable("g1_designs", "@{}p{1.9in}p{1.05in}rrr@{}",
+          ["Units", "List chosen on", "Cov.\\ phys.", "Cov.\\ gen.", "Gap"], [cells(r) for r in G1A],
+          "Coverage of a short list under three designs: the share of all coded expressions (source-principle or "
+          "source-family pairs) of physical-AI and general-AI normative main sources that fall on a list of the "
+          "most-stated units, with the list chosen on general-AI or on physical-AI sources. Gap: general minus "
+          "physical, points.", size=r"\footnotesize", raw_rows=True)
+h, G1B = md_table(r"^Split-sample version \(500 random halvings", rows=18, cols=6)
+rows, groups, last = [], {}, None
+for r in G1B:
+    if r[1] != "organizations":
+        die("G1 split table: unexpected split %r" % r[1])
+    if r[0] != last:
+        groups[len(rows)] = r[0]
+        last = r[0]
+    rows.append([tex(r[2]), tex(r[3]), tex(r[4]), tex(r[5])])
+longtable("g1_split", "@{}p{3.5in}rrr@{}", ["Quantity (points)", "Mean", "2.5\\%", "97.5\\%"], rows,
+          "Coverage in split samples: 500 random halvings by organization; the list is chosen on one half of a group "
+          "and scored on the other half, so no source is scored by a list it helped to choose. Mean and central 95\\% "
+          "range over the splits. Drawing the halves by source gives the same picture.",
+          size=r"\scriptsize", group_rows=groups, raw_rows=True)
+
+# --- G2: within document forms
+h, G2T = md_table(r"^Physical-AI and general-AI sources differ in form", rows=7, cols=8)
+FORMS = re.search(r"academic_paper (\d+) physical / (\d+) general; law_or_regulation (\d+) physical / (\d+) general; "
+                  r"web_page (\d+) physical / (\d+) general; news_or_press_release (\d+) physical / (\d+) general; "
+                  r"report (\d+) physical / (\d+) general; strategy_or_plan (\d+) physical / (\d+) general", PM)
+if not FORMS:
+    die("G2: form sizes not found")
+fg = FORMS.groups()
+hdr = ["Family", "All forms"] + ["%s\\newline{\\tiny %s / %s}" % (n, fg[2 * k], fg[2 * k + 1]) for k, n in
+                                 enumerate(["Academic paper", "Law or regulation", "Web page", "News or press",
+                                            "Report", "Strategy or plan"])]
+rows = []
+for r in G2T:
+    rows += or_rows(tex(r[0]), r[1:])
+longtable("g2_forms", "@{}p{0.85in}" + "p{0.56in}" * 7 + "@{}", hdr, rows,
+          "Adjusted odds ratios, physical-AI against general-AI normative main sources, within each of the six "
+          "document forms with at least 100 sources in each group (physical / general counts under the form name). "
+          "Second line: 95\\% interval. $^{\\circ}$: not significant ($q\\geq0.05$, Benjamini-Hochberg within the "
+          "table), with its $q$ where the record gives it. Adjustment and clustering as in \\cref{tab:emb_families}.",
+          size=r"\scriptsize", raw_rows=True)
+
+# --- G3: length terciles
+h, G3T = md_table(r"^Terciles of the word count of the text read", rows=7, cols=4)
+TER = re.search(r"short 3 to 1,121 words \((\d+) physical, ([\d,]+) general\); middle 1,122 to 5,431 words \((\d+) "
+                r"physical, ([\d,]+) general\); long 5,431 to 652,073 words \((\d+) physical, (\d+) general\)", PM)
+if not TER:
+    die("G3: tercile sizes not found")
+tg = TER.groups()
+rows = []
+for r in G3T:
+    rows += or_rows(tex(r[0]), r[1:])
+longtable("g3_lengths", "@{}p{1.6in}p{1.1in}p{1.1in}p{1.1in}@{}",
+          ["Family", "Short\\newline{\\tiny 3--1,121 words; %s / %s}" % tg[0:2],
+           "Middle\\newline{\\tiny 1,122--5,431 words; %s / %s}" % tg[2:4],
+           "Long\\newline{\\tiny 5,431--652,073 words; %s / %s}" % tg[4:6]], rows,
+          "Adjusted odds ratios, physical-AI against general-AI normative main sources, within terciles of the word "
+          "count of the text read (physical / general counts under each tercile). Second line: 95\\% interval. "
+          "$^{\\circ}$: not significant, with its $q$.", size=r"\scriptsize", raw_rows=True)
+
+# --- G4: emphasized codes only
+h, G4T = md_table(r"^The criterion check \(Part J\) found that the coder marks", rows=9, cols=6)
+DORS = {fam_id(r[0]): r for r in KF}
+rows = []
+for r in G4T:
+    t1, b1 = or_cells(r[3])
+    t2, b2 = or_cells(r[4])
+    rows.append([tex(r[0]), tex(r[1]), tex(r[2]), t1, t2, tex(r[5])])
+    rows.append(["", "", "", b1, b2, ""])
+longtable("g4_emph", "@{}p{1.3in}rrllr@{}",
+          ["Family", "Phys., emph.", "Gen., emph.", "Adj.\\ OR, emph.", "Same, no specific", "Adj.\\ OR, Part D"], rows,
+          "Family contrasts when a family counts only if one of its principles is coded emphasized (code 2). Shares "
+          "(counts) of 2,018 physical-AI and 3,261 general-AI normative main sources; adjusted odds ratios with 95\\% "
+          "interval on the second line; no specific: the 28 principles specific to physical AI left out; last "
+          "column: the main estimate with codes present or emphasized. $^{\\circ}$: not significant, with its $q$.",
+          size=r"\scriptsize", raw_rows=True)
+# check: last column equals the main family estimates
+G4MAP = {"Fairness": "F06", "Privacy": "F07", "Dignity and ethics": "F01", "Transparency": "F05",
+         "Democracy and participation": "F11", "Safety": "F02", "Peace and use of force": "F10",
+         "Human control": "F03", "Environment": "F13"}
+for r in G4T:
+    full = DORS[G4MAP[r[0]]][3].split()[0]
+    if full != r[5]:
+        die("G4: Part D odds ratio for %s (%s) differs from Part K (%s)" % (r[0], r[5], full))
+
+# --- G5: over-marking
+h, G5A = md_table(r"^Model: observed share = s x true share", rows=12, cols=6)
+rows, groups, last = [], {}, None
+for r in G5A:
+    if r[0] != last:
+        groups[len(rows)] = "%s; observed %s" % (r[0], r[1])
+        last = r[0]
+    rows.append([r[2], tex(r[3]), tex(r[4]), tex(r[5])])
+longtable("g5_needed", "@{}>{\\raggedleft\\arraybackslash}p{0.9in}>{\\raggedleft\\arraybackslash}p{0.9in}>{\\raggedleft\\arraybackslash}p{1.2in}>{\\raggedleft\\arraybackslash}p{1.4in}@{}",
+          ["Sensitivity $s$", "Whole gap", "Half the gap (points)", "Half the gap (log odds)"], rows,
+          "Differential over-marking needed to produce the fairness and privacy contrasts. Model: observed share = "
+          "$s\\times$ true share + $f\\times$(1 $-$ true share), one sensitivity $s$ for both groups and a "
+          "false-positive rate $f$ that may differ. Cells: the smallest difference in $f$ (general minus physical, "
+          "points) that would produce the observed unadjusted contrast if the true shares were equal (whole gap), "
+          "or if the true difference were half the observed one (on the scale of points or of log odds). No "
+          "human-coded data in this study excludes a difference of this size.", size=r"\footnotesize",
+          group_rows=groups, raw_rows=True)
+h, G5B = md_table(r"^No human-coded data in this study can exclude a difference of this size", rows=4, cols=6)
+for r in G5B:
+    if r[0] != "Haiku vs Sonnet" or r[2] != "primary present or emphasized":
+        die("G5 between-model table: unexpected pair or rule")
+longtable("g5_between", "@{}p{2.2in}p{0.7in}p{0.7in}p{1.25in}@{}",
+          ["Unit", "Phys.: unconf.\\ / pos.", "Gen.: unconf.\\ / pos.", "Difference, gen.\\ minus phys.\\ (95\\%)"],
+          [[tex(r[1]), tex(r[3]), tex(r[4]), tex(r[5].replace(" to ", "--"))] for r in G5B],
+          "Positives of the small model (present or emphasized) that the mid-sized model did not confirm, in "
+          "main-corpus sources coded by both, by group. Difference in points. A comparison between models of one "
+          "family; it does not replace a check by people.", size=r"\footnotesize", raw_rows=True)
+
+# --- G6: physical-AI label
+h, G6A = md_table(r"^A source counts as physical AI when the first-pass reading", rows=3, cols=8)
+for r in G6A:
+    if sum(int(x) for x in r[4:8]) != int(r[1]):
+        die("G6: cells do not sum to n for %r" % r[0])
+G6N = {"all double-read sources": "All double-read sources", "main corpus (analysis set main)": "Main corpus",
+       "normative main sources": "Normative main sources"}
+longtable("g6_agree", "@{}lrrrrrrr@{}",
+          ["Sources", "$n$", "Agree", "$\\kappa$", "Both phys.", "S phys., M gen.", "S gen., M phys.", "Both gen."],
+          [[G6N[r[0]]] + cells(r[1:]) for r in G6A],
+          "Agreement on the physical-AI label between the small model (S, whose reading defines the label) and the "
+          "mid-sized model (M), on the 460 sources both read in the first pass.", size=r"\footnotesize", raw_rows=True)
+h, G6B = md_table(r"^Disagreements are almost all sources that the small model", rows=7, cols=3)
+rows = []
+for r in G6B:
+    rows += or_rows(tex(r[0]), r[1:])
+longtable("g6_strict", "@{}p{1.8in}p{1.4in}p{1.4in}@{}",
+          ["Family", "All three readers agree", "All sources in both filter sets"], rows,
+          "Adjusted odds ratios under a stricter physical-AI label: the 4,282 normative main sources on which the "
+          "two earlier relevance filters (run with other models) and this study's reading agree (1,648 physical, "
+          "2,634 general), against all 4,601 normative main sources in both filter sets. Second line: 95\\% "
+          "interval.", size=r"\footnotesize", raw_rows=True)
+
+# --- G7: voices under three bases
+h, G7T = md_table(r"^Counts that the paper must not mix", rows=16, cols=4)
+for a, b in zip(G7T, T2):
+    if a[1] != b[1] or a[2] != b[3] or a[3] != b[5]:
+        die("G7: counts for %s differ from the corpus table" % a[0])
+longtable("g7_bases", "@{}lrrr@{}",
+          ["Voice", "Main analysis set", "Normative main", "Normative with supplement"],
+          [[tex(r[0][0].upper() + r[0][1:])] + cells(r[1:]) for r in G7T],
+          "Sources by voice under the three bases used in the paper. The corpus description uses the main analysis "
+          "set (6,765); results on normative sources use the normative main sources (5,279); figures and shares by "
+          "voice that include the purposive supplement of thin voices use the 5,529 base and are supplement-based.",
+          size=r"\footnotesize", raw_rows=True)
 
 print("wrote %d tables to %s:" % (len(MADE), OUT_DIR))
 print(" ".join(MADE))

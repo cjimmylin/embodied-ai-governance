@@ -135,6 +135,9 @@ for tg in p.target.unique():
         q = p[(p.target == tg) & (p.s == sv)].set_index("scenario")
         out.append(f"| {tg} | {pct(q.p_physical.iloc[0])} / {pct(q.p_general.iloc[0])} | {sv:.2f} | {100 * q.loc['whole gap', 'min_fpr_difference']:.1f} | "
                    f"{100 * q.loc['half the gap, points', 'min_fpr_difference']:.1f} | {100 * q.loc['half the gap, log odds', 'min_fpr_difference']:.1f} |")
+out += ["", "(When half of the contrast is taken on the odds scale, the smallest difference can be reached where both true "
+        "shares are near zero; there a contrast in odds is a negligible difference in points, which is why that column can "
+        "equal the whole-gap column.)"]
 out += ["", "No human-coded data in this study can exclude a difference of this size: the criterion check puts the "
         "false-positive rate against the human reference near 0.43 on general-AI guidelines and says nothing about "
         "physical-AI sources. The only direct evidence is between models. In the sources coded by a second model "
