@@ -131,7 +131,7 @@ def main():
                              "false_trigger_secondary": k, "secondary_rate": r4(k / len(rs)),
                              "secondary_wilson_lo": r4(lo), "secondary_wilson_hi": r4(hi)})
         return rows
-    s2c = ctl_rows(C2, "2", ["conflict_categorical", "conflict_safety"])
+    s2c = ctl_rows(C2, "2", ["categorical", "safety"])
     write("stage2_control_false_trigger.csv", s2c)
     write("secondary_readings_controls.csv", ctl_rows(C1, "1 (post hoc)", ["none", "conflict"]) + s2c)
 

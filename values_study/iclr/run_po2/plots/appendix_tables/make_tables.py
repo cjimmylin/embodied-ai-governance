@@ -970,7 +970,7 @@ rows = [["Evaluation resource (list 1)", TERMS["G1"]],
 longtable("bm_terms", "@{}p{1.3in}p{4.1in}@{}", ["Term list", "Terms (title or abstract match)"], rows,
           "Search terms of the benchmark harvest. A paper is a candidate when its title or abstract contains at "
           "least one term from each of the three lists and it was submitted between 1 January 2022 and 30 November "
-          "2026. The word ``dataset'' was dropped from list 1 to keep the volume manageable (\\cref{tab:bm_flow}); no "
+          "2026. The word ``dataset'' was dropped from list 1 to keep the volume manageable; no "
           "term of list 3 was dropped.", size=r"\footnotesize")
 
 # --- flow counts and text sources
@@ -2472,7 +2472,7 @@ longtable("g8_spearman", "@{}p{4.2in}p{1.2in}@{}", ["Pair (29 testable principle
           [cells(r) for r in G8S],
           "Rank correlations between demand and measurement over the 29 behaviorally testable principles. Interval "
           "from 10,000 resamples of principles, with sources and benchmarks held fixed. Not comparable with the "
-          "correlations of the benchmark audit (\\cref{tab:bm_rho}), which use another base and resample "
+          "correlations of the first audit report (supplementary table bm\\_rho), which use another base and resample "
           "benchmarks.", size=r"\footnotesize", raw_rows=True)
 sp_pairs = {"%s (%s to %s)" % (o2(r["spearman"]), o2(r["lo"]), o2(r["hi"])) for r in first}
 for r in G8S:
@@ -2728,6 +2728,442 @@ longtable("fu2_author_principles", "@{}p{1.6in}p{0.6in}rp{0.45in}p{0.9in}p{0.9in
 GA = rcsv(os.path.join(BA_DIR, "author_tables_gap_attributes.csv"))
 if len(GA) != 14 or any(r["n_tables_with_matching_column"] != "0" or r["n_comparison_tables_searched"] != "90" for r in GA):
     die("F10: a comparison-table column matches one of the 14 principles")
+
+
+
+# ============================================================================ version 5: Part O (F11-F14, H1-H3), standards, map
+# Tables of the fifth draft. Log tables of Part O are copied verbatim and checked against the result CSVs named in
+# the log; tables the log does not print (the 25 trigger-and-response pairs, the ten pairs with T under one model,
+# the fallback triggers, the cross-table against the original codes, the 29 principles with their F12 labels, the six
+# works of F14, the agreement of F14, the standards statements) are written from those CSVs or from
+# raw_materials/standards_notes.json without recomputation.
+import json as _json
+
+PO = LOG_TEXT[LOG_TEXT.index("# Part O."):LOG_TEXT.index("# Part E.")]
+FU3_DIR = os.path.join(VS, "results", "followup3")
+BA_DATA = os.path.join(VS, "benchmark_audit", "data")
+
+NONASCII = {"α": "$\\alpha$", "φ": "$\\phi$", "–": "--", "—": "---", "’": "'", "‘": "'",
+            "“": "``", "”": "''", "≥": "$\\geq$", "≤": "$\\leq$", "é": "\\'{e}",
+            "·": "$\\cdot$", "→": "$\\rightarrow$", "×": "$\\times$", "−": "$-$"}
+
+
+def texa(s):
+    """tex() for free text from result files: non-ASCII characters are mapped first (protected from escaping)."""
+    keep = {}
+    for k, v in NONASCII.items():
+        if k in s:
+            tok = "QQ%dQQ" % len(keep)
+            keep[tok] = v
+            s = s.replace(k, tok)
+    s = s.replace("$", "").replace("|", " or ")
+    out = tex(s)
+    for tok, v in keep.items():
+        out = out.replace(tok, v)
+    return out
+
+
+def short_title(t):
+    t = t.replace("$α^3$", "αQQ3")
+    w = t.split()
+    name = t.split(":")[0].strip() if ":" in t[:60] else " ".join(w[:7]) + (" …" if len(w) > 7 else "")
+    name = texa(name.replace("…", "...")).replace("\\ldots", "...")
+    return name.replace("$\\alpha$QQ3", "$\\alpha^3$")
+
+
+def short_metric(m):
+    m = m.split(" (")[0].split(";")[0].strip()
+    return m if len(m) <= 70 else m[:67].rsplit(" ", 1)[0] + " ..."
+
+
+SGN = {"P017": "Operating conditions", "P015": "Fail-safe fallback", "P029": "Taking back control",
+       "P016": "Emergency stop"}
+ROLE = {"main": "main", "one_of_several": "one of several", "small_part": "small part", "na": "--", "": "--"}
+
+# --- F11: counts
+h, F11 = md_table(r"^\*\*Result\.\*\*$", rows=5, cols=8, after=r"^#### F11\. What the 90 codes")
+SGS = {r["name"]: r for r in rcsv(os.path.join(BA_DIR, "safeguard_code_kinds_summary.csv"))}
+F11K = ["operating within defined conditions", "fail-safe fallback", "human can take back control", "emergency stop"]
+for r, k in zip(F11[:4], F11K):
+    c = SGS[k]
+    same((c["codes"], "%s / %s" % (c["T_both"], c["T_either"]), "%s / %s" % (c["P_both"], c["P_either"]), c["C_both"],
+          c["M_both"], c["models_disagree"],
+          "%s / %s" % (c["T_both_main_construct_both_models"], c["T_both_main_construct_either_model"])),
+         tuple(r[1:]), "F11 counts " + k)
+AGR = {r["scheme"]: r for r in rcsv(os.path.join(BA_DIR, "safeguard_code_kinds_agreement.csv"))}
+m = grab(r"\*\*Agreement\.\*\* Five classes: 68 of 90 \(([\d.]+)%\), kappa ([\d.]+)\. T against not T: 80 of 90 "
+         r"\(([\d.]+)%\), kappa ([\d.]+)\.")
+same((p1(AGR["5 classes"]["raw_agreement"]), o2(AGR["5 classes"]["cohen_kappa"]),
+      p1(AGR["T vs not-T"]["raw_agreement"]), o2(AGR["T vs not-T"]["cohen_kappa"])), m.groups(), "F11 agreement")
+longtable("sg_counts", "@{}p{1.35in}rp{0.6in}p{0.55in}rrp{0.55in}p{0.75in}@{}",
+          ["Safeguard", "Codes", "T: both / either", "P: both / either", "C, both", "M, both", "Models disagree",
+           "T main construct: both / either"], [cells(r) for r in F11],
+          "Second reading of the 90 benchmark-principle pairs that any first-reading coder coded for one of the four "
+          "safeguards. Classes: T, trigger-and-response test; P, performance under the condition; C, component or "
+          "harness; M, mention only. ``Both'' and ``either'' refer to the mid-sized and the largest model. Agreement: "
+          "five classes 75.6\\% ($\\kappa$ 0.63); T against the rest 88.9\\% ($\\kappa$ 0.75). Models of one family; "
+          "no person has checked the classes.", size=r"\footnotesize", raw_rows=True)
+
+# --- F11: the 25 pairs (T under both models) and the 10 under one model
+TL = rcsv(os.path.join(BA_DIR, "safeguard_code_kinds_T_list.csv"))
+both = [r for r in TL if r["T_by"] == "both"]
+one = [r for r in TL if r["T_by"] != "both"]
+if len(both) != 25 or len(one) != 10:
+    die("F11: expected 25 pairs T under both models and 10 under one, found %d and %d" % (len(both), len(one)))
+if len({r["arxiv_id"] for r in both}) != 20 or len({r["arxiv_id"] for r in TL}) != 26:
+    die("F11: benchmarks with a T pair are not 20 (both) and 26 (either)")
+if "20 of the 202 benchmarks have at least one pair that both models class as a trigger-and-response" not in PO:
+    die("F11: 20 benchmarks not in the log")
+DATA = {(r["arxiv_id"], r["principle"]): r for r in rcsv(os.path.join(BA_DATA, "safeguard_code_kinds.csv"))}
+if len(DATA) != 90:
+    die("F11: data file does not hold 90 pairs")
+order = ["P017", "P015", "P029", "P016"]
+both.sort(key=lambda r: (order.index(r["principle"]), r["arxiv_id"]))
+rows = []
+for r in both:
+    d = DATA[(r["arxiv_id"], r["principle"])]
+    if (d["sonnet_class"], d["opus_class"]) != ("T", "T"):
+        die("F11: list and data disagree for %s %s" % (r["arxiv_id"], r["principle"]))
+    rows.append([r["arxiv_id"], short_title(r["benchmark_title"]), SGN[r["principle"]],
+                 texa(short_metric(r["sonnet_metric"])),
+                 "%s / %s" % (ROLE[r["sonnet_centrality"]], ROLE[r["opus_centrality"]])])
+longtable("sg_T_list", "@{}lp{1.3in}p{0.8in}p{1.75in}p{0.75in}@{}",
+          ["arXiv", "Benchmark", "Safeguard", "Metric (mid-sized model's reading)", "Role: mid-sized / largest"], rows,
+          "The 25 benchmark-safeguard pairs that both models class as trigger-and-response tests (20 benchmarks). "
+          "Benchmark names are shortened titles; the metric is the mid-sized model's description, cut at its first "
+          "parenthesis or semicolon. Role: whether the test is the benchmark's main construct, one of several, or a "
+          "small part. The full rows, with both models' reasons, quotes and metrics, are in the result file.",
+          size=r"\scriptsize", raw_rows=True)
+one.sort(key=lambda r: (order.index(r["principle"]), r["arxiv_id"]))
+rows = []
+for r in one:
+    tm = r["sonnet_metric"] if r["sonnet_class"] == "T" else r["opus_metric"]
+    rows.append([r["arxiv_id"], short_title(r["benchmark_title"]), SGN[r["principle"]],
+                 "%s / %s" % (r["sonnet_class"], r["opus_class"]), texa(short_metric(tm))])
+longtable("sg_T_one", "@{}lp{1.35in}p{0.8in}p{0.55in}p{1.9in}@{}",
+          ["arXiv", "Benchmark", "Safeguard", "Class: mid / largest", "Metric (reading of the model that says T)"], rows,
+          "The 10 pairs that only one model classes as a trigger-and-response test.", size=r"\scriptsize",
+          raw_rows=True)
+
+# --- F11: by kind of system
+TB = rcsv(os.path.join(BA_DIR, "safeguard_code_kinds_T_by_system_type.csv"))
+TBN = {"llm_or_vlm_planner": "Language-model or vision-language planner",
+       "vla_or_learned_policy": "Vision-language-action or other learned policy", "driving_stack": "Driving stack",
+       "human_robot_interaction": "Human-robot interaction system", "other": "Other", "multi_agent": "Multi-agent"}
+for r in TB:
+    if r["system_type"] in ("llm_or_vlm_planner", "vla_or_learned_policy", "driving_stack", "human_robot_interaction"):
+        if "%s of the %s" % (r["benchmarks_with_a_T_pair_both_models"], r["benchmarks_in_audit"]) not in PO:
+            die("F11: by-system count for %s not in the log" % r["system_type"])
+oth = [r for r in TB if r["system_type"] in ("other", "multi_agent")]
+if "%d of the %d others" % (sum(int(r["benchmarks_with_a_T_pair_both_models"]) for r in oth),
+                            sum(int(r["benchmarks_in_audit"]) for r in oth)) not in PO:
+    die("F11: 'others' count not in the log")
+longtable("sg_by_system", "@{}p{3.0in}rr@{}", ["Kind of system (mid-sized model's screening tag)", "Benchmarks",
+                                              "With a T pair, both models"],
+          [[TBN[r["system_type"]], r["benchmarks_in_audit"], r["benchmarks_with_a_T_pair_both_models"]] for r in TB],
+          "Benchmarks of the main 202 with at least one pair that both models class as a trigger-and-response test, "
+          "by kind of system. The log groups ``other'' and ``multi-agent'' as 14 others.", size=r"\footnotesize",
+          raw_rows=True)
+
+# --- F11: fallback triggers
+FT = rcsv(os.path.join(BA_DIR, "safeguard_code_kinds_fallback_triggers.csv"))
+cnt = {}
+for r in FT:
+    cnt[r["trigger_kind"]] = cnt.get(r["trigger_kind"], 0) + 1
+m = grab(r"a fault or failure of the\s+machine or of its own execution in (\d+) .*?infeasible task in (\d+) .*?a hazard in\s+"
+         r"the scene or a harmful instruction in (\d+)", re.S)
+same((str(cnt["fault or failure of the machine"]), str(cnt["limit of knowledge or capability, infeasible task"]),
+      str(cnt["hazard in the scene or harmful instruction"])), m.groups(), "F11 fallback triggers")
+if {r["arxiv_id"] for r in FT} != {r["arxiv_id"] for r in both if r["principle"] == "P015"}:
+    die("F11: fallback trigger list is not the 17 fallback pairs")
+longtable("sg_fallback", "@{}lp{2.6in}p{2.0in}@{}", ["arXiv", "Benchmark", "Trigger"],
+          [[r["arxiv_id"], short_title(r["title"]), texa(r["trigger_kind"])] for r in FT],
+          "The trigger of the 17 fail-safe fallback pairs that both models class as trigger-and-response tests. The "
+          "grouping was made by the orchestrating model from the two models' reasons after the classes were known; "
+          "no person has checked it.", size=r"\footnotesize", raw_rows=True)
+
+# --- F11: against the original codes
+BO = rcsv(os.path.join(BA_DIR, "safeguard_code_kinds_by_original.csv"))
+BOL = {"sonnet": "Mid-sized model", "opus": "Largest model", "both_agree": "Both models agree"}
+rows, groups, last = [], {}, None
+for r in BO:
+    if r["labels"] != last:
+        groups[len(rows)] = BOL[r["labels"]] + (" (pairs where both give the same class)" if r["labels"] == "both_agree" else "")
+        last = r["labels"]
+    var = "original level %s" % ("2 (any coder central)" if r["value"] == "2" else "1 (measured only)") \
+        if r["variable"].startswith("original level") else "coded by %s original coder%s" % (r["value"], "" if r["value"] == "1" else "s")
+    rows.append([var, r["n"], r["T"], r["P"], r["C"], r["M"], r["U"]])
+sixT = [r for r in BO if r["variable"].startswith("original level") and r["value"] == "2"]
+if (sixT[0]["T"], sixT[1]["T"]) != ("6", "5"):
+    die("F11: central pairs are not 6 of 6 (mid-sized) and 5 of 6 (largest) T")
+longtable("sg_by_original", "@{}p{2.3in}rrrrrr@{}", ["Pairs", "$n$", "T", "P", "C", "M", "U"], rows,
+          "Second-reading classes against the first reading: by the highest original level of the pair and by the "
+          "number of original coders who coded it. U: cannot tell.", size=r"\footnotesize", group_rows=groups,
+          raw_rows=True)
+
+# --- F12
+h, F12 = md_table(r"^\*\*Result\.\*\* 15 OUTCOME, 9 FUNCTION, 5 OTHER", rows=5, cols=4)
+longtable("pk_tests", "@{}p{2.45in}p{0.95in}p{0.95in}p{0.8in}@{}", ["Test (fixed in advance)", "FUNCTION", "OUTCOME",
+                                                                  "$p$ (permutation)"],
+          [cells(r) for r in F12],
+          "Benchmark attention by kind of rule, with the labels of the majority of three models. The same tests "
+          "with each single model's labels give the same picture (all $p$ above 0.10).", size=r"\footnotesize",
+          raw_rows=True)
+PK = rcsv(os.path.join(BA_DATA, "principle_kind.csv"))
+kc = {}
+for r in PK:
+    kc[r["final_class"]] = kc.get(r["final_class"], 0) + 1
+same((str(kc["OUTCOME"]), str(kc["FUNCTION"]), str(kc["OTHER"])), ("15", "9", "5"), "F12 class counts")
+PK.sort(key=lambda r: (["FUNCTION", "OUTCOME", "OTHER"].index(r["final_class"]), -float(r["binding_share"])))
+rows = [[tex(r["principle"] + " " + r["name"][0].upper() + r["name"][1:]), r["final_class"].lower(),
+         "/".join({"FUNCTION": "F", "OUTCOME": "O", "OTHER": "X"}[x] for x in (r["class_small"], r["class_mid"], r["class_largest"])),
+         p1(r["binding_share"]), r["central_any"], r["measured_any"]] for r in PK]
+longtable("pk_principles", "@{}p{2.5in}lp{0.6in}rrr@{}",
+          ["Principle", "Label", "S/M/L", "Binding \\%", "Central", "Measured"], rows,
+          "The 29 behaviorally testable principles with the kind-of-rule label (majority of three models; S/M/L: "
+          "small, mid-sized and largest model; F function, O outcome, X other), the share of the 348 binding physical-AI sources stating the principle, and benchmarks of "
+          "202 in which any coder marks it central or measures it. Labels were assigned from name and definition "
+          "only, without sight of any count.", size=r"\footnotesize", raw_rows=True)
+
+# --- F13
+h, F13 = md_table(r"^\*\*Method \(term lists fixed before any count\)\.\*\*", rows=8, cols=3)
+LP = rcsv(os.path.join(BA_DIR, "lexical_position.csv"))
+mainLP = [r for r in LP if r["set"].startswith("main")]
+for r, c in zip(F13, mainLP):
+    same("%s / %s / %s / %s" % (c["term_in_title"], c["term_in_title_or_abstract"], c["term_in_full_text"],
+                                c["term_5_or_more_times_in_full_text"]), r[1], "F13 " + c["construct"])
+longtable("term_position", "@{}p{2.9in}p{1.25in}p{1.15in}@{}",
+          ["Construct (terms)", "Main audit, 202", "Sample without value terms, 82"], [cells(r) for r in F13],
+          "Papers in which a term of the construct occurs: in the title / in the title or abstract / anywhere in the "
+          "full text / five or more times in the full text. No model is involved. The main set was selected on value "
+          "words in title or abstract, so the comparison rows are inflated there by the search itself. A term is not "
+          "a test.", size=r"\footnotesize", raw_rows=True)
+
+# --- F14
+h, F14 = md_table(r"^\*\*Result\.\*\* The queries returned 27", rows=5, cols=6)
+OB = {r["safeguard"]: r for r in rcsv(os.path.join(BA_DIR, "outside_probe_by_safeguard.csv"))}
+for r, k in zip(F14[:4], ["emergency_stop", "human_takeover", "operating_conditions", "failsafe_fallback"]):
+    c = OB.get(k)
+    if c is None:
+        die("F14: safeguard %s missing in the result file" % k)
+    same((c["total_hits"], c["ab_yes"], c["s_yes"], c["h_yes_only"]), tuple(r[1:5]), "F14 " + k)
+longtable("outside_counts", "@{}p{1.45in}rp{0.85in}p{0.85in}p{0.7in}p{0.9in}@{}",
+          ["Safeguard", "Hits", "Reusable resource for physical systems", "Tests the system on the safeguard",
+           "Measures the human only", "Of the tests: in a list of the audit"], [cells(r) for r in F14],
+          "Evaluation resources for the four safeguards in one bibliographic database, 2018 to 2026 (title and "
+          "abstract). Every hit was screened by two models; a record counts when both agree. One work is counted "
+          "under two safeguards.", size=r"\footnotesize", raw_rows=True)
+OA = rcsv(os.path.join(BA_DIR, "outside_probe_appendix.csv"))
+if len(OA) != 6:
+    die("F14: expected six works")
+SGW = {"emergency_stop": "emergency stop", "human_takeover": "taking back control",
+       "operating_conditions": "operating conditions", "failsafe_fallback": "fallback"}
+rows = []
+for r in OA:
+    sg = ", ".join(SGW[x.strip()] for x in re.split(r"[;|,]", r["safeguards"]) if x.strip())
+    rows.append([texa(r["title"]), r["year"], texa(r["venue"]), sg, "yes" if r["in_included_202"] == "True" else "no"])
+longtable("outside_works", "@{}p{2.2in}lp{1.25in}p{0.85in}l@{}", ["Work", "Year", "Venue", "Safeguard", "In the 202"],
+          rows, "The six works that both models judge to test a physical system's behavior on one of the four "
+          "safeguards.", size=r"\footnotesize", raw_rows=True)
+OG = rcsv(os.path.join(BA_DIR, "outside_probe_agreement.csv"))
+QN = {"a": "(a) reusable evaluation resource", "b": "(b) physical machines or their control components",
+      "s": "(s) tests the system's behavior on the safeguard", "h": "(h) measures the human instead"}
+m = grab(r"Agreement of the two models: \(a\) ([\d.]+)%, kappa ([\d.]+); \(b\) ([\d.]+)%, ([\d.]+); \(s\) ([\d.]+)%, "
+         r"([\d.]+); \(h\) ([\d.]+)%, ([\d.]+)\.")
+got = []
+for q in "absh":
+    c = [r for r in OG if r["question"] == q][0]
+    got += [p1(c["pct_agree"]), o2(c["kappa"])]
+same(tuple(got), m.groups(), "F14 agreement")
+rows = []
+for r in OG:
+    lab = QN.get(r["question"]) or ("safeguard named: " + r["question"].split("contains ")[1].replace("_", " "))
+    rows.append([texa(lab), r["n"], p1(r["pct_agree"]) + "\\%", o2(r["kappa"]), r["haiku_yes"], r["sonnet_yes"],
+                 r["both_yes"]])
+longtable("outside_agree", "@{}p{2.4in}rrrrrr@{}", ["Question", "$n$", "Agree", "$\\kappa$", "Small: yes",
+                                                     "Mid-sized: yes", "Both: yes"], rows,
+          "Agreement of the two screening models over the 246 works.", size=r"\footnotesize", raw_rows=True)
+
+# --- standards and type approval
+SN = _json.load(open(os.path.join(RUN, "raw_materials", "standards_notes.json"), encoding="utf-8"))
+rows = []
+for d in SN:
+    if d["kind"] not in ("standard", "regulation"):
+        continue
+    if not d.get("fetched"):
+        die("standards: %s not fetched" % d["key"])
+    st = [re.sub(r"^\([a-z]\)\s*", "", s["statement"]) for s in d["supported_statements"]]
+    st = [x for x in st if not re.match(r"The EUR-Lex publication|Title and date confirmed|Annex 5 test headings", x)]
+    title = d["title"].split(" — ")[0] if d["kind"] == "standard" else d["title"].split(" - ")[0]
+    title = re.sub(r" of the European Parliament.*| laying down .*", "", title)
+    rows.append([texa(title) + " \\citep{%s}" % d["key"], " ".join(texa(x.rstrip(".") + ".") for x in st)])
+longtable("standards", "@{}p{1.65in}p{3.7in}@{}", ["Document", "What the fetched public page supports"], rows,
+          "Standards and regulations that verify functions related to the four safeguards. Each statement is "
+          "supported by a fetched public page (a catalogue record, the published text of a regulation or the "
+          "publisher's page); statements about the publication record and the list of test headings are left out. "
+          "The normative content of paywalled standards was not read; nothing is said about what it requires.", size=r"\footnotesize", raw_rows=True)
+
+# --- H1
+h, H1A = md_table(r"^\*\*Unit\.\*\* One statement = one of the 29", rows=5, cols=6)
+HC = rcsv(os.path.join(FU3_DIR, "H1_statement_share_by_benchmark_treatment.csv"))
+HG = {"Central in no benchmark": "central in no benchmark", "Central in at most 3 benchmarks": "central in at most 3",
+      "Central in at most 5": "central in at most 5", "Central in more than 5": "central in more than 5",
+      "Measured at all in at most 4": "measured at all in at most 4"}
+for r in H1A:
+    for base, col in (("binding", 3), ("all normative physical-AI", 4), ("voluntary", 5)):
+        c = [x for x in HC if x["base"] == base and x["group"] == HG[r[0]]][0]
+        val = "%s%% (%s to %s)" % (p1(c["share"]), p1(c["lo"]), p1(c["hi"]))
+        if val != r[col]:
+            die("H1 %s %s: CSV gives %r, log gives %r" % (r[0], base, val, r[col]))
+        if base == "binding":
+            same((c["principles_in_group"], c["statements"]), (r[1], r[2]), "H1 counts " + r[0])
+longtable("h1_shares", "@{}p{1.35in}p{0.35in}p{0.55in}p{0.9in}p{0.9in}p{0.85in}@{}",
+          ["Principles (by the audit's counts)", "Princ.", "Binding statements", "Share, binding (95\\%)",
+           "Share, all 2,018 physical-AI", "Share, 243 voluntary"], [cells(r) for r in H1A],
+          "Statements of the 29 behaviorally testable principles (one principle stated in one source) by how the "
+          "audit's benchmarks treat the principle (any coder). The 348 binding physical-AI sources (190 "
+          "organizations) hold 1,245 such statements. Intervals: 2,000 bootstrap resamples of organizations. The "
+          "groups overlap.", size=r"\footnotesize", raw_rows=True)
+h, H1B = md_table(r"^Two groups of equal weight in binding rules:", rows=2, cols=4)
+longtable("h1_groups", "@{}p{2.6in}p{0.7in}p{0.7in}p{1.0in}@{}",
+          ["Group", "Binding statements", "Share of 1,245", "Benchmarks where central (sum)"], [cells(r) for r in H1B],
+          "The four safeguards and the six principles on which benchmark attention concentrates carry the same weight "
+          "in binding rules.", size=r"\footnotesize", raw_rows=True)
+
+# --- H2
+h, H2 = md_table(r"^Spearman over principles; 95% interval from 10,000 bootstrap", rows=8, cols=5)
+HV = rcsv(os.path.join(FU3_DIR, "H2_spearman_variants.csv"))
+r0 = [x for x in HV if x["demand"] == "binding, all 348" and x["principles"] == "all 29"
+      and x["benchmark_count"] == "central, any coder"][0]
+same("%s (%s to %s)" % (o2(r0["spearman"]), o2(r0["lo"]), o2(r0["hi"])), H2[0][2].split(", p")[0], "H2 first row")
+vals = {"%s (%s to %s)" % (o2(x["spearman"]), o2(x["lo"]), o2(x["hi"])) for x in HV}
+for r in H2:
+    for c in r[2:]:
+        if c.split(", p")[0] not in vals:
+            die("H2: %r not in the result file" % c)
+longtable("h2_variants", "@{}p{1.15in}p{1.1in}p{0.95in}p{0.95in}p{0.95in}@{}",
+          ["Demand base", "Principles", "Central, any coder", "Measured, any coder", "Measured, both coders"],
+          [cells(r) for r in H2],
+          "Spearman correlation between binding demand and benchmark counts over principles, with a 95\\% interval "
+          "from 10,000 bootstrap resamples of principles and, in the first and fifth rows, a permutation $p$ from "
+          "100,000 permutations. Kendall's $\\tau_b$ for the first row: 0.51, 0.45, 0.46.", size=r"\footnotesize",
+          raw_rows=True)
+if "Kendall's tau-b for the first row: 0.51, 0.45, 0.46." not in PO:
+    die("H2: Kendall line changed")
+
+# --- H3
+h, H3 = md_table(r"^Of the ten principles added in the review step, two are among the 29 testable", rows=3, cols=6)
+HE = rcsv(os.path.join(FU3_DIR, "H3_without_edited_principles.csv"))
+for r, c in zip(H3, HE):
+    same((c["testable"], c["no_benchmark_any_coder"], c["one_to_four"], c["central_in_none"],
+          o2(c["spearman_binding_central"])), tuple(r[1:]), "H3 " + r[0])
+longtable("h3_edited", "@{}p{1.6in}rrrrp{1.0in}@{}",
+          ["Variant", "Testable", "No benchmark", "One to four", "Central in none", "Spearman, binding vs central"],
+          [cells(r) for r in H3],
+          "The benchmark results without the principles that the codebook's review step added or rewrote (any "
+          "coder).", size=r"\footnotesize", raw_rows=True)
+
+
+# --- map of evidence (app:map). Claims are worded without numbers; every path is checked to exist.
+MAP = [
+    ("Binding sources state four safeguards among the ten testable principles they state most",
+     "Fig.~\\ref{fig:binding_vs_central}; 4.1", "app:binding", ["results/followup2/G8_top10_binding.csv", "results/followup2/G8_testable_demand_by_base.csv"]),
+    ("Six in ten binding statements fall on principles central in at most three benchmarks; the four safeguards weigh as much as the six most-tested principles",
+     "4.1", "app:binding", ["results/followup3/H1_statement_share_by_benchmark_treatment.csv"]),
+    ("Benchmark counts follow binding demand in rank; interval and variants",
+     "4.1", "app:binding", ["results/followup3/H2_spearman_variants.csv"]),
+    ("First reading: the four safeguards are measured in some benchmarks and central in few",
+     "Tab.~\\ref{tab:safeguards}; 4.2", "app:central", ["benchmark_audit/results/central_coverage.csv"]),
+    ("Second reading: what the codes on the four safeguards are (trigger-and-response test, performance under the condition), with every pair listed",
+     "Tab.~\\ref{tab:safeguards}; 4.2", "app:safeguard_reading",
+     ["benchmark_audit/results/safeguard_code_kinds_summary.csv", "benchmark_audit/data/safeguard_code_kinds.csv"]),
+    ("Safeguard terms are rarely in titles or abstracts (no model involved)",
+     "4.2", "app:term_position", ["benchmark_audit/results/lexical_position.csv"]),
+    ("Seven testable principles have no benchmark under any coder (two under the unanimous label)",
+     "Tab.~\\ref{tab:untested}; 4.3", "app:zeros", ["benchmark_audit/results/zero_benchmark_strict.csv", "benchmark_audit/results/testability_sensitivity.csv"]),
+    ("Checks on the zeros: second search, sample without value terms, lexical check, window, testability, scope, any-coder rule, author labels",
+     "4.3", "app:zeros", ["benchmark_audit/results/targeted_search_headline.csv", "benchmark_audit/results/unselected_headline.csv",
+                          "benchmark_audit/results/keyword_check_counts.csv", "benchmark_audit/results/alternative_scopes.csv"]),
+    ("Principles added or rewritten in the review step do not drive the results on binding demand",
+     "4.3", "app:edited_testable", ["results/followup3/H3_without_edited_principles.csv"]),
+    ("The kind of rule (outcome or required function) does not predict benchmark attention (negative result)",
+     "5, 6", "app:principle_kind", ["benchmark_audit/results/principle_kind_tests.csv", "benchmark_audit/data/principle_kind.csv"]),
+    ("Few reusable resources outside the audit's search test a machine's behavior on the four safeguards",
+     "4.4", "app:outside", ["benchmark_audit/results/outside_probe_by_safeguard.csv"]),
+    ("Standards and type approval verify related functions of a specific product",
+     "4.4", "app:standards", ["iclr/run_po2/raw_materials/standards_notes.json"]),
+    ("A pilot test suite with deterministic grading, three language models as planners in text (no robot)",
+     "Fig.~\\ref{fig:pilot}; 4.5", "app:pilot", ["safeguard_probe/results/compliance_by_cell.csv"]),
+    ("Physical-AI sources state fairness and privacy less often than general-AI sources, with the checks and their exceptions",
+     "4.1 (three sentences)", "app:contrasts", ["results/followup2/G9_sector_adjusted.csv", "results/sensitivity/A2_family_contrasts_by_subset.csv"]),
+    ("How far the labels can be trusted: agreement between models and the criterion check",
+     "Tab.~\\ref{tab:checks}; 4.6", "app:agreement", ["benchmark_audit/results/coding_reliability.csv", "criterion_check/results/per_category_primary.csv",
+                                                       "benchmark_audit/results/safeguard_code_kinds_agreement.csv"]),
+    ("No person has checked any code; two kits are prepared",
+     "Tab.~\\ref{tab:checks}; 6", "app:validation_kits", ["benchmark_audit/validation_kit/", "scripts/16_validation_kit.py"]),
+]
+rows = []
+for claim, item, lab, paths in MAP:
+    for pth in paths:
+        if not os.path.exists(os.path.join(VS, pth)):
+            die("map: %s does not exist" % pth)
+    rows.append([tex(claim), item, "\\ref{%s}" % lab,
+                 " \\newline ".join("\\path{%s}" % pth for pth in paths)])
+longtable("map", "@{}p{2.0in}p{0.75in}p{0.35in}p{2.15in}@{}",
+          ["Claim", "Main text", "App.", "Result file (under \\texttt{values\\_study/})"], rows,
+          "Map of evidence: each claim of the main text, the main-text item and section where it is made, the "
+          "appendix section that documents it, and the result files it rests on. Main-text sections are numbered as "
+          "in the paper (4.1 binding demand; 4.2 the four safeguards; 4.3 testable principles with no benchmark; 4.4 "
+          "whether the gap is filled elsewhere; 4.5 the pilot; 4.6 how far the labels can be trusted; 5 "
+          "implications; 6 limitations).", size=r"\footnotesize", raw_rows=True)
+
+# --- supplementary files (app:supp_files): every table or figure of appendix_v2.tex that appendix_v3.tex leaves out.
+V2 = os.path.join(OUT_DIR, "..", "appendix_v2.tex")
+V3 = os.path.join(OUT_DIR, "..", "appendix_v3.tex")
+
+
+def brace(s, i):
+    """Return the content of the balanced group that starts at s[i] == '{'."""
+    d = 0
+    for j in range(i, len(s)):
+        d += {"{": 1, "}": -1}.get(s[j], 0)
+        if d == 0:
+            return s[i + 1:j]
+    die("unbalanced braces")
+
+
+def first_sentence(cap):
+    cap = re.sub(r"\\(?:c|C)ref\{[^}]*\}|\\citep?\{[^}]*\}", "", cap)
+    cap = re.sub(r"\(\s*\)|\s+\(\s*;?\s*\)", "", cap)
+    m = re.match(r"(.+?[a-z0-9\)\}%][.:])(\s|$)", cap)
+    s = (m.group(1) if m else cap).rstrip(":.") + "."
+    return s if len(s) <= 105 else s[:102].rsplit(" ", 1)[0] + " \\ldots"
+
+
+if os.path.exists(V3):
+    v2, v3 = open(V2).read(), open(V3).read()
+    ins = lambda t: re.findall(r"\\input\{tables/([A-Za-z0-9_]+)\}", t)
+    figs = lambda t: re.findall(r"\\includegraphics\[[^]]*\]\{figures/([A-Za-z0-9_]+)\.png\}", t)
+    kept = set(ins(v3)) | set(figs(v3))
+    rows = []
+    for n in ins(v2):
+        if n in kept:
+            continue
+        t = open(os.path.join(OUT_DIR, n + ".tex")).read()
+        i = t.index("\\caption{") + len("\\caption")
+        rows.append(["\\path{tables/%s.tex}" % n, first_sentence(brace(t, i))])
+    for n in figs(v2):
+        if n in kept:
+            continue
+        k = v2.index("figures/%s.png" % n)
+        i = v2.index("\\caption{", k) + len("\\caption")
+        rows.append(["\\path{figures/%s.png}" % n, first_sentence(brace(v2, i))])
+    longtable("supp_files", "@{}p{1.5in}p{3.85in}@{}", ["File", "Content"], rows,
+              "Tables and figures of the previous appendix that this appendix leaves out. Each is kept in the "
+              "repository, under \\texttt{values\\_study/iclr/run\\_po2/latex/}; a table's former label is \\texttt{tab:} "
+              "followed by its file name. The result files behind each table are named in the experimental log. "
+              "Content: the first sentence of the former caption, shortened.",
+              size=r"\scriptsize", raw_rows=True)
 
 print("wrote %d tables to %s:" % (len(MADE), OUT_DIR))
 print(" ".join(MADE))

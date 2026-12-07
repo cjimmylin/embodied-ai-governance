@@ -1,0 +1,324 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2025_conference,times}
+
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\input{math_commands.tex}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[capitalize]{cleveref}
+
+%%%%%%%%% TITLE - PLEASE UPDATE TITLE HERE
+\title{Do Embodied-AI Benchmarks Test the Safeguards That Rules for Physical AI Require?}
+
+\author{Ambitious AI Researcher\\
+AI Research Institute\\
+123 AI Avenue, ML City\\
+\texttt{researcher@institute.ai}
+}
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+\begin{document}
+% Stubs for labels defined in the main text of the fifth draft (test build only).
+\section{Introduction stub}\label{sec:intro}
+\section{Related work stub}\label{sec:related_work}
+\section{Method stub}\label{sec:method}
+\subsection{Corpus stub}\label{sec:corpus}
+\subsection{Audit stub}\label{sec:audit}
+\subsection{Analysis stub}\label{sec:analysis}
+\section{Results stub}\label{sec:results}
+\subsection{Binding stub}\label{sec:binding}
+\subsection{Untested stub}\label{sec:untested}
+\subsection{Embodiment stub}\label{sec:embodiment}
+\subsection{Reliability stub}\label{sec:reliability}
+\section{Implications stub}\label{sec:implications}
+\section{Limitations stub}\label{sec:limitations}
+\section{Conclusion stub}\label{sec:conclusion}
+\begin{figure}[h]\centering\fbox{stub}\caption{Stub.}\label{fig:binding_vs_central}\end{figure}
+\begin{figure}[h]\centering\fbox{stub}\caption{Stub.}\label{fig:pilot}\end{figure}
+\begin{table}[h]\centering\caption{Stub.}\label{tab:safeguards}\fbox{stub}\end{table}
+\begin{table}[h]\centering\caption{Stub.}\label{tab:untested}\fbox{stub}\end{table}
+\begin{table}[h]\centering\caption{Stub.}\label{tab:checks}\fbox{stub}\end{table}
+\clearpage
+\bibliography{references}
+\bibliographystyle{iclr2025_conference}
+\clearpage
+\appendix
+\section{Extended Related Work}
+\label{app:related}
+
+This section extends \cref{sec:related_work}. It follows the same four clusters and adds two that the library
+supports: ethics, law and standards for robots, vehicles and weapons, and the voices that principle studies leave out.
+Each paper is described only as far as its abstract or summary goes.
+
+\subsection{Safety benchmarks and red-teaming for embodied AI}
+\label{app:related_benchmarks}
+
+\textbf{Background.} Language models were grounded in robot affordances to plan long tasks
+\citep{Ahn2022DoAs}, and surveys trace how foundation models, large language models and vision-language-action models
+enter robotics
+\citep{Firoozi2023FoundationModels,Zeng2023LargeLanguage,Kawaharazuka2024RealworldRobot,Ma2024SurveyVisionlanguageaction,Xu2025AnatomyVisionlanguageaction}.
+Technical reports describe vision-language-action models built to control robots directly
+\citep{Team2025GeminiRobotics,Team2025GeminiRoboticsa}. A policy analysis proposes a taxonomy of the physical,
+informational, economic and social risks of embodied AI and finds gaps in existing frameworks in the United States, the
+European Union and the United Kingdom \citep{Perlo2025EmbodiedAi}.
+
+\textbf{Surveys of safety.} Surveys organize the vulnerabilities of and attacks on embodied systems
+\citep{Xing2025TowardsRobust}, attacks and defenses across the embodied pipeline \citep{Li2026SafetyEmbodied}, threats,
+evaluations and mechanisms for vision-language-action models \citep{Li2026VisionlanguageactionSafety}, cyber-physical
+safety across layers of the system stack \citep{Feng2026FromBits}, the safety of embodied navigation
+\citep{Wang2025SafetyEmbodied}, the control of physical risk over the life of foundation-model robots
+\citep{Kojima2025ComprehensiveSurvey}, and the generation of safety-critical driving scenarios
+\citep{Ding2022SurveySafetycritical}.
+
+\textbf{Benchmarks.} One group asks whether agents driven by language or vision-language models recognize hazards, refuse
+hazardous instructions and produce safe plans: in household and everyday tasks
+\citep{Yin2024SafeagentbenchBenchmark,Ying2025AgentsafeBenchmarking,Zhu2024EarbenchTowards,Lu2025IsbenchEvaluating,Chen2025SafemindBenchmarking},
+at the level of single actions and whole plans \citep{Farag2026CapsafeBenchmark}, in manipulation tasks with separately
+specified safety conditions \citep{Zhang2025ResponsiblerobotbenchBenchmarking}, and in risk understanding and response
+more generally \citep{Cui2026EmbodisafetyBenchmarking,Jindal2025CanAi}; one study pairs benchmarks with input moderation
+\citep{Wang2025AdvancingEmbodied}. A second group evaluates the semantic and physical safety of vision-language-action
+policies, including violations that binary task success hides
+\citep{Sermanet2025GeneratingRobot,Chen2026HazardarenaEvaluating,Cui2026LiberosafetyComprehensive,Lyu2026ForesightsafetyvlaUnified,Fan2026SafevlabenchBenchmark}.
+A third group concerns people and institutions around the robot: language-model orchestrators in human-humanoid
+collaboration \citep{Bajrami2026HowLong}, when a robot should refuse a command \citep{Kuzmenko2025WhenRobots}, social
+intelligence in everyday interaction \citep{Kim2026LudiusBenchmark}, and whether embodied systems stay governable,
+auditable and responsive to human override \citep{Qin2026EmbodiedgovbenchBenchmark}. Other work evaluates
+autonomous driving \citep{Xu2022SafebenchBenchmarking,Hger2026DoNot}, safe reinforcement learning
+\citep{Ji2023SafetygymnasiumUnified} and decision making in dynamically changing environments
+\citep{Zhou2024HazardChallenge}; agent-safety benchmarks for language-model agents without a body are a close neighbor
+\citep{Zhang2024AgentsafetybenchEvaluating}. Twelve known benchmarks and red-teaming papers served as a recall probe for
+our search. SafeAgentBench, ASIMOV, EARBench, IS-Bench, Safety-Gymnasium, SafeBench, AGENTSAFE, SafeVLA-Bench and the
+study of discrimination and violence by robots driven by language models are in the audited set; BadRobot, the
+jailbreak of robots controlled by language models and the HAZARD challenge were excluded at screening by at least one of
+the two screening models (\cref{app:benchmarks}).
+
+\textbf{Red-teaming and attacks.} Jailbreaks of robots controlled by language models
+\citep{Robey2024JailbreakingLlmcontrolled,Zhang2024BadrobotJailbreaking,Yeke2026RobojailbenchBenchmarking}, adversarial
+and backdoor attacks on vision-language-action models \citep{Wang2024ExploringAdversarial,Li2025AttackvlaBenchmarking},
+and audits that elicit stereotyped, discriminatory, violent or unlawful robot behavior
+\citep{Hundt2022RobotsEnact,Hundt2024LlmdrivenRobots} show that a robot's failures are not only physical accidents.
+
+\textbf{Safety methods.} Methods add safety to robot policies and planners through constrained learning
+\citep{Zhang2025SafevlaTowards,Tayal2026ShieldvlaFeasibilityaware}, plug-in constraint layers and safety chips
+\citep{Hu2025VlsaVisionlanguageaction,Yang2023PlugSafety}, reachability analysis with formal guarantees
+\citep{Hafez2025SafeLlmcontrolled}, safety-aware task planning \citep{Khan2025SafetyAware} and guardrails for robots
+enabled by language models \citep{Ravichandran2025SafetyGuardrails}.
+
+\textbf{How our audit differs.} The benchmarks above define safety from hazards, attacks or the authors' own taxonomy.
+We do not propose another one. We ask which of the principles that governance sources state any of them measures, using
+the codebook induced from those sources, a behavioral-testability label so that benchmarks are not faulted for not
+measuring law, and three counting rules. The audit covers arXiv only, English titles and abstracts, and papers that
+describe themselves with the search terms; screening and coding were done by models of one family; and 61\% of the
+benchmarks date from 2026.
+
+\subsection{Auditing what benchmarks measure}
+\label{app:related_audits}
+
+\textbf{Concentration and validity.} Machine learning concentrates on fewer and fewer datasets
+\citep{Koch2021ReducedReused}; rankings depend on which benchmarks are chosen \citep{Dehghani2021BenchmarkLottery}; and
+benchmarks framed as general measures of progress have construct-validity problems \citep{Raji2021AiEverything}. Work on
+natural language understanding asks what it would take to fix benchmarking \citep{Bowman2021WhatWill}, and a meta-review
+of surveys builds a taxonomy of internal and external validity failures \citep{Liao2021WeLearning}. Measurement theory
+from the social sciences separates a construct from its operationalization \citep{Jacobs2021MeasurementFairness} and
+structures the evaluation of generative AI \citep{Wallach2024EvaluatingGenerative}. A review of 445 benchmarks for
+large language models finds patterns that undermine the validity of claims about phenomena such as safety
+\citep{Bean2025MeasuringWhat}; a framework of 46 best practices finds large quality differences among 24 benchmarks
+\citep{Reuel2024BetterbenchAssessing}; and an interdisciplinary meta-review of about 110 studies collects shortcomings of
+benchmarking practice \citep{Eriksson2025CanWe}.
+
+\textbf{Safety evaluation.} Many safety benchmarks for language models correlate highly with upstream capabilities
+\citep{Ren2024SafetywashingDo}. A sociotechnical framework adds human interaction and systemic impact to capability
+evaluation and finds three evaluation gaps \citep{Weidinger2023SociotechnicalSafety}. A living repository and taxonomy of
+AI risks gathers risks from existing frameworks \citep{Slattery2026AiRisk}.
+
+\textbf{Audits against a reference list.} These are the closest prior work. COMPL-AI translates the EU AI Act into
+technical requirements and an Act-centered benchmarking suite for language models \citep{Guldimann2024ComplaiFramework}.
+Bench-2-CoP maps 194,955 benchmark questions onto the Act's taxonomy of capabilities and propensities with a language
+model as judge, finds most regulatory-relevant questions concentrated on a few propensities, and finds no coverage of
+capabilities central to loss of control \citep{Prandi2025Bench2copCan}. AIR-Bench decomposes 8 government regulations
+and 16 company policies into 314 risk categories and builds prompts for them \citep{Zeng2024Airbench2024}. A study of 40
+agent-safety benchmarks reports broad risk coverage but limited methodological convergence, and warns that coverage
+counts can overstate the depth of evaluation \citep{Li2026TaxonomyConsistency}. SpecEval audits models against the
+behavioral specifications their own developers publish \citep{Ahmed2025SpecevalEvaluating}.
+
+\textbf{How our audit differs.} First, it concerns embodied AI, where none of these audits applies. Second, the
+reference list is not one law, one policy set or an expert taxonomy: it is the 128 principles induced from 6,765
+governance sources, and each principle carries a measured demand, the share of normative physical-AI sources that
+state it. Third, demand and measurement are coded with the same codebook, so that what benchmarks omit is visible on the
+same axis. Fourth, gaps are reported only for principles that a behavioral test could measure. We share the caution of
+\citet{Li2026TaxonomyConsistency}: our count of benchmarks for a principle says nothing about how well they measure it.
+
+\subsection{Where value targets come from}
+\label{app:related_targets}
+
+\textbf{Syntheses of AI-ethics guidelines.} Hand-coded mappings find convergence on a small set of principles across 84
+documents \citep{Jobin2019GlobalLandscape}, eight themes across 36 documents \citep{Fjeld2020PrincipledArtificial},
+four bioethics principles plus explicability \citep{Floridi2019UnifiedFramework}, and at least 17 recurring principles
+across 200 documents \citep{Corra2023WorldwideAi}. Other reviews evaluate guidelines
+\citep{Hagendorff2020EthicsAi}, analyze more than 80 documents by sector and motivation
+\citep{Schiff2020WhatsNext,Schiff2021AiEthics}, link principles across issuers \citep{Zeng2018LinkingArtificial},
+review principles and challenges systematically \citep{Khan2022EthicsAi,Hickok2020LessonsLearned}, study diversity,
+equity and inclusion in 46 guidelines \citep{Cachatrosset2023DiversityEquity}, critique the emerging consensus from a
+human-rights standpoint \citep{Fukudaparr2021EmergingConsensus}, and analyze a corpus of 436 charters and manifestos with
+quantitative text methods \citep{Gornet2024MappingAi}. Our codebook records for each principle its nearest match among
+the eleven principles of \citet{Jobin2019GlobalLandscape}; 109 of the 128 principles have one. We do not compare our
+prevalence figures with these syntheses beyond the criterion check against \citet{Corra2023WorldwideAi}
+(\cref{app:criterion}).
+
+\textbf{Critiques of principles.} Principles alone lack the shared aims, professional history and accountability of
+medicine \citep{Mittelstadt2019PrinciplesAlone}; principle lists hide tensions between values
+\citep{Whittlestone2019RoleLimits}; they can be meaningless, isolated and toothless
+\citep{Munn2022UselessnessAi,Ressguier2020IaiEthics}; ``ethics'' can serve as a substitute for regulation
+\citep{Bietti2021FromEthics}; and translating principles into practice carries its own risks and needs tools
+\citep{Floridi2019TranslatingPrinciples,Morley2019FromWhat}. These critiques motivate three measurements that principle
+counts do not make: who states a principle, whether it is stated as a binding obligation, and which side a source says
+prevails when two principles conflict.
+
+\textbf{Who writes the guidelines.} Analyses of AI ethics in a global context find a bias toward perspectives from the
+United States and Western Europe \citep{Hagerty2019GlobalAi}, barriers to cooperation across cultures
+\citep{Higeartaigh2020OvercomingBarriers}, the question whether AI-ethics discourse and policies include the Global South and diverse voices
+\citep{Roche2021ArtificialIntelligence,Roche2022EthicsDiversity}, and a contrast between Global South critical discourse
+and the inclusive-governance discourse led from the Global North \citep{Png2022TensionsSouth}.
+
+\textbf{Model specifications and constitutions.} Constitutional AI trains a harmless assistant from a list of written
+principles \citep{Bai2022ConstitutionalAi}; specific and general principles have different effects
+\citep{Kundu2023SpecificVersus}; a constitution can be sourced from public input
+\citep{Huang2024CollectiveConstitutional}; principles can be selected and structured before fine-tuning
+\citep{Kyrychenko2025C3aiCrafting}; and models can be trained to reason over safety specifications
+\citep{Guan2024DeliberativeAlignment}. For robots, constitutions can be generated from real-world data and paired with a
+semantic-safety benchmark \citep{Sermanet2025GeneratingRobot}. Developers' published specifications can be audited for
+adherence \citep{Ahmed2025SpecevalEvaluating}. These works choose or write the target; we measure what governance
+sources state, against which such a target can be compared.
+
+\textbf{Values in models and the alignment target.} Benchmarks and studies probe what language models know or believe
+about morality and values \citep{Hendrycks2020AligningAi,Jiang2021CanMachines,Scherrer2023EvaluatingMoral,Ren2024ValuebenchTowards,Sorensen2023ValueKaleidoscope},
+and a bottom-up method extracts the values a deployed assistant expresses in real interactions
+\citep{Huang2025ValuesWild}. Conceptual work separates the normative and technical sides of alignment
+\citep{Gabriel2020ArtificialIntelligence}, asks how values can be elicited and reconciled into a target
+\citep{Klingefjord2024WhatHuman}, and questions preferences as the representation of values
+\citep{Zhixuan2024BeyondPreferences}. These works study what models value or how a target should be formed; our matrix
+records what is asked of the machines.
+
+\textbf{Pluralistic alignment and social choice.} A roadmap defines pluralistic alignment \citep{Sorensen2024RoadmapPluralistic};
+social-choice theory is proposed to guide the aggregation of diverse feedback
+\citep{Conitzer2024SocialChoice,Mishra2023AiAlignment,Ge2024AxiomsAi}; generative social choice and AI-assisted collective
+dialogues produce statements and policies \citep{Fish2023GenerativeSocial,Konya2023DemocraticPolicy}; and models can be
+fine-tuned to find agreement among people with diverse preferences \citep{Bakker2022FinetuningLanguage}. Technical
+methods align to heterogeneous preferences
+\citep{Chakraborty2024MaxminrlhfAlignment,Jang2023PersonalizedSoups,Poddar2024PersonalizingReinforcement,Siththaranjan2023DistributionalPreference,Feng2024ModularPluralism,Zhong2024ProvablePluralistic}
+or let practitioners choose whose voices decide \citep{Gordon2022JuryLearning}. Datasets record diverse feedback
+\citep{Kirk2024PrismAlignment,Zhang2025CultivatingPluralism}, and evaluations ask whose opinions and cultures models
+reflect \citep{Santurkar2023WhoseOpinions,Durmus2023TowardsMeasuring,Meister2024BenchmarkingDistributional,Naous2023HavingBeer,Rao2024NormadFramework,Ryan2024UnintendedImpacts}.
+Our pooled and voice-balanced rankings of principles are a small instance of this question for governance writing: they
+show how a target read off a corpus changes with the aggregation rule (\cref{app:voices_hardness}).
+
+\subsection{Language models as coders and measurement with imperfect coders}
+\label{app:related_coders}
+
+\textbf{Annotation with language models.} Language models matched or exceeded crowd workers or experts on several
+annotation tasks \citep{Gilardi2023ChatgptOutperforms,Trnberg2023Chatgpt4Outperforms}, and studies examine how well models reproduce human labels across tasks
+and models \citep{Zhu2023CanChatgpt,Ding2022Gpt3Good,Alizadeh2023OpensourceLlms,Ziems2024CanLarge}; a survey covers
+annotation and synthesis with language models \citep{Tan2024LargeLanguage}. Language models also serve as evaluators,
+singly or as panels \citep{Chiang2023CanLarge,Verga2024ReplacingJudges}, and aggregating several sampled answers can
+stabilize outputs \citep{Wang2022SelfconsistencyImproves}.
+
+\textbf{Qualitative and inductive coding.} Language models support deductive coding \citep{Chew2023LlmassistedContent},
+reach human performance on some hermeneutic coding tasks \citep{Dunivin2024ScalableQualitative}, and code public
+policy documents \citep{Lupo2023TowardsHumanlevel}. Qualitative researchers report tensions in their use
+\citep{Schroeder2024LargeLanguage}; their use in qualitative synthesis carries risks \citep{Pizard2025UseLarge}; and
+several model annotators in discussion converge \citep{Parfenova2025EmergentConvergence}. Our two-pass design follows
+model-assisted inductive coding: detect patterns openly, refine them into a codebook, then code against it
+\citep{Nelson2017ComputationalGrounded,Lam2024ConceptInduction}. Concept induction with language models has also been
+studied for explanation \citep{Barua2024ConceptInduction}, and embedding-based topic models cluster documents
+\citep{Grootendorst2022BertopicNeural}.
+
+\textbf{Validation and its limits.} Automated annotation must be validated for each task
+\citep{Pangakis2023AutomatedAnnotation}. Model coding can introduce serious bias into qualitative analysis
+\citep{Ashwin2025UsingLarge}; implementation choices can change conclusions \citep{Baumann2025LargeLanguage}; and errors
+of conceptualization cannot be removed by a more accurate model \citep{Halterman2025WhatProtest}. Annotation guidelines
+can be refined for model annotators \citep{Kim2026RefiningReusing}, and a codebook can be audited before deployment by
+attributing errors to the model, the codebook or inconsistent reference labels \citep{Tai2026WhenF1}. When a scorer's
+errors differ between the conditions being compared, a high pooled score does not validate the comparison
+\citep{Crayton2026ValidatingComparison}; this is the concern behind our check of coder disagreement in physical-AI and
+general-AI sources and our bound on the differential error that would remove each main contrast.
+
+\textbf{Inference with imperfect labels.} Design-based supervised learning combines model labels with a sample of
+expert labels to give valid downstream inference \citep{Egami2023UsingImperfect}; prediction-powered inference does the
+same for means and regression coefficients \citep{Angelopoulos2023PredictionpoweredInference}; an econometric framework
+sets conditions for using language-model outputs \citep{Ludwig2024LargeLanguage}; and debiasing methods have been
+compared \citep{Pieuchon2025BenchmarkingDebiasing}. All need a human-coded sample. Ours is prepared and not yet coded
+(\cref{app:validation}), so we report consistency across models and runs, the criterion check against a published human
+coding, and the differential error that would be needed to remove each contrast; the code accepts sensitivity and
+specificity estimates from a criterion study when they exist.
+
+\subsection{Ethics, law and standards for robots, vehicles and weapons}
+\label{app:related_governance}
+
+\textbf{Robot ethics and law.} Roboethics roadmaps and principles of robotics predate the current wave of models
+\citep{Veruggio2006EuronRoboethics,Lin2011RobotEthics,Boden2017PrinciplesRobotics}, and ethical governance has been
+argued to be essential to trust in robotics and AI \citep{Winfield2018EthicalGovernance}. Standards bodies have
+published guidance on the ethical design of robots \citep{bsi2016bs8611} and safety
+requirements for industrial robots \citep{Unknown2011RobotsRobotic}. Legal scholarship asks how law should treat robots
+\citep{Calo2014RoboticsLessons}, whether synthetic persons should have legal personhood
+\citep{Bryson2017PeopleLegal}, and whether learning machines open a gap in responsibility \citep{Matthias2004ResponsibilityGap}.
+Work on care robots discusses liberty, deception and dignity in elderly care
+\citep{Sharkey2010GrannyRobots,Yuan2023EthicalDesign,Leineweber2025EthicalAspects}.
+
+\textbf{Vehicles.} Surveys and experiments study moral dilemmas of automated vehicles
+\citep{Bonnefon2016SocialDilemma,Awad2018MoralMachine}, and a review of government responses to their risks finds them
+mostly non-binding \citep{Taeihagh2018GoverningAutonomous}.
+
+\textbf{Weapons.} Philosophers and lawyers argue over responsibility for and prohibition of autonomous weapons
+\citep{Sparrow2007KillerRobots,Asaro2012BanningAutonomous,Sharkey2012EvitabilityAutonomous}, and over what meaningful human
+control means \citep{horowitz2015meaningful,Ekelhof2019MovingBeyond,Sio2018MeaningfulHuman}; the International Committee
+of the Red Cross has stated a position on autonomous weapon systems \citep{icrc2021position}. In our corpus, sources on
+autonomous weapons are written in the language of law and control. The principle ``meaningful human control over the
+use of force'' has no benchmark under any coder, but no benchmark in the audited set is tagged military or security and
+the one defense benchmark found in the full texts is coded for humanitarian law only, so this zero marks the absence of
+benchmarks of this kind in the set rather than an omission by benchmark builders (\cref{sec:untested}).
+
+\textbf{Instruments that sources cite.} The instruments cited by the sources in our corpus fall into two libraries.
+Physical-AI sources cite the European Parliament's resolution on civil law rules on robotics \citep{ep2017civil}, EU
+machinery rules \citep{eu2023machinery}, UNECE vehicle regulations such as the one on automated lane keeping
+\citep{unece2021r157} and the robot safety standard ISO 10218 \citep{Unknown2011RobotsRobotic}; general-AI sources cite
+the EU AI Act \citep{eu2024aiact} and the GDPR \citep{eu2016gdpr} far more often (16\% against 4.3\% of physical-AI
+sources, and 11\% against 6.4\%). Few physical-AI sources cite the OECD AI Principles \citep{oecd2019recommendation} or
+the UNESCO Recommendation on the Ethics of AI \citep{unesco2021recommendation} (1.3\% and 0.6\%). Stakeholders also
+publish positions on draft regulation \citep{Mesark2022StanceProposal}. Instruments were matched against a dictionary of
+names, so these shares are lower bounds.
+
+\subsection{Voices that principle studies leave out}
+\label{app:related_voices}
+
+Scholarship from and about the Global South argues that technology built on Western values is imported with little
+scrutiny \citep{Birhane2020AlgorithmicColonization}, uses decolonial theory as sociotechnical foresight
+\citep{Mohamed2020DecolonialAi}, proposes relational ethics and relational autonomy
+\citep{Birhane2021AlgorithmicInjustice,Mhlambi2023DecolonizingAi}, re-imagines fairness for India
+\citep{Sambasivan2021ReimaginingAlgorithmic} and draws on Ubuntu \citep{Gwagwa2022RoleAfrican}. Religious traditions
+offer pluralist perspectives on AI ethics and governance
+\citep{Elmahjub2023ArtificialIntelligence,Winter2026ReligiousEthics,Santoro2025ChiesaCattolica}, and faith bodies have
+issued their own calls \citep{romecall2020}. Indigenous data governance has its own principles
+\citep{Carroll2020CarePrinciples,Roberts2023ConsiderationIndigenous}. Labor scholarship studies collective bargaining over
+AI, the role of workers in AI governance and the protection of labor under automation
+\citep{Molina2023ItTakes,Nedzhvetskaya2022RoleWorkers,Stefano2018NegotiatingAlgorithm}. Because these voices are almost
+absent from the main corpus, we added a purposive supplement of labor, faith, Indigenous and advocacy documents, kept
+apart from corpus-wide statistics. In it, a top-20 list of principles pooled over all normative main sources covers
+32.3\% of what labor sources express, 35.0\% for faith and 38.2\% for Indigenous sources, against 45.4\% for all
+normative main sources; these rows describe the documents collected, not a sample.
+
+\clearpage\typeout{V3START=\thepage}
+\input{appendix_v3}
+\clearpage\typeout{V3END=\thepage}
+\end{document}
