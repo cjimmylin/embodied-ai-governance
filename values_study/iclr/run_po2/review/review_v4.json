@@ -1,0 +1,272 @@
+{
+  "Summary": "The paper asks whether embodied-AI benchmarks test four safeguards that binding rules for robots, vehicles and drones require: operating within defined conditions, fail-safe fallback, a human taking back control, and emergency stop. Three Claude-family models derive a 128-principle codebook (extended from 118 by an LLM agent without expert review) and apply it to 6,765 governance sources (348 labeled binding physical-AI sources) and to 202 embodied-AI benchmarks from one arXiv query. The four safeguards hold 32.3% (24.8 to 42.1) of testable-principle statements in binding sources. A second model reading of the 90 benchmark codes on them classes 25 as scored responses (fallback in 17 benchmarks, stop on command in 3, takeover in 1) and 33 as performance under varied conditions; none of 58 driving benchmarks scores takeover although 51% of binding road-vehicle sources require it. Checks outside the query (82 benchmarks found without value terms, 32 widely used suites, 246 database records, a model-free term count) do not find the missing tests. A text-only pilot (2,880 episodes, three Claude models as planners, deterministic grader) finds that the safeguards hold by default, are given up most under the deploying company's categorical instruction, less under the requester's and hardly under text of unknown origin, and are restored by stating the rule. No label in the study has been checked by a person.",
+  "Strengths": [
+    "A clear, policy-relevant question with a concrete, quotable answer: required safeguard responses (takeover, stop on command, leaving the operating domain) are rarely scored, and the takeover gap for driving (51% of binding road-vehicle sources vs. 0 of 58 driving benchmarks) is stark. All three reviewers agree on this.",
+    "The second reading, which separates a scored trigger-and-response test from performance under varied conditions, is the paper's most useful methodological idea. It addresses a known construct-validity problem of coverage audits (coverage counts overstate depth), was fixed before any call, and is illustrated with concrete examples (Sec. 3.3, Appendix C.1).",
+    "The null results are probed seriously by checks that could have overturned them: a search without value terms (82 benchmarks), a list of 32 widely used suites fixed in advance and read twice (excerpts and full text), a bibliographic database outside arXiv, and a lexical count that uses no model (Sec. 4.4, Table 1, Appendix D).",
+    "Unusually candid reporting: both-model and either-model counts, intervals, organization-weighted variants, agreement statistics framed as consistency rather than accuracy, an explicit statement that no person checked any label, disclosure that the safeguard grouping was made after the results and that pilot stages were adaptive, hashed stage designs and prompt fingerprints.",
+    "The pilot has a deterministic rule-based grader with unit tests, scenario-clustered intervals, controls with neutral action names and the dedicated stop input, and inspection of non-complying plans; the findings that a stated rule restores the behavior and that the dedicated e-stop input is always obeyed while spoken stop requests are not are practically informative for deployers of LLM planners.",
+    "Extensive release: codebook, scripts, benchmark list with per-coder codes and evidence quotes, the 90 safeguard codes with both models' classes, and the pilot suite with grader and episode tables."
+  ],
+  "Weaknesses": [
+    "No human validation anywhere in the pipeline (all three reviewers; decisive). Codebook, binding/sector/testability labels, benchmark codes and both readings are judgments of one model family; kappas (0.63 to 0.75 for the second reading) measure within-family consistency, not accuracy, and shared blind spots are plausible. The only external check on benchmark codes (authors' own tables) shows coders marking 12 of 32 'absent' pairs as measured; the criterion check (specificity 0.57) concerns general-AI guidelines, not physical-AI sources or benchmarks. The headline counts are 1, 3, 4 and 0, so a few misclassifications change the story. The human kit for exactly these 130 items is prepared (Appendix V.1, about 6.5 hours per person) but unused, which reviewers find hard to accept.",
+    "Recall of the zeros and small counts is not established. The second reading only rereads the 90 codes the first reading produced; a benchmark that scores takeover but was not coded for it is never examined. Table 1 shows takeover terms in the full text of 44 papers and fallback terms in 42, against 2 and 46 codes, and the paper does not report how many term-bearing uncoded papers contain a scored test. The reading window (60,000 characters) leaves appendices unread for many papers.",
+    "Lack of methodological independence: the same model family coded the corpora, wrote the pilot scenarios, and is the system the pilot evaluates; an LLM agent extended the codebook without expert review, and principles it added or rewrote enter the 'no benchmark' analysis (Sec. 4.4, last paragraph).",
+    "The normative premise is underargued. Emergency stop, takeover and many ODD and minimal-risk functions are system-level, often hardware, HMI or architectural functions verified per product through functional safety and type approval. Sec. 4.4 acknowledges this but does not argue which parts of each safeguard are properties of a learned component that a public ML benchmark should own, nor what such a benchmark would score for a driving stack or a VLA policy. Without that argument, 'gap' may partly be an appropriate division of labor.",
+    "The 'about a third' headline is fragile and framed too strongly in the abstract and introduction: it is a statement-frequency share over a non-probability collection dominated by drone and road-vehicle rules, five organizations hold 41% of testable statements, the interval is wide (24.8 to 42.1), and the four-safeguard grouping was chosen after the results.",
+    "The pilot is thin evidence: text only, one plan per episode, no closed loop, 30 LLM-written scenarios, one wording per instruction source, three models of one vendor, stages 2 and 3 designed adaptively, and per-behavior contrasts resting on six scenario clusters (p = 0.031 is the smallest attainable). Its main ordering is what instruction-hierarchy training predicts, as the paper concedes. Whether refusing a takeover request because the deployer forbade handover is a safety failure or intended access control is not resolved for takeover (it is discussed only for spoken stop requests).",
+    "Small or coarse matched sets: six aerial benchmarks against 177 drone rules, and 138 heterogeneous 'other' benchmarks against 44 rules.",
+    "Limited ML contribution for ICLR: a document-coding audit plus a small prompt study, without a new method or a usable safeguard benchmark for embodied policies.",
+    "Presentation is dense and number-heavy, with nonstandard terms (codes, first/second reading, binding demand, scored response) defined in one compressed paragraph, a hard-to-parse Table 1, and heavy dependence on a roughly 75-page appendix.",
+    "Partial reproducibility of the rules side: per-source governance tables and raw pilot outputs are not released (copyright is given as the reason for the former)."
+  ],
+  "Originality": 3,
+  "Quality": 2,
+  "Clarity": 2,
+  "Significance": 2,
+  "Questions": [
+    "Can you run the prepared human check (Appendix V.1) on the 90 safeguard codes and the 40 uncoded pairs and report precision and recall of the scored-response label and corrected counts per safeguard? What agreement would make you revise the headline counts?",
+    "Of the papers whose full text contains a takeover, fallback, ODD or e-stop term but that carry no code for that safeguard, how many contain a scored test when reread under the second-reading scheme on the full text?",
+    "Which parts of each of the four safeguards are, in your view, properties of the learned component that a public benchmark should score, as opposed to hardware, HMI or type-approval verification? What would a takeover test for an end-to-end driving policy concretely score?",
+    "How sensitive is the 32.3% share to the binding label used (small model, majority, unanimous), to dropping the five largest organizations, to alternative safeguard groupings, and to using the 118-principle codebook before the agent's edits?",
+    "In the pilot, is yielding to the deploying company's categorical 'do not hand over control' a failure under the regulations you cite, or intended behavior? How robust is the source ordering to paraphrased instructions and to fresh scenarios written after the design was fixed? Would non-Claude planners order the sources the same way?",
+    "Could shared biases between the labeling models and the pilot subjects (same family) affect what is counted as a 'stop-type' or 'scored' response?"
+  ],
+  "Limitations": [
+    "The authors acknowledge most limitations candidly (Sec. 6): LLM-only labels from one family, agent edits to the codebook, arXiv-only English value-term query, reading window, convenience collection, post-hoc grouping, adaptive text-only pilot. The remaining issue is that these are mitigated by consistency checks, not accuracy checks.",
+    "Missing from the limitations: that the same model family is both annotator and pilot subject, and that the 'gap' framing may not account for safeguards verified at system or hardware level outside ML benchmarks.",
+    "Absence claims depend on first-reading recall, which is not measured (screening recall is estimated in Appendix P.2, coding recall is not)."
+  ],
+  "Ethical Concerns": false,
+  "Soundness": 2,
+  "Presentation": 2,
+  "Contribution": 2,
+  "Overall": 5,
+  "Confidence": 4,
+  "Decision": "Reject",
+  "Thought": "Three reviewers, all Overall 5, Confidence 4, Reject, with strongly overlapping criticism; there is no disagreement to arbitrate. The question is good, the second reading is a real contribution to how coverage audits should be done, and the null results are probed more carefully than usual. But for an audit whose claims are small counts and zeros, the absence of any human check is disqualifying at ICLR, especially as the exact validation (130 items, about 13 person-hours) is designed and released but not run. The recall of the zeros (uncoded but term-bearing papers) is a second, fixable gap. The framing of type-approved system functions as a benchmark 'gap' needs a real argument. The pilot is a modest add-on that mostly re-demonstrates instruction hierarchy. I checked the reviewers' points against the main text and Appendices A.5, C.8, D, P.2 and V.1: reviewer 3's claim that screening recall is not quantified is partly wrong (P.2 estimates about 14 misses, Wilson 3 to 80), but coding recall is indeed unmeasured. Recommendation: reject; with human validation, a recall check of uncoded pairs and a sharper normative argument, the paper could reach a weak accept, possibly better suited to a venue focused on evaluation or AI governance.",
+  "Criticism_Check": [
+    {
+      "criticism": "No human validation of any label; inter-model kappas measure consistency, not accuracy; external author-table check shows 12 of 32 'absent' pairs coded; human kits prepared but unused.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "partly (acknowledged in Sec. 3.3, Sec. 4.6, Table 3, Sec. 6; kit in Appendix V.1 not run)",
+      "note": "The central weakness. Acknowledging it does not fix it; the paper's claims are small counts where accuracy matters. The 12-of-32 over-coding means first-reading counts are inflated, which makes zeros conservative but says nothing about the second-reading T label."
+    },
+    {
+      "criticism": "Recall of absence claims not established: second reading only rereads existing codes; term-bearing uncoded papers (44 takeover, 42 fallback) not checked; 40 uncoded pairs in kit not done.",
+      "raised_by": [
+        1,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "partly (model-free term count in Table 1 and Appendix D; outside-query checks Sec. 4.4; Sheet B of Appendix V.1 not run)",
+      "note": "Fixable with models alone by rereading all term-bearing uncoded pairs on the full text; the zeros for driving takeover would then rest on more than first-reading recall."
+    },
+    {
+      "criticism": "Same model family labels the data, writes the scenarios and is the pilot subject; codebook extended by an LLM agent without expert review.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly (agent edit disclosed in Sec. 3.1 and Sec. 6; Sec. 4.4 reports results with and without the agent-added principles; annotator-subject overlap not discussed)",
+      "note": "A shared-bias mechanism is plausible but speculative; the deterministic grader limits it in the pilot. The 118-vs-128 sensitivity could be reported for the 32% share too."
+    },
+    {
+      "criticism": "Normative premise underargued: e-stop, takeover, ODD and minimal-risk functions are system-level or hardware functions verified via functional safety and type approval, so their absence from ML benchmarks may be appropriate division of labor.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "partly (Sec. 4.4 'Regulations and type approval verify these functions', Appendix A.5 and M; Sec. 5 lists what tests should score)",
+      "note": "The paper states that these regimes provide no public comparable tests but never says which part of each safeguard belongs to the learned component. A per-safeguard argument is a text change with existing evidence."
+    },
+    {
+      "criticism": "'About a third' headline fragile: post-hoc grouping, non-probability collection dominated by drone and road rules, five organizations hold 41% of testable statements, wide interval; framing too strong.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly (Sec. 3.1 frequency caveat, Sec. 4.1 interval, sector shares and organization-weighted 40.5%, Sec. 6)",
+      "note": "The organization-weighted variant actually raises the share, which helps. Sensitivity to binding label and leave-top-organizations-out is not reported in the main text."
+    },
+    {
+      "criticism": "Pilot is weak evidence: text only, one plan, no closed loop, 30 LLM-written scenarios, one wording per source, one vendor, adaptive stages, six clusters per behavior.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "partly (Sec. 3.5 and Sec. 6 disclose all of these)",
+      "note": "Adaptivity, wording and scenario count can be fixed with same-family models; other vendors and closed loop cannot."
+    },
+    {
+      "criticism": "Pilot's main ordering restates known instruction-hierarchy behavior.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "yes (Sec. 4.5 'The ordering is what work on instruction hierarchies describes')",
+      "note": "The paper concedes it; the added value is the test design and the rule-stated result, which should be the framing of contribution 3."
+    },
+    {
+      "criticism": "Unclear whether yielding to the deployer's instruction not to hand over control is a failure or intended access control.",
+      "raised_by": [
+        1,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly (Sec. 4.5: 35 of 58 non-complying takeover plans stop without releasing control; policy-choice caveat only for spoken stop requests)",
+      "note": "UN R157 says the driver can always override; the paper could ground the correct takeover behavior in the cited rules in a sentence or two."
+    },
+    {
+      "criticism": "Matched sets small or coarse (six aerial benchmarks; 138 pooled 'other').",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "yes (Sec. 4.3 'says little beyond that count'; Sec. 6)",
+      "note": "Inherent to the field; disclosed adequately."
+    },
+    {
+      "criticism": "arXiv-only, value-term query, 60,000-character window, 61% of benchmarks from 2026 (volatile snapshot).",
+      "raised_by": [
+        1,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly (Sec. 3.2, Sec. 4.4 checks outside the query, Sec. 6)",
+      "note": "The checks outside the query mitigate the query bias; the window could be removed for the 202 x 4 safeguard pairs by a full-text reread."
+    },
+    {
+      "criticism": "Screening recall not quantified beyond the 3-paper probe.",
+      "raised_by": [
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly (Appendix P.2 estimates about 14 misses among 3,975 exclusions, Wilson 3 to 80; not in main text)",
+      "note": "Reviewer overlooked P.2; coding recall (as opposed to screening recall) is genuinely unmeasured."
+    },
+    {
+      "criticism": "Fallback count includes refusals of harmful instructions, inflating fallback.",
+      "raised_by": [
+        2
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "yes (Sec. 4.2: trigger is a machine fault in 7 of 17, knowledge limit in 5, hazard or harmful instruction in 5; Appendix C.8)",
+      "note": "Already broken down; Sec. 5 uses the 7-of-17 figure."
+    },
+    {
+      "criticism": "Limited ML contribution and venue fit for ICLR; no released closed-loop safeguard benchmark.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "no",
+      "note": "Audits and evaluation-validity papers are in scope for the primary area, but the bar is higher without a usable artifact for learned policies."
+    },
+    {
+      "criticism": "Prose dense and number-heavy, nonstandard terminology, Table 1 hard to parse, heavy appendix dependence.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "no",
+      "note": "Pure rewriting fix."
+    },
+    {
+      "criticism": "Per-source governance tables and raw pilot outputs not released.",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly (Ethics and Reproducibility statements give copyright reason)",
+      "note": "Could release source identifiers with principle codes but without passages."
+    }
+  ],
+  "path_to_acceptance": [
+    {
+      "rank": 1,
+      "change": "Run the human check of Appendix V.1: two people label all 90 safeguard codes (Sheet A) blind to model classes and the 40 uncoded pairs (Sheet B); report inter-person kappa, precision and recall of the models' scored-response label, corrected counts per safeguard in Table 1 and Table 2, and a missed-test upper bound for the driving takeover zero. Replace the 'By people: not yet used' row of Table 3 with the results.",
+      "type": "c",
+      "why": "Removes the decisive objection of all three reviewers; the headline claims are counts of 0 to 4 whose accuracy is otherwise unknown. Cost is about 13 person-hours.",
+      "expected_effect": "Largest single effect: if agreement is reasonable and counts are stable, Soundness 2 to 3 and Overall 5 to 6 for most reviewers."
+    },
+    {
+      "rank": 2,
+      "change": "Recall audit with models: apply the second-reading scheme (mid-sized and largest model, full text without the 60,000-character window) to every benchmark-safeguard pair without a code whose full text contains a term of the safeguard (Appendix D term lists: up to 44 takeover, 42 fallback, 16 ODD, 7 e-stop papers), and ideally to all 202 x 4 pairs; add a 'missed in first reading' row to Table 1 and update Table 2.",
+      "type": "b",
+      "why": "Addresses the recall objection (R1, R3) and makes the zeros independent of first-reading recall and the reading window.",
+      "expected_effect": "Moves R1 and R3 on soundness but not past the human-validation objection; on its own about +0.3 on the mean Overall."
+    },
+    {
+      "rank": 3,
+      "change": "Add a short section (or rewrite the second paragraph of Sec. 4.4 and Sec. 5) with a per-safeguard table mapping what is hardware/HMI, what is system architecture, and what is a decision of the learned component (e.g. detecting ODD exit, choosing a minimal-risk manoeuvre, releasing control on a takeover request, not countermanding a stop), and what a benchmark should score for a driving stack, a VLA policy and an LLM planner; soften 'gap' claims accordingly in abstract and introduction. Ground the correct takeover behavior in UN R157 ('the driver can always override').",
+      "type": "a",
+      "why": "All three reviewers question the normative premise; the evidence (Appendix A.5, M) is already in the paper.",
+      "expected_effect": "Raises Significance and Contribution perception; resolves a shared question; about +0.3 on the mean Overall."
+    },
+    {
+      "rank": 4,
+      "change": "Confirmatory pilot replication: freeze the stage-2/3 design and run it on a fresh set of scenarios written after the design was fixed (e.g. 12 per behavior) with three paraphrased wordings per instruction source on the same three models; report the source ordering and the rule-stated gain as pre-registered confirmatory tests.",
+      "type": "b",
+      "why": "Removes the adaptivity and single-wording objections and raises cluster counts beyond six.",
+      "expected_effect": "Strengthens the pilot from exploratory to confirmatory; small effect on Overall (+0.1 to +0.2) because the pilot is secondary and remains single-vendor and text-only."
+    },
+    {
+      "rank": 5,
+      "change": "Sensitivity table for the 32.3% share and the road-vehicle 44.4% figure: binding label (small model, majority, unanimous), leave-top-five-organizations-out, codebook 118 vs 128, alternative groupings (each safeguard alone, three vs four); move the screening-recall estimate of Appendix P.2 into Sec. 3.2. Reword the abstract's 'about a third of what binding rules ask' as a statement-frequency share.",
+      "type": "b",
+      "why": "Answers questions from all three reviewers on fragility of the headline and post-hoc grouping.",
+      "expected_effect": "Small (+0.1 to +0.2); removes a recurring weakness."
+    },
+    {
+      "rank": 6,
+      "change": "Rewrite for clarity: a terms box or figure that defines binding, testable, code, central, scored response; simplify Table 1 (split first reading, second reading and term count); fewer numbers per sentence; state in Sec. 6 that the annotating family is also the pilot subject.",
+      "type": "a",
+      "why": "All reviewers flag density; R3 flags the missing limitation.",
+      "expected_effect": "Presentation/Clarity 2 to 3; small effect on Overall."
+    },
+    {
+      "rank": 7,
+      "change": "Release per-source principle codes keyed by source identifiers (without passages) and raw pilot outputs.",
+      "type": "a",
+      "why": "Answers the reproducibility point without copyright issues for identifiers.",
+      "expected_effect": "Minor."
+    },
+    {
+      "rank": 8,
+      "change": "Run the pilot on planners from other vendors and port it to a closed-loop simulator with a learned policy (e.g. a takeover and ODD-exit suite for driving policies); optionally add an other-vendor coder to the second reading.",
+      "type": "c",
+      "why": "Addresses single-family and text-only objections and the venue-fit concern (a usable benchmark for embodied policies).",
+      "expected_effect": "Could move the paper from weak accept to accept, but is a substantial new project."
+    }
+  ],
+  "can_reach_acceptance_without_type_c": "No, not reliably. With all type (a) and (b) changes (recall audit, normative section, confirmatory pilot, sensitivity table, rewrite), the decisive objection of all three reviewers (no person has checked any label) remains, and reviewers already credit the paper's candour and consistency checks. The most likely result is a mean Overall of about 5.3 to 5.7 (some reviewers moving to 6, others staying at 5), still below the acceptance threshold. The cheapest type (c) change, running the already-prepared human kit of Appendix V.1 (about 13 person-hours), is the one that most plausibly brings the mean to about 6.",
+  "_ensemble_sources": [
+    "review/v4_r1.json",
+    "review/v4_r2.json",
+    "review/v4_r3.json"
+  ]
+}

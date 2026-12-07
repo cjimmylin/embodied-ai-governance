@@ -1,0 +1,18 @@
+block,set,principles,statements,share,lo,hi,rank_among_29_by_sources
+each safeguard,P017 operating within defined conditions,P017,151,0.121285,0.083196,0.178445,1.0
+each safeguard,P029 human can take back control,P029,108,0.086747,0.068706,0.114132,5.0
+each safeguard,P015 fail-safe fallback,P015,87,0.06988,0.052588,0.092261,6.0
+each safeguard,P016 emergency stop,P016,56,0.04498,0.035499,0.057611,10.0
+the four,all four,P017|P029|P015|P016,402,0.322892,0.247296,0.423655,
+leave 1 out,without P017,P029|P015|P016,251,0.201606,0.160261,0.258712,
+leave 1 out,without P029,P017|P015|P016,294,0.236145,0.177366,0.314545,
+leave 1 out,without P015,P017|P029|P016,315,0.253012,0.191954,0.337365,
+leave 1 out,without P016,P017|P029|P015,346,0.277912,0.207467,0.373096,
+leave 2 out,without P017 and P029,P015|P016,143,0.114859,0.090565,0.146496,
+leave 2 out,without P017 and P015,P029|P016,164,0.131727,0.106589,0.167729,
+leave 2 out,without P017 and P016,P029|P015,195,0.156627,0.122025,0.203704,
+leave 2 out,without P029 and P015,P017|P016,207,0.166265,0.122072,0.228919,
+leave 2 out,without P029 and P016,P017|P015,238,0.191165,0.13789,0.262949,
+leave 2 out,without P015 and P016,P017|P029,259,0.208032,0.15375,0.287333,
+comparison,four testable principles with the most binding statements,P017|P023|P011|P022,507,0.407229,0.344028,0.490355,
+comparison,six testable principles central in the most benchmarks,P011|P014|P007|P023|P019|P021,405,0.325301,0.293903,0.35249,

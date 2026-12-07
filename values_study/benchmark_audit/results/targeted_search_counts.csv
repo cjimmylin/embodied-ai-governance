@@ -1,0 +1,20 @@
+step,count
+arXiv totalResults per G3T chunk (sum; chunks overlap),3168
+unique records returned by the targeted query,2692
+"of which already among the 4,259 main candidates",1171
+"new candidates (not among the 4,259 or the 202)",1521
+screened by Haiku,1521
+included by Haiku,7
+screened by Sonnet (random 300 of the new candidates + every Haiku-included),307
+included by Sonnet (among those it screened),3
+random-300 sample: Sonnet yes,0
+random-300 sample: Sonnet yes and Haiku no,0
+random-300 sample: Haiku yes,0
+included by both (new benchmarks),3
+new benchmarks with full text from arXiv HTML,3
+new benchmarks with full text from arXiv PDF,0
+new benchmarks with title and abstract only,0
+new benchmarks coded by Sonnet,3
+new benchmarks coded by Haiku,3
+"code rows (Sonnet + Haiku, level 1 or 2)",10
+code rows with quote verified,10

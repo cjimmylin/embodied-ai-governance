@@ -1,7 +1,7 @@
 ---
 title: "Supplementary material: codebook, reliability, coverage audit, instrument lists, version history, precision audit, datasheet"
 subtitle: "Companion to the analysis report and paper on the governance of embodied AI and robotics"
-author: "Prepared with Claude Code for Jimmy Lin, Centre for Enterprise Innovation (CEI) AI Robotics project"
+author: "Prepared with Claude Code for Jimmy Lin, Center for Ethical Intelligence (CEI) AI Robotics project"
 date: "31 October 2026"
 ---
 

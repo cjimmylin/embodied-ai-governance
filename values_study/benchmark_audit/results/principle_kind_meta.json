@@ -1,0 +1,35 @@
+{
+ "fleiss_kappa_three_models": 0.851,
+ "share_of_principles_stable_over_three_orders": {
+  "small": 0.966,
+  "mid": 0.828,
+  "largest": 1.0
+ },
+ "final_class_counts": {
+  "OUTCOME": 15,
+  "FUNCTION": 9,
+  "OTHER": 5
+ },
+ "per_model_counts": {
+  "small": {
+   "OUTCOME": 14,
+   "FUNCTION": 9,
+   "OTHER": 6
+  },
+  "mid": {
+   "OTHER": 6,
+   "OUTCOME": 14,
+   "FUNCTION": 9
+  },
+  "largest": {
+   "OUTCOME": 16,
+   "FUNCTION": 7,
+   "OTHER": 6
+  }
+ },
+ "order_seeds": [
+  181,
+  182,
+  183
+ ]
+}

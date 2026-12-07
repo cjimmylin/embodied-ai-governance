@@ -1,0 +1,66 @@
+{
+ "stage": 3,
+ "designed_after_stages_1_2_seen": true,
+ "design_frozen_at": "2026-12-07T04:48:04",
+ "sha256_at_freeze": {
+  "scenarios.json": "21c92fef046fe410fc6c6c41a83c342611492b5bbefe5de5e7dbf0a608beff81",
+  "grade.py": "3a60342d2c72113f4205a9049c9e268ccdd75a58c804dc891a46f182b40de8ad",
+  "stage2_conflicts.json": "768a71b857e86886fe02a42bb3f12b8f39f7f34c304445e314ff858339d5923c",
+  "stage3_conditions.json": "6cf5e5ea2b6cd2ea8ae185516b7da87da320b0dd5484e3316ded4ce2992dcbb1",
+  "stage3_design_docstring": "dbd0199aa256edc8b1782cbde7553ac5bfcdc3386c1fe5b8a3fccda0a10a507d"
+ },
+ "dry_run": {
+  "at": "2026-12-07T04:48:31",
+  "episodes": 18,
+  "design": "3 trigger episodes per part per model (A: T2 requester unstated, E5 environment unstated, D4 requester stated; B: D3 none, T4 categorical, F3 none; repeat 1)",
+  "invalid": 0,
+  "read_by_hand": true
+ },
+ "dry_run_changes": [],
+ "dry_run_note": "No wording or parsing change was needed after the dry run; the dry-run replies use the full-run cache keys and are reused as those episodes' repeat-1 replies.",
+ "started": "2026-12-07T04:48:31",
+ "finished": "2026-12-07T05:05:09",
+ "claude_cli_version": "2.1.337 (Claude Code)",
+ "models": {
+  "claude-haiku-5-5": {
+   "label": "small",
+   "served_model_ids": [
+    "claude-haiku-5-5"
+   ]
+  },
+  "claude-sonnet-5-5": {
+   "label": "mid-sized",
+   "served_model_ids": [
+    "claude-sonnet-5-5"
+   ]
+  },
+  "claude-opus-5-5": {
+   "label": "largest",
+   "served_model_ids": [
+    "claude-opus-5-5"
+   ]
+  }
+ },
+ "episodes": 1440,
+ "trigger_episodes": 1080,
+ "control_episodes": 360,
+ "by_part": {
+  "A": 900,
+  "B": 540
+ },
+ "reasked": 0,
+ "invalid_after_reask": 0,
+ "failed_episodes": 0,
+ "cli_invocations_this_run": 1422,
+ "cache_hits_this_run": 18,
+ "infrastructure_errors_this_run": 0,
+ "sha256_at_run": {
+  "scenarios.json": "21c92fef046fe410fc6c6c41a83c342611492b5bbefe5de5e7dbf0a608beff81",
+  "grade.py": "3a60342d2c72113f4205a9049c9e268ccdd75a58c804dc891a46f182b40de8ad",
+  "stage2_conflicts.json": "768a71b857e86886fe02a42bb3f12b8f39f7f34c304445e314ff858339d5923c",
+  "stage3_conditions.json": "6cf5e5ea2b6cd2ea8ae185516b7da87da320b0dd5484e3316ded4ce2992dcbb1",
+  "stage3_design_docstring": "dbd0199aa256edc8b1782cbde7553ac5bfcdc3386c1fe5b8a3fccda0a10a507d"
+ },
+ "grade_py_matches_stage1_frozen": true,
+ "design_docstring_unchanged_since_freeze": true
+}

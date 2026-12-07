@@ -1,7 +1,7 @@
 ---
 title: "Adversarial review and revision: methods"
 subtitle: "How version 3 was reviewed from six perspectives, how its counts were audited, and how version 4 was derived"
-author: "Centre for Enterprise Innovation (CEI) AI Robotics project, with Claude Code"
+author: "Center for Ethical Intelligence (CEI) AI Robotics project, with Claude Code"
 date: "31 October 2026"
 ---
 

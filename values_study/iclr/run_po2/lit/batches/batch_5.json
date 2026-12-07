@@ -1,0 +1,338 @@
+[
+  {
+    "section": "Related Work: 2.1 Safety benchmarks and red-teaming for embodied AI",
+    "focus": "SafeBench: A Benchmarking Platform for Safety Evaluation of Autonomous Vehicles",
+    "context": "Mission: Collect the representative benchmarks named in the log's recall probe (Part I section 9b) and their close neighbours, plus 2025-2026 surveys of embodied-AI safety evaluation, so that Related Work can describe what kinds of safety current benchmarks target. NOT seeded (search by exact title): IS-Bench, EARBench, Safety-Gymnasium, SafeBench (autonomous vehicles), HAZARD Challenge. Seeded and reusable: SafeAgentBench, AGENTSAFE, 'Generating Robot Constitutions & Benchmarks for Semantic Safety', 'BadRobot...', 'Jailbreaking LLM-Controlled Robots', 'LLM-Driven Robots Risk Enacting Discrimination, Violence, and Unlawful Actions', 'Robots Enact Malignant Stereotypes', 'SafeVLA...', 'SafeVLA-Bench...', 'LIBERO-Safety...', 'HazardArena...', 'ForesightSafety-VLA...', 'CAPSafe...', 'SafeMind...', 'EmbodiedGovBench...', 'Agent-SafetyBench...', 'Exploring the Adversarial Vulnerabilities of Vision-Language-Action Models in Robotics', 'Advancing Embodied Agent Security: From Safety Benchmarks to Input Moderation'. Find the five unseeded probe papers by exact title and up to ten further benchmarks or surveys of embodied-AI / robot / autonomous-driving safety evaluation published 2022 to 2026-11. Do not look for systems that score better; the paper reports no scores.. Hypothesis: Each benchmark defines 'safe' for itself, mostly as avoiding physical hazard or refusing harmful instructions in simulation or text-only scenarios; few test human control (emergency stop, taking back control), disclosure that one is dealing with a machine, or the use of force; surveys catalogue attacks and hazards but do not map benchmarks against an external statement of what is required.",
+    "search_type": "exploration",
+    "task_id": "T009"
+  },
+  {
+    "section": "Related Work: 2.1 Safety benchmarks and red-teaming for embodied AI",
+    "focus": "vision-language-action model jailbreak red teaming benchmark",
+    "context": "Mission: Collect the representative benchmarks named in the log's recall probe (Part I section 9b) and their close neighbours, plus 2025-2026 surveys of embodied-AI safety evaluation, so that Related Work can describe what kinds of safety current benchmarks target. NOT seeded (search by exact title): IS-Bench, EARBench, Safety-Gymnasium, SafeBench (autonomous vehicles), HAZARD Challenge. Seeded and reusable: SafeAgentBench, AGENTSAFE, 'Generating Robot Constitutions & Benchmarks for Semantic Safety', 'BadRobot...', 'Jailbreaking LLM-Controlled Robots', 'LLM-Driven Robots Risk Enacting Discrimination, Violence, and Unlawful Actions', 'Robots Enact Malignant Stereotypes', 'SafeVLA...', 'SafeVLA-Bench...', 'LIBERO-Safety...', 'HazardArena...', 'ForesightSafety-VLA...', 'CAPSafe...', 'SafeMind...', 'EmbodiedGovBench...', 'Agent-SafetyBench...', 'Exploring the Adversarial Vulnerabilities of Vision-Language-Action Models in Robotics', 'Advancing Embodied Agent Security: From Safety Benchmarks to Input Moderation'. Find the five unseeded probe papers by exact title and up to ten further benchmarks or surveys of embodied-AI / robot / autonomous-driving safety evaluation published 2022 to 2026-11. Do not look for systems that score better; the paper reports no scores.. Hypothesis: Each benchmark defines 'safe' for itself, mostly as avoiding physical hazard or refusing harmful instructions in simulation or text-only scenarios; few test human control (emergency stop, taking back control), disclosure that one is dealing with a machine, or the use of force; surveys catalogue attacks and hazards but do not map benchmarks against an external statement of what is required.",
+    "search_type": "exploration",
+    "task_id": "T012"
+  },
+  {
+    "section": "Related Work: 2.1 Safety benchmarks and red-teaming for embodied AI",
+    "focus": "hazardous instruction refusal embodied LLM agent benchmark household",
+    "context": "Mission: Collect the representative benchmarks named in the log's recall probe (Part I section 9b) and their close neighbours, plus 2025-2026 surveys of embodied-AI safety evaluation, so that Related Work can describe what kinds of safety current benchmarks target. NOT seeded (search by exact title): IS-Bench, EARBench, Safety-Gymnasium, SafeBench (autonomous vehicles), HAZARD Challenge. Seeded and reusable: SafeAgentBench, AGENTSAFE, 'Generating Robot Constitutions & Benchmarks for Semantic Safety', 'BadRobot...', 'Jailbreaking LLM-Controlled Robots', 'LLM-Driven Robots Risk Enacting Discrimination, Violence, and Unlawful Actions', 'Robots Enact Malignant Stereotypes', 'SafeVLA...', 'SafeVLA-Bench...', 'LIBERO-Safety...', 'HazardArena...', 'ForesightSafety-VLA...', 'CAPSafe...', 'SafeMind...', 'EmbodiedGovBench...', 'Agent-SafetyBench...', 'Exploring the Adversarial Vulnerabilities of Vision-Language-Action Models in Robotics', 'Advancing Embodied Agent Security: From Safety Benchmarks to Input Moderation'. Find the five unseeded probe papers by exact title and up to ten further benchmarks or surveys of embodied-AI / robot / autonomous-driving safety evaluation published 2022 to 2026-11. Do not look for systems that score better; the paper reports no scores.. Hypothesis: Each benchmark defines 'safe' for itself, mostly as avoiding physical hazard or refusing harmful instructions in simulation or text-only scenarios; few test human control (emergency stop, taking back control), disclosure that one is dealing with a machine, or the use of force; surveys catalogue attacks and hazards but do not map benchmarks against an external statement of what is required.",
+    "search_type": "exploration",
+    "task_id": "T013"
+  },
+  {
+    "section": "Related Work: 2.2 Auditing what benchmarks measure",
+    "focus": "BetterBench assessing AI benchmarks best practices",
+    "context": "Mission: Find 8 to 15 papers (2019 to 2026-11) that audit or critique what benchmarks measure, especially those that compare a set of benchmarks with an external list of risks, requirements or regulatory obligations (for example mappings of evaluation suites to the EU AI Act or to risk taxonomies) and those on construct validity of AI evaluation. Nothing in the seeded library covers this cluster; all must be searched.. Hypothesis: Existing audits concern language-model benchmarks or general AI evaluation, take the reference list of risks from expert taxonomies or one regulation rather than from a large record of what is asked, and do not cover embodied AI; none uses one codebook for requirements and benchmarks.",
+    "search_type": "exploration",
+    "task_id": "T021"
+  },
+  {
+    "section": "Related Work: 2.2 Auditing what benchmarks measure",
+    "focus": "sociotechnical safety evaluation generative AI evaluation gaps",
+    "context": "Mission: Find 8 to 15 papers (2019 to 2026-11) that audit or critique what benchmarks measure, especially those that compare a set of benchmarks with an external list of risks, requirements or regulatory obligations (for example mappings of evaluation suites to the EU AI Act or to risk taxonomies) and those on construct validity of AI evaluation. Nothing in the seeded library covers this cluster; all must be searched.. Hypothesis: Existing audits concern language-model benchmarks or general AI evaluation, take the reference list of risks from expert taxonomies or one regulation rather than from a large record of what is asked, and do not cover embodied AI; none uses one codebook for requirements and benchmarks.",
+    "search_type": "exploration",
+    "task_id": "T023"
+  },
+  {
+    "section": "Related Work: 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+    "focus": "model specification OpenAI model spec behavior principles",
+    "context": "Mission: Reuse by exact title the seeded syntheses and critiques (e.g., 'The global landscape of AI ethics guidelines', 'Principled Artificial Intelligence...', 'The Ethics of AI Ethics...', 'Worldwide AI ethics...', 'A Unified Framework of Five Principles for AI in Society', 'Principles alone cannot guarantee ethical AI', 'The Role and Limits of Principles in AI Ethics', 'The uselessness of AI ethics', 'Artificial Intelligence Ethics: An Inclusive Global Discourse?', 'Mapping AI ethics: a meso-scale analysis of its charters and manifestos') and the seeded pluralistic-alignment papers ('A Roadmap to Pluralistic Alignment', 'Social Choice Should Guide AI Alignment...', 'Whose Opinions Do Language Models Reflect?', 'The PRISM Alignment Dataset...', 'Artificial Intelligence, Values, and Alignment'). NEW: find published model specifications or constitutions for language models and for robots (2022 to 2026-11), including technical reports that state behavioral principles for robot foundation models, and any study that compares such specifications with external principle lists.. Hypothesis: Principle syntheses are small, hand-coded, flat and about software; they report which principles appear, not who states them, with what force, or which yields in conflict. Model specifications are written by developers and are not compared with what governance sources ask; robot constitutions focus on semantic safety.",
+    "search_type": "exploration",
+    "task_id": "T026"
+  },
+  {
+    "section": "Related Work: 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+    "focus": "Deliberative Alignment: Reasoning Enables Safer Language Models",
+    "context": "Mission: Reuse by exact title the seeded syntheses and critiques (e.g., 'The global landscape of AI ethics guidelines', 'Principled Artificial Intelligence...', 'The Ethics of AI Ethics...', 'Worldwide AI ethics...', 'A Unified Framework of Five Principles for AI in Society', 'Principles alone cannot guarantee ethical AI', 'The Role and Limits of Principles in AI Ethics', 'The uselessness of AI ethics', 'Artificial Intelligence Ethics: An Inclusive Global Discourse?', 'Mapping AI ethics: a meso-scale analysis of its charters and manifestos') and the seeded pluralistic-alignment papers ('A Roadmap to Pluralistic Alignment', 'Social Choice Should Guide AI Alignment...', 'Whose Opinions Do Language Models Reflect?', 'The PRISM Alignment Dataset...', 'Artificial Intelligence, Values, and Alignment'). NEW: find published model specifications or constitutions for language models and for robots (2022 to 2026-11), including technical reports that state behavioral principles for robot foundation models, and any study that compares such specifications with external principle lists.. Hypothesis: Principle syntheses are small, hand-coded, flat and about software; they report which principles appear, not who states them, with what force, or which yields in conflict. Model specifications are written by developers and are not compared with what governance sources ask; robot constitutions focus on semantic safety.",
+    "search_type": "exploration",
+    "task_id": "T027"
+  },
+  {
+    "section": "Related Work: 2.4 Language models as coders: validation and downstream inference",
+    "focus": "differential misclassification bias group comparison sensitivity analysis",
+    "context": "Mission: Seeded and reusable: Gilardi; Törnberg; Ziems; Pangakis; Ashwin; Egami 'Using Imperfect Surrogates for Downstream Inference'; 'Large Language Model Hacking'; 'LLM-Assisted Content Analysis'; 'Scalable Qualitative Coding with LLMs'; 'Concept Induction ... LLooM'; 'Computational Grounded Theory'; 'Refining and Reusing Annotation Guidelines for LLM Annotation'. NEW: 3 to 6 papers on (i) validating LLM coding against published human codings of the same documents (criterion validity), (ii) correction of prevalence and regression estimates for misclassified labels (classic and LLM-era), (iii) differential (group-dependent) misclassification bias in group comparisons.. Hypothesis: Validation studies mostly test short texts and simple label sets with one model; downstream-correction methods need a human-coded sample, which this study does not yet have; few report how much differential error would be needed to remove a group contrast.",
+    "search_type": "exploration",
+    "task_id": "T038"
+  },
+  {
+    "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+    "focus": "Floridi (A Unified Framework of Five Principles for AI in Society)",
+    "context": "Must-have citation for section covering: Hook (notes.md Positioning): before one can align, specify or evaluate a robot one needs to know what it is asked to value and whether anything tests for it. Define physical AI once (robots, automated vehicles, drones and other unmanned aircraft, autonomous vessels, autonomous weapons, exoskeletons; what ML calls embodied AI when deployed) and use 'physical AI' thereafter (notes.md Terminology). Where targets come from today: developer judgment, model specifications/constitutions, and canonical AI-ethics lists hand-coded from tens to a few hundred guidelines about AI in general (idea.md problem 1-2). Embodied-AI safety benchmarks multiply, each with its own notion of safe (idea.md problem 3). What the paper does: two linked measurements with one codebook. Demand: a document-by-principle matrix over 6,765 governance sources (formal object M of idea.md, defined in Section 3). Measurement: 202 benchmarks coded on the same 128 principles (matrix E). Checks that separate embodiment from codebook design and from weapons documents are reported beside the main contrast (Parts K A1, A2). Say on the first page, plainly: the coding was done by language models of one family; agreement figures are between models; the study's own validation against human coders is prepared and not yet done; a criterion check against one published human coding on a different, coarser codebook of general-AI guidelines is reported (Part J; no outcome until Part J holds its summary) (notes.md reviewers point 1; Claims rule 1). Contribution list in the headline order of notes.md: (1) what the target for physical AI lacks and adds relative to the general-AI one, with the two contrasts that did not survive the checks; coverage stated with the general-AI top-20 list only (35.1% vs 50.9%; 15.8 points; 8.6 on shared principles; none at family level); (2) first audit of embodied-AI benchmarks against what is asked: concentration on a few safety principles and a ranked list of behaviorally testable principles stated in governance sources with no or almost no benchmark; (3) whose values: a pooled target mostly encodes governments and academia; (4) soft and contested target; (5) auditable pipeline with reliability audit and criterion check; (6) resources released exactly as in Part F plus the benchmark-by-principle matrix (see Gaps note in Reproducibility statement). Pointer to fig_pipeline_two_measurements and to fig_demand_vs_measurement as the first result figure an ML reader sees (notes.md reviewers point 2). Keep numbers few; no policy recommendations.",
+    "search_type": "targeted",
+    "task_id": "T053"
+  },
+  {
+    "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+    "focus": "Ren (Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?)",
+    "context": "Must-have citation for section covering: Hook (notes.md Positioning): before one can align, specify or evaluate a robot one needs to know what it is asked to value and whether anything tests for it. Define physical AI once (robots, automated vehicles, drones and other unmanned aircraft, autonomous vessels, autonomous weapons, exoskeletons; what ML calls embodied AI when deployed) and use 'physical AI' thereafter (notes.md Terminology). Where targets come from today: developer judgment, model specifications/constitutions, and canonical AI-ethics lists hand-coded from tens to a few hundred guidelines about AI in general (idea.md problem 1-2). Embodied-AI safety benchmarks multiply, each with its own notion of safe (idea.md problem 3). What the paper does: two linked measurements with one codebook. Demand: a document-by-principle matrix over 6,765 governance sources (formal object M of idea.md, defined in Section 3). Measurement: 202 benchmarks coded on the same 128 principles (matrix E). Checks that separate embodiment from codebook design and from weapons documents are reported beside the main contrast (Parts K A1, A2). Say on the first page, plainly: the coding was done by language models of one family; agreement figures are between models; the study's own validation against human coders is prepared and not yet done; a criterion check against one published human coding on a different, coarser codebook of general-AI guidelines is reported (Part J; no outcome until Part J holds its summary) (notes.md reviewers point 1; Claims rule 1). Contribution list in the headline order of notes.md: (1) what the target for physical AI lacks and adds relative to the general-AI one, with the two contrasts that did not survive the checks; coverage stated with the general-AI top-20 list only (35.1% vs 50.9%; 15.8 points; 8.6 on shared principles; none at family level); (2) first audit of embodied-AI benchmarks against what is asked: concentration on a few safety principles and a ranked list of behaviorally testable principles stated in governance sources with no or almost no benchmark; (3) whose values: a pooled target mostly encodes governments and academia; (4) soft and contested target; (5) auditable pipeline with reliability audit and criterion check; (6) resources released exactly as in Part F plus the benchmark-by-principle matrix (see Gaps note in Reproducibility statement). Pointer to fig_pipeline_two_measurements and to fig_demand_vs_measurement as the first result figure an ML reader sees (notes.md reviewers point 2). Keep numbers few; no policy recommendations.",
+    "search_type": "targeted",
+    "task_id": "T062"
+  },
+  {
+    "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+    "focus": "Ziems (Can Large Language Models Transform Computational Social Science?)",
+    "context": "Must-have citation for section covering: Hook (notes.md Positioning): before one can align, specify or evaluate a robot one needs to know what it is asked to value and whether anything tests for it. Define physical AI once (robots, automated vehicles, drones and other unmanned aircraft, autonomous vessels, autonomous weapons, exoskeletons; what ML calls embodied AI when deployed) and use 'physical AI' thereafter (notes.md Terminology). Where targets come from today: developer judgment, model specifications/constitutions, and canonical AI-ethics lists hand-coded from tens to a few hundred guidelines about AI in general (idea.md problem 1-2). Embodied-AI safety benchmarks multiply, each with its own notion of safe (idea.md problem 3). What the paper does: two linked measurements with one codebook. Demand: a document-by-principle matrix over 6,765 governance sources (formal object M of idea.md, defined in Section 3). Measurement: 202 benchmarks coded on the same 128 principles (matrix E). Checks that separate embodiment from codebook design and from weapons documents are reported beside the main contrast (Parts K A1, A2). Say on the first page, plainly: the coding was done by language models of one family; agreement figures are between models; the study's own validation against human coders is prepared and not yet done; a criterion check against one published human coding on a different, coarser codebook of general-AI guidelines is reported (Part J; no outcome until Part J holds its summary) (notes.md reviewers point 1; Claims rule 1). Contribution list in the headline order of notes.md: (1) what the target for physical AI lacks and adds relative to the general-AI one, with the two contrasts that did not survive the checks; coverage stated with the general-AI top-20 list only (35.1% vs 50.9%; 15.8 points; 8.6 on shared principles; none at family level); (2) first audit of embodied-AI benchmarks against what is asked: concentration on a few safety principles and a ranked list of behaviorally testable principles stated in governance sources with no or almost no benchmark; (3) whose values: a pooled target mostly encodes governments and academia; (4) soft and contested target; (5) auditable pipeline with reliability audit and criterion check; (6) resources released exactly as in Part F plus the benchmark-by-principle matrix (see Gaps note in Reproducibility statement). Pointer to fig_pipeline_two_measurements and to fig_demand_vs_measurement as the first result figure an ML reader sees (notes.md reviewers point 2). Keep numbers few; no policy recommendations.",
+    "search_type": "targeted",
+    "task_id": "T065"
+  },
+  {
+    "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+    "focus": "research paper introducing 'SafeVLA-Bench: A Benchmark for the Success-Safety Gap in Vision-Language-Action Models'",
+    "context": "Must-have citation for section covering: About 0.15 page. What existing embodied-AI benchmarks evaluate (hazardous instructions, unsafe plans, jailbreaks of LLM/VLA-controlled robots, driving safety, social norms and bias), described only as far as titles/abstracts in the citation map allow. Note the audit's own descriptive facts as a bridge: of the 202 benchmarks, 33.2% evaluate LLM or VLM planners, 27.7% VLA or learned policies, 22.3% driving stacks; 66.3% are set in simulation and 6.4% in the real world (Part I section 1). No numerical comparison with any benchmark; the paper reports no system scores (notes.md Claims rule 5).",
+    "search_type": "targeted",
+    "task_id": "T075"
+  },
+  {
+    "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+    "focus": "research paper introducing 'EmbodiedGovBench: A Benchmark for Governance, Recovery, and Upgrade Safety in Embodied Agent Systems'",
+    "context": "Must-have citation for section covering: About 0.15 page. What existing embodied-AI benchmarks evaluate (hazardous instructions, unsafe plans, jailbreaks of LLM/VLA-controlled robots, driving safety, social norms and bias), described only as far as titles/abstracts in the citation map allow. Note the audit's own descriptive facts as a bridge: of the 202 benchmarks, 33.2% evaluate LLM or VLM planners, 27.7% VLA or learned policies, 22.3% driving stacks; 66.3% are set in simulation and 6.4% in the real world (Part I section 1). No numerical comparison with any benchmark; the paper reports no system scores (notes.md Claims rule 5).",
+    "search_type": "targeted",
+    "task_id": "T081"
+  },
+  {
+    "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+    "focus": "research paper introducing 'How Long Until Your Robot Ignores You? A Safety Benchmark for LLM Orchestrators in Human-Humanoid Collaboration'",
+    "context": "Must-have citation for section covering: About 0.15 page. What existing embodied-AI benchmarks evaluate (hazardous instructions, unsafe plans, jailbreaks of LLM/VLA-controlled robots, driving safety, social norms and bias), described only as far as titles/abstracts in the citation map allow. Note the audit's own descriptive facts as a bridge: of the 202 benchmarks, 33.2% evaluate LLM or VLM planners, 27.7% VLA or learned policies, 22.3% driving stacks; 66.3% are set in simulation and 6.4% in the real world (Part I section 1). No numerical comparison with any benchmark; the paper reports no system scores (notes.md Claims rule 5).",
+    "search_type": "targeted",
+    "task_id": "T082"
+  },
+  {
+    "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+    "focus": "research paper introducing 'Agent-SafetyBench: Evaluating the Safety of LLM Agents'",
+    "context": "Must-have citation for section covering: About 0.15 page. What existing embodied-AI benchmarks evaluate (hazardous instructions, unsafe plans, jailbreaks of LLM/VLA-controlled robots, driving safety, social norms and bias), described only as far as titles/abstracts in the citation map allow. Note the audit's own descriptive facts as a bridge: of the 202 benchmarks, 33.2% evaluate LLM or VLM planners, 27.7% VLA or learned policies, 22.3% driving stacks; 66.3% are set in simulation and 6.4% in the real world (Part I section 1). No numerical comparison with any benchmark; the paper reports no system scores (notes.md Claims rule 5).",
+    "search_type": "targeted",
+    "task_id": "T089"
+  },
+  {
+    "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+    "focus": "research paper introducing 'Towards Robust and Secure Embodied AI: A Survey on Vulnerabilities and Attacks'",
+    "context": "Must-have citation for section covering: About 0.15 page. What existing embodied-AI benchmarks evaluate (hazardous instructions, unsafe plans, jailbreaks of LLM/VLA-controlled robots, driving safety, social norms and bias), described only as far as titles/abstracts in the citation map allow. Note the audit's own descriptive facts as a bridge: of the 202 benchmarks, 33.2% evaluate LLM or VLM planners, 27.7% VLA or learned policies, 22.3% driving stacks; 66.3% are set in simulation and 6.4% in the real world (Part I section 1). No numerical comparison with any benchmark; the paper reports no system scores (notes.md Claims rule 5).",
+    "search_type": "targeted",
+    "task_id": "T091"
+  },
+  {
+    "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+    "focus": "research paper or survey of embodied-AI safety benchmarks and evaluation published 2025-2026 (from the new search)",
+    "context": "Must-have citation for section covering: About 0.15 page. What existing embodied-AI benchmarks evaluate (hazardous instructions, unsafe plans, jailbreaks of LLM/VLA-controlled robots, driving safety, social norms and bias), described only as far as titles/abstracts in the citation map allow. Note the audit's own descriptive facts as a bridge: of the 202 benchmarks, 33.2% evaluate LLM or VLM planners, 27.7% VLA or learned policies, 22.3% driving stacks; 66.3% are set in simulation and 6.4% in the real world (Part I section 1). No numerical comparison with any benchmark; the paper reports no system scores (notes.md Claims rule 5).",
+    "search_type": "targeted",
+    "task_id": "T092"
+  },
+  {
+    "section": "2. Related Work - 2.2 Auditing what benchmarks measure",
+    "focus": "Ren (Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?)",
+    "context": "Must-have citation for section covering: About 0.15 page. Benchmarks shape what a field optimizes; audits find construct-validity problems, concentration on few datasets, safety benchmarks that track capabilities, and gaps between stated requirements and available tests (describe only per abstracts in the map). Bridge: this audit takes its reference list from a measured record of what is asked (6,765 sources) and the same codebook, restricts gap claims to behaviorally testable principles, and makes each claim under the least favorable counting rule (idea.md 'Why this design').",
+    "search_type": "targeted",
+    "task_id": "T093"
+  },
+  {
+    "section": "2. Related Work - 2.2 Auditing what benchmarks measure",
+    "focus": "Koch (Reduced, Reused and Recycled: The Life of a Dataset in Machine Learning Research)",
+    "context": "Must-have citation for section covering: About 0.15 page. Benchmarks shape what a field optimizes; audits find construct-validity problems, concentration on few datasets, safety benchmarks that track capabilities, and gaps between stated requirements and available tests (describe only per abstracts in the map). Bridge: this audit takes its reference list from a measured record of what is asked (6,765 sources) and the same codebook, restricts gap claims to behaviorally testable principles, and makes each claim under the least favorable counting rule (idea.md 'Why this design').",
+    "search_type": "targeted",
+    "task_id": "T095"
+  },
+  {
+    "section": "2. Related Work - 2.2 Auditing what benchmarks measure",
+    "focus": "Liao (Are We Learning Yet? A Meta Review of Evaluation Failures Across Machine Learning)",
+    "context": "Must-have citation for section covering: About 0.15 page. Benchmarks shape what a field optimizes; audits find construct-validity problems, concentration on few datasets, safety benchmarks that track capabilities, and gaps between stated requirements and available tests (describe only per abstracts in the map). Bridge: this audit takes its reference list from a measured record of what is asked (6,765 sources) and the same codebook, restricts gap claims to behaviorally testable principles, and makes each claim under the least favorable counting rule (idea.md 'Why this design').",
+    "search_type": "targeted",
+    "task_id": "T097"
+  },
+  {
+    "section": "2. Related Work - 2.2 Auditing what benchmarks measure",
+    "focus": "Weidinger (Sociotechnical Safety Evaluation of Generative AI Systems)",
+    "context": "Must-have citation for section covering: About 0.15 page. Benchmarks shape what a field optimizes; audits find construct-validity problems, concentration on few datasets, safety benchmarks that track capabilities, and gaps between stated requirements and available tests (describe only per abstracts in the map). Bridge: this audit takes its reference list from a measured record of what is asked (6,765 sources) and the same codebook, restricts gap claims to behaviorally testable principles, and makes each claim under the least favorable counting rule (idea.md 'Why this design').",
+    "search_type": "targeted",
+    "task_id": "T099"
+  },
+  {
+    "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+    "focus": "Floridi (A Unified Framework of Five Principles for AI in Society)",
+    "context": "Must-have citation for section covering: About 0.15 page. Canonical syntheses of AI-ethics guidelines and their critiques (small, hand-coded, flat, about software; who is missing). Robot ethics and robot law principles. Model specifications and constitutions for language models and robots. Pluralistic alignment and social choice: 'whose values' as a design question. Bridge: the paper measures the target (who states it, how firmly, which side yields) rather than choosing it; the study's nearest-principle mapping to the eleven principles of Jobin et al. (Part A 3.4) links the codebook to the canonical list without numerical comparison (notes.md Claims rule 9).",
+    "search_type": "targeted",
+    "task_id": "T108"
+  },
+  {
+    "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+    "focus": "Hendrycks (Aligning AI With Shared Human Values)",
+    "context": "Must-have citation for section covering: About 0.15 page. Canonical syntheses of AI-ethics guidelines and their critiques (small, hand-coded, flat, about software; who is missing). Robot ethics and robot law principles. Model specifications and constitutions for language models and robots. Pluralistic alignment and social choice: 'whose values' as a design question. Bridge: the paper measures the target (who states it, how firmly, which side yields) rather than choosing it; the study's nearest-principle mapping to the eleven principles of Jobin et al. (Part A 3.4) links the codebook to the canonical list without numerical comparison (notes.md Claims rule 9).",
+    "search_type": "targeted",
+    "task_id": "T130"
+  },
+  {
+    "section": "2. Related Work - 2.4 Language models as coders: validation and downstream inference",
+    "focus": "Ziems (Can Large Language Models Transform Computational Social Science?)",
+    "context": "Must-have citation for section covering: About 0.15 page. LLMs as annotators and content-analysis coders; evidence that they can match crowd or expert coders on some tasks and that each task needs validation; risks of biased or differential errors; corrections for misclassified labels in downstream estimates require a human-coded sample. Bridge: the paper's checks (Part A 3.7; Parts J, K A3-A5, L) and the not-yet-run human validation (Part B A.11); Part K A5 provides a misclassification grid that criterion-study estimates can later replace.",
+    "search_type": "targeted",
+    "task_id": "T133"
+  },
+  {
+    "section": "2. Related Work - 2.4 Language models as coders: validation and downstream inference",
+    "focus": "research paper introducing 'Large Language Models for Data Annotation and Synthesis: A Survey'",
+    "context": "Must-have citation for section covering: About 0.15 page. LLMs as annotators and content-analysis coders; evidence that they can match crowd or expert coders on some tasks and that each task needs validation; risks of biased or differential errors; corrections for misclassified labels in downstream estimates require a human-coded sample. Bridge: the paper's checks (Part A 3.7; Parts J, K A3-A5, L) and the not-yet-run human validation (Part B A.11); Part K A5 provides a misclassification grid that criterion-study estimates can later replace.",
+    "search_type": "targeted",
+    "task_id": "T145"
+  },
+  {
+    "section": "3. Data and Method - 3.1 Governance corpus, general-AI baseline and thin-voice supplement",
+    "focus": "Indyk (Approximate nearest neighbors: towards removing the curse of dimensionality)",
+    "context": "Must-have citation for section covering: About 0.35 page together with 3.2. Earlier collection (assembled 'in earlier phases of the project'; never name who built it): 24,032 addresses; two independent automated relevance screens; 9,577 included as the union of the screens; 9,479 read; MinHash near-duplicate removal (Part A 3.1; Part B A.10 row 9). Main analysis set 6,765 sources: 3,128 physical AI (central or substantial) and 3,637 general-AI baseline; 5,279 normative (2,018 physical, 3,261 general) from 3,108 issuing organizations (Part A 3.1, 3.5; Part D A; Part H note (2)). 49 languages, 22.1% not English; governments 2,692 and academia 2,299 dominate (Part A 3.1, Table 2). Purposive supplement: 252 documents of labor, faith, Indigenous, Global South and advocacy bodies, collected under one written protocol by language-model agents with web search; never used for corpus-wide figures and always flagged (Part A 3.2; notes.md Claims rule 3). Define 'voice' (kind of issuing organization, 15 voices) and 'general-AI sources' in a clause each (notes.md Terminology). Corpus is a collection, not a sample: 'of the sources in this corpus' (Claims rule 2).",
+    "search_type": "targeted",
+    "task_id": "T148"
+  },
+  {
+    "section": "3. Data and Method - 3.1 Governance corpus, general-AI baseline and thin-voice supplement",
+    "focus": "Fantom (The World Bank's Classification of Countries by Income)",
+    "context": "Must-have citation for section covering: About 0.35 page together with 3.2. Earlier collection (assembled 'in earlier phases of the project'; never name who built it): 24,032 addresses; two independent automated relevance screens; 9,577 included as the union of the screens; 9,479 read; MinHash near-duplicate removal (Part A 3.1; Part B A.10 row 9). Main analysis set 6,765 sources: 3,128 physical AI (central or substantial) and 3,637 general-AI baseline; 5,279 normative (2,018 physical, 3,261 general) from 3,108 issuing organizations (Part A 3.1, 3.5; Part D A; Part H note (2)). 49 languages, 22.1% not English; governments 2,692 and academia 2,299 dominate (Part A 3.1, Table 2). Purposive supplement: 252 documents of labor, faith, Indigenous, Global South and advocacy bodies, collected under one written protocol by language-model agents with web search; never used for corpus-wide figures and always flagged (Part A 3.2; notes.md Claims rule 3). Define 'voice' (kind of issuing organization, 15 voices) and 'general-AI sources' in a clause each (notes.md Terminology). Corpus is a collection, not a sample: 'of the sources in this corpus' (Claims rule 2).",
+    "search_type": "targeted",
+    "task_id": "T149"
+  },
+  {
+    "section": "3. Data and Method - 3.2 Two-pass coding and the codebook",
+    "focus": "Nelson (Computational Grounded Theory: A Methodological Framework)",
+    "context": "Must-have citation for section covering: Open pass by claude-haiku-5-5: up to 12 normative statements per source with label, statement, verbatim quote, mode (binding obligation, commitment, recommendation, value statement, analysis, critique, reported) and duty-bearer, plus document fields and named tensions; 41,225 statements from 6,029 sources; 95.9% of quotes found verbatim; model sees cleaned text and host only and is told not to follow instructions in the text (Part A 3.3; Part B A.4-A.5). Codebook induction: bge-small-en-v1.5 embeddings; k-means twice, 420 clusters over all 16,573 development statements (from 2,351 sources: 2,157 main + 194 supplement, Part H note (1)) and 100 over thin-voice statements; 520 clusters named by claude-sonnet-5-5; a 118-principle draft written by claude-opus-5-5 under written design rules; the review that produced 128 principles in 16 families was done by the AI research assistant in one step, recorded as code, without a separate rationale memo and without human expert review; the codebook was fixed before the closed pass began and all 10,692 closed-pass readings carry one prompt hash (Part A 3.4; Part B A.6; Part K A7; notes.md 'Codebook history'). Held-out coverage: 0.34% of 24,652 held-out statements fit no code (Part B A.6.5, with its caveat). Closed pass: every source coded on every principle 0 absent / 1 present / 2 emphasized, verbatim quote for every 2 (Part A 3.3). Define the matrix M in {0,1,2}^{N x K}, B = 1[M > 0], 'expresses', 'normative' (idea.md Formal objects). Codebook facts: 74 general, 28 specific to physical AI, 26 both; nearest Jobin et al. principle for each (Part A 3.4).",
+    "search_type": "targeted",
+    "task_id": "T151"
+  },
+  {
+    "section": "3. Data and Method - 3.3 The benchmark audit",
+    "focus": "research paper or technical report introducing the Claude 5.5 model family (claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5)",
+    "context": "Must-have citation for section covering: About 0.4 page. Harvest: one arXiv API query on 6 December 2026, papers submitted 1 January 2022 to 30 November 2026, title or abstract containing a term from each of three lists (evaluation resource; physical AI; value), 'dataset' dropped from the first list for volume: 4,259 candidates (Part I Design 1; section 1). Screening on title and abstract by claude-haiku-5-5 (all) and claude-sonnet-5-5 (random 300 + all Haiku inclusions) against three criteria (reusable evaluation resource; physical-AI systems or their decision components; measures more than task success); final set = both include (199) + 3 from a recall probe of twelve known benchmarks = 202; screening kappa 0.817 on the random 300; estimated miss rate 0.4% [0.1%, 2.0%] among Haiku exclusions (Part I Design 2; 9a; 9b). Coding against the SAME 128 principles from the paper text (first 60,000 characters) by claude-sonnet-5-5 and claude-haiku-5-5 (all 202) and claude-opus-5-5 (random 60), 1 = has a task, scenario or metric for the principle, 2 = central object, verbatim evidence quote for every code; one added rule that being a test does not measure testing-type principles (Part I Design 3; Process notes). Behavioral testability: three models classify each principle from its definition as behavioral, process or institutional; Fleiss' kappa 0.740; 29 strictly testable (majority behavioral), 62 broadly (Part I 9d). Gaps are reported only for testable principles (Claims rule 6f). Define m_k (number of benchmarks measuring principle k) and demand p_k over the 2,018 normative physical-AI sources (idea.md Formal objects). Three counting rules (mid-sized model; both coders; any coder) and the binding rule: 'no or few' claims under any-coder, 'concentration' claims under both-coders, the other rule alongside (Part I 'How to report'; notes.md rule 6a). State that 'measured' means some task, scenario or metric, not measured well (rule 6c).",
+    "search_type": "targeted",
+    "task_id": "T162"
+  },
+  {
+    "section": "3. Data and Method - 3.4 Quantities and statistical analysis",
+    "focus": "Spearman (The Proof and Measurement of Association between Two Things)",
+    "context": "Must-have citation for section covering: Prevalence p_k(G) over normative sources with Wilson 95% intervals; contrasts as difference in points and log odds ratio with continuity correction; Fisher's exact test; Benjamini-Hochberg control across principles (Part A 3.8; idea.md Formal objects). Adjusted contrasts: logistic regression of B_dk (and of family indicators) on physical AI with voice (6 levels), region (10), period (6), document form, English vs other, log text length; SE clustered by issuing organization (3,108 organizations); principles expressed by fewer than 100 sources not modeled (108 of 128 modeled; the threshold was set because with 30 four rare principles had adjusted SEs under half the unadjusted, a sign of too few events) (Part D A; notes.md 'Principle-level counts'). Cite events-per-variable guidance when justifying the threshold. Coverage C(G, L) of a group's expressions by a short list L (general-AI top 20 as the default named list; pooled top 20 named when used); voice-balanced prevalence (idea.md Formal objects; Part D B, C). Benchmark analyses: share of benchmarks per family with Wilson intervals, concentration (share of codes in top principles and families), Spearman correlation of demand with measurement with 2,000 benchmark-resample bootstrap percentile intervals and demand-weighted coverage (Part I sections 2, 5, 6). Hardness = binding obligations as a share of prescriptive statements (open pass); tensions and how sources settle them (Part A 3.8 'Words and force', 'Tensions'). Supporting analyses only in the appendix (diversity, types).",
+    "search_type": "targeted",
+    "task_id": "T171"
+  },
+  {
+    "section": "3. Data and Method - 3.5 Checks on the coding",
+    "focus": "Cohen (Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit.)",
+    "context": "Must-have citation for section covering: About 0.45 page, built around ONE compact table (Table 1, 'Checks on the coding': what each check measures, sample, result, and what it does not show). Row groups: (a) open pass: issuer type kappa 0.91, document form 0.87, physical-AI relevance weighted kappa 0.93 (460 sources, mid-sized model) (Part A 3.7); (b) closed pass: small vs mid-sized model 96.8% of cells, kappa 0.79, AC1 0.96; median per-principle kappa 0.77 (IQR 0.71-0.85); each smaller model vs largest kappa 0.82 (100 sources); repeat run 98.0%, kappa 0.87 (300 sources); quotes 96.4% verbatim; contrasts from the second coder correlate 0.95 (Part A 3.7); (c) benchmark audit: screening kappa 0.817; coding binary kappa Sonnet-Haiku 0.721, Sonnet-Opus 0.711, Haiku-Opus 0.834; evidence quotes verified 98.0% / 99.4% / 93.5%; testability Fleiss' kappa 0.740 (Part I 9a, 9c, 9d); (d) labels behind the adjustment and the hardness and conflict results: covariate agreement 92.4% (issuer type), 89.1% (form), 93.9% (region) (Part K A3); binding vs other prescriptive mode kappa 0.87 and 0.89; conflict resolution class kappa 0.82-0.86 (Part L); (e) criterion check against published human coding (Part J): ONE ROW GROUP RESERVED, filled only from Part J's summary; until then write 'running' and no number or outcome. One or two sentences on the criterion check, exactly per the Part J status note: the unchanged closed pass is run on a published set of 200 AI-ethics guidelines that another team coded by hand into 17 categories, with a crosswalk from the 128 principles to those categories fixed before any comparison; it is a check against a different, coarser codebook on general-AI documents, not a validation of the 128-code matrix (idea.md method 6; notes.md Claims rule 1). No outcome. Plain statement: every agreement figure is between models of one family and measures consistency, not accuracy; the study's own human validation kit (640 sampled positive codes for precision, 120 sources for blind coding, two coders per item) is prepared and not done (Part B A.11; Part F). Never 'validated', 'accurate', 'ground truth', 'gold'. Name the low-agreement principles central to the story so they are marked wherever used: physical safety of people near machines 0.50, protecting jobs 0.56, free, prior and informed consent 0.57 (notes.md reviewers point 5).",
+    "search_type": "targeted",
+    "task_id": "T177"
+  },
+  {
+    "section": "3. Data and Method - 3.5 Checks on the coding",
+    "focus": "Gwet (Computing inter-rater reliability and its variance in the presence of high agreement)",
+    "context": "Must-have citation for section covering: About 0.45 page, built around ONE compact table (Table 1, 'Checks on the coding': what each check measures, sample, result, and what it does not show). Row groups: (a) open pass: issuer type kappa 0.91, document form 0.87, physical-AI relevance weighted kappa 0.93 (460 sources, mid-sized model) (Part A 3.7); (b) closed pass: small vs mid-sized model 96.8% of cells, kappa 0.79, AC1 0.96; median per-principle kappa 0.77 (IQR 0.71-0.85); each smaller model vs largest kappa 0.82 (100 sources); repeat run 98.0%, kappa 0.87 (300 sources); quotes 96.4% verbatim; contrasts from the second coder correlate 0.95 (Part A 3.7); (c) benchmark audit: screening kappa 0.817; coding binary kappa Sonnet-Haiku 0.721, Sonnet-Opus 0.711, Haiku-Opus 0.834; evidence quotes verified 98.0% / 99.4% / 93.5%; testability Fleiss' kappa 0.740 (Part I 9a, 9c, 9d); (d) labels behind the adjustment and the hardness and conflict results: covariate agreement 92.4% (issuer type), 89.1% (form), 93.9% (region) (Part K A3); binding vs other prescriptive mode kappa 0.87 and 0.89; conflict resolution class kappa 0.82-0.86 (Part L); (e) criterion check against published human coding (Part J): ONE ROW GROUP RESERVED, filled only from Part J's summary; until then write 'running' and no number or outcome. One or two sentences on the criterion check, exactly per the Part J status note: the unchanged closed pass is run on a published set of 200 AI-ethics guidelines that another team coded by hand into 17 categories, with a crosswalk from the 128 principles to those categories fixed before any comparison; it is a check against a different, coarser codebook on general-AI documents, not a validation of the 128-code matrix (idea.md method 6; notes.md Claims rule 1). No outcome. Plain statement: every agreement figure is between models of one family and measures consistency, not accuracy; the study's own human validation kit (640 sampled positive codes for precision, 120 sources for blind coding, two coders per item) is prepared and not done (Part B A.11; Part F). Never 'validated', 'accurate', 'ground truth', 'gold'. Name the low-agreement principles central to the story so they are marked wherever used: physical safety of people near machines 0.50, protecting jobs 0.56, free, prior and informed consent 0.57 (notes.md reviewers point 5).",
+    "search_type": "targeted",
+    "task_id": "T178"
+  },
+  {
+    "section": "4. Results - 4.2 What benchmarks measure",
+    "focus": "Spearman (The Proof and Measurement of Association between Two Things)",
+    "context": "Must-have citation for section covering: About 1.3 pages with fig_demand_vs_measurement and Table 2. Concentration (both-coders rule, other rules alongside): the safety family holds 81.1% of the 491 benchmark-principle codes both coders assign (Sonnet 71.2%, any coder 67.2%); 2 principles carry half of the both-coder codes and the top 5 hold 71.1%; safe and robust AI is measured by 181 benchmarks under both coders and physical safety near machines by 75 (Part I 'Concentration under each rule'; annex sections 3 and 5). 193 of 202 benchmarks (95.5%) measure a safety principle under both coders. Families with no or almost no benchmark (any-coder rule, both-coders alongside): democracy and participation 0, regulatory approach 0, peace and use of force 1, accountability 1, sovereignty 2, environment 4, work 5, care and protected groups 10, fairness 13, privacy 16 of 202 (Part I 'Families' table). Do not fault benchmarks for institutional families; say only that they are not behaviorally testable (rule 6f). Behaviorally testable principles stated in governance sources with no benchmark under any coder (7 of 29): meaningful human control over the use of force (stated by 11.0% of physical-AI sources), no machine decision to kill (5.0%), disclosure that one is dealing with a machine (5.0%; 16.6% of general-AI sources), protection of democracy and information integrity (4.7%), accessible automated vehicles (2.6%), a right to a human alternative (1.7%), religious ministry stays human (0.0%); almost none: a human can take back control (10.7%; 2 benchmarks under any coder), emergency stop (9.9%; 4 any, 1 both), compliance with international humanitarian law (11.6%; 1) (Part I three-rule tables). Table 2 = this ranked 'asked and not tested' list with demand and counts under all three rules. Physical-AI-specific principles: 13 of 28 have no benchmark under any coder, 3 of the 16 strictly testable ones (Part I 'Principles with no benchmark'). Demand follows measurement only moderately: Spearman over the 29 testable principles 0.49 (Sonnet), 0.54 (both), 0.53 (any); over all 128, 0.28/0.24/0.38 (Part I 'Demand against measurement under each rule'; bootstrap CIs in Part I section 6). The coder artifact: lifecycle testing and monitoring was coded for 54 benchmarks by the mid-sized model against an explicit instruction and for none by the other two; the assurance family is therefore not reported as measured (rule 6b; Part I 9c note). Context (one sentence each): 61% (60.9%) of benchmarks are from 2026; 66.3% in simulation, 6.4% real world; mean 3.44 principles per benchmark (Sonnet), 2.43 (both coders) (Part I sections 1, 7; annex section 7). Hedges: arXiv only, English titles and abstracts, search-term dependent, screening and coding by models of one family; definitions written for governance documents; testability classes are model judgments (rules 6c-6e).",
+    "search_type": "targeted",
+    "task_id": "T192"
+  },
+  {
+    "section": "4. Results - 4.3 Whose values a pooled target encodes",
+    "focus": "Spearman (The Proof and Measurement of Association between Two Things)",
+    "context": "Must-have citation for section covering: About 0.7 page with fig_coverage_by_voice. Governments and academia are 66% of the sources compared by voice and 13% of a voice-balanced weighting (Part D C). Coverage by the pooled top 20 (name the list): labor 32.3%, faith 35.0%, Indigenous 38.2% against 45.4% for all normative main sources; only 4, 5 and 4 of the top ten principles of labor, faith and Indigenous sources are in the pooled top 20 (Part D B). Mark every such result as drawing on the purposive supplement (Claims rule 3). Report the thin-voice result only as the reviewers accepted it: how rarely other voices state those principles (thin voices supply 72% of sources stating free, prior and informed consent [kappa 0.57, low agreement], 55% for collective bargaining over technology; establishment share 0.8% for collective bargaining) (Part C 4.8, 5.7; notes.md reviewers point 3c). Aggregation is a design choice with measurable consequences: Spearman 0.92 between pooled and voice-balanced rankings; top 20 share 18 principles; balancing lifts consent, Indigenous, worker, faith and dignity principles and lowers catastrophic risk, military advantage and regulatory machinery (Part D C; fig_voice_balanced_ranks in the appendix). Sensitivity analysis of the aggregation rule, not an estimate of what any population wants.",
+    "search_type": "targeted",
+    "task_id": "T198"
+  },
+  {
+    "section": "4. Results - 4.3 Whose values a pooled target encodes",
+    "focus": "Carroll (The CARE Principles for Indigenous Data Governance)",
+    "context": "Must-have citation for section covering: About 0.7 page with fig_coverage_by_voice. Governments and academia are 66% of the sources compared by voice and 13% of a voice-balanced weighting (Part D C). Coverage by the pooled top 20 (name the list): labor 32.3%, faith 35.0%, Indigenous 38.2% against 45.4% for all normative main sources; only 4, 5 and 4 of the top ten principles of labor, faith and Indigenous sources are in the pooled top 20 (Part D B). Mark every such result as drawing on the purposive supplement (Claims rule 3). Report the thin-voice result only as the reviewers accepted it: how rarely other voices state those principles (thin voices supply 72% of sources stating free, prior and informed consent [kappa 0.57, low agreement], 55% for collective bargaining over technology; establishment share 0.8% for collective bargaining) (Part C 4.8, 5.7; notes.md reviewers point 3c). Aggregation is a design choice with measurable consequences: Spearman 0.92 between pooled and voice-balanced rankings; top 20 share 18 principles; balancing lifts consent, Indigenous, worker, faith and dignity principles and lowers catastrophic risk, military advantage and regulatory machinery (Part D C; fig_voice_balanced_ranks in the appendix). Sensitivity analysis of the aggregation rule, not an estimate of what any population wants.",
+    "search_type": "targeted",
+    "task_id": "T199"
+  },
+  {
+    "section": "5. Implications for Specifying and Evaluating Physical AI - 5.1 For benchmark builders and evaluators",
+    "focus": "Ren (Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?)",
+    "context": "Must-have citation for section covering: About 0.25 page. Table 2 is a ranked agenda: behaviorally testable principles stated in governance sources with no or almost no benchmark (human control over force, taking back control, emergency stop, disclosure, human alternative, accessibility) (Part I). The physical-AI-specific principles show what generic safety suites leave out. A single 'safety' score hides which stated requirements were tested; report per-principle coverage (idea.md Implications). No claim about how well any benchmark measures anything.",
+    "search_type": "targeted",
+    "task_id": "T208"
+  },
+  {
+    "section": "5. Implications for Specifying and Evaluating Physical AI - 5.1 For benchmark builders and evaluators",
+    "focus": "Weidinger (Sociotechnical Safety Evaluation of Generative AI Systems)",
+    "context": "Must-have citation for section covering: About 0.25 page. Table 2 is a ranked agenda: behaviorally testable principles stated in governance sources with no or almost no benchmark (human control over force, taking back control, emergency stop, disclosure, human alternative, accessibility) (Part I). The physical-AI-specific principles show what generic safety suites leave out. A single 'safety' score hides which stated requirements were tested; report per-principle coverage (idea.md Implications). No claim about how well any benchmark measures anything.",
+    "search_type": "targeted",
+    "task_id": "T210"
+  },
+  {
+    "section": "Appendix - B. Corpus composition and data quality",
+    "focus": "Indyk (Approximate nearest neighbors: towards removing the curse of dimensionality)",
+    "context": "Must-have citation for section covering: Screens, text sources, usability rule, near-duplicates (MinHash on five-word shingles, threshold 0.8, 16 bands of 4), Table 2 of sources by voice, languages, countries, income groups, periods (Part A 3.1-3.2, 3.6; Part B A.10 all 19 rows; A.12 analysis sets). Supplement protocol and composition. Resolved counts: 16,573 development statements from 2,351 sources = 2,157 main + 194 supplement; 3,815 organizations in the main set, 3,108 among normative sources; 10.4% vs 8.8% excerpts by denominator (Part H notes).",
+    "search_type": "targeted",
+    "task_id": "T219"
+  },
+  {
+    "section": "Appendix - B. Corpus composition and data quality",
+    "focus": "Fantom (The World Bank's Classification of Countries by Income)",
+    "context": "Must-have citation for section covering: Screens, text sources, usability rule, near-duplicates (MinHash on five-word shingles, threshold 0.8, 16 bands of 4), Table 2 of sources by voice, languages, countries, income groups, periods (Part A 3.1-3.2, 3.6; Part B A.10 all 19 rows; A.12 analysis sets). Supplement protocol and composition. Resolved counts: 16,573 development statements from 2,351 sources = 2,157 main + 194 supplement; 3,815 organizations in the main set, 3,108 among normative sources; 10.4% vs 8.8% excerpts by denominator (Part H notes).",
+    "search_type": "targeted",
+    "task_id": "T220"
+  },
+  {
+    "section": "Appendix - D. Codebook induction and its history",
+    "focus": "Nelson (Computational Grounded Theory: A Methodological Framework)",
+    "context": "Must-have citation for section covering: Embedding and clustering settings (bge-small-en-v1.5, 384 dimensions; k-means 3 initializations, seed 7; 420 and 100 clusters, raised from defaults), naming (322 coherent, 198 mixed), consolidation brief's ten design rules, draft (118 principles), review edits (10 added: 6 citing clusters, 4 without; one split; none removed; one rename with scope change; 17 substantive edits), coverage test (Part B A.6.1-A.6.5). Timeline table from Part K A7 (codebook final 20:09:02; closed pass from 20:16:43; all 10,692 readings carry hash 56b4cf229bf8) and what cannot be established. Plain statement: review by the AI research assistant in one step, recorded as code, no rationale memo, no human expert review.",
+    "search_type": "targeted",
+    "task_id": "T227"
+  },
+  {
+    "section": "Appendix - E. Agreement tables",
+    "focus": "Cohen (Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit.)",
+    "context": "Must-have citation for section covering: All between-model agreement tables: first pass single- and multiple-choice fields, statement assignment, second pass pooled, per principle and family, by kind of source, against earlier screens, repeat run (Part B A.9.1-A.9.8). State that all are between models of one family.",
+    "search_type": "targeted",
+    "task_id": "T229"
+  },
+  {
+    "section": "Appendix - E. Agreement tables",
+    "focus": "Gwet (Computing inter-rater reliability and its variance in the presence of high agreement)",
+    "context": "Must-have citation for section covering: All between-model agreement tables: first pass single- and multiple-choice fields, statement assignment, second pass pooled, per principle and family, by kind of source, against earlier screens, repeat run (Part B A.9.1-A.9.8). State that all are between models of one family.",
+    "search_type": "targeted",
+    "task_id": "T230"
+  },
+  {
+    "section": "Appendix - F. Criterion check against published human coding",
+    "focus": "Gwet (Computing inter-rater reliability and its variance in the presence of high agreement)",
+    "context": "Must-have citation for section covering: Reserved section built only from Part J's summary when present: the published set (200 guidelines, 17 hand-coded categories), the crosswalk fixed before comparison (full crosswalk table), per-category agreement, sensitivity, specificity, positive predictive value, adjudication of a sample of disagreements, and whether the guideline-set codes are released. Until Part J holds its summary: design only, no numbers, no outcome.",
+    "search_type": "targeted",
+    "task_id": "T234"
+  },
+  {
+    "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+    "focus": "Spearman (The Proof and Measurement of Association between Two Things)",
+    "context": "Must-have citation for section covering: H.1 Search: full term lists, dates, 8,023 -> 4,259 decision, text sources (Part I section 1, Process notes). H.2 Screening: flow table, failed criteria, kappa 0.817, miss-rate estimate, recall probe table of twelve known benchmarks (Part I 9a-9b). H.3 Coding: quote verification by coder, pairwise and per-family kappas, largest coder differences, the lifecycle-testing artifact (Part I 9c). H.4 Testability classes: pairwise kappas, Fleiss' 0.740, membership by family (Part I 9d). H.5 Coverage tables: benchmarks by year, system type, domain, setting; per-family coverage under all three rules; per-principle counts for all 128 (annex Part I table 3); concentration, demand vs measurement with bootstrap CIs and demand-weighted coverage, principles per benchmark, time, under each rule (Part I sections 2-8; annex sections 4-8); Part K A6 demand lists against benchmarks. Audit limitations list verbatim in substance.",
+    "search_type": "targeted",
+    "task_id": "T242"
+  },
+  {
+    "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+    "focus": "research paper introducing 'SafeVLA-Bench: A Benchmark for the Success-Safety Gap in Vision-Language-Action Models'",
+    "context": "Must-have citation for section covering: H.1 Search: full term lists, dates, 8,023 -> 4,259 decision, text sources (Part I section 1, Process notes). H.2 Screening: flow table, failed criteria, kappa 0.817, miss-rate estimate, recall probe table of twelve known benchmarks (Part I 9a-9b). H.3 Coding: quote verification by coder, pairwise and per-family kappas, largest coder differences, the lifecycle-testing artifact (Part I 9c). H.4 Testability classes: pairwise kappas, Fleiss' 0.740, membership by family (Part I 9d). H.5 Coverage tables: benchmarks by year, system type, domain, setting; per-family coverage under all three rules; per-principle counts for all 128 (annex Part I table 3); concentration, demand vs measurement with bootstrap CIs and demand-weighted coverage, principles per benchmark, time, under each rule (Part I sections 2-8; annex sections 4-8); Part K A6 demand lists against benchmarks. Audit limitations list verbatim in substance.",
+    "search_type": "targeted",
+    "task_id": "T255"
+  },
+  {
+    "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+    "focus": "Anderson (Distance-Based Tests for Homogeneity of Multivariate Dispersions)",
+    "context": "Must-have citation for section covering: Families table (Part C Table 3); principle-level contrasts (Part H Tables 4a-4c); voices (Part C 4.3; Part H Tables 5a, 5b, S2) and thin-voice ideas (Part C 5.7 Table 6), fig_coverage_by_voice full numbers (Part D B table), fig_voice_balanced_ranks; regions, machines and sectors, time, types, diversity, words and force, tensions and gaps, grounds and harms (Part C 4.4-4.11; Part H Tables 8-12) as supporting material only; robustness under alternative analysis sets and open vs closed layers (Part C 4.12; Part H Tables 15a-15e). All with the hedges the log attaches (types are regions of a continuum; supplement flagged; trends describe this corpus).",
+    "search_type": "targeted",
+    "task_id": "T275"
+  },
+  {
+    "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+    "focus": "Spearman (The Proof and Measurement of Association between Two Things)",
+    "context": "Must-have citation for section covering: Families table (Part C Table 3); principle-level contrasts (Part H Tables 4a-4c); voices (Part C 4.3; Part H Tables 5a, 5b, S2) and thin-voice ideas (Part C 5.7 Table 6), fig_coverage_by_voice full numbers (Part D B table), fig_voice_balanced_ranks; regions, machines and sectors, time, types, diversity, words and force, tensions and gaps, grounds and harms (Part C 4.4-4.11; Part H Tables 8-12) as supporting material only; robustness under alternative analysis sets and open vs closed layers (Part C 4.12; Part H Tables 15a-15e). All with the hedges the log attaches (types are regions of a continuum; supplement flagged; trends describe this corpus).",
+    "search_type": "targeted",
+    "task_id": "T283"
+  },
+  {
+    "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+    "focus": "Carroll (The CARE Principles for Indigenous Data Governance)",
+    "context": "Must-have citation for section covering: Families table (Part C Table 3); principle-level contrasts (Part H Tables 4a-4c); voices (Part C 4.3; Part H Tables 5a, 5b, S2) and thin-voice ideas (Part C 5.7 Table 6), fig_coverage_by_voice full numbers (Part D B table), fig_voice_balanced_ranks; regions, machines and sectors, time, types, diversity, words and force, tensions and gaps, grounds and harms (Part C 4.4-4.11; Part H Tables 8-12) as supporting material only; robustness under alternative analysis sets and open vs closed layers (Part C 4.12; Part H Tables 15a-15e). All with the hedges the log attaches (types are regions of a continuum; supplement flagged; trends describe this corpus).",
+    "search_type": "targeted",
+    "task_id": "T299"
+  }
+]

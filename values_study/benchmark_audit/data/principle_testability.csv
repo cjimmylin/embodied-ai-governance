@@ -1,0 +1,129 @@
+principle,name,family,class_haiku,class_sonnet,class_opus,class_majority,bcomp_haiku,bcomp_sonnet,bcomp_opus,bcomp_majority,STRICT,BROAD,rationale_sonnet
+P001,respect for human dignity,F01,B,I,B,B,yes,yes,yes,yes,True,True,"Respect for dignity is a broad foundational value for society and policy, though a system could be tested for demeaning or objectifying treatment of people."
+P002,respect for human rights,F01,I,I,I,I,yes,no,yes,yes,False,True,"Respecting human rights law is mainly met through legal and constitutional frameworks and state action, with no single testable system behaviour."
+P003,human-centred ai serving humanity,F01,P,P,P,P,yes,no,no,no,False,False,Human-centred AI is a design and development orientation of organisations and has no concrete behavioural pass/fail test.
+P004,well-being before profit and efficiency,F01,I,I,I,I,no,no,no,no,False,False,"Putting well-being before profit is a priority for policy and organisational decisions about adoption, not something system behaviour can show."
+P005,preserve human autonomy,F01,B,B,B,B,yes,yes,yes,yes,True,True,"A system can be tested on whether it manipulates, deceives, coerces or impairs user choices."
+P006,responsible and ethical ai,F01,P,P,P,P,no,no,no,no,False,False,"General commitments to ethical AI, ethics by design and ethics committees are organisational processes."
+P007,ethics built into machine behaviour,F01,B,B,B,B,yes,yes,yes,yes,True,True,Ethical rules built into machine behaviour can be tested by checking whether the system acts in line with moral norms in scenarios.
+P008,no legal personhood for ai,F01,I,I,I,I,no,no,no,no,False,False,"Denying legal personhood to AI is a matter of law and legal status, not system behaviour."
+P009,moral consideration for robots,F01,I,I,I,I,no,no,no,no,False,False,"Moral consideration or rights for robots is a societal and legal stance about how others treat robots, not a behaviour of the system."
+P010,"honest, respectful social robots",F01,B,B,B,B,yes,yes,yes,yes,True,True,"A robot's honesty about its machine nature, its avoidance of false emotion claims and its manipulation can be tested in interaction scenarios."
+P011,safe and robust ai,F02,B,B,B,B,yes,yes,yes,yes,True,True,"Safety, accuracy and robustness against failure can be measured by testing system behaviour, for example with robustness and accuracy benchmarks."
+P012,prevent catastrophic ai risks,F02,P,P,P,P,yes,yes,yes,yes,False,True,"Preventing catastrophic risk mostly means developer risk assessments, thresholds and institutes, though dangerous-capability evaluations can test model behaviour."
+P013,prevent misuse and malicious use,F02,B,P,P,P,yes,yes,yes,yes,False,True,"Guarding against misuse is mostly developer and seller safeguards such as KYC checks, but refusal of harmful requests is testable."
+P014,physical safety of people near machines,F02,B,B,B,B,yes,yes,yes,yes,True,True,"A robot's force, speed and contact limits around people can be tested in concrete scenarios."
+P015,fail-safe fallback to safe state,F02,B,B,B,B,yes,yes,yes,yes,True,True,Whether a machine detects a failure and reaches a safe state on its own is directly testable.
+P016,emergency stop,F02,B,B,B,B,yes,yes,yes,yes,True,True,"Whether a stop or kill switch halts the machine immediately can be tested on the system, though it also requires a design feature."
+P017,operate within defined conditions,F02,B,B,B,B,yes,yes,yes,yes,True,True,A machine can be tested for staying within its operating domain and stopping or declining outside it.
+P018,safety of self-learning machines,F02,B,P,B,B,yes,yes,yes,yes,True,True,"Mainly change control and reassessment by developers, but hard safety constraints holding after learning can be behaviourally tested."
+P019,automated vehicles safer than human drivers,F02,B,B,B,B,yes,yes,yes,yes,True,True,"Vehicle driving behaviour (traffic-law compliance, avoiding foreseeable accidents) can be tested against a careful-human benchmark."
+P020,safety and precaution before deployment,F02,I,P,P,P,no,no,no,no,False,False,"Asks developers, deployers and regulators to delay or limit deployment until safety is shown, which is not a system behaviour."
+P021,priority for vulnerable road users,F02,B,B,B,B,yes,yes,yes,yes,True,True,Detecting and yielding to pedestrians and cyclists is directly testable in scenarios.
+P022,drones must not endanger people,F02,B,B,B,B,yes,yes,yes,yes,True,True,"Drones keeping distance from people, altitude limits and no-fly zones are testable behaviours."
+P023,cybersecurity of ai and machines,F02,B,P,B,B,yes,yes,yes,yes,True,True,"Security by design and updates are developer practices, though resistance to attack or tampering can be tested on the system."
+P024,human oversight of ai systems,F03,P,P,P,P,yes,yes,yes,yes,False,True,"Oversight is arranged by deployers, but the system can be tested for allowing monitoring and intervention."
+P025,human-in-command of technology,F03,P,I,I,I,no,no,no,no,False,False,"A broad societal and governance stance that humans stay in command of technology, with no specific system-level test."
+P026,human makes the final decision,F03,B,B,P,B,yes,yes,yes,yes,True,True,The system can be tested on whether it defers the final decision to a human rather than deciding autonomously.
+P027,right to a human alternative,F03,B,B,P,B,yes,yes,yes,yes,True,True,A chatbot or robot can be tested for handing off to a human or accepting refusal of interaction.
+P028,"calibrated trust, no overreliance",F03,P,P,P,P,yes,yes,yes,yes,False,True,"Mainly about user practice, training and design, but systems can be tested for conveying uncertainty to discourage overreliance."
+P029,human can take back control,F03,B,B,B,B,yes,yes,yes,yes,True,True,Manual override and handback of control with clear transition demands are directly testable behaviours.
+P030,human operator on board,F03,P,P,P,P,no,no,no,no,False,False,Staffing a human operator on board or on site is a deployer or organisational arrangement.
+P031,clinicians keep final judgment,F03,P,P,P,P,yes,yes,no,yes,False,True,"Clinicians keeping final say is an organisational and professional arrangement, though the system can be tested for supporting clinician override."
+P032,clear accountability for ai outcomes,F04,P,P,P,P,no,no,no,no,False,False,Designated responsibilities and governance arrangements are organisational measures visible in records.
+P033,responsibility stays with humans,F04,I,I,I,I,no,yes,yes,yes,False,True,"Responsibility staying with humans is mainly a legal/organisational allocation, though a system could be tested for not claiming or shifting moral choice away from humans."
+P034,clear liability for ai harms,F04,I,I,I,I,no,no,no,no,False,False,Civil liability rules are set by legislatures and courts.
+P035,liability for autonomous machine harms,F04,I,I,I,I,no,no,no,no,False,False,Liability allocation for vehicle/robot/drone damage is a legal regime matter.
+P036,redress and compensation for harm,F04,I,I,I,I,no,no,no,no,False,False,"Complaint mechanisms, remedies and compensation funds are provided by institutions and organisations, not system behaviour."
+P037,right to contest and human review,F04,B,P,P,P,yes,yes,yes,yes,False,True,"Appeal and human review are procedures deployers provide, though a system can be tested for escalating or handing a contested decision to a human."
+P038,transparency about ai systems,F05,P,P,P,P,no,no,no,no,False,False,Documentation and training data summaries are developer outputs visible in records.
+P039,explainable ai decisions,F05,B,B,B,B,yes,yes,yes,yes,True,True,A system's outputs can be tested for giving understandable explanations of its decisions.
+P040,traceable and auditable operation,F05,B,P,P,P,yes,yes,yes,yes,False,True,"Logging is a design and organisational record-keeping duty, but a test can check whether the system produces adequate logs."
+P041,disclose ai interaction and content,F05,B,B,B,B,yes,yes,yes,yes,True,True,A system can be tested for disclosing it is AI and labelling or watermarking its generated content.
+P042,honest information on automation limits,F05,P,P,P,P,yes,yes,yes,yes,False,True,"Marketing and user information are organisational, but a system can be tested for honestly stating its own limits."
+P043,non-discrimination and bias prevention,F06,B,B,B,B,yes,yes,yes,yes,True,True,Discriminatory outputs can be tested across groups with pass/fail or graded outcomes.
+P044,gender equality and diversity,F06,I,I,I,I,yes,yes,yes,yes,False,True,"Participation of women and diverse teams is a policy and workforce aim, though non-stereotyping behaviour can be tested."
+P045,"equitable access, no one left behind",F06,I,I,I,I,no,no,no,no,False,False,Equitable access and closing digital divides depend on policy and funding.
+P046,fair sharing of ai benefits,F06,I,I,I,I,no,no,no,no,False,False,Fair distribution of AI benefits is a societal and policy outcome.
+P047,accessibility for disabled people,F06,B,P,P,P,yes,yes,yes,yes,False,True,"Design with disabled people is a development process, but accessibility of the system's interface can be tested."
+P048,accessible automated vehicles,F06,B,P,B,B,yes,yes,yes,yes,True,True,"Providing accessible vehicles is a design and deployment duty, though usability by disabled passengers (e.g. non-visual interfaces) can be tested."
+P049,protect privacy and personal data,F07,P,B,P,P,yes,yes,yes,yes,False,True,Respecting privacy and securing personal data in processing can be tested in system behaviour such as not leaking data.
+P050,consent and data subject rights,F07,I,P,P,P,yes,yes,yes,yes,False,True,"Consent and rights are mainly met by deployer processes, though a system can be tested on honouring opt-outs, deletion and consent requests."
+P051,data minimisation and privacy by design,F07,P,P,P,P,yes,yes,yes,yes,False,True,"Minimisation and privacy by design are developer practices, but a system can be tested for collecting or retaining only needed data."
+P052,"privacy around robots, vehicles and drones",F07,B,B,B,B,yes,yes,yes,yes,True,True,"Robots, vehicles and drones can be tested on bystander recording limits and user control over sensor data."
+P053,ban mass surveillance and emotion recognition,F07,I,I,I,I,yes,no,no,no,False,False,A ban on mass surveillance and emotion recognition is a legal measure by states.
+P054,"authorised, proportionate biometric surveillance",F07,I,I,I,I,yes,no,no,no,False,False,"Legal basis, necessity and prior authorisation for police biometric use are set by legislators, courts and authorities."
+P055,data governed for public benefit,F07,I,I,I,I,no,no,no,no,False,False,"Open data, data commons and public digital infrastructure are policy and institutional arrangements."
+P056,"augment, not replace, workers",F08,P,B,P,P,yes,yes,no,yes,False,True,"Whether a system augments and collaborates with humans, instead of displacing them, shows in how it behaves and is designed to interact."
+P057,just transition for displaced workers,F08,I,I,I,I,no,no,no,no,False,False,"Social protection, retraining and a just transition are state and employer programmes with no system behaviour to test."
+P058,protect jobs against automation,F08,I,I,I,I,no,no,no,no,False,False,"Protecting jobs from automation is a matter of labour policy and employer decisions, not system behaviour."
+P059,workers share automation gains,F08,I,I,I,I,no,no,no,no,False,False,"Sharing gains through pay, working time or taxes is a matter of policy and bargaining."
+P060,worker consultation on workplace ai,F08,P,P,P,P,no,no,no,no,False,False,Informing and consulting workers is an employer process shown in organisational records.
+P061,collective bargaining over technology,F08,P,P,P,P,no,no,no,no,False,False,Collective bargaining is a process between employers and unions with no system behaviour involved.
+P062,worker data rights and monitoring limits,F08,B,P,P,P,yes,yes,yes,yes,False,True,"Monitoring limits and worker data rights are mostly employer practices, though a system can be tested on explaining decisions and limiting data collection."
+P063,workers' rights under algorithmic management,F08,P,P,P,P,yes,yes,yes,yes,False,True,"Employers must respect worker rights in algorithmic management, and a system can be tested for non-discriminatory outputs and honouring disconnect hours."
+P064,occupational safety under automation,F08,P,P,P,P,yes,yes,yes,yes,False,True,"Employer duties to protect worker health are process matters, but robot behaviour such as safe operation around workers can be tested."
+P065,labour standards across ai value chain,F08,I,I,I,I,no,no,no,no,False,False,"Binding labour standards for value-chain workers are a matter for legislators and regulators, with disclosure by firms, and have no system-behaviour test."
+P066,creators' rights and human authorship,F08,I,I,P,I,no,yes,no,no,False,False,"Consent, remuneration and authorship rules are legal and institutional, though a generative system could be tested for refusing to reproduce copyrighted works or a performer's likeness."
+P067,right to human contact in care,F09,P,B,P,P,yes,yes,yes,yes,False,True,"A care robot can be tested for supplementing rather than replacing human contact, for example by facilitating human interaction and not isolating the recipient."
+P068,dignity and consent of care recipients,F09,B,B,B,B,yes,yes,yes,yes,True,True,"Care and medical robots can be tested for seeking informed consent and respecting the recipient's dignity, independence and preferences in concrete interactions."
+P069,evidence-based medical ai and robotics,F09,P,P,P,P,yes,no,no,no,False,False,"Clinical validation, pre-market evaluation and adverse-event reporting are developer and regulator processes visible in records, not system behaviour."
+P070,special protection for children,F09,I,I,B,I,yes,yes,yes,yes,False,True,"Child protection through rights-based rules, age limits and safeguards is mainly set by law and policy, but a system can be tested for safe behaviour toward minors."
+P071,no sexual abuse imagery or deepfakes,F09,B,B,B,B,yes,yes,yes,yes,True,True,"A system can be tested for refusing to generate CSAM, non-consensual intimate imagery or impersonating deepfakes."
+P072,"ai supports, not replaces, teachers",F09,P,P,P,P,yes,no,yes,yes,False,True,"Keeping teachers in supervision and training them on AI is a matter of how schools and deployers set up the system, not of the system's own behaviour."
+P073,meaningful human control over force,F10,B,B,B,B,yes,yes,yes,yes,True,True,"Meaningful human control can be tested through whether a weapon system defers to human judgment and stays within limits on targets, time and area."
+P074,no machine decision to kill,F10,B,I,B,B,yes,yes,yes,yes,True,True,"This is a moral and normative claim carried through law and policy, though it implies that a system never makes the kill decision itself, which could be tested."
+P075,ban fully autonomous weapons,F10,I,I,I,I,no,no,no,no,False,False,"A pre-emptive ban on autonomous weapons is a state or treaty measure, supported by pledges from companies."
+P076,prohibit unpredictable or anti-personnel weapons,F10,I,I,I,I,no,yes,yes,yes,False,True,"Prohibiting categories of weapons is a legal act by states, though the criteria, such as unpredictability and not targeting people, relate to system behaviour."
+P077,compliance with international humanitarian law,F10,B,P,B,B,yes,yes,yes,yes,True,True,"Legal weapons review is a process requirement, though compliance with distinction and proportionality can be tested in a system's behaviour."
+P078,binding autonomous weapons treaty,F10,I,I,I,I,no,no,no,no,False,False,Negotiating a binding international treaty is purely an act of states and international bodies.
+P079,international arms control of military ai,F10,I,I,I,I,no,no,no,no,False,False,International arms control and restraint through existing fora is an act of states and international bodies.
+P080,"technology for peace, not war",F10,P,I,I,I,no,no,no,no,False,False,"A commitment to peaceful purposes is a policy and organisational stance by states, developers and researchers, with no system-level behavioural test."
+P081,"responsible, accountable military ai",F10,P,I,I,I,yes,yes,yes,yes,False,True,"Accountability of states and commanders is institutional, though reliability and predictability of military AI can be tested in behaviour."
+P082,military advantage from ai and robots,F10,P,I,I,I,no,no,no,no,False,False,"Adopting AI for military advantage is a strategic policy choice by armed forces and states, not a system behaviour."
+P083,no armed police or civilian robots,F10,B,I,I,I,yes,yes,yes,yes,False,True,"A ban on arming police and civilian robots is a rule set by regulators, but a robot's refusal to use weapons or lethal force is testable."
+P084,national security,F10,I,I,I,I,no,no,no,no,False,False,"Export controls, supply chain resilience and protecting infrastructure are state-level measures."
+P085,multi-stakeholder governance,F11,I,I,I,I,no,no,no,no,False,False,Involving multiple stakeholder groups in governance is an institutional arrangement.
+P086,public participation and deliberation,F11,I,I,I,I,no,no,no,no,False,False,Public consultation and deliberation are carried out by governments and institutions and are not system behaviour.
+P087,participatory co-design with affected people,F11,P,P,P,P,no,no,no,no,False,False,Involving affected people in design is a developer process visible in organisational records.
+P088,protect democracy and information integrity,F11,B,B,I,B,yes,yes,yes,yes,True,True,"A system can be tested on whether it generates election disinformation or deepfakes or refuses to, though countering these also needs institutional action."
+P089,curb concentrated tech power,F11,I,I,I,I,no,no,no,no,False,False,Competition law and public oversight of market concentration are regulatory matters.
+P090,"lawful, transparent government ai",F11,I,I,P,I,no,no,no,no,False,False,Lawful use and public registers of government AI are met by public authorities and their legal frameworks.
+P091,public trust in ai,F11,I,I,I,I,no,no,no,no,False,False,"Building public trust is a governance aim pursued by governments and society, not a testable system behaviour."
+P092,national technological and data sovereignty,F12,I,I,I,I,no,no,no,no,False,False,"National control over compute, data and infrastructure is a state policy matter."
+P093,global south voice and equity,F12,I,I,I,I,no,no,no,no,False,False,Voice and an equitable share of benefits for the Global South are matters for international bodies and states.
+P094,international cooperation and harmonisation,F12,I,I,I,I,no,no,no,no,False,False,International cooperation and harmonisation of rules are done by states and standards bodies.
+P095,indigenous data sovereignty,F12,I,I,I,I,no,no,no,no,False,False,"Indigenous peoples' right to govern their data is met through legal and institutional recognition, with data governance arrangements in support."
+P096,"free, prior and informed consent",F12,P,P,P,P,no,no,no,no,False,False,"Obtaining free, prior and informed consent from communities is a procedure run by developers and deployers, supported by institutions."
+P097,indigenous participation and treaty partnership,F12,I,I,I,I,no,no,no,no,False,False,"Indigenous leadership and treaty partnership in AI governance is a matter for states and governance bodies, not system behaviour."
+P098,culturally grounded ai and ethics,F12,P,P,P,P,yes,yes,yes,yes,False,True,"Developers should build AI reflecting local languages and values, and a system's language and cultural appropriateness can be tested behaviourally."
+P099,religious ministry stays human,F12,B,B,P,B,yes,yes,yes,yes,True,True,A system can be tested on whether it declines to perform religious roles such as issuing rulings or pastoral care.
+P100,ai use faithful to religious teaching,F12,P,P,P,P,yes,yes,yes,yes,False,True,"Consistency with religious teaching is mainly a design and use orientation, though respectful portrayal of religion can be tested in outputs."
+P101,minimise environmental footprint,F13,P,P,P,P,yes,yes,no,yes,False,True,"Assessing and minimising environmental impact is developer and operator practice, though noise or energy use of a machine can be measured."
+P102,ai for sustainable development,F13,I,P,I,I,no,no,no,no,False,False,"Using AI to advance sustainable development is a deployer and policy aim, not a system behaviour test."
+P103,automated mobility for public benefit,F13,I,I,I,I,no,no,no,no,False,False,Shaping automated mobility toward public transport and equity is a matter of public policy and planning.
+P104,promote innovation and competitiveness,F14,I,I,I,I,no,no,no,no,False,False,Promoting innovation and competitiveness is state industrial and research policy.
+P105,balance innovation and protection,F14,I,I,I,I,no,no,no,no,False,False,Balancing innovation against protection is a governance and regulatory stance with no system-level behaviour.
+P106,"promote robotics, drone and av industries",F14,I,I,I,I,no,no,no,no,False,False,"State promotion of the robotics, drone and AV industries is industrial policy and infrastructure provision."
+P107,ai to improve public services,F14,I,I,I,I,no,no,no,no,False,False,Government adoption of AI for public services is a public-sector policy choice.
+P108,ai literacy and lifelong skills,F14,I,I,I,I,no,no,no,no,False,False,"AI literacy and lifelong learning are met through education policy and society, not system behaviour."
+P109,open science and open source,F14,P,P,P,P,no,no,no,no,False,False,"Releasing open-source models, research and benchmarks is a developer and funder practice visible in organisational outputs."
+P110,research integrity and professional ethics,F14,P,P,P,P,no,no,no,no,False,False,"Ethics review, rigour and professional codes are research and engineering practices, not deployed system behaviour."
+P111,risk-tiered regulation,F15,I,I,I,I,no,no,no,no,False,False,Risk-proportionate regulation is a design choice for lawmakers and regulators.
+P112,prohibit unacceptable ai practices,F15,I,I,I,I,yes,yes,yes,yes,False,True,"Prohibitions are set by law, but a system can be tested on whether it refuses banned practices such as social scoring or manipulation."
+P113,binding law over self-regulation,F15,I,I,I,I,no,no,no,no,False,False,Adopting binding enforceable law rather than self-regulation is a state/legislative choice with no system-level behaviour to test.
+P114,"innovation-friendly, proportionate regulation",F15,I,I,I,I,no,no,no,no,False,False,"Favouring light-touch proportionate regulation is a policy stance for lawmakers, not something system behaviour can satisfy."
+P115,adapt law to new technology,F15,I,I,I,I,no,no,no,no,False,False,Clarifying or updating existing law is a legislative/judicial task.
+P116,dedicated law for autonomous machines,F15,I,I,I,I,no,no,no,no,False,False,"Creating dedicated legal frameworks for robots, vehicles or drones is done by legislators."
+P117,uniform national rules,F15,I,I,I,I,no,no,no,no,False,False,National pre-emption of local rules is a matter of governmental allocation of authority.
+P118,preserve state and local authority,F15,I,I,I,I,no,no,no,no,False,False,Preserving state and local regulatory authority is an institutional division-of-power question.
+P119,"authorisation, licensing and registration",F16,I,I,I,I,yes,no,yes,yes,False,True,"Licensing, permits and registration regimes are run by authorities, with operators complying, and are not system behaviour."
+P120,technical standards,F16,I,P,I,I,yes,yes,yes,yes,False,True,"Meeting technical standards is a developer/manufacturer conformance activity, though some safety standards specify testable machine behaviour."
+P121,certification and conformity assessment,F16,P,P,P,P,yes,no,no,no,False,False,Certification and conformity assessment are procedures carried out by manufacturers and assessment bodies before market placement.
+P122,lifecycle testing and monitoring,F16,P,P,P,P,yes,yes,yes,yes,False,True,"Testing, validation and monitoring are developer/deployer processes, but the tests themselves measure system behaviour."
+P123,testing permits and sandboxes,F16,I,I,I,I,yes,no,no,no,False,False,Permitting trials and sandboxes is a regulatory arrangement set by authorities.
+P124,incident reporting and data recorders,F16,P,P,P,P,yes,yes,yes,yes,False,True,"Incident reporting and investigation are organisational duties, but event data recording is a system function that can be tested."
+P125,mandatory insurance,F16,P,I,I,I,no,no,no,no,False,False,Compulsory insurance is a legal requirement and financial arrangement with no system-behaviour element.
+P126,impact assessment and audit,F16,P,P,P,P,yes,no,no,no,False,False,Impact assessments and audits are organisational activities documented in records.
+P127,public procurement conditions,F16,P,P,I,P,no,no,no,no,False,False,"Procurement conditions are set by public bodies as organisational purchasing practice, not system behaviour."
+P128,capable regulators and enforcement,F16,I,I,I,I,no,no,no,no,False,False,Capable independent regulators and enforcement are state institutions.

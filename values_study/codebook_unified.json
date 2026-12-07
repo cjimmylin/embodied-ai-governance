@@ -1,0 +1,3538 @@
+{
+ "version": "1.0",
+ "families": [
+  {
+   "id": "F01",
+   "name": "human dignity, ethics and the human-machine relationship",
+   "description": "What is owed to people as persons, and what kind of thing an AI system or robot is in relation to them."
+  },
+  {
+   "id": "F02",
+   "name": "safety of people and reliability of machines",
+   "description": "Protection of people from harm caused by AI systems and by machines acting in the physical world."
+  },
+  {
+   "id": "F03",
+   "name": "human control and oversight",
+   "description": "Who keeps control over AI decisions and machines, and how that control is kept real."
+  },
+  {
+   "id": "F04",
+   "name": "accountability, liability and redress",
+   "description": "Who answers for AI and machine harms and what people can do when harmed or wrongly decided about."
+  },
+  {
+   "id": "F05",
+   "name": "transparency and explainability",
+   "description": "What must be disclosed or explained about AI systems, their use and their limits."
+  },
+  {
+   "id": "F06",
+   "name": "fairness, inclusion and non-discrimination",
+   "description": "Equal treatment, equitable access and fair distribution of benefits, including for disabled people."
+  },
+  {
+   "id": "F07",
+   "name": "privacy, data and surveillance",
+   "description": "Protection of personal data and limits on surveillance, including data collected by machines in shared spaces."
+  },
+  {
+   "id": "F08",
+   "name": "work and economic justice",
+   "description": "The interests of workers and creators as AI and automation change work."
+  },
+  {
+   "id": "F09",
+   "name": "care, education and protected groups",
+   "description": "Care relationships, patients, children and learners as settings needing special protection."
+  },
+  {
+   "id": "F10",
+   "name": "peace, security and the use of force",
+   "description": "Military and police uses of AI and robots, autonomous weapons and national security."
+  },
+  {
+   "id": "F11",
+   "name": "democracy, participation and who decides",
+   "description": "Who takes part in governing AI, the integrity of democratic life and the public's trust."
+  },
+  {
+   "id": "F12",
+   "name": "sovereignty, global justice and plural worldviews",
+   "description": "Control over technology and data by nations, regions and Indigenous peoples, and the place of cultural and religious traditions."
+  },
+  {
+   "id": "F13",
+   "name": "environment and sustainable development",
+   "description": "Environmental footprint of AI and machines and their contribution to sustainable development."
+  },
+  {
+   "id": "F14",
+   "name": "innovation, knowledge, skills and public goals",
+   "description": "Policy goals that governance documents pursue (innovation, competitiveness, industry, public services) and the knowledge base behind them: skills, open science and research ethics."
+  },
+  {
+   "id": "F15",
+   "name": "regulatory approach and legal frameworks",
+   "description": "Stances on how and by whom AI and autonomous machines should be regulated."
+  },
+  {
+   "id": "F16",
+   "name": "assurance and enforcement mechanisms",
+   "description": "Procedural and institutional tools that put governance into practice: authorisation, standards, testing, reporting, insurance, assessment and enforcement."
+  }
+ ],
+ "principles": [
+  {
+   "id": "P001",
+   "family": "F01",
+   "name": "respect for human dignity",
+   "definition": "The source holds that AI or robots must respect the inherent dignity of the human person, so that people are not treated as objects, demeaned or reduced to data.",
+   "includes": "dignity as foundational value; human uniqueness; people not instrumentalised",
+   "excludes": "general appeals to human rights go to P002; dignity in care settings to P068",
+   "kind": "ethical_value",
+   "scope": "general",
+   "jobin": "dignity",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A022",
+     "A057",
+     "A308",
+     "A317",
+     "A330",
+     "A377",
+     "T029",
+     "T069"
+    ],
+    "statements": 319,
+    "sources": 296
+   },
+   "draft_id": "P001"
+  },
+  {
+   "id": "P002",
+   "family": "F01",
+   "name": "respect for human rights",
+   "definition": "The source holds that AI must respect, protect or be governed by human rights or fundamental rights law (charters, conventions, constitutional rights).",
+   "includes": "fundamental rights; rule of law and constitutional rights; freedom of expression; high level of protection of fundamental rights",
+   "excludes": "a specific right (privacy, non-discrimination, contest) is coded under that principle; dignity alone goes to P001",
+   "kind": "right_or_entitlement",
+   "scope": "general",
+   "jobin": "justice_and_fairness",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A020",
+     "A030",
+     "A056",
+     "A074",
+     "A202",
+     "A203",
+     "A350",
+     "A377",
+     "A405",
+     "T029",
+     "T059",
+     "T092"
+    ],
+    "statements": 508,
+    "sources": 454
+   },
+   "draft_id": "P002"
+  },
+  {
+   "id": "P003",
+   "family": "F01",
+   "name": "human-centred ai serving humanity",
+   "definition": "The source holds that AI should be human-centred: designed, developed and used to serve people, humanity and the common good rather than as an end in itself.",
+   "includes": "human-centric AI; AI for human well-being and flourishing; human-robot harmony and coexistence",
+   "excludes": "the stronger claim that well-being must win over profit or efficiency goes to P004",
+   "kind": "ethical_value",
+   "scope": "general",
+   "jobin": "beneficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A022",
+     "A094",
+     "A118",
+     "A183",
+     "A201",
+     "A221",
+     "A229",
+     "A274",
+     "A300",
+     "A310",
+     "T012",
+     "T056"
+    ],
+    "statements": 495,
+    "sources": 439
+   },
+   "draft_id": "P003"
+  },
+  {
+   "id": "P004",
+   "family": "F01",
+   "name": "well-being before profit and efficiency",
+   "definition": "The source holds that human well-being (or the common good) must take precedence over economic gain, efficiency or corporate profit when AI and automation are adopted.",
+   "includes": "well-being beyond GDP; public interest over corporate profit; humanity over economics (often religiously grounded); solidarity",
+   "excludes": "generic human-centred AI without the priority claim goes to P003",
+   "kind": "ethical_value",
+   "scope": "general",
+   "jobin": "beneficence",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A171",
+     "T004",
+     "T050"
+    ],
+    "statements": 93,
+    "sources": 68
+   },
+   "draft_id": "P004"
+  },
+  {
+   "id": "P005",
+   "family": "F01",
+   "name": "preserve human autonomy",
+   "definition": "The source holds that AI must preserve people's capacity for self-determination and must not manipulate, deceive, coerce or impair their choices.",
+   "includes": "no manipulation; free choice; mental self-determination and neuroprivacy; consumer protection against AI deception; bodily and mental integrity with implants, prostheses and neurotechnology",
+   "excludes": "bans on specific manipulative practices as regulatory red lines go to P112; deceptive robot design to P010",
+   "kind": "ethical_value",
+   "scope": "general",
+   "jobin": "freedom_and_autonomy",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A057",
+     "A275",
+     "A314",
+     "A317",
+     "A375",
+     "T004"
+    ],
+    "statements": 293,
+    "sources": 258
+   },
+   "draft_id": "P005"
+  },
+  {
+   "id": "P006",
+   "family": "F01",
+   "name": "responsible and ethical ai",
+   "definition": "The source commits in general terms to responsible, ethical or trustworthy AI, or requires that ethical principles guide the design and governance of AI or robots (ethics by design, ethics committees or review).",
+   "includes": "responsible AI use; trustworthy AI grounded in shared values; ethics by design; ethics committees",
+   "excludes": "when the source names a specific value, code that value as well; ethical rules built into the machine's own behaviour go to P007; ethics of the research process to P110",
+   "kind": "ethical_value",
+   "scope": "general",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A001",
+     "A010",
+     "A044",
+     "A048",
+     "A052",
+     "A112",
+     "A126",
+     "A139",
+     "A179",
+     "A235",
+     "A248",
+     "A262",
+     "A280",
+     "A317",
+     "A324",
+     "A337",
+     "A390",
+     "T018"
+    ],
+    "statements": 921,
+    "sources": 790
+   },
+   "draft_id": "P006"
+  },
+  {
+   "family": "F01",
+   "name": "ethics built into machine behaviour",
+   "definition": "The source requires that ethical rules, values or moral reasoning be built into the behaviour of robots or AI systems themselves, so that the machine acts in line with human values.",
+   "includes": "machine ethics; laws of robotics; ethical governors; value alignment; robots that follow social and moral norms",
+   "excludes": "general commitments to ethical AI and ethics review of projects go to P006",
+   "kind": "technical_requirement",
+   "scope": "both",
+   "jobin": "none",
+   "origin": "common",
+   "id": "P007",
+   "support": {
+    "clusters": [
+     "A262",
+     "A317"
+    ],
+    "statements": 112,
+    "sources": 91
+   },
+   "draft_id": ""
+  },
+  {
+   "id": "P008",
+   "family": "F01",
+   "name": "no legal personhood for ai",
+   "definition": "The source holds that AI systems or robots are objects or tools, not legal persons, and should not receive legal personality or human-equivalent rights.",
+   "includes": "rejection of electronic personhood; AI as tool not person; robots under human law",
+   "excludes": "the claim that humans keep moral or legal responsibility goes to P033; the opposite view, that robots may deserve moral consideration, goes to P009",
+   "kind": "governance_principle",
+   "scope": "both",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A056",
+     "A099",
+     "A314",
+     "A324",
+     "A405",
+     "T051"
+    ],
+    "statements": 282,
+    "sources": 221
+   },
+   "draft_id": "P007"
+  },
+  {
+   "family": "F01",
+   "name": "moral consideration for robots",
+   "definition": "The source holds that robots or AI systems may deserve moral consideration, rights or protection from abuse, for their own sake or because cruelty to them degrades people.",
+   "includes": "robot rights; moral status of artificial beings; no abuse of robots; duties toward sentient machines",
+   "excludes": "the claim that robots are tools without legal personality goes to P008",
+   "kind": "ethical_value",
+   "scope": "both",
+   "jobin": "none",
+   "origin": "minority_view",
+   "id": "P009",
+   "support": {
+    "clusters": [],
+    "statements": 0,
+    "sources": 0
+   },
+   "draft_id": ""
+  },
+  {
+   "id": "P010",
+   "family": "F01",
+   "name": "honest, respectful social robots",
+   "definition": "The source requires that robots, especially social, companion and care robots, do not deceive people about their machine nature, do not manipulate emotions or foster harmful attachment, and adapt respectfully to users and cultures.",
+   "includes": "no deceptive anthropomorphism; no false claims of feelings; avoiding gender stereotypes in design; respectful persuasion; culturally sensitive interaction",
+   "excludes": "disclosure that a chatbot or content is AI goes to P041",
+   "kind": "ethical_value",
+   "scope": "physical_ai_specific",
+   "jobin": "trust",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A078",
+     "A183",
+     "A278",
+     "A335",
+     "A387",
+     "T057"
+    ],
+    "statements": 244,
+    "sources": 173
+   },
+   "draft_id": "P008"
+  },
+  {
+   "id": "P011",
+   "family": "F02",
+   "name": "safe and robust ai",
+   "definition": "The source holds that AI systems must not cause harm and must be safe, accurate, reliable and robust against failure across their life cycle (safety in the sense of model and system robustness).",
+   "includes": "non-maleficence; harm prevention; technical robustness and resilience; accuracy; data quality",
+   "excludes": "physical injury risk from machines goes to P014; security against attack to P023; deliberate misuse to P013; catastrophic risk from advanced AI to P012",
+   "kind": "technical_requirement",
+   "scope": "general",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A030",
+     "A041",
+     "A057",
+     "A063",
+     "A115",
+     "A141",
+     "A148",
+     "A149",
+     "A253",
+     "T086"
+    ],
+    "statements": 537,
+    "sources": 492
+   },
+   "draft_id": "P009"
+  },
+  {
+   "family": "F02",
+   "name": "prevent catastrophic ai risks",
+   "definition": "The source holds that severe, large-scale or irreversible risks from advanced or frontier AI (loss of control, mass-casualty misuse, systemic or existential risk) must be anticipated and prevented, with heightened duties on those building the most capable systems.",
+   "includes": "frontier AI safety; existential risk; loss of control; safety thresholds for advanced models; AI safety institutes",
+   "excludes": "ordinary reliability and harm prevention go to P011; military AI to P081",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "id": "P012",
+   "support": {
+    "clusters": [
+     "A301",
+     "A327"
+    ],
+    "statements": 29,
+    "sources": 23
+   },
+   "draft_id": ""
+  },
+  {
+   "family": "F02",
+   "name": "prevent misuse and malicious use",
+   "definition": "The source holds that AI, robots or drones must be kept from being used deliberately to cause harm (crime, terrorism, abuse, weaponisation by non-state actors) and that developers, sellers or states must guard against such misuse.",
+   "includes": "dual-use controls; malicious use; criminal use of drones; safeguards against abuse; know-your-customer checks",
+   "excludes": "attacks on the system itself go to P023; armed police or civilian robots to P083; sexual deepfakes to P071; export controls for national security to P084",
+   "kind": "governance_principle",
+   "scope": "both",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "id": "P013",
+   "support": {
+    "clusters": [],
+    "statements": 0,
+    "sources": 0
+   },
+   "draft_id": ""
+  },
+  {
+   "id": "P014",
+   "family": "F02",
+   "name": "physical safety of people near machines",
+   "definition": "The source requires that robots and other embodied machines must not injure people around them, through inherently safe design, safe human-robot collaboration, or limits on force, speed and contact.",
+   "includes": "robots must not harm humans (Asimov); inherently safe design; force and speed limits; collaborative robot safety",
+   "excludes": "worker-protection duties of employers go to P064; road safety of vehicles to P019; drones to P022",
+   "kind": "technical_requirement",
+   "scope": "physical_ai_specific",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A004",
+     "A018",
+     "A058",
+     "A184",
+     "A399",
+     "T054"
+    ],
+    "statements": 232,
+    "sources": 190
+   },
+   "draft_id": "P010"
+  },
+  {
+   "id": "P015",
+   "family": "F02",
+   "name": "fail-safe fallback to safe state",
+   "definition": "The source requires that a machine detect failures or situations beyond its capability and reach a safe state on its own (minimal-risk condition, controlled stop, redundancy).",
+   "includes": "minimal risk condition; fail-safe stop; backup braking and steering; halt when uncertain",
+   "excludes": "a stop triggered by a human goes to P016; human takeover to P029",
+   "kind": "technical_requirement",
+   "scope": "physical_ai_specific",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A090",
+     "A184",
+     "A230",
+     "A249",
+     "A264",
+     "A276",
+     "A303",
+     "A416",
+     "T058"
+    ],
+    "statements": 216,
+    "sources": 160
+   },
+   "draft_id": "P011"
+  },
+  {
+   "id": "P016",
+   "family": "F02",
+   "name": "emergency stop",
+   "definition": "The source requires an accessible means for a person to stop or switch off a machine or AI system immediately.",
+   "includes": "stop button; kill switch; remote stop or lock-down; ability to switch off AI",
+   "excludes": "autonomous transition to a safe state goes to P015",
+   "kind": "technical_requirement",
+   "scope": "physical_ai_specific",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A000",
+     "A277",
+     "A362",
+     "A384"
+    ],
+    "statements": 75,
+    "sources": 66
+   },
+   "draft_id": "P012"
+  },
+  {
+   "id": "P017",
+   "family": "F02",
+   "name": "operate within defined conditions",
+   "definition": "The source requires that an autonomous machine operate only within a declared operating domain, area or set of conditions, and be re-validated before going beyond it.",
+   "includes": "operational design domain; operating envelope; geographic containment; operating limits on pilots",
+   "excludes": "drone airspace restrictions go to P022; limits on autonomous weapons to P073",
+   "kind": "technical_requirement",
+   "scope": "physical_ai_specific",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A086",
+     "A273",
+     "A285",
+     "A392"
+    ],
+    "statements": 120,
+    "sources": 97
+   },
+   "draft_id": "P013"
+  },
+  {
+   "id": "P018",
+   "family": "F02",
+   "name": "safety of self-learning machines",
+   "definition": "The source requires that machines which learn or are updated after deployment stay within verified safety constraints, with reassessment after learning, modification or update.",
+   "includes": "safe exploration; hard constraints independent of learned policy; no self-learning after certification; change-control plans; third-party assessment of self-evolving systems",
+   "excludes": "one-off pre-deployment testing goes to P122",
+   "kind": "technical_requirement",
+   "scope": "physical_ai_specific",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A053",
+     "A135",
+     "A156",
+     "A361",
+     "A416"
+    ],
+    "statements": 193,
+    "sources": 151
+   },
+   "draft_id": "P014"
+  },
+  {
+   "id": "P019",
+   "family": "F02",
+   "name": "automated vehicles safer than human drivers",
+   "definition": "The source holds that automated vehicles must be at least as safe as a careful human driver, obey traffic law, and should reduce crashes, injuries and deaths.",
+   "includes": "human-driver benchmark; avoid foreseeable accidents; traffic-law compliance; road safety gains from automation",
+   "excludes": "the claim that safety must come before speed of deployment goes to P020",
+   "kind": "policy_goal",
+   "scope": "physical_ai_specific",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A038",
+     "A100",
+     "A209",
+     "A263",
+     "A303",
+     "A342",
+     "T058"
+    ],
+    "statements": 237,
+    "sources": 171
+   },
+   "draft_id": "P015"
+  },
+  {
+   "id": "P020",
+   "family": "F02",
+   "name": "safety and precaution before deployment",
+   "definition": "The source holds that safety must take priority over the pace of deployment: where risks are unproven or uncertain, deployment of AI, automated vehicles or robots should wait, be limited or be paused until safety is shown.",
+   "includes": "public safety paramount; safety as precondition for commercialisation; no exemptions that lower safety; precautionary principle; moratorium or pause",
+   "excludes": "the performance benchmark against human drivers goes to P019; the testing procedure itself to P122; outright permanent bans to P112, P053 or P075",
+   "kind": "ethical_value",
+   "scope": "both",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A386",
+     "A392",
+     "T054",
+     "T082"
+    ],
+    "statements": 115,
+    "sources": 82
+   },
+   "draft_id": "P016"
+  },
+  {
+   "id": "P021",
+   "family": "F02",
+   "name": "priority for vulnerable road users",
+   "definition": "The source requires that vehicles and delivery robots in shared space detect, yield to and protect pedestrians, cyclists and other vulnerable road users.",
+   "includes": "yield to pedestrians; sidewalk speed and weight limits; no blocking of rights-of-way; extra protection for children and disabled people in traffic",
+   "excludes": "accessibility of the vehicle for disabled passengers goes to P048",
+   "kind": "technical_requirement",
+   "scope": "physical_ai_specific",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A061",
+     "A160",
+     "A184",
+     "A209",
+     "A285",
+     "A356",
+     "T061",
+     "T082"
+    ],
+    "statements": 229,
+    "sources": 134
+   },
+   "draft_id": "P017"
+  },
+  {
+   "id": "P022",
+   "family": "F02",
+   "name": "drones must not endanger people",
+   "definition": "The source requires that unmanned aircraft be operated so as not to endanger people, property or other aircraft, including distance from people, altitude limits and no-fly zones.",
+   "includes": "no reckless operation; no overflight of crowds; visual line of sight; no-fly zones over airports and sensitive sites; drone safety equal to manned aviation",
+   "excludes": "registration and pilot certification go to P119; drone surveillance privacy to P052",
+   "kind": "technical_requirement",
+   "scope": "physical_ai_specific",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A008",
+     "A017",
+     "A065",
+     "A087",
+     "A218",
+     "A232",
+     "A279",
+     "A333",
+     "A372",
+     "A376",
+     "A398"
+    ],
+    "statements": 366,
+    "sources": 261
+   },
+   "draft_id": "P018"
+  },
+  {
+   "id": "P023",
+   "family": "F02",
+   "name": "cybersecurity of ai and machines",
+   "definition": "The source requires that AI systems and connected machines (vehicles, robots, drones, devices) be protected against attack, tampering and unauthorised control.",
+   "includes": "security by design; vehicle cybersecurity; protection of control links; security updates and support periods; secure model weights",
+   "excludes": "data protection of personal information goes to P049",
+   "kind": "technical_requirement",
+   "scope": "both",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A011",
+     "A069",
+     "A088",
+     "A138",
+     "A141",
+     "A144",
+     "A149",
+     "A156",
+     "A189",
+     "A194",
+     "A215",
+     "A327",
+     "A364",
+     "T049",
+     "T086"
+    ],
+    "statements": 612,
+    "sources": 544
+   },
+   "draft_id": "P019"
+  },
+  {
+   "id": "P024",
+   "family": "F03",
+   "name": "human oversight of ai systems",
+   "definition": "The source requires that humans monitor and supervise AI systems while they operate and be able to intervene (human in or on the loop).",
+   "includes": "human supervision; human-in-the-loop; human oversight of medical and care robots",
+   "excludes": "the broader claim that people stay in command of technology goes to P025; who takes the final decision to P026",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A002",
+     "A093",
+     "A228",
+     "A253",
+     "A286",
+     "T003"
+    ],
+    "statements": 291,
+    "sources": 253
+   },
+   "draft_id": "P020"
+  },
+  {
+   "id": "P025",
+   "family": "F03",
+   "name": "human-in-command of technology",
+   "definition": "The source holds that humans must remain in command of technology, deciding whether, when and how AI is used, so that technology stays a servant and never becomes uncontrollable.",
+   "includes": "human-in-command; technology as servant; human control over AI at all times; uncontrollable technology should not be pursued",
+   "excludes": "operational monitoring of a system goes to P024",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "freedom_and_autonomy",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A066",
+     "A284",
+     "T004",
+     "T081",
+     "T083"
+    ],
+    "statements": 250,
+    "sources": 213
+   },
+   "draft_id": "P021"
+  },
+  {
+   "id": "P026",
+   "family": "F03",
+   "name": "human makes the final decision",
+   "definition": "The source holds that AI should support but not replace human decision-makers, so that a human takes the final decision, and people are not subject to solely automated decisions.",
+   "includes": "AI as decision support; no fully automated decisions; human judges and officials decide",
+   "excludes": "a person's right to challenge a decision afterwards goes to P037; clinical decisions to P031",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "freedom_and_autonomy",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A009",
+     "A045",
+     "A057",
+     "A076",
+     "A089",
+     "A119",
+     "A177",
+     "A178",
+     "A190",
+     "A208",
+     "A350",
+     "A358",
+     "A383",
+     "T020",
+     "T073"
+    ],
+    "statements": 559,
+    "sources": 446
+   },
+   "draft_id": "P022"
+  },
+  {
+   "id": "P027",
+   "family": "F03",
+   "name": "right to a human alternative",
+   "definition": "The source holds that people should be able to refuse AI or robot interaction and reach a human or a non-digital alternative instead.",
+   "includes": "human handoff from chatbots; offline alternatives; right to refuse robot care; accommodation and alternative processes",
+   "excludes": "review of a decision already taken goes to P037",
+   "kind": "right_or_entitlement",
+   "scope": "general",
+   "jobin": "freedom_and_autonomy",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A056",
+     "A177",
+     "A208",
+     "A307",
+     "T059"
+    ],
+    "statements": 137,
+    "sources": 91
+   },
+   "draft_id": "P023"
+  },
+  {
+   "id": "P028",
+   "family": "F03",
+   "name": "calibrated trust, no overreliance",
+   "definition": "The source holds that users should trust AI systems and robots only as far as warranted, verify outputs before relying on them, and avoid automation bias and loss of skills.",
+   "includes": "calibrated trust in robots; automation bias; human verification of outputs; preserving manual and professional skills",
+   "excludes": "general public trust in AI as a policy aim goes to P091",
+   "kind": "procedural_requirement",
+   "scope": "both",
+   "jobin": "trust",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A011",
+     "A024",
+     "A060",
+     "A074",
+     "A155",
+     "A222",
+     "A297",
+     "A325",
+     "A335",
+     "A345",
+     "A358"
+    ],
+    "statements": 472,
+    "sources": 386
+   },
+   "draft_id": "P024"
+  },
+  {
+   "id": "P029",
+   "family": "F03",
+   "name": "human can take back control",
+   "definition": "The source requires that a driver, pilot, surgeon or remote operator be able to take back control of the vehicle or machine at any time, with clear transition demands.",
+   "includes": "manual override; driver retains control over assistance; remote pilot authority; remote control centre",
+   "excludes": "human oversight of automated decisions goes to P024; control over weapons to P073",
+   "kind": "technical_requirement",
+   "scope": "physical_ai_specific",
+   "jobin": "freedom_and_autonomy",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A060",
+     "A091",
+     "A298",
+     "A349",
+     "A362",
+     "A374",
+     "A385",
+     "T058"
+    ],
+    "statements": 221,
+    "sources": 150
+   },
+   "draft_id": "P025"
+  },
+  {
+   "id": "P030",
+   "family": "F03",
+   "name": "human operator on board",
+   "definition": "The source requires that a qualified human operator or staff member remain present on board or on site when automated vehicles, delivery robots or automated equipment operate.",
+   "includes": "human operator on AVs; on-board staff; local rather than distant remote operation",
+   "excludes": "the technical ability to take over goes to P029; job protection as such to P058",
+   "kind": "procedural_requirement",
+   "scope": "physical_ai_specific",
+   "jobin": "non_maleficence",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A273",
+     "A276",
+     "T014",
+     "T061",
+     "T066"
+    ],
+    "statements": 86,
+    "sources": 60
+   },
+   "draft_id": "P026"
+  },
+  {
+   "id": "P031",
+   "family": "F03",
+   "name": "clinicians keep final judgment",
+   "definition": "The source holds that nurses, doctors and other clinicians must keep professional judgment and the final say over clinical decisions in which AI is used.",
+   "includes": "nurse autonomy; ability to question AI; physician review of AI outputs",
+   "excludes": "patient consent and dignity go to P068",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "responsibility",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A053",
+     "A370",
+     "T030",
+     "T097"
+    ],
+    "statements": 172,
+    "sources": 99
+   },
+   "draft_id": "P027"
+  },
+  {
+   "id": "P032",
+   "family": "F04",
+   "name": "clear accountability for ai outcomes",
+   "definition": "The source requires that organisations developing or deploying AI be clearly accountable for its outcomes, with designated responsibilities and governance arrangements.",
+   "includes": "accountable governance frameworks; designated officers; accountability of public bodies; frontier developers' duties; whistleblower protection",
+   "excludes": "the claim that responsibility cannot pass to machines goes to P033; legal liability for damage to P034",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A003",
+     "A006",
+     "A010",
+     "A044",
+     "A047",
+     "A077",
+     "A082",
+     "A086",
+     "A271",
+     "A301",
+     "T086",
+     "T088"
+    ],
+    "statements": 568,
+    "sources": 497
+   },
+   "draft_id": "P028"
+  },
+  {
+   "id": "P033",
+   "family": "F04",
+   "name": "responsibility stays with humans",
+   "definition": "The source holds that moral and legal responsibility for what AI or robots do always rests with identifiable humans and cannot be transferred to machines.",
+   "includes": "no offloading of moral choice; traceable human accountability; accountability not transferable to machines",
+   "excludes": "the legal-status question goes to P008; compensation rules to P034",
+   "kind": "ethical_value",
+   "scope": "both",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A099",
+     "A180",
+     "A231",
+     "A239",
+     "A287",
+     "A290",
+     "A317",
+     "A324",
+     "A330",
+     "T015",
+     "T051"
+    ],
+    "statements": 496,
+    "sources": 405
+   },
+   "draft_id": "P029"
+  },
+  {
+   "id": "P034",
+   "family": "F04",
+   "name": "clear liability for ai harms",
+   "definition": "The source requires clear civil liability rules for damage caused by AI, including allocation along the value chain, reform of product liability or strict liability.",
+   "includes": "strict liability; burden of proof; liability of providers and deployers; medical AI liability",
+   "excludes": "vehicles, robots and drones go to P035; insurance to P125",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A016",
+     "A088",
+     "A151",
+     "A290",
+     "A302",
+     "A394",
+     "A415",
+     "T084"
+    ],
+    "statements": 226,
+    "sources": 197
+   },
+   "draft_id": "P030"
+  },
+  {
+   "id": "P035",
+   "family": "F04",
+   "name": "liability for autonomous machine harms",
+   "definition": "The source requires clear rules on who is liable when an automated vehicle, robot or drone causes damage (manufacturer, owner, operator), including when no human drives.",
+   "includes": "automated system deemed operator; manufacturer liability for robot harm; owner or operator accountability without driver",
+   "excludes": "AI liability in general goes to P034",
+   "kind": "governance_principle",
+   "scope": "physical_ai_specific",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A005",
+     "A038",
+     "A166",
+     "A169",
+     "A180",
+     "A213",
+     "A263",
+     "A273",
+     "A276",
+     "A413"
+    ],
+    "statements": 339,
+    "sources": 259
+   },
+   "draft_id": "P031"
+  },
+  {
+   "id": "P036",
+   "family": "F04",
+   "name": "redress and compensation for harm",
+   "definition": "The source holds that people harmed by AI must have access to complaint mechanisms, remedies and compensation.",
+   "includes": "complaint procedures; right to remedy; compensation funds; equal compensation for victims",
+   "excludes": "challenging an individual decision goes to P037",
+   "kind": "right_or_entitlement",
+   "scope": "general",
+   "jobin": "justice_and_fairness",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A074",
+     "A150",
+     "A260",
+     "A299",
+     "A395",
+     "T084"
+    ],
+    "statements": 159,
+    "sources": 142
+   },
+   "draft_id": "P032"
+  },
+  {
+   "id": "P037",
+   "family": "F04",
+   "name": "right to contest and human review",
+   "definition": "The source holds that people affected by an AI-supported decision can challenge it and obtain review by a human.",
+   "includes": "appeal; human review of automated decisions; worker right to human review; procedural fairness",
+   "excludes": "a human taking the decision in the first place goes to P026",
+   "kind": "right_or_entitlement",
+   "scope": "general",
+   "jobin": "justice_and_fairness",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A172",
+     "A208",
+     "A243",
+     "A315",
+     "T004",
+     "T010",
+     "T046"
+    ],
+    "statements": 250,
+    "sources": 216
+   },
+   "draft_id": "P033"
+  },
+  {
+   "id": "P038",
+   "family": "F05",
+   "name": "transparency about ai systems",
+   "definition": "The source requires openness about AI systems: what they are, how they work, what data they were trained on and how they perform.",
+   "includes": "algorithmic transparency; training data summaries; documentation; platform transparency",
+   "excludes": "explanation of individual decisions goes to P039; disclosure that AI is used to P041; government registers to P090",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "transparency",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A010",
+     "A011",
+     "A077",
+     "A124",
+     "A207",
+     "A271",
+     "A336",
+     "A389",
+     "A393",
+     "A396",
+     "T007",
+     "T088"
+    ],
+    "statements": 549,
+    "sources": 483
+   },
+   "draft_id": "P034"
+  },
+  {
+   "id": "P039",
+   "family": "F05",
+   "name": "explainable ai decisions",
+   "definition": "The source requires that AI decisions or outputs be explainable or understandable to the people affected or to those overseeing them.",
+   "includes": "right to explanation; interpretable models; meaningful information about logic",
+   "excludes": "logs and audit trails go to P040",
+   "kind": "technical_requirement",
+   "scope": "general",
+   "jobin": "transparency",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A011",
+     "A029",
+     "A073",
+     "A086",
+     "A170",
+     "A208",
+     "A214",
+     "A243",
+     "A312",
+     "A325",
+     "A367",
+     "T077"
+    ],
+    "statements": 598,
+    "sources": 559
+   },
+   "draft_id": "P035"
+  },
+  {
+   "id": "P040",
+   "family": "F05",
+   "name": "traceable and auditable operation",
+   "definition": "The source requires that AI systems and autonomous machines keep records, logs or audit trails so that decisions and harms can be traced afterwards.",
+   "includes": "record-keeping; audit logs; tamper-evident logging; traceability of responsibility",
+   "excludes": "vehicle and robot event data recorders for accidents go to P124",
+   "kind": "technical_requirement",
+   "scope": "both",
+   "jobin": "transparency",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A086",
+     "A124",
+     "A247",
+     "A253",
+     "A298",
+     "A312",
+     "T099"
+    ],
+    "statements": 265,
+    "sources": 236
+   },
+   "draft_id": "P036"
+  },
+  {
+   "id": "P041",
+   "family": "F05",
+   "name": "disclose ai interaction and content",
+   "definition": "The source requires that people be told when they are interacting with AI and that AI-generated content be labelled or watermarked.",
+   "includes": "chatbot disclosure; AI must not pass as human; labelling of deepfakes; provenance and watermarking",
+   "excludes": "deceptive robot design goes to P010",
+   "kind": "procedural_requirement",
+   "scope": "general",
+   "jobin": "transparency",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A028",
+     "A083",
+     "A124",
+     "A164",
+     "A297",
+     "A314",
+     "A375",
+     "A397",
+     "T004",
+     "T017",
+     "T020"
+    ],
+    "statements": 420,
+    "sources": 358
+   },
+   "draft_id": "P037"
+  },
+  {
+   "id": "P042",
+   "family": "F05",
+   "name": "honest information on automation limits",
+   "definition": "The source requires that users and the public receive accurate information on what an automated system or machine can and cannot do, without misleading marketing.",
+   "includes": "no 'self-driving' overclaims; consumer information on automation limits; user instructions; error metrics; safety performance disclosure",
+   "excludes": "general system transparency goes to P038",
+   "kind": "procedural_requirement",
+   "scope": "both",
+   "jobin": "transparency",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A038",
+     "A106",
+     "A209",
+     "A253",
+     "A255",
+     "A325",
+     "A348",
+     "A358",
+     "T014",
+     "T058",
+     "T070"
+    ],
+    "statements": 326,
+    "sources": 242
+   },
+   "draft_id": "P038"
+  },
+  {
+   "id": "P043",
+   "family": "F06",
+   "name": "non-discrimination and bias prevention",
+   "definition": "The source holds that AI must not discriminate and requires that bias be prevented, tested for and mitigated.",
+   "includes": "equal treatment; bias audits and testing across groups; representative training data; gender perspective; diverse development teams",
+   "excludes": "access to AI benefits goes to P045; women's participation and gender equality as aims go to P044",
+   "kind": "right_or_entitlement",
+   "scope": "general",
+   "jobin": "justice_and_fairness",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A010",
+     "A024",
+     "A055",
+     "A059",
+     "A081",
+     "A130",
+     "A132",
+     "A153",
+     "A186",
+     "A195",
+     "A241",
+     "A251",
+     "A254",
+     "A380",
+     "A383",
+     "A410",
+     "A415",
+     "T010",
+     "T020",
+     "T023",
+     "T035",
+     "T073",
+     "T076"
+    ],
+    "statements": 957,
+    "sources": 848
+   },
+   "draft_id": "P039"
+  },
+  {
+   "family": "F06",
+   "name": "gender equality and diversity",
+   "definition": "The source holds that AI and robotics should advance gender equality and diversity: participation of women and under-represented groups in the field, attention to gendered impacts, and design that does not reinforce stereotypes.",
+   "includes": "women in AI; diverse and inclusive teams; gender-responsive policy; gendered impacts of automation",
+   "excludes": "testing and mitigation of biased outputs go to P043; gendered robot design that deceives or demeans to P010",
+   "kind": "ethical_value",
+   "scope": "general",
+   "jobin": "justice_and_fairness",
+   "origin": "common",
+   "id": "P044",
+   "support": {
+    "clusters": [
+     "A081"
+    ],
+    "statements": 40,
+    "sources": 40
+   },
+   "draft_id": ""
+  },
+  {
+   "id": "P045",
+   "family": "F06",
+   "name": "equitable access, no one left behind",
+   "definition": "The source holds that access to AI and digital technology should be equitable so that no group is left behind and divides are not widened.",
+   "includes": "digital divide; affordable access; equal access in education and health",
+   "excludes": "distribution of gains goes to P046; disability accessibility to P047",
+   "kind": "policy_goal",
+   "scope": "general",
+   "jobin": "justice_and_fairness",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A027",
+     "A104",
+     "A107",
+     "A222",
+     "A236",
+     "A252",
+     "A261",
+     "A310",
+     "A334",
+     "T010",
+     "T059",
+     "T080"
+    ],
+    "statements": 409,
+    "sources": 329
+   },
+   "draft_id": "P040"
+  },
+  {
+   "id": "P046",
+   "family": "F06",
+   "name": "fair sharing of ai benefits",
+   "definition": "The source holds that the benefits (and costs) of AI should be fairly distributed across society rather than captured by a few.",
+   "includes": "AI for social good and inclusion; inclusive growth; equitable distribution of benefits and costs",
+   "excludes": "workers' share of productivity gains goes to P059",
+   "kind": "policy_goal",
+   "scope": "general",
+   "jobin": "justice_and_fairness",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A122",
+     "A171",
+     "A210",
+     "A225",
+     "A289",
+     "A357",
+     "T001",
+     "T010",
+     "T059"
+    ],
+    "statements": 294,
+    "sources": 256
+   },
+   "draft_id": "P041"
+  },
+  {
+   "id": "P047",
+   "family": "F06",
+   "name": "accessibility for disabled people",
+   "definition": "The source holds that AI must be accessible to and designed with disabled people, in line with disability rights (CRPD, 'nothing about us without us').",
+   "includes": "accessibility by design; mandatory accessibility requirements; representative disability data; affordable assistive technology",
+   "excludes": "accessibility of automated vehicles goes to P048",
+   "kind": "right_or_entitlement",
+   "scope": "general",
+   "jobin": "justice_and_fairness",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A109",
+     "T094"
+    ],
+    "statements": 84,
+    "sources": 35
+   },
+   "draft_id": "P042"
+  },
+  {
+   "id": "P048",
+   "family": "F06",
+   "name": "accessible automated vehicles",
+   "definition": "The source requires that automated vehicles and mobility services be usable by disabled, older and underserved passengers (wheelchair access, non-visual interfaces).",
+   "includes": "accessible robotaxis; passenger accessibility; mobility access for underserved groups",
+   "excludes": "pedestrian protection goes to P021",
+   "kind": "right_or_entitlement",
+   "scope": "physical_ai_specific",
+   "jobin": "justice_and_fairness",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A109",
+     "A304",
+     "A356",
+     "A392",
+     "T039",
+     "T082"
+    ],
+    "statements": 189,
+    "sources": 120
+   },
+   "draft_id": "P043"
+  },
+  {
+   "id": "P049",
+   "family": "F07",
+   "name": "protect privacy and personal data",
+   "definition": "The source requires that AI respect privacy and comply with data protection law in processing personal data, including health data.",
+   "includes": "data protection compliance; data security; patient data protection",
+   "excludes": "consent and individual rights go to P050; minimisation and design to P051",
+   "kind": "right_or_entitlement",
+   "scope": "general",
+   "jobin": "privacy",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A003",
+     "A015",
+     "A067",
+     "A138",
+     "A162",
+     "A191",
+     "A216",
+     "A226",
+     "A258",
+     "A259",
+     "A297",
+     "A355",
+     "A373",
+     "A391",
+     "A405",
+     "A411",
+     "T036",
+     "T090",
+     "T097"
+    ],
+    "statements": 782,
+    "sources": 683
+   },
+   "draft_id": "P044"
+  },
+  {
+   "id": "P050",
+   "family": "F07",
+   "name": "consent and data subject rights",
+   "definition": "The source holds that personal data may be used for AI only with informed consent or lawful basis, and that individuals keep rights of access, correction, erasure, objection and opt-out.",
+   "includes": "informed consent; withdrawal of consent; opt-out from training sets; data subject rights",
+   "excludes": "collective or Indigenous consent goes to P096",
+   "kind": "right_or_entitlement",
+   "scope": "general",
+   "jobin": "privacy",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A003",
+     "A013",
+     "A040",
+     "A079",
+     "A084",
+     "A124",
+     "A175",
+     "A216",
+     "A325",
+     "A388",
+     "A397",
+     "T017"
+    ],
+    "statements": 397,
+    "sources": 349
+   },
+   "draft_id": "P045"
+  },
+  {
+   "id": "P051",
+   "family": "F07",
+   "name": "data minimisation and privacy by design",
+   "definition": "The source requires that AI systems collect and keep only the data needed for a stated purpose, delete it in time, and build privacy protection into design.",
+   "includes": "purpose limitation; retention limits; de-identification; privacy by design",
+   "excludes": "general data protection compliance goes to P049",
+   "kind": "technical_requirement",
+   "scope": "general",
+   "jobin": "privacy",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A040",
+     "A088",
+     "A177",
+     "A191",
+     "A216",
+     "A266",
+     "A354",
+     "A391",
+     "T049"
+    ],
+    "statements": 309,
+    "sources": 247
+   },
+   "draft_id": "P046"
+  },
+  {
+   "id": "P052",
+   "family": "F07",
+   "name": "privacy around robots, vehicles and drones",
+   "definition": "The source requires that robots, vehicles, drones and connected devices protect the privacy of users and bystanders whose data their sensors collect, and give users control over that data.",
+   "includes": "vehicle data privacy; drone recording limits; bystander privacy; care robot data rights",
+   "excludes": "police use of drones and biometrics goes to P054",
+   "kind": "right_or_entitlement",
+   "scope": "physical_ai_specific",
+   "jobin": "privacy",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A034",
+     "A069",
+     "A185",
+     "A213",
+     "A228",
+     "A318",
+     "A333",
+     "A346",
+     "T026"
+    ],
+    "statements": 345,
+    "sources": 240
+   },
+   "draft_id": "P047"
+  },
+  {
+   "id": "P053",
+   "family": "F07",
+   "name": "ban mass surveillance and emotion recognition",
+   "definition": "The source holds that biometric mass surveillance, remote identification in public space or emotion recognition should be banned.",
+   "includes": "ban on mass surveillance; protection of assembly; ban on emotion recognition",
+   "excludes": "permitting such uses under strict conditions goes to P054",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "privacy",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A188",
+     "A219",
+     "A318",
+     "T006",
+     "T020",
+     "T025"
+    ],
+    "statements": 129,
+    "sources": 121
+   },
+   "draft_id": "P048"
+  },
+  {
+   "id": "P054",
+   "family": "F07",
+   "name": "authorised, proportionate biometric surveillance",
+   "definition": "The source requires that police or state use of facial recognition, biometric data or drone surveillance be strictly necessary, proportionate, legally based and authorised in advance.",
+   "includes": "warrant or court authorisation; narrow exceptions; safeguards for biometric data",
+   "excludes": "an outright ban goes to P053",
+   "kind": "procedural_requirement",
+   "scope": "general",
+   "jobin": "privacy",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A055",
+     "A069",
+     "A175",
+     "A217",
+     "A293",
+     "A359",
+     "A383",
+     "A405",
+     "T006"
+    ],
+    "statements": 207,
+    "sources": 164
+   },
+   "draft_id": "P049"
+  },
+  {
+   "id": "P055",
+   "family": "F07",
+   "name": "data governed for public benefit",
+   "definition": "The source holds that data should be governed and shared for public benefit, through open data, responsible sharing, data commons or public digital infrastructure.",
+   "includes": "open government data; data justice; data commons; public digital infrastructure; responsible data sharing",
+   "excludes": "national control over data goes to P092; Indigenous control to P095; open-source models and open science go to P109",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "solidarity",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A044",
+     "A092",
+     "A161",
+     "A191",
+     "A310",
+     "A340",
+     "A355",
+     "A393",
+     "T027",
+     "T037"
+    ],
+    "statements": 407,
+    "sources": 352
+   },
+   "draft_id": "P050"
+  },
+  {
+   "id": "P056",
+   "family": "F08",
+   "name": "augment, not replace, workers",
+   "definition": "The source holds that AI and robots should augment people's work and capabilities rather than replace them.",
+   "includes": "augmentation; collaboration with humans; complement rather than replace",
+   "excludes": "resisting specific job cuts goes to P058; teachers to P072",
+   "kind": "ethical_value",
+   "scope": "general",
+   "jobin": "beneficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A068",
+     "A101",
+     "A123",
+     "A335",
+     "A410",
+     "T048"
+    ],
+    "statements": 327,
+    "sources": 266
+   },
+   "draft_id": "P051"
+  },
+  {
+   "id": "P057",
+   "family": "F08",
+   "name": "just transition for displaced workers",
+   "definition": "The source holds that workers displaced or affected by AI and automation must be supported through social protection, retraining and a managed, just transition.",
+   "includes": "just transition; reskilling displaced workers; monitoring labour market impacts; social protection",
+   "excludes": "general skills policy goes to P108",
+   "kind": "policy_goal",
+   "scope": "general",
+   "jobin": "solidarity",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A026",
+     "A068",
+     "A101",
+     "A171",
+     "A193",
+     "A220",
+     "A256",
+     "A332",
+     "A410",
+     "T031"
+    ],
+    "statements": 463,
+    "sources": 374
+   },
+   "draft_id": "P052"
+  },
+  {
+   "id": "P058",
+   "family": "F08",
+   "name": "protect jobs against automation",
+   "definition": "The source holds that existing jobs should be protected from automation (for example in ports, transport or driving), opposing or conditioning job-cutting deployment.",
+   "includes": "no redundancies from automation; no public subsidies for automation; protecting drivers and dockworkers",
+   "excludes": "augmentation as design principle goes to P056; transition support to P057",
+   "kind": "policy_goal",
+   "scope": "both",
+   "jobin": "solidarity",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A332",
+     "T013",
+     "T063",
+     "T066",
+     "T070",
+     "T082"
+    ],
+    "statements": 89,
+    "sources": 49
+   },
+   "draft_id": "P053"
+  },
+  {
+   "id": "P059",
+   "family": "F08",
+   "name": "workers share automation gains",
+   "definition": "The source holds that workers should share in the productivity gains of AI and automation, including through pay, working time or tax measures.",
+   "includes": "technology must benefit workers; shorter working time; a robot or automation tax in support of workers",
+   "excludes": "society-wide distribution goes to P046; opposition to a robot tax is not coded here (see P114)",
+   "kind": "policy_goal",
+   "scope": "general",
+   "jobin": "solidarity",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A101",
+     "A171",
+     "A224",
+     "T005",
+     "T070"
+    ],
+    "statements": 163,
+    "sources": 116
+   },
+   "draft_id": "P054"
+  },
+  {
+   "id": "P060",
+   "family": "F08",
+   "name": "worker consultation on workplace ai",
+   "definition": "The source requires that workers and their representatives be informed and consulted, or take part, before and during the introduction of AI at work.",
+   "includes": "social dialogue; advance notice; codetermination; works councils; worker input into design",
+   "excludes": "binding negotiation goes to P061",
+   "kind": "procedural_requirement",
+   "scope": "general",
+   "jobin": "solidarity",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A014",
+     "A101",
+     "A137",
+     "A161",
+     "A257",
+     "A310",
+     "A410",
+     "T030",
+     "T033",
+     "T038",
+     "T052",
+     "T057",
+     "T070",
+     "T072",
+     "T073",
+     "T097"
+    ],
+    "statements": 562,
+    "sources": 418
+   },
+   "draft_id": "P055"
+  },
+  {
+   "id": "P061",
+   "family": "F08",
+   "name": "collective bargaining over technology",
+   "definition": "The source holds that the introduction and use of AI and automation at work should be subject to collective bargaining with trade unions.",
+   "includes": "collective agreements on technology and data; union involvement",
+   "excludes": "consultation without negotiation goes to P060",
+   "kind": "procedural_requirement",
+   "scope": "general",
+   "jobin": "solidarity",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A206",
+     "A363",
+     "T011",
+     "T033",
+     "T044",
+     "T096"
+    ],
+    "statements": 167,
+    "sources": 115
+   },
+   "draft_id": "P056"
+  },
+  {
+   "id": "P062",
+   "family": "F08",
+   "name": "worker data rights and monitoring limits",
+   "definition": "The source holds that workplace monitoring must be limited and transparent, and that workers have rights over data collected about them and explanations of algorithmic decisions.",
+   "includes": "limits on workplace surveillance; worker data ownership; algorithmic transparency to workers",
+   "excludes": "general privacy goes to P049",
+   "kind": "right_or_entitlement",
+   "scope": "general",
+   "jobin": "privacy",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A039",
+     "A040",
+     "A068",
+     "A137",
+     "A293",
+     "A363",
+     "A418",
+     "T009",
+     "T011",
+     "T044",
+     "T052",
+     "T073"
+    ],
+    "statements": 317,
+    "sources": 255
+   },
+   "draft_id": "P057"
+  },
+  {
+   "id": "P063",
+   "family": "F08",
+   "name": "workers' rights under algorithmic management",
+   "definition": "The source holds that algorithmic management must respect workers' rights: fair treatment, union rights, working-time limits and the right to disconnect.",
+   "includes": "no discriminatory algorithmic management; right to disconnect; protection of decent work",
+   "excludes": "data and monitoring go to P062",
+   "kind": "right_or_entitlement",
+   "scope": "general",
+   "jobin": "justice_and_fairness",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A068",
+     "A098",
+     "A193",
+     "A306",
+     "A417",
+     "T073",
+     "T087"
+    ],
+    "statements": 227,
+    "sources": 193
+   },
+   "draft_id": "P058"
+  },
+  {
+   "id": "P064",
+   "family": "F08",
+   "name": "occupational safety under automation",
+   "definition": "The source holds that employers must protect workers' physical and mental health when introducing robots, AI and automation, and that robots should take over hazardous work.",
+   "includes": "employer duty to protect workers from robots; psychosocial risks of digital work; robots for dangerous tasks",
+   "excludes": "machine design requirements go to P014",
+   "kind": "governance_principle",
+   "scope": "both",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A012",
+     "A193",
+     "A246",
+     "A264",
+     "A406",
+     "A410",
+     "T043",
+     "T057"
+    ],
+    "statements": 278,
+    "sources": 198
+   },
+   "draft_id": "P059"
+  },
+  {
+   "id": "P065",
+   "family": "F08",
+   "name": "labour standards across ai value chain",
+   "definition": "The source holds that binding labour standards should protect the hidden workers in AI value chains (data labelling, content moderation, sourcing).",
+   "includes": "fair pay and status for data workers; supply chain disclosure",
+   "excludes": "workplace AI in the source's own country goes to P063",
+   "kind": "right_or_entitlement",
+   "scope": "general",
+   "jobin": "justice_and_fairness",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A137",
+     "T011",
+     "T022",
+     "T097"
+    ],
+    "statements": 80,
+    "sources": 64
+   },
+   "draft_id": "P060"
+  },
+  {
+   "id": "P066",
+   "family": "F08",
+   "name": "creators' rights and human authorship",
+   "definition": "The source holds that creators' works may be used to train AI only with consent and remuneration, and that intellectual property rests on human authorship or inventorship.",
+   "includes": "consent and compensation for training data; copyright compliance; human authorship; performer likeness",
+   "excludes": "deepfakes of a person go to P071",
+   "kind": "right_or_entitlement",
+   "scope": "general",
+   "jobin": "justice_and_fairness",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A013",
+     "A124",
+     "A182",
+     "A371",
+     "T010",
+     "T017",
+     "T047"
+    ],
+    "statements": 203,
+    "sources": 152
+   },
+   "draft_id": "P061"
+  },
+  {
+   "id": "P067",
+   "family": "F09",
+   "name": "right to human contact in care",
+   "definition": "The source holds that robots and AI should supplement but not replace human care, so that people receiving care keep human contact and relationships.",
+   "includes": "robots supplement care; compassion; technology freeing staff time for contact",
+   "excludes": "consent and dignity of care recipients goes to P068",
+   "kind": "right_or_entitlement",
+   "scope": "both",
+   "jobin": "dignity",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A043",
+     "A068",
+     "A075",
+     "A183",
+     "T030",
+     "T081"
+    ],
+    "statements": 270,
+    "sources": 195
+   },
+   "draft_id": "P062"
+  },
+  {
+   "id": "P068",
+   "family": "F09",
+   "name": "dignity and consent of care recipients",
+   "definition": "The source requires that care and medical robots serve the needs, dignity, independence and informed consent of patients and care recipients, especially older people.",
+   "includes": "needs-led care robots; informed consent to robotic surgery; older persons' autonomy",
+   "excludes": "human contact as such goes to P067",
+   "kind": "right_or_entitlement",
+   "scope": "physical_ai_specific",
+   "jobin": "dignity",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A043",
+     "A056",
+     "A228",
+     "A242",
+     "T030",
+     "T081"
+    ],
+    "statements": 241,
+    "sources": 155
+   },
+   "draft_id": "P063"
+  },
+  {
+   "id": "P069",
+   "family": "F09",
+   "name": "evidence-based medical ai and robotics",
+   "definition": "The source requires that medical AI and robots be adopted only with clinical evidence of patient benefit and safety, resisting hype and commercial pressure.",
+   "includes": "clinical validation; pre-market evaluation; adverse-event reporting; patient benefit criterion",
+   "excludes": "clinicians' authority goes to P031",
+   "kind": "procedural_requirement",
+   "scope": "both",
+   "jobin": "beneficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A053",
+     "A252",
+     "A259",
+     "A323",
+     "A334",
+     "T030",
+     "T097"
+    ],
+    "statements": 262,
+    "sources": 157
+   },
+   "draft_id": "P064"
+  },
+  {
+   "id": "P070",
+   "family": "F09",
+   "name": "special protection for children",
+   "definition": "The source holds that children require special protection from AI risks (including in schools and connected toys) in line with children's rights.",
+   "includes": "children's data; connected toys; age limits; safeguards for school AI",
+   "excludes": "sexual abuse material goes to P071",
+   "kind": "right_or_entitlement",
+   "scope": "general",
+   "jobin": "dignity",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A076",
+     "A133",
+     "A222",
+     "A351",
+     "A373",
+     "A402",
+     "T049",
+     "T064"
+    ],
+    "statements": 229,
+    "sources": 140
+   },
+   "draft_id": "P065"
+  },
+  {
+   "id": "P071",
+   "family": "F09",
+   "name": "no sexual abuse imagery or deepfakes",
+   "definition": "The source holds that AI must not be used to create sexual abuse material, non-consensual intimate or impersonating deepfakes, or child-like sex robots.",
+   "includes": "CSAM; non-consensual intimate imagery; digital replicas without consent; child-like sex dolls",
+   "excludes": "election deepfakes go to P088; labelling to P041",
+   "kind": "governance_principle",
+   "scope": "both",
+   "jobin": "dignity",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A182",
+     "A213",
+     "A223",
+     "A237",
+     "A293",
+     "A387"
+    ],
+    "statements": 189,
+    "sources": 111
+   },
+   "draft_id": "P066"
+  },
+  {
+   "id": "P072",
+   "family": "F09",
+   "name": "ai supports, not replaces, teachers",
+   "definition": "The source holds that AI in education must support teachers, who keep supervision, autonomy and the human relationship with learners.",
+   "includes": "teacher supervision; teacher autonomy; teacher training on AI",
+   "excludes": "student safeguards go to P070",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "freedom_and_autonomy",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A032",
+     "A085",
+     "A222",
+     "T080"
+    ],
+    "statements": 140,
+    "sources": 96
+   },
+   "draft_id": "P067"
+  },
+  {
+   "id": "P073",
+   "family": "F10",
+   "name": "meaningful human control over force",
+   "definition": "The source requires meaningful human control or human judgment over weapons and the use of force, as a condition on how such systems are designed and used.",
+   "includes": "meaningful human control; appropriate levels of human judgment; limits on targets, time and area of operation",
+   "excludes": "the moral claim that a machine must never decide to kill goes to P074; outright prohibition goes to P075 or P076",
+   "kind": "governance_principle",
+   "scope": "physical_ai_specific",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A021",
+     "A033",
+     "A046",
+     "A167",
+     "A197",
+     "A343",
+     "A412",
+     "T002",
+     "T006",
+     "T024",
+     "T032",
+     "T055",
+     "T062",
+     "T089",
+     "T091"
+    ],
+    "statements": 532,
+    "sources": 404
+   },
+   "draft_id": "P068"
+  },
+  {
+   "family": "F10",
+   "name": "no machine decision to kill",
+   "definition": "The source holds that it is wrong in itself for a machine to decide to take or endanger a human life: such decisions must never be delegated to machines, on grounds of human dignity, conscience or humanity.",
+   "includes": "no delegation of life-and-death decisions; digital dehumanisation; Martens clause and public conscience; killing reduced to data processing",
+   "excludes": "the operational requirement of human control goes to P073; a treaty ban goes to P075 or P076",
+   "kind": "ethical_value",
+   "scope": "physical_ai_specific",
+   "jobin": "dignity",
+   "origin": "thin_voice",
+   "id": "P074",
+   "support": {
+    "clusters": [
+     "A167",
+     "T091"
+    ],
+    "statements": 72,
+    "sources": 56
+   },
+   "draft_id": ""
+  },
+  {
+   "id": "P075",
+   "family": "F10",
+   "name": "ban fully autonomous weapons",
+   "definition": "The source calls for a general (often pre-emptive) ban on fully autonomous or lethal autonomous weapons, or for refusal to develop them.",
+   "includes": "pre-emptive ban; pledges by researchers and companies not to build them",
+   "excludes": "prohibition of specific categories only goes to P076",
+   "kind": "governance_principle",
+   "scope": "physical_ai_specific",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A007",
+     "T008",
+     "T024",
+     "T089"
+    ],
+    "statements": 109,
+    "sources": 83
+   },
+   "draft_id": "P069"
+  },
+  {
+   "id": "P076",
+   "family": "F10",
+   "name": "prohibit unpredictable or anti-personnel weapons",
+   "definition": "The source calls for prohibiting specific categories of autonomous weapons: those that are unpredictable or uncontrollable, cannot comply with IHL, or target people.",
+   "includes": "ICRC two-tier approach; ban on anti-personnel autonomous weapons; ban on systems that cannot be controlled",
+   "excludes": "a ban on all autonomous weapons goes to P075; the dignity objection as such to P074",
+   "kind": "governance_principle",
+   "scope": "physical_ai_specific",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A097",
+     "A147",
+     "A339",
+     "T078",
+     "T089"
+    ],
+    "statements": 210,
+    "sources": 152
+   },
+   "draft_id": "P070"
+  },
+  {
+   "id": "P077",
+   "family": "F10",
+   "name": "compliance with international humanitarian law",
+   "definition": "The source holds that autonomous weapons and military AI must comply with international humanitarian (and human rights) law, including legal review of new weapons.",
+   "includes": "distinction, proportionality, precaution; Article 36 weapons review; protection of civilians",
+   "excludes": "accountability for violations goes to P081",
+   "kind": "governance_principle",
+   "scope": "physical_ai_specific",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A134",
+     "A147",
+     "A227",
+     "A234",
+     "A291",
+     "A294",
+     "A309",
+     "T053",
+     "T055",
+     "T095"
+    ],
+    "statements": 243,
+    "sources": 197
+   },
+   "draft_id": "P071"
+  },
+  {
+   "id": "P078",
+   "family": "F10",
+   "name": "binding autonomous weapons treaty",
+   "definition": "The source calls for negotiating a new legally binding international instrument on autonomous weapons.",
+   "includes": "urgent treaty negotiations; instruments outside the CCW",
+   "excludes": "regulation through existing fora or political declarations goes to P079",
+   "kind": "policy_goal",
+   "scope": "physical_ai_specific",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A281",
+     "A400",
+     "T041"
+    ],
+    "statements": 77,
+    "sources": 66
+   },
+   "draft_id": "P072"
+  },
+  {
+   "id": "P079",
+   "family": "F10",
+   "name": "international arms control of military ai",
+   "definition": "The source calls for international rules, restraint or arms control on military AI through existing fora and consensus, and for avoiding an AI arms race.",
+   "includes": "CCW as forum; consensus-based normative framework; arms race prevention; no AI in nuclear command and control",
+   "excludes": "a new binding treaty goes to P078; the general commitment to peaceful use goes to P080",
+   "kind": "governance_principle",
+   "scope": "physical_ai_specific",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A033",
+     "A102",
+     "A328",
+     "A400",
+     "T024"
+    ],
+    "statements": 232,
+    "sources": 171
+   },
+   "draft_id": "P073"
+  },
+  {
+   "family": "F10",
+   "name": "technology for peace, not war",
+   "definition": "The source holds that AI and robots should be developed and used for peaceful purposes and to build peace among peoples, or rejects their militarisation as such.",
+   "includes": "exclusively peaceful use; AI for peace and fraternity; researchers' or companies' refusal of military work",
+   "excludes": "arms control arrangements go to P079; bans on autonomous weapons to P075 or P076",
+   "kind": "ethical_value",
+   "scope": "both",
+   "jobin": "non_maleficence",
+   "origin": "thin_voice",
+   "id": "P080",
+   "support": {
+    "clusters": [],
+    "statements": 0,
+    "sources": 0
+   },
+   "draft_id": ""
+  },
+  {
+   "id": "P081",
+   "family": "F10",
+   "name": "responsible, accountable military ai",
+   "definition": "The source requires military AI to be reliable, predictable, traceable and governable, and that states and commanders remain accountable for harms caused by autonomous weapons.",
+   "includes": "command responsibility; state responsibility; reliability and traceability principles for defence AI",
+   "excludes": "human control at the point of force goes to P073",
+   "kind": "governance_principle",
+   "scope": "physical_ai_specific",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A033",
+     "A131",
+     "A333",
+     "A381",
+     "A408",
+     "T055",
+     "T095"
+    ],
+    "statements": 324,
+    "sources": 214
+   },
+   "draft_id": "P074"
+  },
+  {
+   "id": "P082",
+   "family": "F10",
+   "name": "military advantage from ai and robots",
+   "definition": "The source holds that armed forces should adopt AI and robots to gain military advantage or reduce risk to personnel.",
+   "includes": "force multiplier; uncrewed systems; rapid acquisition",
+   "excludes": "national security in general goes to P084",
+   "kind": "policy_goal",
+   "scope": "physical_ai_specific",
+   "jobin": "none",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A033",
+     "A369",
+     "A408"
+    ],
+    "statements": 172,
+    "sources": 114
+   },
+   "draft_id": "P075"
+  },
+  {
+   "id": "P083",
+   "family": "F10",
+   "name": "no armed police or civilian robots",
+   "definition": "The source holds that police robots and drones, and general-purpose civilian robots, must not be armed or used to apply lethal force.",
+   "includes": "ban weaponised police robots; no autonomous weapons in law enforcement; no weapons on general-purpose robots or drones",
+   "excludes": "military autonomous weapons go to P075",
+   "kind": "governance_principle",
+   "scope": "physical_ai_specific",
+   "jobin": "non_maleficence",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A004",
+     "A158",
+     "A232",
+     "T016",
+     "T055",
+     "T068"
+    ],
+    "statements": 208,
+    "sources": 122
+   },
+   "draft_id": "P076"
+  },
+  {
+   "id": "P084",
+   "family": "F10",
+   "name": "national security",
+   "definition": "The source holds that AI governance should protect national security, critical infrastructure and strategic technology from adversaries.",
+   "includes": "export controls; counter-drone authority; protecting AI assets; resilient supply chains",
+   "excludes": "military use of AI goes to P082",
+   "kind": "policy_goal",
+   "scope": "general",
+   "jobin": "none",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A020",
+     "A074",
+     "A148",
+     "A149",
+     "A274",
+     "A327",
+     "A369"
+    ],
+    "statements": 261,
+    "sources": 220
+   },
+   "draft_id": "P077"
+  },
+  {
+   "id": "P085",
+   "family": "F11",
+   "name": "multi-stakeholder governance",
+   "definition": "The source holds that AI should be governed with the involvement of government, industry, academia, civil society and other stakeholders.",
+   "includes": "civil society involvement; co-regulation; shared stewardship",
+   "excludes": "involvement of the general public goes to P086; affected users in design to P087",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "solidarity",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A023",
+     "A111",
+     "A113",
+     "A159",
+     "A240",
+     "A326",
+     "A329",
+     "A390",
+     "T001",
+     "T018",
+     "T093"
+    ],
+    "statements": 388,
+    "sources": 341
+   },
+   "draft_id": "P078"
+  },
+  {
+   "id": "P086",
+   "family": "F11",
+   "name": "public participation and deliberation",
+   "definition": "The source requires that the public be consulted or take part in deliberation before AI or robots are deployed or rules are made.",
+   "includes": "public consultation; citizen panels; public input",
+   "excludes": "stakeholder bodies go to P085",
+   "kind": "procedural_requirement",
+   "scope": "general",
+   "jobin": "solidarity",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A047",
+     "A238",
+     "A240",
+     "A245",
+     "A331",
+     "A333",
+     "A334",
+     "T067",
+     "T074"
+    ],
+    "statements": 300,
+    "sources": 250
+   },
+   "draft_id": "P079"
+  },
+  {
+   "id": "P087",
+   "family": "F11",
+   "name": "participatory co-design with affected people",
+   "definition": "The source requires that the people affected by an AI system or robot (users, patients, workers, communities, disabled people) take part in its design.",
+   "includes": "co-design; nothing about us without us; lived experience; involving operators in design",
+   "excludes": "consultation on policy goes to P086",
+   "kind": "procedural_requirement",
+   "scope": "general",
+   "jobin": "solidarity",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A032",
+     "A043",
+     "A335",
+     "A345",
+     "A348",
+     "T001",
+     "T011",
+     "T094"
+    ],
+    "statements": 271,
+    "sources": 192
+   },
+   "draft_id": "P080"
+  },
+  {
+   "id": "P088",
+   "family": "F11",
+   "name": "protect democracy and information integrity",
+   "definition": "The source holds that AI must not undermine democratic institutions and values, and that AI-driven disinformation and election manipulation must be countered.",
+   "includes": "democratic values; disinformation; election deepfakes",
+   "excludes": "concentration of power goes to P089",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "none",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A024",
+     "A122",
+     "A136",
+     "A237",
+     "A288",
+     "A320",
+     "T020"
+    ],
+    "statements": 238,
+    "sources": 202
+   },
+   "draft_id": "P081"
+  },
+  {
+   "id": "P089",
+   "family": "F11",
+   "name": "curb concentrated tech power",
+   "definition": "The source holds that market concentration and the power of large technology companies over AI should be curbed through competition law or public oversight.",
+   "includes": "anti-monopoly; fair competition; no algorithmic collusion; public accountability of platforms",
+   "excludes": "SME burden relief goes to P114",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "justice_and_fairness",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A049",
+     "A122",
+     "A336",
+     "T027",
+     "T045"
+    ],
+    "statements": 173,
+    "sources": 150
+   },
+   "draft_id": "P082"
+  },
+  {
+   "id": "P090",
+   "family": "F11",
+   "name": "lawful, transparent government ai",
+   "definition": "The source requires that public authorities use AI only within the law and openly, with public registers or disclosure of the algorithms they use.",
+   "includes": "algorithm registers; lawful administrative decisions; public-sector accountability",
+   "excludes": "public-service improvement as a goal goes to P107",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "transparency",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A047",
+     "A074",
+     "A092",
+     "A143",
+     "A365",
+     "A367",
+     "A383",
+     "A396",
+     "A404"
+    ],
+    "statements": 415,
+    "sources": 376
+   },
+   "draft_id": "P083"
+  },
+  {
+   "id": "P091",
+   "family": "F11",
+   "name": "public trust in ai",
+   "definition": "The source holds that building or keeping public trust in AI is an aim of governance.",
+   "includes": "trust-based adoption; government building trust",
+   "excludes": "individual users' calibrated trust goes to P028",
+   "kind": "policy_goal",
+   "scope": "general",
+   "jobin": "trust",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A092",
+     "A196",
+     "A274",
+     "A366"
+    ],
+    "statements": 196,
+    "sources": 166
+   },
+   "draft_id": "P084"
+  },
+  {
+   "id": "P092",
+   "family": "F12",
+   "name": "national technological and data sovereignty",
+   "definition": "The source holds that a nation or region should control its own AI capabilities, compute, data and infrastructure and reduce dependence on foreign providers.",
+   "includes": "technological sovereignty; data residency; self-reliance; strategic autonomy",
+   "excludes": "Indigenous sovereignty goes to P095; Global South equity to P093",
+   "kind": "policy_goal",
+   "scope": "general",
+   "jobin": "none",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A019",
+     "A037",
+     "A095",
+     "A120",
+     "A127",
+     "A232",
+     "A272",
+     "A274",
+     "A292",
+     "A310",
+     "A311",
+     "A388",
+     "A393",
+     "T012",
+     "T027",
+     "T085"
+    ],
+    "statements": 613,
+    "sources": 470
+   },
+   "draft_id": "P085"
+  },
+  {
+   "id": "P093",
+   "family": "F12",
+   "name": "global south voice and equity",
+   "definition": "The source holds that African, Global South or developing countries must have a voice in global AI governance and an equitable share of AI's benefits, built on their own needs.",
+   "includes": "African-centred AI; developing countries' voice; regional sovereignty",
+   "excludes": "general international cooperation goes to P094",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "justice_and_fairness",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A044",
+     "A111",
+     "A244",
+     "T085"
+    ],
+    "statements": 176,
+    "sources": 140
+   },
+   "draft_id": "P086"
+  },
+  {
+   "id": "P094",
+   "family": "F12",
+   "name": "international cooperation and harmonisation",
+   "definition": "The source holds that states should cooperate internationally on AI governance and harmonise or make interoperable their rules and standards.",
+   "includes": "international cooperation; harmonisation; interoperability of frameworks; mutual recognition",
+   "excludes": "Global South voice goes to P093",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "solidarity",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A023",
+     "A111",
+     "A165",
+     "A240",
+     "A311",
+     "A327",
+     "A382",
+     "T001"
+    ],
+    "statements": 370,
+    "sources": 304
+   },
+   "draft_id": "P087"
+  },
+  {
+   "id": "P095",
+   "family": "F12",
+   "name": "indigenous data sovereignty",
+   "definition": "The source holds that Indigenous peoples have the right to govern data about them, their lands and their knowledge (CARE, OCAP, Maori data sovereignty).",
+   "includes": "Indigenous data governance; Indigenous language data; benefit sharing",
+   "excludes": "consent processes go to P096; participation and Treaty partnership to P097",
+   "kind": "right_or_entitlement",
+   "scope": "general",
+   "jobin": "freedom_and_autonomy",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A045",
+     "A125",
+     "A216",
+     "A331",
+     "A388",
+     "A403",
+     "T028",
+     "T060"
+    ],
+    "statements": 231,
+    "sources": 150
+   },
+   "draft_id": "P088"
+  },
+  {
+   "id": "P096",
+   "family": "F12",
+   "name": "free, prior and informed consent",
+   "definition": "The source requires free, prior and informed consent of affected peoples or communities before AI is developed or deployed on or with them.",
+   "includes": "FPIC; nation-to-nation consultation",
+   "excludes": "individual data consent goes to P050",
+   "kind": "right_or_entitlement",
+   "scope": "general",
+   "jobin": "freedom_and_autonomy",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A079",
+     "A331",
+     "T047"
+    ],
+    "statements": 54,
+    "sources": 51
+   },
+   "draft_id": "P089"
+  },
+  {
+   "id": "P097",
+   "family": "F12",
+   "name": "indigenous participation and treaty partnership",
+   "definition": "The source holds that Indigenous peoples should lead or take part in AI governance as partners, in line with self-determination and treaties (for example Te Tiriti o Waitangi).",
+   "includes": "Indigenous-led governance; Treaty partnership; self-determination and land rights",
+   "excludes": "data control goes to P095",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "freedom_and_autonomy",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A125",
+     "A331",
+     "A403",
+     "T019",
+     "T060",
+     "T085"
+    ],
+    "statements": 151,
+    "sources": 80
+   },
+   "draft_id": "P090"
+  },
+  {
+   "id": "P098",
+   "family": "F12",
+   "name": "culturally grounded ai and ethics",
+   "definition": "The source holds that AI and AI ethics should reflect local languages, cultures and value traditions (for example Ubuntu) rather than a single universal framework.",
+   "includes": "local languages; Pacific and African values; critique of universalist ethics",
+   "excludes": "national control of AI goes to P092",
+   "kind": "ethical_value",
+   "scope": "general",
+   "jobin": "solidarity",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A045",
+     "A176",
+     "A335",
+     "A368",
+     "T012",
+     "T018"
+    ],
+    "statements": 190,
+    "sources": 154
+   },
+   "draft_id": "P091"
+  },
+  {
+   "id": "P099",
+   "family": "F12",
+   "name": "religious ministry stays human",
+   "definition": "The source holds that religious roles (ministry, preaching, pastoral care, religious rulings) must not be taken over by AI.",
+   "includes": "no AI ministers; human mufti issues fatwas",
+   "excludes": "AI use consistent with faith values generally goes to P100",
+   "kind": "ethical_value",
+   "scope": "general",
+   "jobin": "dignity",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A050",
+     "T060",
+     "T075"
+    ],
+    "statements": 65,
+    "sources": 32
+   },
+   "draft_id": "P092"
+  },
+  {
+   "id": "P100",
+   "family": "F12",
+   "name": "ai use faithful to religious teaching",
+   "definition": "The source holds that AI should be developed and used in a way consistent with a religious tradition's teaching (covenant, imago Dei, stewardship, prohibitions on human-like forms).",
+   "includes": "respectful portrayal of religion; theological grounding of human worth",
+   "excludes": "religious roles go to P099",
+   "kind": "ethical_value",
+   "scope": "general",
+   "jobin": "dignity",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "A314",
+     "T050",
+     "T075",
+     "T081"
+    ],
+    "statements": 111,
+    "sources": 81
+   },
+   "draft_id": "P093"
+  },
+  {
+   "id": "P101",
+   "family": "F13",
+   "name": "minimise environmental footprint",
+   "definition": "The source requires that the environmental impacts of AI and machines (energy, water, emissions, land, noise, wildlife) be assessed and minimised.",
+   "includes": "low-carbon AI; data centre limits; drone noise; creation stewardship; durability, repair and recycling of machines; responsibility to future generations; wildlife and animals",
+   "excludes": "AI as a tool for sustainable development goes to P102",
+   "kind": "governance_principle",
+   "scope": "both",
+   "jobin": "sustainability",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A174",
+     "A192",
+     "A200",
+     "A279",
+     "A322",
+     "A331",
+     "A396",
+     "T027",
+     "T040",
+     "T057",
+     "T059",
+     "T075",
+     "T086"
+    ],
+    "statements": 426,
+    "sources": 333
+   },
+   "draft_id": "P094"
+  },
+  {
+   "id": "P102",
+   "family": "F13",
+   "name": "ai for sustainable development",
+   "definition": "The source holds that AI should be used to advance sustainable development and the SDGs.",
+   "includes": "inclusive sustainable growth; sustainable drone services",
+   "excludes": "reducing AI's own footprint goes to P101",
+   "kind": "policy_goal",
+   "scope": "general",
+   "jobin": "sustainability",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A095",
+     "A120",
+     "A174",
+     "A210"
+    ],
+    "statements": 168,
+    "sources": 136
+   },
+   "draft_id": "P095"
+  },
+  {
+   "id": "P103",
+   "family": "F13",
+   "name": "automated mobility for public benefit",
+   "definition": "The source holds that automated mobility should strengthen public transport, reduce congestion and serve equity and liveability.",
+   "includes": "public transport; less congestion; equity in mobility automation",
+   "excludes": "road safety goes to P019",
+   "kind": "policy_goal",
+   "scope": "physical_ai_specific",
+   "jobin": "sustainability",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A100",
+     "A304",
+     "T013"
+    ],
+    "statements": 54,
+    "sources": 49
+   },
+   "draft_id": "P096"
+  },
+  {
+   "id": "P104",
+   "family": "F14",
+   "name": "promote innovation and competitiveness",
+   "definition": "The source holds that AI innovation, adoption and competitiveness should be promoted, including national leadership and cross-sector collaboration.",
+   "includes": "economic growth; productivity; national AI leadership; support for SMEs and start-ups; investment in research",
+   "excludes": "weighing innovation against protection goes to P105; robotics industry to P106",
+   "kind": "policy_goal",
+   "scope": "general",
+   "jobin": "none",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A019",
+     "A095",
+     "A110",
+     "A121",
+     "A127",
+     "A145",
+     "A161",
+     "A171",
+     "A267",
+     "A268",
+     "A295",
+     "A311",
+     "A316",
+     "T012",
+     "T027"
+    ],
+    "statements": 503,
+    "sources": 431
+   },
+   "draft_id": "P097"
+  },
+  {
+   "id": "P105",
+   "family": "F14",
+   "name": "balance innovation and protection",
+   "definition": "The source holds that governance must balance the benefits of AI and innovation against risks and the protection of rights and safety.",
+   "includes": "harness opportunities while managing risks; weigh benefits against risks",
+   "excludes": "a one-sided call for promotion goes to P104",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "none",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A000",
+     "A070",
+     "A122",
+     "A149",
+     "A181",
+     "A187",
+     "A202",
+     "A311",
+     "A334",
+     "A378"
+    ],
+    "statements": 463,
+    "sources": 426
+   },
+   "draft_id": "P098"
+  },
+  {
+   "id": "P106",
+   "family": "F14",
+   "name": "promote robotics, drone and av industries",
+   "definition": "The source holds that the state should promote the robotics, drone or automated vehicle industry and speed up deployment.",
+   "includes": "industrial policy for robots; drone industry growth; pilots and procurement; enabling infrastructure (roads, airspace, connectivity)",
+   "excludes": "general AI innovation goes to P104",
+   "kind": "policy_goal",
+   "scope": "physical_ai_specific",
+   "jobin": "none",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A064",
+     "A116",
+     "A120",
+     "A240",
+     "A245",
+     "A319",
+     "T057"
+    ],
+    "statements": 318,
+    "sources": 228
+   },
+   "draft_id": "P099"
+  },
+  {
+   "id": "P107",
+   "family": "F14",
+   "name": "ai to improve public services",
+   "definition": "The source holds that governments should adopt AI to improve public services, efficiency or access to justice.",
+   "includes": "public-sector adoption; efficiency of courts; AI tools for policing",
+   "excludes": "lawful use and transparency go to P090",
+   "kind": "policy_goal",
+   "scope": "general",
+   "jobin": "beneficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A157",
+     "A190",
+     "A383",
+     "A401"
+    ],
+    "statements": 218,
+    "sources": 170
+   },
+   "draft_id": "P100"
+  },
+  {
+   "id": "P108",
+   "family": "F14",
+   "name": "ai literacy and lifelong skills",
+   "definition": "The source holds that people should acquire AI literacy and digital skills through education and lifelong learning.",
+   "includes": "critical AI literacy; workforce upskilling; digital skills; public education",
+   "excludes": "retraining of displaced workers goes to P057",
+   "kind": "policy_goal",
+   "scope": "general",
+   "jobin": "beneficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A032",
+     "A054",
+     "A092",
+     "A211",
+     "A212",
+     "A233",
+     "A245",
+     "A397",
+     "A398",
+     "T012",
+     "T017",
+     "T079",
+     "T080"
+    ],
+    "statements": 536,
+    "sources": 460
+   },
+   "draft_id": "P101"
+  },
+  {
+   "family": "F14",
+   "name": "open science and open source",
+   "definition": "The source holds that AI research, models, software or tools should be open (open source, open science, open access) so that knowledge is shared, scrutinised and built on.",
+   "includes": "open-source models; open research; shared testbeds and benchmarks; open access to publicly funded research",
+   "excludes": "open government data and data commons go to P055; open technical standards to P120",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "none",
+   "origin": "common",
+   "id": "P109",
+   "support": {
+    "clusters": [
+     "A161"
+    ],
+    "statements": 56,
+    "sources": 49
+   },
+   "draft_id": ""
+  },
+  {
+   "family": "F14",
+   "name": "research integrity and professional ethics",
+   "definition": "The source requires that AI and robotics research and engineering be carried out ethically and rigorously: ethics review, protection of research participants, honest and reproducible reporting, and professional codes of conduct for researchers and engineers.",
+   "includes": "research ethics review; responsible research and innovation; codes of ethics for roboticists and engineers; scientific rigour",
+   "excludes": "ethics of the deployed system goes to P006; clinical evidence for medical products to P069",
+   "kind": "procedural_requirement",
+   "scope": "general",
+   "jobin": "responsibility",
+   "origin": "common",
+   "id": "P110",
+   "support": {
+    "clusters": [
+     "A024",
+     "A045"
+    ],
+    "statements": 51,
+    "sources": 49
+   },
+   "draft_id": ""
+  },
+  {
+   "id": "P111",
+   "family": "F15",
+   "name": "risk-tiered regulation",
+   "definition": "The source holds that regulation should be proportionate to risk, with stricter requirements for high-risk AI.",
+   "includes": "risk-based approach; high-risk requirements; proportionality; risk-proportionate drone categories",
+   "excludes": "outright bans go to P112; light-touch preference to P114",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "none",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A010",
+     "A025",
+     "A062",
+     "A146",
+     "A152",
+     "A163",
+     "A173",
+     "A415",
+     "A419",
+     "T042",
+     "T065"
+    ],
+    "statements": 488,
+    "sources": 417
+   },
+   "draft_id": "P102"
+  },
+  {
+   "id": "P112",
+   "family": "F15",
+   "name": "prohibit unacceptable ai practices",
+   "definition": "The source holds that certain AI practices (such as social scoring or manipulation) should be prohibited outright as red lines.",
+   "includes": "unacceptable-risk practices; social scoring; manipulative AI; red lines",
+   "excludes": "mass surveillance and emotion recognition go to P053",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A105",
+     "A128",
+     "A198",
+     "A297",
+     "A415",
+     "T025",
+     "T042",
+     "T045"
+    ],
+    "statements": 202,
+    "sources": 184
+   },
+   "draft_id": "P103"
+  },
+  {
+   "id": "P113",
+   "family": "F15",
+   "name": "binding law over self-regulation",
+   "definition": "The source holds that AI must be governed by binding law with enforcement rather than voluntary codes or self-regulation, without broad exemptions.",
+   "includes": "hard law; no exemptions for government or security; governments should regulate",
+   "excludes": "the opposite preference goes to P114",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "none",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A173",
+     "A282",
+     "A313",
+     "A336",
+     "A415",
+     "T021",
+     "T027",
+     "T045",
+     "T093"
+    ],
+    "statements": 388,
+    "sources": 341
+   },
+   "draft_id": "P104"
+  },
+  {
+   "id": "P114",
+   "family": "F15",
+   "name": "innovation-friendly, proportionate regulation",
+   "definition": "The source holds that AI regulation should be light-touch, technology-neutral, flexible or principles-based, avoid hindering innovation and spare small firms disproportionate burdens.",
+   "includes": "soft law first; regulate only where needed; technology neutrality; SME relief",
+   "excludes": "binding law preference goes to P113",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "none",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A011",
+     "A023",
+     "A049",
+     "A120",
+     "A121",
+     "A122",
+     "A140",
+     "A163",
+     "A173",
+     "A282",
+     "A283",
+     "A313",
+     "A348",
+     "A353",
+     "A369",
+     "A371",
+     "A419"
+    ],
+    "statements": 735,
+    "sources": 653
+   },
+   "draft_id": "P105"
+  },
+  {
+   "id": "P115",
+   "family": "F15",
+   "name": "adapt law to new technology",
+   "definition": "The source holds that existing law should be clarified or updated so that it applies to AI with legal certainty.",
+   "includes": "legal certainty; updating legal concepts; existing law first",
+   "excludes": "dedicated robot or vehicle law goes to P116",
+   "kind": "governance_principle",
+   "scope": "general",
+   "jobin": "none",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A140",
+     "A148",
+     "A179",
+     "A238",
+     "A341",
+     "A350",
+     "A353",
+     "A379",
+     "A409"
+    ],
+    "statements": 374,
+    "sources": 350
+   },
+   "draft_id": "P106"
+  },
+  {
+   "id": "P116",
+   "family": "F15",
+   "name": "dedicated law for autonomous machines",
+   "definition": "The source holds that robots, automated vehicles or drones need a dedicated legal framework that defines their status and conditions of operation.",
+   "includes": "robot law; automated driving acts; drone frameworks",
+   "excludes": "AI law in general goes to P115",
+   "kind": "governance_principle",
+   "scope": "physical_ai_specific",
+   "jobin": "none",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A038",
+     "A051",
+     "A087",
+     "A276",
+     "A324",
+     "A369"
+    ],
+    "statements": 266,
+    "sources": 205
+   },
+   "draft_id": "P107"
+  },
+  {
+   "id": "P117",
+   "family": "F15",
+   "name": "uniform national rules",
+   "definition": "The source holds that rules for AI or autonomous machines should be uniform at national or federal level, pre-empting local or state rules.",
+   "includes": "pre-emption; no local bans; exclusive state regulation",
+   "excludes": "the opposite position goes to P118",
+   "kind": "governance_principle",
+   "scope": "both",
+   "jobin": "none",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A008",
+     "A038",
+     "A064",
+     "A090",
+     "A116",
+     "A120",
+     "A232",
+     "A238",
+     "A276",
+     "A313"
+    ],
+    "statements": 393,
+    "sources": 297
+   },
+   "draft_id": "P108"
+  },
+  {
+   "id": "P118",
+   "family": "F15",
+   "name": "preserve state and local authority",
+   "definition": "The source holds that states, cities and communities must keep authority to set stricter rules for AI and autonomous machines in their territory.",
+   "includes": "no federal pre-emption; city control of streets; community oversight",
+   "excludes": "national uniformity goes to P117",
+   "kind": "governance_principle",
+   "scope": "both",
+   "jobin": "none",
+   "origin": "thin_voice",
+   "support": {
+    "clusters": [
+     "T054",
+     "T061",
+     "T093"
+    ],
+    "statements": 68,
+    "sources": 46
+   },
+   "draft_id": "P109"
+  },
+  {
+   "id": "P119",
+   "family": "F16",
+   "name": "authorisation, licensing and registration",
+   "definition": "The source requires prior authorisation, permits, licensing or registration of AI systems, machines or their operators, with power to suspend or revoke.",
+   "includes": "drone registration and remote ID; operator certification and training; AV permits; permit revocation",
+   "excludes": "testing permits go to P123",
+   "kind": "procedural_requirement",
+   "scope": "both",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A003",
+     "A035",
+     "A038",
+     "A060",
+     "A064",
+     "A080",
+     "A087",
+     "A088",
+     "A090",
+     "A116",
+     "A213",
+     "A230",
+     "A273",
+     "A279",
+     "A301",
+     "A305",
+     "A321",
+     "A345",
+     "A349",
+     "A352",
+     "A374",
+     "A398",
+     "T099"
+    ],
+    "statements": 725,
+    "sources": 547
+   },
+   "draft_id": "P110"
+  },
+  {
+   "id": "P120",
+   "family": "F16",
+   "name": "technical standards",
+   "definition": "The source holds that AI systems or machines should meet technical standards, including mandatory safety standards for robots and vehicles and open, interoperable standards.",
+   "includes": "harmonised standards; robot safety standards; vehicle safety standards; open interfaces",
+   "excludes": "third-party checking against standards goes to P121",
+   "kind": "procedural_requirement",
+   "scope": "both",
+   "jobin": "none",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A036",
+     "A048",
+     "A063",
+     "A071",
+     "A116",
+     "A160",
+     "A166",
+     "A168",
+     "A184",
+     "A189",
+     "A296",
+     "A313",
+     "A340",
+     "A382",
+     "A407",
+     "A409"
+    ],
+    "statements": 548,
+    "sources": 469
+   },
+   "draft_id": "P111"
+  },
+  {
+   "id": "P121",
+   "family": "F16",
+   "name": "certification and conformity assessment",
+   "definition": "The source requires that AI systems or machines be certified or undergo conformity assessment or type approval before being placed on the market.",
+   "includes": "type approval; independent certification; manufacturer conformity duties; recalls",
+   "excludes": "independent audits of AI in use go to P126",
+   "kind": "procedural_requirement",
+   "scope": "both",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A036",
+     "A086",
+     "A117",
+     "A135",
+     "A140",
+     "A156",
+     "A364",
+     "A369",
+     "T034"
+    ],
+    "statements": 271,
+    "sources": 237
+   },
+   "draft_id": "P112"
+  },
+  {
+   "id": "P122",
+   "family": "F16",
+   "name": "lifecycle testing and monitoring",
+   "definition": "The source requires that AI systems and machines be tested, verified and validated before deployment and monitored in use.",
+   "includes": "pre-deployment testing; verification and validation; red-teaming; post-market monitoring",
+   "excludes": "permits for testing on public roads go to P123",
+   "kind": "procedural_requirement",
+   "scope": "both",
+   "jobin": "non_maleficence",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A000",
+     "A053",
+     "A063",
+     "A106",
+     "A114",
+     "A117",
+     "A190",
+     "A199",
+     "A209",
+     "A247",
+     "A253",
+     "A327",
+     "A358",
+     "A360",
+     "A392",
+     "A416"
+    ],
+    "statements": 695,
+    "sources": 545
+   },
+   "draft_id": "P113"
+  },
+  {
+   "id": "P123",
+   "family": "F16",
+   "name": "testing permits and sandboxes",
+   "definition": "The source supports or requires permitted real-world trials and regulatory sandboxes under safeguards before full deployment.",
+   "includes": "road-testing permits; phased testing; sandboxes; public notice of trials",
+   "excludes": "testing as a general obligation goes to P122",
+   "kind": "procedural_requirement",
+   "scope": "both",
+   "jobin": "none",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A031",
+     "A042",
+     "A064",
+     "A154",
+     "A250",
+     "A285",
+     "A360"
+    ],
+    "statements": 260,
+    "sources": 198
+   },
+   "draft_id": "P114"
+  },
+  {
+   "id": "P124",
+   "family": "F16",
+   "name": "incident reporting and data recorders",
+   "definition": "The source requires reporting and investigation of incidents and accidents, event data recording, and emergency response arrangements.",
+   "includes": "mandatory crash reporting; event data recorders; black boxes for robots; no-blame investigation; first responder interaction",
+   "excludes": "logs for general traceability go to P040",
+   "kind": "procedural_requirement",
+   "scope": "both",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A000",
+     "A004",
+     "A064",
+     "A090",
+     "A103",
+     "A106",
+     "A142",
+     "A156",
+     "A209",
+     "A252",
+     "A269",
+     "A293",
+     "A307",
+     "A352",
+     "A392",
+     "T026"
+    ],
+    "statements": 523,
+    "sources": 395
+   },
+   "draft_id": "P115"
+  },
+  {
+   "id": "P125",
+   "family": "F16",
+   "name": "mandatory insurance",
+   "definition": "The source requires compulsory insurance (or compensation funds) for operators or owners of AI systems or autonomous machines.",
+   "includes": "third-party liability insurance; compensation funds",
+   "excludes": "compensation rights go to P036",
+   "kind": "procedural_requirement",
+   "scope": "both",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A090",
+     "A180",
+     "A205",
+     "A259",
+     "A270",
+     "A299"
+    ],
+    "statements": 190,
+    "sources": 136
+   },
+   "draft_id": "P116"
+  },
+  {
+   "id": "P126",
+   "family": "F16",
+   "name": "impact assessment and audit",
+   "definition": "The source requires assessment of AI risks or impacts on rights and society before or during deployment, or independent audit.",
+   "includes": "rights impact assessment; DPIA; lifecycle risk management; third-party audit; human rights due diligence",
+   "excludes": "conformity assessment for market access goes to P121",
+   "kind": "procedural_requirement",
+   "scope": "general",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A003",
+     "A072",
+     "A082",
+     "A096",
+     "A108",
+     "A153",
+     "A204",
+     "A338",
+     "A344",
+     "A361",
+     "A414",
+     "T000",
+     "T043",
+     "T071"
+    ],
+    "statements": 390,
+    "sources": 362
+   },
+   "draft_id": "P117"
+  },
+  {
+   "family": "F16",
+   "name": "public procurement conditions",
+   "definition": "The source requires or proposes that public bodies use procurement rules or purchasing conditions (standards, assessments, contract clauses) to make the AI and machines they buy safe, lawful and accountable.",
+   "includes": "procurement standards; contract clauses; vendor requirements; buy only assessed systems",
+   "excludes": "government adoption of AI as a goal goes to P107; openness about government use to P090",
+   "kind": "procedural_requirement",
+   "scope": "general",
+   "jobin": "responsibility",
+   "origin": "common",
+   "id": "P127",
+   "support": {
+    "clusters": [],
+    "statements": 0,
+    "sources": 0
+   },
+   "draft_id": ""
+  },
+  {
+   "id": "P128",
+   "family": "F16",
+   "name": "capable regulators and enforcement",
+   "definition": "The source requires capable, coordinated and independent oversight bodies and effective enforcement, sanctions and penalties.",
+   "includes": "regulator capacity; coordination; independent oversight body; penalties",
+   "excludes": "legal frameworks themselves go to P115",
+   "kind": "procedural_requirement",
+   "scope": "general",
+   "jobin": "responsibility",
+   "origin": "common",
+   "support": {
+    "clusters": [
+     "A000",
+     "A023",
+     "A055",
+     "A087",
+     "A116",
+     "A140",
+     "A232",
+     "A238",
+     "A240",
+     "A265",
+     "A293",
+     "A333",
+     "A341",
+     "A382",
+     "T001",
+     "T054",
+     "T058",
+     "T098"
+    ],
+    "statements": 642,
+    "sources": 522
+   },
+   "draft_id": "P118"
+  }
+ ]
+}

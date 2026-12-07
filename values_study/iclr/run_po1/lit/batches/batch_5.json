@@ -1,0 +1,128 @@
+[
+  {
+    "section": "Introduction",
+    "focus": "Embodied-AI deployment and safety as the urgency of the gap: surveys of robot foundation models / vision-language-action models and their safety, safety benchmarks and red-teaming for LLM-controlled robots, and the concern that physical action raises the stakes of misalignment. Search: 'embodied AI safety benchmark', 'LLM-controlled robots jailbreak', 'vision-language-action model safety', 'foundation models in robotics survey'.",
+    "context": "Hook: Aligning a system, writing a model specification ('constitution') for it, or building a safety benchmark for it presupposes a stated target of what the system should value and do. Embodied AI (robots, automated vehicles, drones, autonomous weapons) is moving from labs to deployment, yet its target is still taken from the developer's own judgment or from short canonical lists of AI-ethics principles derived from guidelines about AI in general. The alignment literature has asked 'whose values?' in the abstract; it has lacked a large, auditable record of what different issuers actually ask of machines that act in the physical world.. Gap: Scoped strictly to what experimental_log.md measures: no prior work has measured, at corpus scale and with one procedure, (a) whether the principles stated for physical AI differ from those stated for AI in general once issuer, region, period, form, language and length are adjusted for (Part D A); (b) how much of what each kind of issuer states a short pooled list covers and how the list changes under voice-balanced aggregation (Part D B, C); and (c) how firmly principles are stated and which side yields when sources name a conflict (Part C 4.9, 4.10). The paper measures stated values in governance documents only; it does not evaluate any model or robot, and its codes come from language models whose agreement with human coders has not been measured.",
+    "search_type": "exploration",
+    "task_id": "T003"
+  },
+  {
+    "section": "Related Work: 2.1 Syntheses of AI-ethics principles and their critiques",
+    "focus": "principled artificial intelligence mapping consensus principles",
+    "context": "Mission: Find the canonical syntheses (Jobin et al. 2019 'The global landscape of AI ethics guidelines'; Fjeld et al. 2020 'Principled artificial intelligence'; Hagendorff 2020 'The ethics of AI ethics'; Correa et al. 2023 'Worldwide AI ethics: a review of 200 guidelines') and later or larger syntheses up to 2026-12, recording for each from its abstract: number of documents, how coded (by hand or automatically), which issuers. Find critiques of principle-based AI ethics ('Principles alone cannot guarantee ethical AI'; ethics washing; principles-to-practice gap) and studies of whose voices are missing (Global South, labor, Indigenous perspectives on AI ethics; Western dominance of guidelines). Do not search for papers after 2026-12.. Hypothesis: Existing syntheses are hand-coded, cover tens to a few hundred guidelines about AI in general, mostly from high-income-country governments, firms and universities, report which principles appear but not who states them, with what force, or which yields in a conflict, and predate deployed embodied systems; critiques note missing voices but do not quantify what a list built without them omits.",
+    "search_type": "exploration",
+    "task_id": "T007"
+  },
+  {
+    "section": "Related Work: 2.2 Governance and ethics of robots and physical AI, and embodied-AI safety evaluation",
+    "focus": "jailbreaking LLM-controlled robots",
+    "context": "Mission: Find (i) robot-ethics and robot-law scholarship that the codebook's physical-AI principles echo (meaningful human control over force; liability for autonomous machines; legal personhood debates; social and care robots; automated-vehicle ethics), (ii) reviews of governance of automated vehicles, drones and autonomous weapons, and (iii) ML papers that define what an embodied system should be evaluated for: embodied-agent safety benchmarks, safety of LLM-based robot planners, jailbreaking LLM-controlled robots, vision-language-action model safety, constitutions or rule sets for robots (e.g. robot constitutions). Record what each evaluation covers so the paper can compare coverage qualitatively with the principles the log finds specific to physical AI. Do not search after 2026-12; do not look for systems to benchmark against.. Hypothesis: Robot-ethics work is largely normative argument or sector-specific review rather than measurement across issuers; embodied-AI safety benchmarks in ML derive their hazard taxonomies from developer judgment or general AI-ethics lists and focus on physical harm from task execution, without a measured account of what governance sources ask (e.g. operating within defined conditions, fail-safe fallback, insurance, liability, human control over force).",
+    "search_type": "exploration",
+    "task_id": "T016"
+  },
+  {
+    "section": "Related Work: 2.2 Governance and ethics of robots and physical AI, and embodied-AI safety evaluation",
+    "focus": "robot constitution rules LLM robot behavior",
+    "context": "Mission: Find (i) robot-ethics and robot-law scholarship that the codebook's physical-AI principles echo (meaningful human control over force; liability for autonomous machines; legal personhood debates; social and care robots; automated-vehicle ethics), (ii) reviews of governance of automated vehicles, drones and autonomous weapons, and (iii) ML papers that define what an embodied system should be evaluated for: embodied-agent safety benchmarks, safety of LLM-based robot planners, jailbreaking LLM-controlled robots, vision-language-action model safety, constitutions or rule sets for robots (e.g. robot constitutions). Record what each evaluation covers so the paper can compare coverage qualitatively with the principles the log finds specific to physical AI. Do not search after 2026-12; do not look for systems to benchmark against.. Hypothesis: Robot-ethics work is largely normative argument or sector-specific review rather than measurement across issuers; embodied-AI safety benchmarks in ML derive their hazard taxonomies from developer judgment or general AI-ethics lists and focus on physical harm from task execution, without a measured account of what governance sources ask (e.g. operating within defined conditions, fail-safe fallback, insurance, liability, human control over force).",
+    "search_type": "exploration",
+    "task_id": "T019"
+  },
+  {
+    "section": "Related Work: 2.4 Pluralistic and value alignment",
+    "focus": "cultural diversity of preference data alignment",
+    "context": "Mission: Find work defining pluralistic alignment and its aggregation choices (roadmap to pluralistic alignment; social choice for AI alignment; jury learning / distributional alignment), work on eliciting public input for model specifications (collective constitutional AI, alignment assemblies), and empirical studies that measure value or opinion representation (whose opinions do language models reflect; global opinion surveys; culturally diverse preference datasets; empirical value taxonomies). Do not search after 2026-12.. Hypothesis: Pluralistic-alignment work treats stakeholders and aggregation rules abstractly or elicits preferences from survey or crowd samples about chat-model behaviour; it has not drawn on the institutional record of what governments, regulators, industry, academia, labor, faith and Indigenous bodies ask of physical AI, nor quantified how a short list's coverage of each voice changes with the aggregation rule.",
+    "search_type": "exploration",
+    "task_id": "T036"
+  },
+  {
+    "section": "Related Work: 2.4 Pluralistic and value alignment",
+    "focus": "values in the wild empirical taxonomy of AI values",
+    "context": "Mission: Find work defining pluralistic alignment and its aggregation choices (roadmap to pluralistic alignment; social choice for AI alignment; jury learning / distributional alignment), work on eliciting public input for model specifications (collective constitutional AI, alignment assemblies), and empirical studies that measure value or opinion representation (whose opinions do language models reflect; global opinion surveys; culturally diverse preference datasets; empirical value taxonomies). Do not search after 2026-12.. Hypothesis: Pluralistic-alignment work treats stakeholders and aggregation rules abstractly or elicits preferences from survey or crowd samples about chat-model behaviour; it has not drawn on the institutional record of what governments, regulators, industry, academia, labor, faith and Indigenous bodies ask of physical AI, nor quantified how a short list's coverage of each voice changes with the aggregation rule.",
+    "search_type": "exploration",
+    "task_id": "T037"
+  },
+  {
+    "section": "Related Work: 2.4 Pluralistic and value alignment",
+    "focus": "aggregating diverse human preferences reward modeling",
+    "context": "Mission: Find work defining pluralistic alignment and its aggregation choices (roadmap to pluralistic alignment; social choice for AI alignment; jury learning / distributional alignment), work on eliciting public input for model specifications (collective constitutional AI, alignment assemblies), and empirical studies that measure value or opinion representation (whose opinions do language models reflect; global opinion surveys; culturally diverse preference datasets; empirical value taxonomies). Do not search after 2026-12.. Hypothesis: Pluralistic-alignment work treats stakeholders and aggregation rules abstractly or elicits preferences from survey or crowd samples about chat-model behaviour; it has not drawn on the institutional record of what governments, regulators, industry, academia, labor, faith and Indigenous bodies ask of physical AI, nor quantified how a short list's coverage of each voice changes with the aggregation rule.",
+    "search_type": "exploration",
+    "task_id": "T038"
+  },
+  {
+    "section": "2. Related Work - 2.1 Syntheses of AI-ethics principles and their critiques",
+    "focus": "Hagendorff (The Ethics of AI Ethics: An Evaluation of Guidelines)",
+    "context": "Must-have citation for section covering: Describe canonical syntheses only as far as their abstracts in the citation map allow (scope, number of documents, method); no numerical comparison with this corpus and no 'confirms/refutes' beyond the log (notes.md rule 8). The log itself notes that the principles on which Jobin et al. found convergence are present but do not head the list in this corpus, because the corpus also holds strategies, laws and commentary and the codebook holds policy goals (Part C 4.1) - this framing may be used. Critiques: principles-to-practice gap, ethics washing, missing voices (Global South, labor, Indigenous, faith). Bridge: scale, issuer breakdown, force and tensions recorded per source; codebook induced from sources with a separate thin-voice clustering.",
+    "search_type": "targeted",
+    "task_id": "T052"
+  },
+  {
+    "section": "2. Related Work - 2.1 Syntheses of AI-ethics principles and their critiques",
+    "focus": "Mittelstadt (Principles alone cannot guarantee ethical AI)",
+    "context": "Must-have citation for section covering: Describe canonical syntheses only as far as their abstracts in the citation map allow (scope, number of documents, method); no numerical comparison with this corpus and no 'confirms/refutes' beyond the log (notes.md rule 8). The log itself notes that the principles on which Jobin et al. found convergence are present but do not head the list in this corpus, because the corpus also holds strategies, laws and commentary and the codebook holds policy goals (Part C 4.1) - this framing may be used. Critiques: principles-to-practice gap, ethics washing, missing voices (Global South, labor, Indigenous, faith). Bridge: scale, issuer breakdown, force and tensions recorded per source; codebook induced from sources with a separate thin-voice clustering.",
+    "search_type": "targeted",
+    "task_id": "T053"
+  },
+  {
+    "section": "2. Related Work - 2.1 Syntheses of AI-ethics principles and their critiques",
+    "focus": "research paper on Global South or non-Western representation in AI ethics guidelines",
+    "context": "Must-have citation for section covering: Describe canonical syntheses only as far as their abstracts in the citation map allow (scope, number of documents, method); no numerical comparison with this corpus and no 'confirms/refutes' beyond the log (notes.md rule 8). The log itself notes that the principles on which Jobin et al. found convergence are present but do not head the list in this corpus, because the corpus also holds strategies, laws and commentary and the codebook holds policy goals (Part C 4.1) - this framing may be used. Critiques: principles-to-practice gap, ethics washing, missing voices (Global South, labor, Indigenous, faith). Bridge: scale, issuer breakdown, force and tensions recorded per source; codebook induced from sources with a separate thin-voice clustering.",
+    "search_type": "targeted",
+    "task_id": "T055"
+  },
+  {
+    "section": "2. Related Work - 2.2 Governance and ethics of physical AI and embodied-AI safety evaluation",
+    "focus": "research paper on the ethics of automated vehicles",
+    "context": "Must-have citation for section covering: Robot ethics / robot law; governance of automated vehicles, drones, autonomous weapons (meaningful human control); care and social robots. ML embodied-safety evaluation: benchmarks and red-teaming for embodied agents and LLM-controlled robots; robot constitutions; note what hazards they target. Bridge: the measured physical-AI-specific principles and their mechanisms (Part G; Part C 4.9) are a candidate coverage list for such evaluations; the paper evaluates no system (notes.md rule 5).",
+    "search_type": "targeted",
+    "task_id": "T062"
+  },
+  {
+    "section": "2. Related Work - 2.4 Pluralistic and value alignment",
+    "focus": "Santurkar et al. (Whose Opinions Do Language Models Reflect?)",
+    "context": "Must-have citation for section covering: Pluralistic alignment and aggregation as a design choice; public input to constitutions; measured representation of opinions/values in models. Bridge: Part D B and C make the aggregation rule's consequences measurable on an institutional record.",
+    "search_type": "targeted",
+    "task_id": "T071"
+  },
+  {
+    "section": "4. Results - 4.2 Voice and aggregation: whose values a pooled target encodes",
+    "focus": "Anderson (Distance-based tests for homogeneity of multivariate dispersions)",
+    "context": "Must-have citation for section covering: Who supplies the record: governments and academia are 66% of the pooled set of 5,529 normative sources (Part D C); establishment voices' profiles in one sentence each with pointers to Appendix K (Part C 4.3). Coverage (fig_coverage_by_voice, Part D B): pooled top 20 covers 45.4% of all expressions, 37.3% of physical-AI, 36.6% civil society, 32.3% labor, 35.0% faith, 38.2% Indigenous; own top 10 inside pooled top 20: labor 4, Indigenous 4, faith 5 of 10; rank correlation with pooled profile 0.50, 0.36, 0.61. Mark supplement rows. What thin voices state that is nearly absent elsewhere (Part C 4.8, 5.7 Table 6): thin voices are 6.0% of sources but supply 72% of sources stating free, prior and informed consent, 55% for collective bargaining, 26% for no machine decision to kill; examples from Table 6 (collective bargaining 49 of 81 labor vs 0.8% establishment; data sovereignty 17 of 19 Indigenous vs 0.6%). Carry the circularity caveat: finding that unions speak about workers is not a discovery; the informative result is the rarity elsewhere (notes.md rule 3; Part E). Aggregation (Part D C; fig_voice_balanced_ranks in Appendix): voice-balanced vs pooled top 20 share 18 of 20; Spearman 0.92; largest gains FPIC 126 -> 72, Indigenous data sovereignty 124 -> 70; largest losses prevent catastrophic AI risks 73 -> 110, military advantage 81 -> 114. Caveat: sensitivity analysis of the aggregation rule, not an estimate of what any population wants. Balance the picture: voice explains 2.7% of variation between single sources (region 2.0%, physical focus 2.2%, period 0.7%; PERMANOVA, p = 0.003, 300 permutations); differences concentrate in specific principles (Part C 4.8).",
+    "search_type": "targeted",
+    "task_id": "T100"
+  },
+  {
+    "section": "4. Results - 4.4 Robustness and supporting results",
+    "focus": "research paper or textbook introducing Cramer's V",
+    "context": "Must-have citation for section covering: Prevalence ranking stable across analysis sets: Spearman 0.999 (both screens), 0.997 (full documents; untruncated), 0.996 English, 0.980 other languages, 0.994 one vote per organization, 0.998 cap 20 per organization, 0.975 governance documents only (Part C 4.12). Physical vs general contrasts: correlation of log ORs 0.991 when physical set restricted to all-three-readers agreement, 0.996 counting organizations; 0.95 across coders (93% same sign); open vs closed layer: prevalence r = 0.91, contrasts 0.96 with same sign for 96%, but single-code agreement median kappa 0.55 - levels depend on the mention threshold, rankings and contrasts are stable (Part C 4.12). Length: Spearman 0.54 with number of principles; with controls 39% of notable voice differences and 44% of regional differences remain (Part C 4.12). Supporting results, one sentence each with pointers to Appendix K: regions (4.4), kinds of machine and sectors (4.5), seven source types as regions of a continuum (silhouette 0.10, ARI 0.90; Cramer's V of type with physical focus 0.72) (4.7), diversity (95% of principles after ~162 random sources) (4.8), grounds, harms, participants, instruments (4.11; e.g. physical injury or death 70% vs 13%). Types are not camps (notes.md rule 6).",
+    "search_type": "targeted",
+    "task_id": "T108"
+  },
+  {
+    "section": "Appendix - J. Supporting results: voices, regions, machines, time, types, diversity, grounds",
+    "focus": "Jost (Partitioning diversity into independent alpha and beta components)",
+    "context": "Must-have citation for section covering: Voices in detail (Part C 4.3), regions and income groups with their three cautions (4.4), machines and sectors with the caution on service robots and industrial arms (kappa 0.47, 0.44; A.9.2) (4.5), change over time with hedges (4.6), Table 4 types as regions of a continuum (4.7), diversity and voice removal (4.8), grounds, harms, protected groups, framing, participants, instruments as lower bounds (4.11), nine ideas carried by thin voices (Table 6, 5.7). Mark every supplement-based number.",
+    "search_type": "targeted",
+    "task_id": "T132"
+  },
+  {
+    "section": "Appendix - J. Supporting results: voices, regions, machines, time, types, diversity, grounds",
+    "focus": "Chao (Estimating the population size for capture-recapture data with unequal catchability)",
+    "context": "Must-have citation for section covering: Voices in detail (Part C 4.3), regions and income groups with their three cautions (4.4), machines and sectors with the caution on service robots and industrial arms (kappa 0.47, 0.44; A.9.2) (4.5), change over time with hedges (4.6), Table 4 types as regions of a continuum (4.7), diversity and voice removal (4.8), grounds, harms, protected groups, framing, participants, instruments as lower bounds (4.11), nine ideas carried by thin voices (Table 6, 5.7). Mark every supplement-based number.",
+    "search_type": "targeted",
+    "task_id": "T133"
+  },
+  {
+    "section": "Appendix - J. Supporting results: voices, regions, machines, time, types, diversity, grounds",
+    "focus": "Anderson (Distance-based tests for homogeneity of multivariate dispersions)",
+    "context": "Must-have citation for section covering: Voices in detail (Part C 4.3), regions and income groups with their three cautions (4.4), machines and sectors with the caution on service robots and industrial arms (kappa 0.47, 0.44; A.9.2) (4.5), change over time with hedges (4.6), Table 4 types as regions of a continuum (4.7), diversity and voice removal (4.8), grounds, harms, protected groups, framing, participants, instruments as lower bounds (4.11), nine ideas carried by thin voices (Table 6, 5.7). Mark every supplement-based number.",
+    "search_type": "targeted",
+    "task_id": "T138"
+  },
+  {
+    "section": "Appendix - J. Supporting results: voices, regions, machines, time, types, diversity, grounds",
+    "focus": "official text introducing 'UNECE vehicle regulations (WP.29) on automated driving'",
+    "context": "Must-have citation for section covering: Voices in detail (Part C 4.3), regions and income groups with their three cautions (4.4), machines and sectors with the caution on service robots and industrial arms (kappa 0.47, 0.44; A.9.2) (4.5), change over time with hedges (4.6), Table 4 types as regions of a continuum (4.7), diversity and voice removal (4.8), grounds, harms, protected groups, framing, participants, instruments as lower bounds (4.11), nine ideas carried by thin voices (Table 6, 5.7). Mark every supplement-based number.",
+    "search_type": "targeted",
+    "task_id": "T150"
+  }
+]

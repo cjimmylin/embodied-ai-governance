@@ -1,0 +1,583 @@
+{
+ "harvest_started": "2026-12-07T02:53:01+0000",
+ "api": "https://export.arxiv.org/api/query",
+ "G1": [
+  "benchmark",
+  "benchmarks",
+  "benchmarking",
+  "evaluation suite",
+  "test suite",
+  "evaluation framework",
+  "testbed",
+  "red teaming",
+  "red-teaming",
+  "stress test"
+ ],
+ "G2": [
+  "embodied",
+  "robot",
+  "robots",
+  "robotic",
+  "robotics",
+  "vision-language-action",
+  "VLA",
+  "autonomous driving",
+  "autonomous vehicle",
+  "autonomous vehicles",
+  "self-driving",
+  "drone",
+  "drones",
+  "UAV",
+  "humanoid",
+  "physical AI",
+  "mobile manipulation",
+  "household agent",
+  "embodied agent",
+  "embodied agents"
+ ],
+ "date_filter_union": "submittedDate:[202201010000 TO 202611302359]",
+ "window": "calendar month of submission",
+ "windows": [
+  {
+   "from": "202201010000",
+   "to": "202201312359",
+   "totalResults": 34,
+   "records_returned": 34,
+   "unique_ids": 34,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202202010000",
+   "to": "202202282359",
+   "totalResults": 58,
+   "records_returned": 58,
+   "unique_ids": 58,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202203010000",
+   "to": "202203312359",
+   "totalResults": 84,
+   "records_returned": 84,
+   "unique_ids": 84,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202204010000",
+   "to": "202204302359",
+   "totalResults": 43,
+   "records_returned": 43,
+   "unique_ids": 43,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202205010000",
+   "to": "202205312359",
+   "totalResults": 48,
+   "records_returned": 48,
+   "unique_ids": 48,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202206010000",
+   "to": "202206302359",
+   "totalResults": 60,
+   "records_returned": 60,
+   "unique_ids": 60,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202207010000",
+   "to": "202207312359",
+   "totalResults": 66,
+   "records_returned": 66,
+   "unique_ids": 66,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202208010000",
+   "to": "202208312359",
+   "totalResults": 43,
+   "records_returned": 43,
+   "unique_ids": 43,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202209010000",
+   "to": "202209302359",
+   "totalResults": 58,
+   "records_returned": 58,
+   "unique_ids": 58,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202210010000",
+   "to": "202210312359",
+   "totalResults": 99,
+   "records_returned": 99,
+   "unique_ids": 99,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202211010000",
+   "to": "202211302359",
+   "totalResults": 62,
+   "records_returned": 62,
+   "unique_ids": 62,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202212010000",
+   "to": "202212312359",
+   "totalResults": 49,
+   "records_returned": 49,
+   "unique_ids": 49,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202301010000",
+   "to": "202301312359",
+   "totalResults": 33,
+   "records_returned": 33,
+   "unique_ids": 33,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202302010000",
+   "to": "202302282359",
+   "totalResults": 57,
+   "records_returned": 57,
+   "unique_ids": 57,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202303010000",
+   "to": "202303312359",
+   "totalResults": 113,
+   "records_returned": 113,
+   "unique_ids": 113,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202304010000",
+   "to": "202304302359",
+   "totalResults": 68,
+   "records_returned": 68,
+   "unique_ids": 68,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202305010000",
+   "to": "202305312359",
+   "totalResults": 90,
+   "records_returned": 90,
+   "unique_ids": 90,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202306010000",
+   "to": "202306302359",
+   "totalResults": 95,
+   "records_returned": 95,
+   "unique_ids": 95,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202307010000",
+   "to": "202307312359",
+   "totalResults": 67,
+   "records_returned": 67,
+   "unique_ids": 67,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202308010000",
+   "to": "202308312359",
+   "totalResults": 87,
+   "records_returned": 87,
+   "unique_ids": 87,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202309010000",
+   "to": "202309302359",
+   "totalResults": 118,
+   "records_returned": 118,
+   "unique_ids": 118,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202310010000",
+   "to": "202310312359",
+   "totalResults": 104,
+   "records_returned": 104,
+   "unique_ids": 104,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202311010000",
+   "to": "202311302359",
+   "totalResults": 89,
+   "records_returned": 89,
+   "unique_ids": 89,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202312010000",
+   "to": "202312312359",
+   "totalResults": 94,
+   "records_returned": 94,
+   "unique_ids": 94,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202401010000",
+   "to": "202401312359",
+   "totalResults": 88,
+   "records_returned": 88,
+   "unique_ids": 88,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202402010000",
+   "to": "202402292359",
+   "totalResults": 76,
+   "records_returned": 76,
+   "unique_ids": 76,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202403010000",
+   "to": "202403312359",
+   "totalResults": 128,
+   "records_returned": 128,
+   "unique_ids": 128,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202404010000",
+   "to": "202404302359",
+   "totalResults": 125,
+   "records_returned": 125,
+   "unique_ids": 125,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202405010000",
+   "to": "202405312359",
+   "totalResults": 117,
+   "records_returned": 117,
+   "unique_ids": 117,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202406010000",
+   "to": "202406302359",
+   "totalResults": 129,
+   "records_returned": 129,
+   "unique_ids": 129,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202407010000",
+   "to": "202407312359",
+   "totalResults": 113,
+   "records_returned": 113,
+   "unique_ids": 113,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202408010000",
+   "to": "202408312359",
+   "totalResults": 99,
+   "records_returned": 99,
+   "unique_ids": 99,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202409010000",
+   "to": "202409302359",
+   "totalResults": 165,
+   "records_returned": 165,
+   "unique_ids": 165,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202410010000",
+   "to": "202410312359",
+   "totalResults": 138,
+   "records_returned": 138,
+   "unique_ids": 138,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202411010000",
+   "to": "202411302359",
+   "totalResults": 129,
+   "records_returned": 129,
+   "unique_ids": 129,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202412010000",
+   "to": "202412312359",
+   "totalResults": 148,
+   "records_returned": 148,
+   "unique_ids": 148,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202501010000",
+   "to": "202501312359",
+   "totalResults": 87,
+   "records_returned": 87,
+   "unique_ids": 87,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202502010000",
+   "to": "202502282359",
+   "totalResults": 142,
+   "records_returned": 142,
+   "unique_ids": 142,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202503010000",
+   "to": "202503312359",
+   "totalResults": 236,
+   "records_returned": 236,
+   "unique_ids": 236,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202504010000",
+   "to": "202504302359",
+   "totalResults": 153,
+   "records_returned": 153,
+   "unique_ids": 153,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202505010000",
+   "to": "202505312359",
+   "totalResults": 271,
+   "records_returned": 271,
+   "unique_ids": 271,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202506010000",
+   "to": "202506302359",
+   "totalResults": 250,
+   "records_returned": 250,
+   "unique_ids": 250,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202507010000",
+   "to": "202507312359",
+   "totalResults": 206,
+   "records_returned": 206,
+   "unique_ids": 206,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202508010000",
+   "to": "202508312359",
+   "totalResults": 196,
+   "records_returned": 196,
+   "unique_ids": 196,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202509010000",
+   "to": "202509302359",
+   "totalResults": 277,
+   "records_returned": 277,
+   "unique_ids": 277,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202510010000",
+   "to": "202510312359",
+   "totalResults": 287,
+   "records_returned": 287,
+   "unique_ids": 287,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202511010000",
+   "to": "202511302359",
+   "totalResults": 297,
+   "records_returned": 297,
+   "unique_ids": 297,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202512010000",
+   "to": "202512312359",
+   "totalResults": 277,
+   "records_returned": 277,
+   "unique_ids": 277,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202601010000",
+   "to": "202601312359",
+   "totalResults": 224,
+   "records_returned": 224,
+   "unique_ids": 224,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202602010000",
+   "to": "202602282359",
+   "totalResults": 299,
+   "records_returned": 299,
+   "unique_ids": 299,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202603010000",
+   "to": "202603312359",
+   "totalResults": 479,
+   "records_returned": 479,
+   "unique_ids": 479,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202604010000",
+   "to": "202604302359",
+   "totalResults": 329,
+   "records_returned": 329,
+   "unique_ids": 329,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202605010000",
+   "to": "202605312359",
+   "totalResults": 458,
+   "records_returned": 458,
+   "unique_ids": 458,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202606010000",
+   "to": "202606302359",
+   "totalResults": 476,
+   "records_returned": 476,
+   "unique_ids": 476,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202607010000",
+   "to": "202607312359",
+   "totalResults": 366,
+   "records_returned": 366,
+   "unique_ids": 366,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202608010000",
+   "to": "202608312359",
+   "totalResults": 364,
+   "records_returned": 364,
+   "unique_ids": 364,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202609010000",
+   "to": "202609302359",
+   "totalResults": 543,
+   "records_returned": 543,
+   "unique_ids": 543,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202610010000",
+   "to": "202610312359",
+   "totalResults": 550,
+   "records_returned": 550,
+   "unique_ids": 550,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  },
+  {
+   "from": "202611010000",
+   "to": "202611302359",
+   "totalResults": 662,
+   "records_returned": 662,
+   "unique_ids": 662,
+   "refetched_with_smaller_pages": false,
+   "shortfall": 0
+  }
+ ],
+ "unique_returned": 10603,
+ "sum_totalResults_over_windows": 10603,
+ "sum_shortfall": 0,
+ "in_main_candidates": 4259,
+ "in_main_included_not_candidates": 0,
+ "in_targeted_candidates_not_main": 1521,
+ "main_candidates_not_returned": 0,
+ "targeted_candidates_not_returned": 0,
+ "population": 4823,
+ "harvest_finished": "2026-12-07T02:59:36+0000"
+}

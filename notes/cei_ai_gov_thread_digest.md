@@ -19,7 +19,7 @@ Prepared 4 Dec 2026 from the session transcript (list_events) and the current re
 
 ## 1. Project in one paragraph
 
-**"Who governs the robots?"** is a quantitative content analysis of how embodied AI is governed worldwide: robots, drones, autonomous vehicles, care, companion and humanoid robots. It was done for the CEI "AI Robotics" project, and is also described as the CEI AI-governance database work. Note: the hub page and talks expand CEI as "Centre for Enterprise Innovation"; the CEI team's own spreadsheets (21 Nov 2026) say **Center for Ethical Intelligence** (aigov.ethical-intel.org). The hub wording is probably wrong and should be checked.
+**"Who governs the robots?"** is a quantitative content analysis of how embodied AI is governed worldwide: robots, drones, autonomous vehicles, care, companion and humanoid robots. It was done for the CEI "AI Robotics" project, and is also described as the CEI AI-governance database work. Note: CEI is the **Center for Ethical Intelligence** (aigov.ethical-intel.org), as the CEI team's own spreadsheets (21 Nov 2026) say and the project lead confirmed on 6 December 2026. Earlier versions of the hub page and talks expanded it wrongly as "Centre for Enterprise Innovation"; the text and HTML files have been corrected.
 
 **Research aims** (report/stage2_analysis_plan.md):
 - **(A) Landscape:** document classes, binding versus soft law, timeline, geography, language.

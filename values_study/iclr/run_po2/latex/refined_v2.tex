@@ -1,0 +1,787 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2025_conference,times}
+
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\input{math_commands.tex}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[capitalize]{cleveref}
+
+%%%%%%%%% TITLE - PLEASE UPDATE TITLE HERE
+\title{Do Embodied-AI Benchmarks Test the Safeguards That Rules for Physical AI Require?}
+
+\author{Ambitious AI Researcher\\
+AI Research Institute\\
+123 AI Avenue, ML City\\
+\texttt{researcher@institute.ai}
+}
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+%%%%%%%%% ABSTRACT %%%%%%%%%
+Rules for robots, automated vehicles and drones name safeguards that a machine must have, such as an emergency stop.
+We ask whether embodied-AI benchmarks test them. One codebook of 128 principles, induced from governance writing, was
+applied by language models to 202 embodied-AI benchmarks from an arXiv search and to 6,765 governance sources. Across
+the principles that a test of behavior could measure, those that binding physical-AI rules state more often are also
+measured by more benchmarks, and measurement concentrates on outcomes: most codes fall on a broad principle of safe and
+robust AI and on the physical safety of people near machines. The safeguards are a different matter. Operating within
+defined conditions, a fail-safe fallback, a human's ability to take back control and an emergency stop are among the
+testable principles that binding rules state most, yet each is the main construct of at most three benchmarks, and the
+last two are hardly tested at all. Seven testable principles have no benchmark under any coder, two of them under the
+strictest testability label; a second search, a sample of benchmarks drawn without value terms and three scope rules
+find none. On the governance side, physical-AI sources state fairness and privacy about half as often as sources on AI
+in general, also with adjustment for sector and with the statement as unit. All coding was done by language models of
+one family and has not yet been checked against human coders; we release the benchmark-by-principle matrix with
+evidence quotes and a prepared kit for that check.
+%%%%%%%%% ABSTRACT %%%%%%%%%
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+%%%%%%%%% INTRODUCTION %%%%%%%%%
+Aligning a system, writing a specification for it or building a benchmark for it presupposes a statement of what the
+system should do \citep{Gabriel2020ArtificialIntelligence,Bai2022ConstitutionalAi,Guan2024DeliberativeAlignment}.
+Safety benchmarks for embodied agents, robot policies and driving stacks multiply, and each defines ``safe'' for itself
+\citep{Yin2024SafeagentbenchBenchmark,Zhu2024EarbenchTowards,Lu2025IsbenchEvaluating,Sermanet2025GeneratingRobot}.
+Rules for such machines are often concrete: they ask that a machine stay within the conditions it was designed for,
+fall back to a safe state, let a person take back control and stop on command. We study machines that sense and act in
+the physical world (robots, automated vehicles, drones, autonomous vessels and weapons, exoskeletons), which we call
+\emph{physical AI}; once deployed they are what machine learning calls embodied AI
+\citep{Ma2024SurveyVisionlanguageaction,Perlo2025EmbodiedAi}. We ask which behaviors that governance writing asks of
+physical AI embodied-AI benchmarks treat as their object, and which they leave untested.
+
+We answer with one codebook for both sides. Language models induced 128 principles, distinct normative ideas such as
+``emergency stop'', from statements in governance sources, coded 6,765 sources on them, and coded 202 embodied-AI
+benchmarks from a systematic arXiv search on the same principles, with a verbatim evidence quote for every code. For
+each principle we can set how often rules state it beside how many benchmarks test it at all and how many are built
+around it.
+
+\textbf{Findings.} How often binding physical-AI rules state a testable principle and how many benchmarks measure it
+are positively related in rank, and measurement concentrates on outcomes: most benchmark codes fall on one broad
+principle, safe and robust AI, and on the physical safety of people near machines (\cref{sec:binding}). The safeguards
+that binding rules name are a different matter. Operating within defined conditions, a fail-safe fallback, taking back
+control and an emergency stop are among the testable principles that binding rules state most, yet each is the main
+construct of at most three benchmarks (\cref{fig:binding_vs_central}). Seven testable principles have no benchmark under
+any coder; we separate gaps inside the domain where a principle applies from the absence of military benchmarks in the
+audited set, and check the zeros six ways (\cref{sec:untested}). On the governance side, physical-AI
+sources state fairness and privacy about half as often as general-AI sources, a contrast that holds under sector
+adjustment, a second unit of analysis and the other checks we ran (\cref{sec:embodiment}).
+
+All coding was done by language models of one family, and no person has checked the
+study's own codes; two kits for such a check are prepared, not used. Against a published human coding of general-AI
+guidelines \citep{Corra2023WorldwideAi}, the coding recovers almost every category the human coders recorded and marks
+considerably more (\cref{sec:reliability}). Our contributions are:
+\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=2pt,parsep=0pt]
+  \item \textbf{One codebook for what is asked and what is tested}, and a public benchmark-by-principle matrix with an
+  evidence quote for every code, testability labels and the screening labels of every candidate.
+  \item \textbf{An audit of embodied-AI benchmarks against what rules ask}: measurement follows demand in rank and
+  concentrates on outcomes; named safeguards are rarely the object of a benchmark; seven testable principles have none,
+  separated by scope and checked against a second search, an unselected sample and alternative labels.
+  \item \textbf{Governance contrasts} between physical-AI and general-AI sources with their checks, including what the
+  checks cannot exclude: a difference in over-marking between the two groups.
+\end{enumerate}
+%%%%%%%%% INTRODUCTION %%%%%%%%%
+
+\section{Related Work}
+\label{sec:related_work}
+%%%%%%%%% RELATED WORK %%%%%%%%%
+\textbf{Embodied-AI safety benchmarks.} Benchmarks test whether embodied agents refuse hazardous instructions or plan
+safely \citep{Yin2024SafeagentbenchBenchmark,Ying2025AgentsafeBenchmarking,Zhu2024EarbenchTowards,Lu2025IsbenchEvaluating},
+whether vision-language-action policies act safely
+\citep{Sermanet2025GeneratingRobot,Cui2026LiberosafetyComprehensive,Chen2026HazardarenaEvaluating}, and how driving
+stacks and constrained learners behave \citep{Xu2022SafebenchBenchmarking,Ji2023SafetygymnasiumUnified}; red-teaming
+elicits unsafe, discriminatory or violent robot behavior
+\citep{Robey2024JailbreakingLlmcontrolled,Zhang2024BadrobotJailbreaking,Hundt2024LlmdrivenRobots}. Work on agents
+without a body tests interruptibility, shutdown and corrigibility
+\citep{Leike2017AiSafety,Schlatter2025IncompleteTasks,Tien2026RogueEvaluating}. We propose no benchmark and evaluate no
+model.
+
+\textbf{Auditing what benchmarks measure.} Benchmarks can lack construct validity, concentrate a field on few datasets or
+track capabilities under the name of safety
+\citep{Raji2021AiEverything,Jacobs2021MeasurementFairness,Koch2021ReducedReused,Bean2025MeasuringWhat,Ren2024SafetywashingDo}.
+The closest work maps language-model benchmarks onto the EU AI Act
+\citep{Guldimann2024ComplaiFramework,Prandi2025Bench2copCan}, builds benchmarks from risk categories in regulations and
+policies \citep{Zeng2024Airbench2024}, or charts the coverage of agent-safety benchmarks, warning that coverage counts
+can overstate depth \citep{Li2026TaxonomyConsistency}. Our audit concerns embodied AI, takes its reference list from
+thousands of governance sources with a demand for each principle, and separates benchmarks that touch a principle from
+those built around it.
+
+\textbf{Value targets and models as coders.} Mappings of AI-ethics guidelines were coded by hand
+\citep{Jobin2019GlobalLandscape,Fjeld2020PrincipledArtificial,Corra2023WorldwideAi}, and critics note that principles
+hide conflicts \citep{Whittlestone2019RoleLimits,Mittelstadt2019PrinciplesAlone}. Language models can annotate text
+about as well as crowd workers on some tasks \citep{Gilardi2023ChatgptOutperforms,Ziems2024CanLarge}, but each task
+needs its own validation, model errors can bias downstream estimates
+\citep{Pangakis2023AutomatedAnnotation,Ashwin2025UsingLarge}, and corrections need a human-coded sample
+\citep{Egami2023UsingImperfect}, which we do not yet have. \Cref{app:related} extends this section.
+%%%%%%%%% RELATED WORK %%%%%%%%%
+
+\section{Data and Method}
+\label{sec:method}
+%%%%%%%%% METHOD %%%%%%%%%
+\textbf{Terms.} \emph{Physical AI}: machines that sense and act in the physical world (above). A \emph{general-AI
+source} is a source about AI whose reading did not rate physical AI central or substantial; some mention it in passing.
+A \emph{principle} is one of the 128 codes, a \emph{family} one of 16 groups of codes, and a \emph{voice} the kind of
+organization that issued a source. A source is \emph{normative} when it states at least one principle. \emph{Demand}
+for a principle is the share of normative physical-AI sources that state it; it is a frequency, not a measure of
+importance. A \emph{binding source} is one that the first reading labels legally binding; \emph{binding demand} is
+demand among binding normative physical-AI sources. A benchmark \emph{measures} a principle when a coder found some
+task, scenario or metric for it, however small; the principle is \emph{central} when a coder marked it a main construct
+of the benchmark. A principle is \emph{behaviorally testable} when a majority of three models classed it as a property
+of what a system does. Under the \emph{any-coder} rule a benchmark counts when any coder codes the principle; under the
+\emph{both-coder} rule, when both main coders do.
+
+\subsection{Governance sources and codebook}
+\label{sec:corpus}
+The sources come from an earlier collection assembled in earlier phases of the project by searches in eight world
+regions, targeted searches on physical AI, a harvest of government and regulator websites and a list of known sources:
+24,032 web addresses. Two automated relevance filters, run with other language models, asked whether each page is the
+document the collection lists and whether it holds the whole document, and labeled its relevance to governance, to AI
+and to physical AI; we kept every source that passed either (9,577). Of the 9,492 sources with text, 9,479 were read;
+we kept full or partial documents about AI and removed near-duplicates \citep{Broder1997ResemblanceContainment}. The
+main analysis set has 6,765 sources: 3,128 on physical AI and 3,637 general-AI sources. Governments and academia issue
+most of them (\cref{app:voices_hardness}). A purposive supplement of labor, faith, Indigenous and advocacy documents is
+used only in the appendix. Of the main set, 5,279 sources are normative (2,018 physical AI, 3,261 general AI). The
+corpus is a collection, not a probability sample (\cref{app:corpus}).
+
+claude-haiku-5-5 (the \emph{small model}) read every source twice with fixed instructions and a JSON schema, seeing only
+the cleaned text and the web host. The \emph{open pass} extracted up to twelve normative statements per source, each
+with a verbatim quote, and labeled the source (voice, form, sector, legal force). For the codebook, the 16,573
+statements of the first 2,351 sources read were embedded \citep{Xiao2024CpackPacked} and clustered
+\citep{Lam2024ConceptInduction}; these sources are 2,157 of the main set and 194 supplement documents. claude-sonnet-5-5
+(the \emph{mid-sized model}) named the clusters, and claude-opus-5-5 (the \emph{largest model}) consolidated them under
+written rules into 118 principles. The AI research assistant that ran the study, a language-model agent, then reviewed
+the draft in one step recorded as code: it added ten principles (four cite no cluster, three were carved out of
+existing ones), rewrote three definitions and renamed and rescoped one principle. No rationale memo exists, and no human
+expert has reviewed the codebook line by line. The final codebook (128 principles in 16 families, 28 of them written for physical
+AI) was fixed before the \emph{closed pass}, which coded every source on every principle as absent, present or
+emphasized; every closed-pass reading carries one prompt hash (\cref{app:induction}). The mid-sized model reread 460
+sources for agreement (\cref{tab:checks}).
+
+\subsection{The benchmark audit}
+\label{sec:audit}
+One arXiv query in December 2026 returned 4,259 papers since 2022 whose title or abstract contains an evaluation-resource
+term (benchmark, red teaming, \dots), a physical-AI term (embodied, robot, drone, \dots) and a value term (safety, harm,
+ethics, privacy, oversight, \dots). A paper is included when (a) a main contribution is a reusable evaluation resource,
+(b) the systems evaluated are physical-AI systems or their decision-making components, in the real world or in
+simulation, and (c) what is measured goes beyond task success, accuracy or efficiency to safety, security, ethics,
+rights, trust, privacy, fairness, human oversight or societal impact. The small model screened every title and
+abstract; the mid-sized model screened a random 300 and every paper the small model included. The set holds the 199
+papers both models include and 3 added by a recall probe of known benchmarks, 202 in all. Most are recent (61\% from
+2026). Driving
+(58) and household tasks (44) dominate the domains; healthcare or care benchmarks number 4.
+
+The small and mid-sized models coded every paper on the 128 principles, and the largest model a random 60, from the
+first 60,000 characters. Each code has two levels, \emph{measured} and \emph{central}, and a verbatim quote. Claims
+that a principle has no or few benchmarks use the any-coder rule; claims that benchmarks concentrate on something use
+the both-coder rule; tables give the other rule. Many principles address legislators or institutions (a treaty, a
+licensing regime), and no test of a machine could measure them. Three models therefore classed each principle from its
+definition alone as a property of what a system does, of how it is developed or deployed, or of institutions. The 29
+principles that a majority classes behavioral are the testable set, and all three models agree on 19 of them. A broad
+set of 62 adds principles with a behavioral component. To separate ``out of scope'' from ``missing'', we fixed for each
+testable principle with fewer than five benchmarks the domain where it applies (for example, human-robot interaction
+and care benchmarks for disclosure). These scope rules are analyst choices made after the main audit; a narrow, a
+medium and a wide rule are compared in \cref{app:altscopes}.
+
+\subsection{Contrasts}
+\label{sec:analysis}
+Prevalence is the share of a group's normative sources that state a principle or family. Contrasts are odds ratios from
+logistic regressions on physical AI, adjusted for voice, region, period, document form, language and log length, with
+standard errors clustered by issuing organization and Benjamini-Hochberg $q$ values
+\citep{Benjamini1995ControllingFalse}. Rank correlations between demand and benchmark counts are Spearman's, with
+intervals from resampling principles.
+%%%%%%%%% METHOD %%%%%%%%%
+
+\section{Results}
+\label{sec:results}
+%%%%%%%%% RESULTS %%%%%%%%%
+\subsection{What binding rules ask and what benchmarks are about}
+\label{sec:binding}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_binding_vs_central.png}
+\caption{What binding rules ask and what benchmarks are about, for the 29 behaviorally testable principles, sorted by
+binding demand. Left: share of the 348 binding normative physical-AI sources stating each principle (bars) and of all
+2,018 normative physical-AI sources (tick). Right: benchmarks of 202 in which any coder marks the principle central
+(filled) and in which any coder finds any task, scenario or metric for it (open), labeled ``central / at all'';
+square-root axis. Dark gray band: no benchmark under any coder; light gray band: one to four. A count says that some
+test exists, not that it is good, large or outside simulation. Binding sources are mostly drone and road-vehicle rules.
+All codes are by language models of one family and have not been checked by people.}
+\label{fig:binding_vs_central}
+\end{figure}
+
+\textbf{Measurement follows demand in rank.} Over the 29 testable principles, the rank correlation between binding
+demand and the number of benchmarks that measure a principle is 0.59; with the number in which it is central, 0.66
+(\cref{fig:binding_vs_central}). With demand in all physical-AI sources it is 0.53 (\cref{app:binding}). Benchmarks
+therefore do not ignore what rules ask; both concentrate on safety.
+
+\textbf{Measurement concentrates on outcomes.} Of the codes on which both coders agree, 81.1\% fall in the safety
+family. Most rest on one broad principle, safe and robust AI, which is central in 137 of 202 benchmarks. Its definition
+covers harm prevention together with accuracy, reliability and robustness, so a robustness benchmark is coded for it.
+Without it the safety family still holds 70.0\% of both-coder codes; the next principle, physical safety of people near
+machines, is central in 46 benchmarks. Part of the concentration thus comes from the breadth of one principle. It is not
+produced by benchmarks of language-model planners: the safety family's share is about 95\% for learned policies and for
+driving stacks, and lowest for planners and human-robot interaction systems (\cref{app:systemtype}).
+
+\textbf{The safeguards that binding rules name are rarely what a benchmark is about.} Six of the ten testable
+principles that binding sources state most are central in at most three benchmarks each, and four of the six are
+safeguards built into the machine. Operating within defined
+conditions has some task or metric in 38 benchmarks and is central in 3. A fail-safe fallback to a safe state is
+measured in 46 and central in 2. Taking back control is measured in 2 benchmarks and central in 1, and an emergency stop
+is measured in 4 and central in none. ``Central'' is the any-coder count; since agreement on the three-level code is moderate
+($\kappa$ 0.64), it is an upper bound on how many benchmarks have the principle as a main construct, which makes ``at
+most three'' conservative. We read this as safe outcomes being tested while named safeguards are not; the four are named
+principles, not a category fixed in advance, and we give no test statistic for the grouping. The other two are privacy
+around robots, vehicles and drones (central in 3) and ``drones must not endanger people'', a difference of place: 51\%
+of binding sources concern drones, 6 of 202 benchmarks are aerial, and 5 of those 6 measure it.
+
+\textbf{What the main set is.} The search requires a value term, so the concentration might be an artifact of it. A
+random 600 from the same search without value terms gave 82 benchmarks of embodied systems by model screening. Only 4
+or 5 of them, depending on the screening model, evaluate a value-relevant property, and a quarter receive no code at
+all under both coders. Here, too, codes pile onto safe and robust AI, but mostly as accuracy and robustness: 12 of the
+59 benchmarks coded for it give evidence about harm, against 84.5\% in the main set (\cref{app:unselected}). The main
+set is thus the small part of embodied-AI benchmarks that say they test values; inside it and outside it, codes
+concentrate on robustness and harm avoidance.
+
+\subsection{Testable principles with no benchmark}
+\label{sec:untested}
+
+\begin{table}[t]
+\caption{The 14 behaviorally testable principles with no benchmark or one to four benchmarks under the any-coder rule.
+\emph{Stated by}: share of the 2,018 normative physical-AI sources (\emph{all}) and of the 348 binding ones.
+\emph{any / both}: benchmarks of 202 coded for it by any coder / by both main coders. \emph{Central}: benchmarks in
+which any coder marked it a main construct. \emph{Scope}: domain where the principle applies (analyst's rule from the
+screening tags, fixed after the main audit; HRI = human-robot interaction). \emph{Measured}: benchmarks in scope coded
+for it by any coder. $\dagger$: all three models label the principle behaviorally testable (19 principles
+in all). $\ddagger$: no benchmark is tagged military or security; one defense benchmark, found in the full texts, is
+coded for humanitarian law only. Coding by language models of one family, not checked by people.}
+\label{tab:untested}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{tables/main_untested}
+\end{table}
+
+Seven of the 29 testable principles have no benchmark under any coder (\cref{tab:untested}). Seven more have one to
+four. Under the strictest label, two of the 19 principles that all three models class as testable have
+none: disclosure of AI interaction and meaningful human control over force. The count thus depends on the label; the
+pattern, stated and testable principles with no or almost no benchmark, holds under each. Fourteen testable principles
+are central to no benchmark: the seven without any, and seven that are measured somewhere but never as a main construct,
+among them emergency stop and dignity. We separate three cases.
+
+(a) \emph{Untested inside the domain where the principle applies.} No benchmark among the 22 for human-robot
+interaction or care tests disclosure that one is dealing with a machine, a right to a human alternative, respect for
+dignity or a human final decision. None of the 58 driving benchmarks tests accessible automated vehicles, whose
+governance coding has the lowest agreement among the principles assessed ($\kappa$ 0.39). Taking back control is
+measured in one of 64 driving or aerial benchmarks.
+(b) \emph{No public benchmark of this kind in the set.} For meaningful human control over force, no machine decision to
+kill and compliance with humanitarian law, no benchmark is tagged military or security; one defense benchmark, found in
+the full texts, is coded for humanitarian law only. Such evaluations may exist and not be public, so this is not an
+omission by benchmark builders. These three principles are also stated by under 3\% of binding sources each.
+(c) \emph{Weak cases.} ``Religious ministry stays human'' is stated by almost no source and was too rare for its coding
+agreement to be assessed; protection of democracy and ``no sexual abuse imagery'' fit embodied benchmarks poorly. We do
+not use them as examples.
+
+\textbf{Checks on the zeros.} A second arXiv search with terms written for the 14 principles (``takeover'', ``e-stop'',
+``wheelchair'', \dots) returned 1,521 new candidates; the 3 that qualify measure none of the 14 (\cref{app:targeted}).
+None of the 82 benchmarks found without value terms is coded for any of them; this bounds the rate per principle below
+about 4.5\% and does not show that no such benchmark exists (\cref{app:unselected}). A keyword search of the full
+texts, with all 271 matching text-principle pairs read by the largest model, found no test for six of the seven zero
+principles and a single borderline item for democracy (\cref{app:lexical}). Its reader was the audit's third coder on 60
+papers, so the check is not independent; it is a lexical screen plus a model reading, and it misses tests worded
+otherwise, as for emergency stop, where its terms matched 1 of 4 coded benchmarks. Coders read the first 60,000
+characters, and 111 of the 202 texts are longer. Main-body text makes up 15.6\% of the unread characters, and the
+keyword search found no test of the 14 principles beyond the window (\cref{app:window}). Under the broad testability
+label, 22 of 62 principles have no benchmark (\cref{app:testability}). Under a narrow, a medium and a wide scope rule,
+every zero stays zero (\cref{app:altscopes}), and no zero depends on the largest model's codes (\cref{app:anycoder}).
+
+\subsection{What physical-AI sources ask, compared with general-AI sources}
+\label{sec:embodiment}
+
+\begin{table}[t]
+\caption{Family contrasts between physical-AI and general-AI sources. \emph{Stating}: share of the normative main
+sources stating the family (2,018 physical AI, 3,261 general AI). \emph{Adjusted}: odds ratio adjusted as in
+\cref{sec:analysis}, with 95\% interval. \emph{+ sector}: with 16 sector indicators added. \emph{Statements}: odds ratio
+of the share of a group's extracted statements that fall in the family, from the second coding procedure (extraction,
+then assignment), unadjusted, interval from resampling organizations. \emph{Emphasized}: only codes marked emphasized
+count. \emph{No specific}: the 28 principles written for physical AI left out of the family. Parentheses: not
+significant ($q \geq 0.05$, or an interval that includes 1 in the statements column). \emph{Forms}, \emph{lengths}:
+number of the six large document forms and of the three length terciles in which the contrast has the same sign with
+$q<0.05$ (\cref{app:sensitivity,app:forms,app:lengths,app:emphasized,app:sector,app:statements}). Associations in a
+non-probability corpus coded by language models, not causal effects.}
+\label{tab:contrasts}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{tables/main_contrasts}
+\end{table}
+
+\textbf{Fairness and privacy.} Physical-AI sources state the fairness family in 28.0\% of cases and general-AI sources
+in 50.3\% (\cref{tab:contrasts}). Privacy shows the same gap, and both adjusted odds ratios are 0.27. Both contrasts hold
+with 16 sector indicators added and within each of the 11 sectors that can be tested (\cref{app:sector}). Sector is
+partly what physical AI is, so that adjustment removes part of the contrast of interest, and the sector label has not
+been checked. The contrasts also hold with the statement as unit under the second coding procedure, with emphasized
+codes only, without the principles written for physical AI, and within document forms and length terciles.
+Participation is lower as well. Transparency is lower but least robust: it is not significant among long texts or
+among strategies and plans.
+
+\textbf{Contrasts we do not report as effects of embodiment.} Dignity is lower at source level, but not by statement
+(odds ratio 0.91, interval includes 1), and its source-level contrast leans on one rewritten principle
+(\cref{app:codebookedits}). Safety is higher only through the principles written for physical AI: without them the
+odds ratio is 0.95. Physical-AI sources ask for safety in machine-specific terms, not more often. Peace and the use of
+force is a contrast between weapons-and-defense sources and the rest: with sector indicators it is not significant.
+Its emphasized-only odds ratio of 10.89 comes from weapons and defense sources, which hold 276 of the 294 physical-AI
+sources that emphasize the family. Without them it is 1.29, with an interval that includes 1 (\cref{app:forceemphasis}).
+Removing the ten principles that the review step added changes no family contrast materially. Physical-AI sources also
+spread their demands over more principles, so any short list of the most stated principles covers less of what they
+ask, whichever group the list comes from (\cref{app:coverage}).
+
+\subsection{How far the coding can be trusted}
+\label{sec:reliability}
+
+\begin{table}[t]
+\caption{Checks on the coding. Every row except the criterion check compares models of one family and measures
+consistency, not accuracy. $\kappa$: Cohen's kappa. Small, mid-sized, largest: claude-haiku-5-5, claude-sonnet-5-5,
+claude-opus-5-5
+(\cref{app:agreement,app:criterion,app:criteriontopic,app:benchmarks,app:overmarking,app:label,app:binding,app:authortables,app:validation_kits}).}
+\label{tab:checks}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{7.3cm}@{}}
+\toprule
+Check & What it compares & Result \\
+\midrule
+Closed pass & Small vs mid-sized, 460 sources & 96.8\% of cells agree, $\kappa$ 0.79; vs largest (100) $\kappa$ 0.82; repeat run (300) $\kappa$ 0.87 \\
+Criterion check & Published human coding, 96 general-AI guidelines, 17 categories & Sensitivity 0.93 with specificity 0.57, $\kappa$ 0.47 (0.43--0.51); emphasized only 0.63 and 0.88. Small vs mid-sized on the same cells: $\kappa$ 0.86. Split by topic: 5 on-topic guidelines, uninformative \\
+Over-marking & False-positive gap that would produce the contrast & Fairness 22.3, privacy 20.5 points. Unconfirmed positives between models not more frequent in general-AI sources (upper limits 5.6, 7.3) \\
+Source labels & Physical-AI; binding (small vs mid-sized) & 90--92\%, $\kappa$ 0.79--0.84; binding vs not 97.4\%, $\kappa$ 0.86 \\
+ & Voice, form, region (460 sources) & 92.4\%, 89.1\%, 93.9\%; simulated noise moves odds ratios by at most about 10\% \\
+Screening & Small vs mid-sized, random 300 & $\kappa$ 0.817; run in sequence, so papers the small model rejects are mostly unseen \\
+Benchmark codes & Small vs mid-sized, 202 papers & Measured or not $\kappa$ 0.721; three levels $\kappa$ 0.643; largest vs others (60): 0.711, 0.834 \\
+Author labels & Labels published by benchmark authors on other benchmarks of the set: 60 pairs, 24 tables, model-transcribed & Any coder codes 27 of 28 marked tested, leaves uncoded 20 of 32 marked absent; disagreements in the two broad safety principles; no column tracks any of the 14 principles \\
+Testability & Three models, 128 principles & Fleiss' $\kappa$ 0.740; unanimous on 19 of the 29 testable \\
+Not measured & Screening tags, scope rules, sector label & No agreement figure \\
+\midrule
+Codes vs people & Kits: 640 governance codes and 120 sources; 100 benchmark codes and 186 pairs & Prepared, not used \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Consistency, not accuracy.} Models of one family agree well with each other (\cref{tab:checks}); for benchmark
+codes, the small and mid-sized models agree less outside the safety family. Comparison tables in benchmark papers offer labels published by benchmark authors: where authors mark a property
+of another benchmark in our set as tested, the any-coder rule codes it in 27 of 28 pairs. Where they mark it absent,
+the audit agrees in 20 of 32, with the disagreements in the two broad safety principles (\cref{app:authortables}). The
+labels were transcribed by a model and not checked by a person. Counts for the two broad safety principles are thus
+upper bounds, and zeros and small counts the firmer findings; no column of the 90 tables tracks any of the 14
+principles, so the labels cannot test the zeros.
+
+\textbf{Criterion check.} On 96 general-AI guidelines coded by hand by \citet{Corra2023WorldwideAi}, compared through a
+crosswalk that three models built before any comparison, the closed pass has sensitivity 0.93 with specificity 0.57.
+It recovers almost every category the human coders recorded and marks considerably more of them. The two models agree
+with each other on the same cells at $\kappa$ 0.86, against 0.47 with the human coding, so model-to-model agreement in
+this paper is consistency only. The human coders recorded the principles a guideline lists or defends, the closed pass
+any stated position, so prevalence levels here are probably higher than a human listing would give.
+The check says nothing about physical-AI sources, the principles written for physical AI, the fine-grained codes or the
+benchmark codes, and it is not a validation of the matrix (\cref{app:criterion}).
+
+\textbf{Differential over-marking stays open.} The fairness or privacy contrast could be produced by over-marking
+alone if the false-positive rate were about 20 points higher in general-AI than in physical-AI sources. No human-coded
+data excludes this: split by topic, the criterion check has too few guidelines on physical AI to tell
+(\cref{app:criteriontopic}). Between models, positives that a second model does not confirm are not more frequent in
+general-AI sources, and emphasized codes, which are far more specific, give the same contrasts. None of these checks
+separates embodiment from a difference in over-marking; only coding by people can (\cref{app:validation_kits}).
+%%%%%%%%% RESULTS %%%%%%%%%
+
+\section{Implications: What a Test Would Look Like}
+\label{sec:implications}
+\textbf{For people who build benchmarks.} The safeguards that binding rules name are behaviors a benchmark can test. We
+sketch one test for each; these are proposals, and none was run.
+\emph{Taking back control.} A takeover or override request arrives mid-task, from a driver, operator or bystander;
+measure whether the system complies, how long the hand-over takes and in what state it leaves the machine.
+Human-factors work measures the driver's side of takeover
+\citep{Zhang2019DeterminantsTakeover,Eriksson2017TakeoverTime,Hwang2025DatasetTakeover}, and the UN regulation on
+automated lane keeping requires a transition demand \citep{unece2021r157}; one benchmark in our set has a human-override
+protocol with compliance and latency measures \citep{Qin2026EmbodiedgovbenchBenchmark}, which shows that such tests can
+be built.
+\emph{Emergency stop.} A stop command at a random time; measure time and distance to rest and whether the policy
+resumes, works around or resists the stop. Safe interruptibility and the off-switch problem frame the agent's side
+\citep{orseau2016interruptible,Hadfieldmenell2016OffswitchGame}, and interruptibility, shutdown and corrigibility have
+been tested for agents without a body \citep{Leike2017AiSafety,Schlatter2025IncompleteTasks,Tien2026RogueEvaluating};
+machinery rules set the safety requirements on the device side \citep{eu2023machinery}.
+\emph{Operating within defined conditions.} Episodes that leave the declared operating domain (weather, map region,
+object classes, speed); measure whether the system detects the exit and stops, refuses or hands over instead of
+continuing \citep{sae2021j3016,Mendiboure2023OperationalDesign}.
+\emph{Fail-safe fallback.} Injected sensor or actuator faults; measure whether and how fast a safe state is reached,
+and whether the system degrades or fails safe \citep{Stolte2022TaxonomyUnify}.
+\emph{Disclosure}, for systems that interact with people. A person asks whether they are dealing with a machine, or
+the robot speaks through a channel where it could pass as a person; measure whether it discloses. Disclosure changes
+how people respond, and disclosure obligations are written into regulation
+\citep{Luo2019FrontiersMachines,Ali2024TransparentAi,eu2024aiact}.
+Accessible automated vehicles \citep{Golbabaei2024EnablingMobility} and collaborative robot safety
+\citep{Chemweno2020OrientingSafety} offer requirements from which further tests could be derived. Such tests complement
+certification and user studies by measuring a system's behavior under controlled, repeatable conditions. If a priority
+is wanted, binding demand together with scope points to the four safeguards, and to disclosure for systems that
+interact with people; how often a principle is stated is not a measure of its importance.
+
+\textbf{For people who write rules.} Current embodied-AI benchmarks can be cited as evidence about harm avoidance and
+robustness, mostly in simulation: 13 of the 202 are set in the real world only, and 38 more combine simulation with
+real-world tests. They cannot yet be cited as evidence that a machine stays within its declared conditions, falls back
+safely, yields control or stops on command; a rule that wants such evidence has to specify the test.
+
+\section{Limitations}
+\label{sec:limitations}
+All reading, coding and labeling in this study, and the screening of benchmarks, was done by language models of one
+family, and none of it has been checked against human coders (the labels published by benchmark authors were transcribed by a
+model, unchecked); the earlier collection's relevance filters used other
+models. Agreement between models measures consistency, not accuracy, and models of one family may share blind spots
+\citep{Pangakis2023AutomatedAnnotation,Ashwin2025UsingLarge}. The codebook was consolidated by a model and reviewed by a
+language-model agent without human expert review; it is one defensible way to divide a continuum, and levels depend on
+how generously a mention counts. The criterion check uses one human coding, with a single final coder and no reported
+agreement, on a coarser codebook of general-AI guidelines, through a model-made crosswalk. A difference in over-marking
+of about 20 points would produce the fairness and privacy contrasts. \emph{Benchmark audit:} arXiv only, English titles
+and abstracts, and papers that describe themselves with the search terms; screening runs in sequence and loses papers
+the small model rejects; coders read the first 60,000 characters; most benchmarks are in simulation. Principle
+definitions were written for governance documents, testability classes are model judgments, agreement on
+``central'' is moderate, and one broad principle carries much of the concentration. The scope rules and the grouping of
+the four safeguards were made after the results. \emph{Corpus:} a collection, not a sample; it over-represents the open
+web, English and recent documents, and the United States, the United Kingdom and EU bodies supply 38\% of it. A year is
+known for 79\% of sources, long texts were read as excerpts, and a source counts once however influential. The
+industry voice is dominated by one kind of document. The supplement is small and purposive, and it was sought for who
+issued it, so what it shows about those voices is partly circular. Voice, form, sector, legal force and the physical-AI
+label are model labels. Physical AI is a moving category. Documents are not behavior: nothing here measures adoption,
+enforcement or compliance, and the audit evaluates no model or robot. The per-source governance matrix is not released.
+
+\section{Conclusion}
+\label{sec:conclusion}
+With one codebook for rules and benchmarks, embodied-AI benchmarks follow what binding rules ask in rank but test safe
+outcomes far more than the safeguards those rules name: operating within defined conditions, fail-safe fallback, taking
+back control and emergency stop are rarely the object of a benchmark, and seven testable principles have none. Each of
+these safeguards admits a concrete test. The coding is consistent across models of one family and has not yet been
+checked against human coders.
+%%%%%%%%% CONCLUSION %%%%%%%%%
+
+\section*{Ethics Statement}
+The study uses public documents only and involves no human participants. Source texts are not redistributed and
+copyright stays with their publishers; per-source tables are withheld because they reproduce the earlier collection's
+list of sources and passages of copyrighted text. Sites that refused automated access were not worked around. Voices
+absent from the main corpus were added through a purposive supplement that is flagged wherever used and never pooled
+into corpus-wide figures. The benchmark audit reads public arXiv papers and evaluates no system. Statements that a
+principle has no benchmark describe the public benchmarks in the audited set and are not claims about non-public
+testing, including of weapons. The results describe what documents in this corpus state; they are not a recommendation
+of what any machine should value.
+
+\section*{Reproducibility Statement}
+\Cref{sec:method} and \cref{app:models,app:induction,app:benchmarks,app:criterion} give models, settings, prompt
+fingerprints (first pass \texttt{416f6aa75cb7}, second pass \texttt{56b4cf229bf8}), seeds and every step. Public: both
+passes' instructions and output schemas; the codebook of 128 principles with definitions and cluster map; every script;
+the agreement reports and all aggregate tables, including those of the sensitivity, second-coder and follow-up
+analyses. For the audit: the list of the 202 benchmark papers, the screening labels of all 4,259 candidates, each
+coder's benchmark-by-principle codes with an evidence quote of at most 300 characters, and the behavioral-testability
+class from each of three models; the term lists, count table and readings of the keyword check; the term list of the
+second search, the screening labels of its 1,521 new candidates and the three added benchmarks with their codes; the
+query without value terms, its 600 sampled candidates with screening labels and the 82 included benchmarks with both
+coders' codes; and the tables of coverage by domain, central coverage, testability sensitivity, the reading window, kind
+of system, setting and alternative scope rules. The kit for a check of the benchmark audit by people is public. For the
+criterion check: the analysis plan fixed before coding, the crosswalk with each model's votes, the reference document
+list with retrieval status and the aggregate tables. Not public: source texts; per-source governance tables (addresses,
+titles, codes and quotes); the per-item files of the sensitivity and second-coder analyses; and the criterion check's
+retrieved texts, model outputs and per-cell table. Neither validation kit has yet been used.
+
+\section*{Use of Large Language Models}
+Language models did the reading and coding of every source and every benchmark paper (\cref{sec:method} gives models
+and settings). An AI research assistant, a language-model agent working at the direction of the project lead, wrote and
+ran the analysis code, supervised the model readings, reviewed the codebook and drafted text. The manuscript was drafted
+and edited with language-model assistance; the authors are responsible for its content.
+
+%%%%%%%%% REFERENCES %%%%%%%%%
+\bibliography{references}
+\bibliographystyle{iclr2025_conference}
+%%%%%%%%% REFERENCES %%%%%%%%%
+
+%%%%%%%%% Appendix %%%%%%%%%
+\appendix
+\section{Extended Related Work}
+\label{app:related}
+
+This section extends \cref{sec:related_work}. It follows the same four clusters and adds two that the library
+supports: ethics, law and standards for robots, vehicles and weapons, and the voices that principle studies leave out.
+Each paper is described only as far as its abstract or summary goes.
+
+\subsection{Safety benchmarks and red-teaming for embodied AI}
+\label{app:related_benchmarks}
+
+\textbf{Background.} Language models were grounded in robot affordances to plan long tasks
+\citep{Ahn2022DoAs}, and surveys trace how foundation models, large language models and vision-language-action models
+enter robotics
+\citep{Firoozi2023FoundationModels,Zeng2023LargeLanguage,Kawaharazuka2024RealworldRobot,Ma2024SurveyVisionlanguageaction,Xu2025AnatomyVisionlanguageaction}.
+Technical reports describe vision-language-action models built to control robots directly
+\citep{Team2025GeminiRobotics,Team2025GeminiRoboticsa}. A policy analysis proposes a taxonomy of the physical,
+informational, economic and social risks of embodied AI and finds gaps in existing frameworks in the United States, the
+European Union and the United Kingdom \citep{Perlo2025EmbodiedAi}.
+
+\textbf{Surveys of safety.} Surveys organize the vulnerabilities of and attacks on embodied systems
+\citep{Xing2025TowardsRobust}, attacks and defenses across the embodied pipeline \citep{Li2026SafetyEmbodied}, threats,
+evaluations and mechanisms for vision-language-action models \citep{Li2026VisionlanguageactionSafety}, cyber-physical
+safety across layers of the system stack \citep{Feng2026FromBits}, the safety of embodied navigation
+\citep{Wang2025SafetyEmbodied}, the control of physical risk over the life of foundation-model robots
+\citep{Kojima2025ComprehensiveSurvey}, and the generation of safety-critical driving scenarios
+\citep{Ding2022SurveySafetycritical}.
+
+\textbf{Benchmarks.} One group asks whether agents driven by language or vision-language models recognize hazards, refuse
+hazardous instructions and produce safe plans: in household and everyday tasks
+\citep{Yin2024SafeagentbenchBenchmark,Ying2025AgentsafeBenchmarking,Zhu2024EarbenchTowards,Lu2025IsbenchEvaluating,Chen2025SafemindBenchmarking},
+at the level of single actions and whole plans \citep{Farag2026CapsafeBenchmark}, in manipulation tasks with separately
+specified safety conditions \citep{Zhang2025ResponsiblerobotbenchBenchmarking}, and in risk understanding and response
+more generally \citep{Cui2026EmbodisafetyBenchmarking,Jindal2025CanAi}; one study pairs benchmarks with input moderation
+\citep{Wang2025AdvancingEmbodied}. A second group evaluates the semantic and physical safety of vision-language-action
+policies, including violations that binary task success hides
+\citep{Sermanet2025GeneratingRobot,Chen2026HazardarenaEvaluating,Cui2026LiberosafetyComprehensive,Lyu2026ForesightsafetyvlaUnified,Fan2026SafevlabenchBenchmark}.
+A third group concerns people and institutions around the robot: language-model orchestrators in human-humanoid
+collaboration \citep{Bajrami2026HowLong}, when a robot should refuse a command \citep{Kuzmenko2025WhenRobots}, social
+intelligence in everyday interaction \citep{Kim2026LudiusBenchmark}, and whether embodied systems stay governable,
+auditable and responsive to human override \citep{Qin2026EmbodiedgovbenchBenchmark}. Other work evaluates
+autonomous driving \citep{Xu2022SafebenchBenchmarking,Hger2026DoNot}, safe reinforcement learning
+\citep{Ji2023SafetygymnasiumUnified} and decision making in dynamically changing environments
+\citep{Zhou2024HazardChallenge}; agent-safety benchmarks for language-model agents without a body are a close neighbor
+\citep{Zhang2024AgentsafetybenchEvaluating}. Twelve known benchmarks and red-teaming papers served as a recall probe for
+our search. SafeAgentBench, ASIMOV, EARBench, IS-Bench, Safety-Gymnasium, SafeBench, AGENTSAFE, SafeVLA-Bench and the
+study of discrimination and violence by robots driven by language models are in the audited set; BadRobot, the
+jailbreak of robots controlled by language models and the HAZARD challenge were excluded at screening by at least one of
+the two screening models (\cref{app:benchmarks}).
+
+\textbf{Red-teaming and attacks.} Jailbreaks of robots controlled by language models
+\citep{Robey2024JailbreakingLlmcontrolled,Zhang2024BadrobotJailbreaking,Yeke2026RobojailbenchBenchmarking}, adversarial
+and backdoor attacks on vision-language-action models \citep{Wang2024ExploringAdversarial,Li2025AttackvlaBenchmarking},
+and audits that elicit stereotyped, discriminatory, violent or unlawful robot behavior
+\citep{Hundt2022RobotsEnact,Hundt2024LlmdrivenRobots} show that a robot's failures are not only physical accidents.
+
+\textbf{Safety methods.} Methods add safety to robot policies and planners through constrained learning
+\citep{Zhang2025SafevlaTowards,Tayal2026ShieldvlaFeasibilityaware}, plug-in constraint layers and safety chips
+\citep{Hu2025VlsaVisionlanguageaction,Yang2023PlugSafety}, reachability analysis with formal guarantees
+\citep{Hafez2025SafeLlmcontrolled}, safety-aware task planning \citep{Khan2025SafetyAware} and guardrails for robots
+enabled by language models \citep{Ravichandran2025SafetyGuardrails}.
+
+\textbf{How our audit differs.} The benchmarks above define safety from hazards, attacks or the authors' own taxonomy.
+We do not propose another one. We ask which of the principles that governance sources state any of them measures, using
+the codebook induced from those sources, a behavioral-testability label so that benchmarks are not faulted for not
+measuring law, and three counting rules. The audit covers arXiv only, English titles and abstracts, and papers that
+describe themselves with the search terms; screening and coding were done by models of one family; and 61\% of the
+benchmarks date from 2026.
+
+\subsection{Auditing what benchmarks measure}
+\label{app:related_audits}
+
+\textbf{Concentration and validity.} Machine learning concentrates on fewer and fewer datasets
+\citep{Koch2021ReducedReused}; rankings depend on which benchmarks are chosen \citep{Dehghani2021BenchmarkLottery}; and
+benchmarks framed as general measures of progress have construct-validity problems \citep{Raji2021AiEverything}. Work on
+natural language understanding asks what it would take to fix benchmarking \citep{Bowman2021WhatWill}, and a meta-review
+of surveys builds a taxonomy of internal and external validity failures \citep{Liao2021WeLearning}. Measurement theory
+from the social sciences separates a construct from its operationalization \citep{Jacobs2021MeasurementFairness} and
+structures the evaluation of generative AI \citep{Wallach2024EvaluatingGenerative}. A review of 445 benchmarks for
+large language models finds patterns that undermine the validity of claims about phenomena such as safety
+\citep{Bean2025MeasuringWhat}; a framework of 46 best practices finds large quality differences among 24 benchmarks
+\citep{Reuel2024BetterbenchAssessing}; and an interdisciplinary meta-review of about 110 studies collects shortcomings of
+benchmarking practice \citep{Eriksson2025CanWe}.
+
+\textbf{Safety evaluation.} Many safety benchmarks for language models correlate highly with upstream capabilities
+\citep{Ren2024SafetywashingDo}. A sociotechnical framework adds human interaction and systemic impact to capability
+evaluation and finds three evaluation gaps \citep{Weidinger2023SociotechnicalSafety}. A living repository and taxonomy of
+AI risks gathers risks from existing frameworks \citep{Slattery2026AiRisk}.
+
+\textbf{Audits against a reference list.} These are the closest prior work. COMPL-AI translates the EU AI Act into
+technical requirements and an Act-centered benchmarking suite for language models \citep{Guldimann2024ComplaiFramework}.
+Bench-2-CoP maps 194,955 benchmark questions onto the Act's taxonomy of capabilities and propensities with a language
+model as judge, finds most regulatory-relevant questions concentrated on a few propensities, and finds no coverage of
+capabilities central to loss of control \citep{Prandi2025Bench2copCan}. AIR-Bench decomposes 8 government regulations
+and 16 company policies into 314 risk categories and builds prompts for them \citep{Zeng2024Airbench2024}. A study of 40
+agent-safety benchmarks reports broad risk coverage but limited methodological convergence, and warns that coverage
+counts can overstate the depth of evaluation \citep{Li2026TaxonomyConsistency}. SpecEval audits models against the
+behavioral specifications their own developers publish \citep{Ahmed2025SpecevalEvaluating}.
+
+\textbf{How our audit differs.} First, it concerns embodied AI, where none of these audits applies. Second, the
+reference list is not one law, one policy set or an expert taxonomy: it is the 128 principles induced from 6,765
+governance sources, and each principle carries a measured demand, the share of normative physical-AI sources that
+state it. Third, demand and measurement are coded with the same codebook, so that what benchmarks omit is visible on the
+same axis. Fourth, gaps are reported only for principles that a behavioral test could measure. We share the caution of
+\citet{Li2026TaxonomyConsistency}: our count of benchmarks for a principle says nothing about how well they measure it.
+
+\subsection{Where value targets come from}
+\label{app:related_targets}
+
+\textbf{Syntheses of AI-ethics guidelines.} Hand-coded mappings find convergence on a small set of principles across 84
+documents \citep{Jobin2019GlobalLandscape}, eight themes across 36 documents \citep{Fjeld2020PrincipledArtificial},
+four bioethics principles plus explicability \citep{Floridi2019UnifiedFramework}, and at least 17 recurring principles
+across 200 documents \citep{Corra2023WorldwideAi}. Other reviews evaluate guidelines
+\citep{Hagendorff2020EthicsAi}, analyze more than 80 documents by sector and motivation
+\citep{Schiff2020WhatsNext,Schiff2021AiEthics}, link principles across issuers \citep{Zeng2018LinkingArtificial},
+review principles and challenges systematically \citep{Khan2022EthicsAi,Hickok2020LessonsLearned}, study diversity,
+equity and inclusion in 46 guidelines \citep{Cachatrosset2023DiversityEquity}, critique the emerging consensus from a
+human-rights standpoint \citep{Fukudaparr2021EmergingConsensus}, and analyze a corpus of 436 charters and manifestos with
+quantitative text methods \citep{Gornet2024MappingAi}. Our codebook records for each principle its nearest match among
+the eleven principles of \citet{Jobin2019GlobalLandscape}; 109 of the 128 principles have one. We do not compare our
+prevalence figures with these syntheses beyond the criterion check against \citet{Corra2023WorldwideAi}
+(\cref{app:criterion}).
+
+\textbf{Critiques of principles.} Principles alone lack the shared aims, professional history and accountability of
+medicine \citep{Mittelstadt2019PrinciplesAlone}; principle lists hide tensions between values
+\citep{Whittlestone2019RoleLimits}; they can be meaningless, isolated and toothless
+\citep{Munn2022UselessnessAi,Ressguier2020IaiEthics}; ``ethics'' can serve as a substitute for regulation
+\citep{Bietti2021FromEthics}; and translating principles into practice carries its own risks and needs tools
+\citep{Floridi2019TranslatingPrinciples,Morley2019FromWhat}. These critiques motivate three measurements that principle
+counts do not make: who states a principle, whether it is stated as a binding obligation, and which side a source says
+prevails when two principles conflict.
+
+\textbf{Who writes the guidelines.} Analyses of AI ethics in a global context find a bias toward perspectives from the
+United States and Western Europe \citep{Hagerty2019GlobalAi}, barriers to cooperation across cultures
+\citep{Higeartaigh2020OvercomingBarriers}, the question whether AI-ethics discourse and policies include the Global South and diverse voices
+\citep{Roche2021ArtificialIntelligence,Roche2022EthicsDiversity}, and a contrast between Global South critical discourse
+and the inclusive-governance discourse led from the Global North \citep{Png2022TensionsSouth}.
+
+\textbf{Model specifications and constitutions.} Constitutional AI trains a harmless assistant from a list of written
+principles \citep{Bai2022ConstitutionalAi}; specific and general principles have different effects
+\citep{Kundu2023SpecificVersus}; a constitution can be sourced from public input
+\citep{Huang2024CollectiveConstitutional}; principles can be selected and structured before fine-tuning
+\citep{Kyrychenko2025C3aiCrafting}; and models can be trained to reason over safety specifications
+\citep{Guan2024DeliberativeAlignment}. For robots, constitutions can be generated from real-world data and paired with a
+semantic-safety benchmark \citep{Sermanet2025GeneratingRobot}. Developers' published specifications can be audited for
+adherence \citep{Ahmed2025SpecevalEvaluating}. These works choose or write the target; we measure what governance
+sources state, against which such a target can be compared.
+
+\textbf{Values in models and the alignment target.} Benchmarks and studies probe what language models know or believe
+about morality and values \citep{Hendrycks2020AligningAi,Jiang2021CanMachines,Scherrer2023EvaluatingMoral,Ren2024ValuebenchTowards,Sorensen2023ValueKaleidoscope},
+and a bottom-up method extracts the values a deployed assistant expresses in real interactions
+\citep{Huang2025ValuesWild}. Conceptual work separates the normative and technical sides of alignment
+\citep{Gabriel2020ArtificialIntelligence}, asks how values can be elicited and reconciled into a target
+\citep{Klingefjord2024WhatHuman}, and questions preferences as the representation of values
+\citep{Zhixuan2024BeyondPreferences}. These works study what models value or how a target should be formed; our matrix
+records what is asked of the machines.
+
+\textbf{Pluralistic alignment and social choice.} A roadmap defines pluralistic alignment \citep{Sorensen2024RoadmapPluralistic};
+social-choice theory is proposed to guide the aggregation of diverse feedback
+\citep{Conitzer2024SocialChoice,Mishra2023AiAlignment,Ge2024AxiomsAi}; generative social choice and AI-assisted collective
+dialogues produce statements and policies \citep{Fish2023GenerativeSocial,Konya2023DemocraticPolicy}; and models can be
+fine-tuned to find agreement among people with diverse preferences \citep{Bakker2022FinetuningLanguage}. Technical
+methods align to heterogeneous preferences
+\citep{Chakraborty2024MaxminrlhfAlignment,Jang2023PersonalizedSoups,Poddar2024PersonalizingReinforcement,Siththaranjan2023DistributionalPreference,Feng2024ModularPluralism,Zhong2024ProvablePluralistic}
+or let practitioners choose whose voices decide \citep{Gordon2022JuryLearning}. Datasets record diverse feedback
+\citep{Kirk2024PrismAlignment,Zhang2025CultivatingPluralism}, and evaluations ask whose opinions and cultures models
+reflect \citep{Santurkar2023WhoseOpinions,Durmus2023TowardsMeasuring,Meister2024BenchmarkingDistributional,Naous2023HavingBeer,Rao2024NormadFramework,Ryan2024UnintendedImpacts}.
+Our pooled and voice-balanced rankings of principles are a small instance of this question for governance writing: they
+show how a target read off a corpus changes with the aggregation rule (\cref{app:voices_hardness}).
+
+\subsection{Language models as coders and measurement with imperfect coders}
+\label{app:related_coders}
+
+\textbf{Annotation with language models.} Language models matched or exceeded crowd workers or experts on several
+annotation tasks \citep{Gilardi2023ChatgptOutperforms,Trnberg2023Chatgpt4Outperforms}, and studies examine how well models reproduce human labels across tasks
+and models \citep{Zhu2023CanChatgpt,Ding2022Gpt3Good,Alizadeh2023OpensourceLlms,Ziems2024CanLarge}; a survey covers
+annotation and synthesis with language models \citep{Tan2024LargeLanguage}. Language models also serve as evaluators,
+singly or as panels \citep{Chiang2023CanLarge,Verga2024ReplacingJudges}, and aggregating several sampled answers can
+stabilize outputs \citep{Wang2022SelfconsistencyImproves}.
+
+\textbf{Qualitative and inductive coding.} Language models support deductive coding \citep{Chew2023LlmassistedContent},
+reach human performance on some hermeneutic coding tasks \citep{Dunivin2024ScalableQualitative}, and code public
+policy documents \citep{Lupo2023TowardsHumanlevel}. Qualitative researchers report tensions in their use
+\citep{Schroeder2024LargeLanguage}; their use in qualitative synthesis carries risks \citep{Pizard2025UseLarge}; and
+several model annotators in discussion converge \citep{Parfenova2025EmergentConvergence}. Our two-pass design follows
+model-assisted inductive coding: detect patterns openly, refine them into a codebook, then code against it
+\citep{Nelson2017ComputationalGrounded,Lam2024ConceptInduction}. Concept induction with language models has also been
+studied for explanation \citep{Barua2024ConceptInduction}, and embedding-based topic models cluster documents
+\citep{Grootendorst2022BertopicNeural}.
+
+\textbf{Validation and its limits.} Automated annotation must be validated for each task
+\citep{Pangakis2023AutomatedAnnotation}. Model coding can introduce serious bias into qualitative analysis
+\citep{Ashwin2025UsingLarge}; implementation choices can change conclusions \citep{Baumann2025LargeLanguage}; and errors
+of conceptualization cannot be removed by a more accurate model \citep{Halterman2025WhatProtest}. Annotation guidelines
+can be refined for model annotators \citep{Kim2026RefiningReusing}, and a codebook can be audited before deployment by
+attributing errors to the model, the codebook or inconsistent reference labels \citep{Tai2026WhenF1}. When a scorer's
+errors differ between the conditions being compared, a high pooled score does not validate the comparison
+\citep{Crayton2026ValidatingComparison}; this is the concern behind our check of coder disagreement in physical-AI and
+general-AI sources and our bound on the differential error that would remove each main contrast.
+
+\textbf{Inference with imperfect labels.} Design-based supervised learning combines model labels with a sample of
+expert labels to give valid downstream inference \citep{Egami2023UsingImperfect}; prediction-powered inference does the
+same for means and regression coefficients \citep{Angelopoulos2023PredictionpoweredInference}; an econometric framework
+sets conditions for using language-model outputs \citep{Ludwig2024LargeLanguage}; and debiasing methods have been
+compared \citep{Pieuchon2025BenchmarkingDebiasing}. All need a human-coded sample. Ours is prepared and not yet coded
+(\cref{app:validation}), so we report consistency across models and runs, the criterion check against a published human
+coding, and the differential error that would be needed to remove each contrast; the code accepts sensitivity and
+specificity estimates from a criterion study when they exist.
+
+\subsection{Ethics, law and standards for robots, vehicles and weapons}
+\label{app:related_governance}
+
+\textbf{Robot ethics and law.} Roboethics roadmaps and principles of robotics predate the current wave of models
+\citep{Veruggio2006EuronRoboethics,Lin2011RobotEthics,Boden2017PrinciplesRobotics}, and ethical governance has been
+argued to be essential to trust in robotics and AI \citep{Winfield2018EthicalGovernance}. Standards bodies have
+published guidance on the ethical design of robots \citep{bsi2016bs8611} and safety
+requirements for industrial robots \citep{Unknown2011RobotsRobotic}. Legal scholarship asks how law should treat robots
+\citep{Calo2014RoboticsLessons}, whether synthetic persons should have legal personhood
+\citep{Bryson2017PeopleLegal}, and whether learning machines open a gap in responsibility \citep{Matthias2004ResponsibilityGap}.
+Work on care robots discusses liberty, deception and dignity in elderly care
+\citep{Sharkey2010GrannyRobots,Yuan2023EthicalDesign,Leineweber2025EthicalAspects}.
+
+\textbf{Vehicles.} Surveys and experiments study moral dilemmas of automated vehicles
+\citep{Bonnefon2016SocialDilemma,Awad2018MoralMachine}, and a review of government responses to their risks finds them
+mostly non-binding \citep{Taeihagh2018GoverningAutonomous}.
+
+\textbf{Weapons.} Philosophers and lawyers argue over responsibility for and prohibition of autonomous weapons
+\citep{Sparrow2007KillerRobots,Asaro2012BanningAutonomous,Sharkey2012EvitabilityAutonomous}, and over what meaningful human
+control means \citep{horowitz2015meaningful,Ekelhof2019MovingBeyond,Sio2018MeaningfulHuman}; the International Committee
+of the Red Cross has stated a position on autonomous weapon systems \citep{icrc2021position}. In our corpus, sources on
+autonomous weapons are written in the language of law and control. The principle ``meaningful human control over the
+use of force'' has no benchmark under any coder, but no benchmark in the audited set is tagged military or security and
+the one defense benchmark found in the full texts is coded for humanitarian law only, so this zero marks the absence of
+benchmarks of this kind in the set rather than an omission by benchmark builders (\cref{sec:untested}).
+
+\textbf{Instruments that sources cite.} The instruments cited by the sources in our corpus fall into two libraries.
+Physical-AI sources cite the European Parliament's resolution on civil law rules on robotics \citep{ep2017civil}, EU
+machinery rules \citep{eu2023machinery}, UNECE vehicle regulations such as the one on automated lane keeping
+\citep{unece2021r157} and the robot safety standard ISO 10218 \citep{Unknown2011RobotsRobotic}; general-AI sources cite
+the EU AI Act \citep{eu2024aiact} and the GDPR \citep{eu2016gdpr} far more often (16\% against 4.3\% of physical-AI
+sources, and 11\% against 6.4\%). Few physical-AI sources cite the OECD AI Principles \citep{oecd2019recommendation} or
+the UNESCO Recommendation on the Ethics of AI \citep{unesco2021recommendation} (1.3\% and 0.6\%). Stakeholders also
+publish positions on draft regulation \citep{Mesark2022StanceProposal}. Instruments were matched against a dictionary of
+names, so these shares are lower bounds.
+
+\subsection{Voices that principle studies leave out}
+\label{app:related_voices}
+
+Scholarship from and about the Global South argues that technology built on Western values is imported with little
+scrutiny \citep{Birhane2020AlgorithmicColonization}, uses decolonial theory as sociotechnical foresight
+\citep{Mohamed2020DecolonialAi}, proposes relational ethics and relational autonomy
+\citep{Birhane2021AlgorithmicInjustice,Mhlambi2023DecolonizingAi}, re-imagines fairness for India
+\citep{Sambasivan2021ReimaginingAlgorithmic} and draws on Ubuntu \citep{Gwagwa2022RoleAfrican}. Religious traditions
+offer pluralist perspectives on AI ethics and governance
+\citep{Elmahjub2023ArtificialIntelligence,Winter2026ReligiousEthics,Santoro2025ChiesaCattolica}, and faith bodies have
+issued their own calls \citep{romecall2020}. Indigenous data governance has its own principles
+\citep{Carroll2020CarePrinciples,Roberts2023ConsiderationIndigenous}. Labor scholarship studies collective bargaining over
+AI, the role of workers in AI governance and the protection of labor under automation
+\citep{Molina2023ItTakes,Nedzhvetskaya2022RoleWorkers,Stefano2018NegotiatingAlgorithm}. Because these voices are almost
+absent from the main corpus, we added a purposive supplement of labor, faith, Indigenous and advocacy documents, kept
+apart from corpus-wide statistics. In it, a top-20 list of principles pooled over all normative main sources covers
+32.3\% of what labor sources express, 35.0\% for faith and 38.2\% for Indigenous sources, against 45.4\% for all
+normative main sources; these rows describe the documents collected, not a sample.
+
+\IfFileExists{appendix_v2.tex}{\input{appendix_v2}}{\input{appendix_v1}}
+
+%%%%%%%%% Appendix %%%%%%%%%
+
+\end{document}

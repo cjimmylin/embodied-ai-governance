@@ -1,0 +1,17 @@
+[
+ {
+  "round": 1,
+  "critic_suggestions": "Content: all 16 rows, ORs, CIs, fills and shares match Part D section A. Presentation: tight-box output 6.06 in wide (text would print at ~7.3 pt at 5.5 in); one-line direction labels collide with each other and with the 'Share of sources' header; 'vs' column cramped. Fix: two-line direction labels on either side of OR = 1, replace 'x% vs y%' with two coloured columns, shorten x label.",
+  "changed": true
+ },
+ {
+  "round": 2,
+  "critic_suggestions": "Content unchanged and correct. Presentation: still 5.59-6.19 in wide; column headers 'physical AI'/'general AI' collide with each other and with the right direction label. Fix: narrow axes to 1.95 in, drop % signs from values (put % in headers), centre columns with wider gap, move headers under the columns at tick-label level.",
+  "changed": true
+ },
+ {
+  "round": 3,
+  "critic_suggestions": "Content correct. Presentation: inked area is 5.35 in but default 0.1 in tight-box padding makes the PNG 5.56 in; set pad_inches=0.03 (PNG now 5.42 x 3.14 in, text >= 8 pt at 5.5 in). Legend text 'open: q >= 0.05' reaches the OR = 1 reference line; shorten legend handles. Checked at printed size afterwards: no overlaps or clipping, all labels legible.",
+  "changed": true
+ }
+]

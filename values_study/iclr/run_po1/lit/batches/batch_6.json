@@ -1,0 +1,177 @@
+[
+  {
+    "section": "Related Work: 2.1 Syntheses of AI-ethics principles and their critiques",
+    "focus": "principles alone cannot guarantee ethical AI",
+    "context": "Mission: Find the canonical syntheses (Jobin et al. 2019 'The global landscape of AI ethics guidelines'; Fjeld et al. 2020 'Principled artificial intelligence'; Hagendorff 2020 'The ethics of AI ethics'; Correa et al. 2023 'Worldwide AI ethics: a review of 200 guidelines') and later or larger syntheses up to 2026-12, recording for each from its abstract: number of documents, how coded (by hand or automatically), which issuers. Find critiques of principle-based AI ethics ('Principles alone cannot guarantee ethical AI'; ethics washing; principles-to-practice gap) and studies of whose voices are missing (Global South, labor, Indigenous perspectives on AI ethics; Western dominance of guidelines). Do not search for papers after 2026-12.. Hypothesis: Existing syntheses are hand-coded, cover tens to a few hundred guidelines about AI in general, mostly from high-income-country governments, firms and universities, report which principles appear but not who states them, with what force, or which yields in a conflict, and predate deployed embodied systems; critiques note missing voices but do not quantify what a list built without them omits.",
+    "search_type": "exploration",
+    "task_id": "T010"
+  },
+  {
+    "section": "Related Work: 2.2 Governance and ethics of robots and physical AI, and embodied-AI safety evaluation",
+    "focus": "embodied AI safety benchmark household robot hazards",
+    "context": "Mission: Find (i) robot-ethics and robot-law scholarship that the codebook's physical-AI principles echo (meaningful human control over force; liability for autonomous machines; legal personhood debates; social and care robots; automated-vehicle ethics), (ii) reviews of governance of automated vehicles, drones and autonomous weapons, and (iii) ML papers that define what an embodied system should be evaluated for: embodied-agent safety benchmarks, safety of LLM-based robot planners, jailbreaking LLM-controlled robots, vision-language-action model safety, constitutions or rule sets for robots (e.g. robot constitutions). Record what each evaluation covers so the paper can compare coverage qualitatively with the principles the log finds specific to physical AI. Do not search after 2026-12; do not look for systems to benchmark against.. Hypothesis: Robot-ethics work is largely normative argument or sector-specific review rather than measurement across issuers; embodied-AI safety benchmarks in ML derive their hazard taxonomies from developer judgment or general AI-ethics lists and focus on physical harm from task execution, without a measured account of what governance sources ask (e.g. operating within defined conditions, fail-safe fallback, insurance, liability, human control over force).",
+    "search_type": "exploration",
+    "task_id": "T015"
+  },
+  {
+    "section": "Related Work: 2.2 Governance and ethics of robots and physical AI, and embodied-AI safety evaluation",
+    "focus": "safety of large language model robot task planning",
+    "context": "Mission: Find (i) robot-ethics and robot-law scholarship that the codebook's physical-AI principles echo (meaningful human control over force; liability for autonomous machines; legal personhood debates; social and care robots; automated-vehicle ethics), (ii) reviews of governance of automated vehicles, drones and autonomous weapons, and (iii) ML papers that define what an embodied system should be evaluated for: embodied-agent safety benchmarks, safety of LLM-based robot planners, jailbreaking LLM-controlled robots, vision-language-action model safety, constitutions or rule sets for robots (e.g. robot constitutions). Record what each evaluation covers so the paper can compare coverage qualitatively with the principles the log finds specific to physical AI. Do not search after 2026-12; do not look for systems to benchmark against.. Hypothesis: Robot-ethics work is largely normative argument or sector-specific review rather than measurement across issuers; embodied-AI safety benchmarks in ML derive their hazard taxonomies from developer judgment or general AI-ethics lists and focus on physical harm from task execution, without a measured account of what governance sources ask (e.g. operating within defined conditions, fail-safe fallback, insurance, liability, human control over force).",
+    "search_type": "exploration",
+    "task_id": "T017"
+  },
+  {
+    "section": "Related Work: 2.2 Governance and ethics of robots and physical AI, and embodied-AI safety evaluation",
+    "focus": "vision-language-action model safety evaluation",
+    "context": "Mission: Find (i) robot-ethics and robot-law scholarship that the codebook's physical-AI principles echo (meaningful human control over force; liability for autonomous machines; legal personhood debates; social and care robots; automated-vehicle ethics), (ii) reviews of governance of automated vehicles, drones and autonomous weapons, and (iii) ML papers that define what an embodied system should be evaluated for: embodied-agent safety benchmarks, safety of LLM-based robot planners, jailbreaking LLM-controlled robots, vision-language-action model safety, constitutions or rule sets for robots (e.g. robot constitutions). Record what each evaluation covers so the paper can compare coverage qualitatively with the principles the log finds specific to physical AI. Do not search after 2026-12; do not look for systems to benchmark against.. Hypothesis: Robot-ethics work is largely normative argument or sector-specific review rather than measurement across issuers; embodied-AI safety benchmarks in ML derive their hazard taxonomies from developer judgment or general AI-ethics lists and focus on physical harm from task execution, without a measured account of what governance sources ask (e.g. operating within defined conditions, fail-safe fallback, insurance, liability, human control over force).",
+    "search_type": "exploration",
+    "task_id": "T018"
+  },
+  {
+    "section": "Related Work: 2.3 Language models as annotators and content-analysis coders",
+    "focus": "automated annotation generative AI requires validation",
+    "context": "Mission: Find papers on LLMs as annotators compared with crowd workers and experts; LLM-assisted codebook induction and concept induction (e.g. LLooM); computational grounded theory; studies warning that model-coded labels need task-specific validation and can carry bias that differs by kind of text (Pangakis et al. 2023; Ashwin et al. 2025); work on using multiple LLMs or self-consistency as a reliability check; reliability statistics under skewed prevalence (Cohen's kappa paradoxes, Gwet's AC1). Do not search after 2026-12.. Hypothesis: Most LLM-annotation studies code short texts on a few labels and validate against small human samples; few release the full codebook and instructions with evidence quotes per code, audit across model sizes and repeat runs, or test whether group contrasts (not only cell labels) survive a change of coder; and model-to-model agreement within one family cannot detect shared blind spots.",
+    "search_type": "exploration",
+    "task_id": "T025"
+  },
+  {
+    "section": "Related Work: 2.3 Language models as annotators and content-analysis coders",
+    "focus": "LLM-assisted inductive coding codebook generation",
+    "context": "Mission: Find papers on LLMs as annotators compared with crowd workers and experts; LLM-assisted codebook induction and concept induction (e.g. LLooM); computational grounded theory; studies warning that model-coded labels need task-specific validation and can carry bias that differs by kind of text (Pangakis et al. 2023; Ashwin et al. 2025); work on using multiple LLMs or self-consistency as a reliability check; reliability statistics under skewed prevalence (Cohen's kappa paradoxes, Gwet's AC1). Do not search after 2026-12.. Hypothesis: Most LLM-annotation studies code short texts on a few labels and validate against small human samples; few release the full codebook and instructions with evidence quotes per code, audit across model sizes and repeat runs, or test whether group contrasts (not only cell labels) survive a change of coder; and model-to-model agreement within one family cannot detect shared blind spots.",
+    "search_type": "exploration",
+    "task_id": "T027"
+  },
+  {
+    "section": "Related Work: 2.3 Language models as annotators and content-analysis coders",
+    "focus": "kappa paradox high agreement low kappa Gwet AC1",
+    "context": "Mission: Find papers on LLMs as annotators compared with crowd workers and experts; LLM-assisted codebook induction and concept induction (e.g. LLooM); computational grounded theory; studies warning that model-coded labels need task-specific validation and can carry bias that differs by kind of text (Pangakis et al. 2023; Ashwin et al. 2025); work on using multiple LLMs or self-consistency as a reliability check; reliability statistics under skewed prevalence (Cohen's kappa paradoxes, Gwet's AC1). Do not search after 2026-12.. Hypothesis: Most LLM-annotation studies code short texts on a few labels and validate against small human samples; few release the full codebook and instructions with evidence quotes per code, audit across model sizes and repeat runs, or test whether group contrasts (not only cell labels) survive a change of coder; and model-to-model agreement within one family cannot detect shared blind spots.",
+    "search_type": "exploration",
+    "task_id": "T031"
+  },
+  {
+    "section": "1. Introduction - 1. Introduction (no subsections)",
+    "focus": "Bai et al. (Constitutional AI: Harmlessness from AI Feedback)",
+    "context": "Must-have citation for section covering: Para 1 (hook): alignment, model specifications and safety benchmarks presuppose a target; define 'physical AI' once (machines that sense and act in the physical world: robots, automated vehicles, drones, autonomous vessels, autonomous weapons, exoskeletons; what ML calls embodied AI when deployed), then use 'physical AI' throughout (notes.md terminology). Para 2 (gap): canonical AI-ethics lists are small, hand-coded, about AI in general, report which principles appear but not who states them, how firmly, or which yields in conflict (idea.md problem 2); 'whose values' lacks data for physical AI (problem 3); scale requires language models, which are useful only if coding is auditable (problem 4). Para 3 (approach): treat governance writing as an observational record of stated value specifications; the document-by-principle matrix answers six questions an alignment researcher asks of a target: content, embodiment, voice, aggregation, firmness, conflict (idea.md 'The core idea'). Explain 'voice' = kind of issuing organization in a clause. Para 4 (findings, three, as in notes.md positioning): (1) target shifts with embodiment and survives adjustment; (2) pooled target mostly encodes governments and academia (66% of the pooled set, Part D C) and covers less of what thin voices ask; (3) target is soft and contested with no priority ordering supplied. Point to fig_embodiment_families, fig_coverage_by_voice, fig_force_and_tensions; give numbers in figures, not strung through sentences. Para 5 (what the coding is and is not): coders were language models of one family; human validation prepared, not done; consistency, not accuracy (required on page 1 by notes.md rule 1). Corpus is a collection, not a sample. Contributions list (idea.md 'What the paper contributes', ranked): measured target and its embodiment shift; evidence on whose values; evidence that the target is soft and contested; auditable pipeline; resources (codebook, instructions, schemas, code, aggregate tables; not the per-source matrix).",
+    "search_type": "targeted",
+    "task_id": "T040"
+  },
+  {
+    "section": "1. Introduction - 1. Introduction (no subsections)",
+    "focus": "Sorensen et al. (A Roadmap to Pluralistic Alignment)",
+    "context": "Must-have citation for section covering: Para 1 (hook): alignment, model specifications and safety benchmarks presuppose a target; define 'physical AI' once (machines that sense and act in the physical world: robots, automated vehicles, drones, autonomous vessels, autonomous weapons, exoskeletons; what ML calls embodied AI when deployed), then use 'physical AI' throughout (notes.md terminology). Para 2 (gap): canonical AI-ethics lists are small, hand-coded, about AI in general, report which principles appear but not who states them, how firmly, or which yields in conflict (idea.md problem 2); 'whose values' lacks data for physical AI (problem 3); scale requires language models, which are useful only if coding is auditable (problem 4). Para 3 (approach): treat governance writing as an observational record of stated value specifications; the document-by-principle matrix answers six questions an alignment researcher asks of a target: content, embodiment, voice, aggregation, firmness, conflict (idea.md 'The core idea'). Explain 'voice' = kind of issuing organization in a clause. Para 4 (findings, three, as in notes.md positioning): (1) target shifts with embodiment and survives adjustment; (2) pooled target mostly encodes governments and academia (66% of the pooled set, Part D C) and covers less of what thin voices ask; (3) target is soft and contested with no priority ordering supplied. Point to fig_embodiment_families, fig_coverage_by_voice, fig_force_and_tensions; give numbers in figures, not strung through sentences. Para 5 (what the coding is and is not): coders were language models of one family; human validation prepared, not done; consistency, not accuracy (required on page 1 by notes.md rule 1). Corpus is a collection, not a sample. Contributions list (idea.md 'What the paper contributes', ranked): measured target and its embodiment shift; evidence on whose values; evidence that the target is soft and contested; auditable pipeline; resources (codebook, instructions, schemas, code, aggregate tables; not the per-source matrix).",
+    "search_type": "targeted",
+    "task_id": "T043"
+  },
+  {
+    "section": "1. Introduction - 1. Introduction (no subsections)",
+    "focus": "Fjeld et al. (Principled Artificial Intelligence: Mapping Consensus in Ethical and Rights-Based Approaches to Principles for AI)",
+    "context": "Must-have citation for section covering: Para 1 (hook): alignment, model specifications and safety benchmarks presuppose a target; define 'physical AI' once (machines that sense and act in the physical world: robots, automated vehicles, drones, autonomous vessels, autonomous weapons, exoskeletons; what ML calls embodied AI when deployed), then use 'physical AI' throughout (notes.md terminology). Para 2 (gap): canonical AI-ethics lists are small, hand-coded, about AI in general, report which principles appear but not who states them, how firmly, or which yields in conflict (idea.md problem 2); 'whose values' lacks data for physical AI (problem 3); scale requires language models, which are useful only if coding is auditable (problem 4). Para 3 (approach): treat governance writing as an observational record of stated value specifications; the document-by-principle matrix answers six questions an alignment researcher asks of a target: content, embodiment, voice, aggregation, firmness, conflict (idea.md 'The core idea'). Explain 'voice' = kind of issuing organization in a clause. Para 4 (findings, three, as in notes.md positioning): (1) target shifts with embodiment and survives adjustment; (2) pooled target mostly encodes governments and academia (66% of the pooled set, Part D C) and covers less of what thin voices ask; (3) target is soft and contested with no priority ordering supplied. Point to fig_embodiment_families, fig_coverage_by_voice, fig_force_and_tensions; give numbers in figures, not strung through sentences. Para 5 (what the coding is and is not): coders were language models of one family; human validation prepared, not done; consistency, not accuracy (required on page 1 by notes.md rule 1). Corpus is a collection, not a sample. Contributions list (idea.md 'What the paper contributes', ranked): measured target and its embodiment shift; evidence on whose values; evidence that the target is soft and contested; auditable pipeline; resources (codebook, instructions, schemas, code, aggregate tables; not the per-source matrix).",
+    "search_type": "targeted",
+    "task_id": "T045"
+  },
+  {
+    "section": "2. Related Work - 2.1 Syntheses of AI-ethics principles and their critiques",
+    "focus": "Fjeld et al. (Principled Artificial Intelligence: Mapping Consensus in Ethical and Rights-Based Approaches to Principles for AI)",
+    "context": "Must-have citation for section covering: Describe canonical syntheses only as far as their abstracts in the citation map allow (scope, number of documents, method); no numerical comparison with this corpus and no 'confirms/refutes' beyond the log (notes.md rule 8). The log itself notes that the principles on which Jobin et al. found convergence are present but do not head the list in this corpus, because the corpus also holds strategies, laws and commentary and the codebook holds policy goals (Part C 4.1) - this framing may be used. Critiques: principles-to-practice gap, ethics washing, missing voices (Global South, labor, Indigenous, faith). Bridge: scale, issuer breakdown, force and tensions recorded per source; codebook induced from sources with a separate thin-voice clustering.",
+    "search_type": "targeted",
+    "task_id": "T051"
+  },
+  {
+    "section": "2. Related Work - 2.1 Syntheses of AI-ethics principles and their critiques",
+    "focus": "research paper on Indigenous data sovereignty principles (e.g. CARE principles for Indigenous data governance)",
+    "context": "Must-have citation for section covering: Describe canonical syntheses only as far as their abstracts in the citation map allow (scope, number of documents, method); no numerical comparison with this corpus and no 'confirms/refutes' beyond the log (notes.md rule 8). The log itself notes that the principles on which Jobin et al. found convergence are present but do not head the list in this corpus, because the corpus also holds strategies, laws and commentary and the codebook holds policy goals (Part C 4.1) - this framing may be used. Critiques: principles-to-practice gap, ethics washing, missing voices (Global South, labor, Indigenous, faith). Bridge: scale, issuer breakdown, force and tensions recorded per source; codebook induced from sources with a separate thin-voice clustering.",
+    "search_type": "targeted",
+    "task_id": "T056"
+  },
+  {
+    "section": "2. Related Work - 2.4 Pluralistic and value alignment",
+    "focus": "Sorensen et al. (A Roadmap to Pluralistic Alignment)",
+    "context": "Must-have citation for section covering: Pluralistic alignment and aggregation as a design choice; public input to constitutions; measured representation of opinions/values in models. Bridge: Part D B and C make the aggregation rule's consequences measurable on an institutional record.",
+    "search_type": "targeted",
+    "task_id": "T070"
+  },
+  {
+    "section": "3. Data and Method - 3.3 The matrix and the quantities estimated",
+    "focus": "research paper or textbook introducing Fisher's exact test",
+    "context": "Must-have citation for section covering: Formal objects exactly as idea.md 'Formal objects' (no others): M in {0,1,2}^{N x K}, K = 128; B = 1[M > 0]; expresses / normative; prevalence p_k(G) over normative sources with Wilson 95% intervals; contrast as difference and log odds ratio, adjusted by logistic regression with organization-clustered SEs and Benjamini-Hochberg control; coverage C(G, L); voice-balanced prevalence; hardness; kappa and AC1. Adjustment set for the embodiment contrast: voice (6 levels), region (10), period (6), document form (14), English vs other, log text length (Part D A). Define 'mechanisms' (10 principles of F16), 'approaches' (8 of F15), 'values' (other 110); hardness = binding obligations / (obligations + commitments + recommendations + value statements), open pass (Part A 3.8 'Words and force'). Tensions: first-pass free text mapped to the codebook by a second model call, resolution classed (Part A 3.8; A.7.3). Pointer: fig_matrix (Appendix) shows the full closed-layer matrix; fig_pipeline here.",
+    "search_type": "targeted",
+    "task_id": "T086"
+  },
+  {
+    "section": "3. Data and Method - 3.3 The matrix and the quantities estimated",
+    "focus": "Monroe, Colaresi and Quinn (Fightin' words: Lexical feature selection and evaluation for identifying the content of political conflict)",
+    "context": "Must-have citation for section covering: Formal objects exactly as idea.md 'Formal objects' (no others): M in {0,1,2}^{N x K}, K = 128; B = 1[M > 0]; expresses / normative; prevalence p_k(G) over normative sources with Wilson 95% intervals; contrast as difference and log odds ratio, adjusted by logistic regression with organization-clustered SEs and Benjamini-Hochberg control; coverage C(G, L); voice-balanced prevalence; hardness; kappa and AC1. Adjustment set for the embodiment contrast: voice (6 levels), region (10), period (6), document form (14), English vs other, log text length (Part D A). Define 'mechanisms' (10 principles of F16), 'approaches' (8 of F15), 'values' (other 110); hardness = binding obligations / (obligations + commitments + recommendations + value statements), open pass (Part A 3.8 'Words and force'). Tensions: first-pass free text mapped to the codebook by a second model call, resolution classed (Part A 3.8; A.7.3). Pointer: fig_matrix (Appendix) shows the full closed-layer matrix; fig_pipeline here.",
+    "search_type": "targeted",
+    "task_id": "T087"
+  },
+  {
+    "section": "3. Data and Method - 3.4 Audit of the coding (the experiment that supports the pipeline)",
+    "focus": "Hayes and Krippendorff (Answering the call for a standard reliability measure for coding data)",
+    "context": "Must-have citation for section covering: Design: claude-sonnet-5-5 re-reads a stratified sample of 460 sources (400 main in four physical-relevance strata + 60 supplement) in both passes; claude-opus-5-5 re-reads 100 in the second pass; repeat run of 300 sources by the same model; 1,500 statements re-assigned (Part A 3.7; A.9). Compact table (main text, Table 1): second-pass cell agreement / kappa / AC1 for small-mid (96.8%, 0.79, 0.96), small-largest and mid-largest (97.4%, 0.82, 0.97), repeat run (98.0%, 0.87); per-principle median kappa 0.77 (IQR 0.71-0.85; 52/67/6/1 by band); first-pass field kappas (issuer type 0.91, form 0.87, physical relevance weighted 0.93, stance 0.66 = weakest); assignment first-code kappa 0.76; contrasts recomputed from the mid-sized model's codes correlate 0.95 with the small model's (same sign for 93%) (A.9.1-A.9.5; 4.12). Name the weakest principles central to the questions (physical safety of people near machines 0.50; protect jobs 0.56; FPIC 0.57) and that the largest model codes fewer principles per source, so closed-layer prevalence may be somewhat high (A.9.4-A.9.5). Agreement no lower for thin voices (0.81) or non-English (0.81); lowest for industry/standards (0.71 on 12 sources) (A.9.6). Binding paragraph: these figures measure agreement among models of one family; they bound consistency, not correctness; shared blind spots possible; validation kit prepared (640 positive codes for precision; 120 sources blind-coded for recall; two coders per item) and NOT yet done (A.11; notes.md rule 1). Never use 'validated', 'accurate', 'ground truth', 'gold'.",
+    "search_type": "targeted",
+    "task_id": "T093"
+  },
+  {
+    "section": "4. Results - 4.2 Voice and aggregation: whose values a pooled target encodes",
+    "focus": "Sorensen et al. (A Roadmap to Pluralistic Alignment)",
+    "context": "Must-have citation for section covering: Who supplies the record: governments and academia are 66% of the pooled set of 5,529 normative sources (Part D C); establishment voices' profiles in one sentence each with pointers to Appendix K (Part C 4.3). Coverage (fig_coverage_by_voice, Part D B): pooled top 20 covers 45.4% of all expressions, 37.3% of physical-AI, 36.6% civil society, 32.3% labor, 35.0% faith, 38.2% Indigenous; own top 10 inside pooled top 20: labor 4, Indigenous 4, faith 5 of 10; rank correlation with pooled profile 0.50, 0.36, 0.61. Mark supplement rows. What thin voices state that is nearly absent elsewhere (Part C 4.8, 5.7 Table 6): thin voices are 6.0% of sources but supply 72% of sources stating free, prior and informed consent, 55% for collective bargaining, 26% for no machine decision to kill; examples from Table 6 (collective bargaining 49 of 81 labor vs 0.8% establishment; data sovereignty 17 of 19 Indigenous vs 0.6%). Carry the circularity caveat: finding that unions speak about workers is not a discovery; the informative result is the rarity elsewhere (notes.md rule 3; Part E). Aggregation (Part D C; fig_voice_balanced_ranks in Appendix): voice-balanced vs pooled top 20 share 18 of 20; Spearman 0.92; largest gains FPIC 126 -> 72, Indigenous data sovereignty 124 -> 70; largest losses prevent catastrophic AI risks 73 -> 110, military advantage 81 -> 114. Caveat: sensitivity analysis of the aggregation rule, not an estimate of what any population wants. Balance the picture: voice explains 2.7% of variation between single sources (region 2.0%, physical focus 2.2%, period 0.7%; PERMANOVA, p = 0.003, 300 permutations); differences concentrate in specific principles (Part C 4.8).",
+    "search_type": "targeted",
+    "task_id": "T103"
+  },
+  {
+    "section": "4. Results - 4.4 Robustness and supporting results",
+    "focus": "Chao et al. (Rarefaction and extrapolation with Hill numbers: a framework for sampling and estimation in species diversity studies)",
+    "context": "Must-have citation for section covering: Prevalence ranking stable across analysis sets: Spearman 0.999 (both screens), 0.997 (full documents; untruncated), 0.996 English, 0.980 other languages, 0.994 one vote per organization, 0.998 cap 20 per organization, 0.975 governance documents only (Part C 4.12). Physical vs general contrasts: correlation of log ORs 0.991 when physical set restricted to all-three-readers agreement, 0.996 counting organizations; 0.95 across coders (93% same sign); open vs closed layer: prevalence r = 0.91, contrasts 0.96 with same sign for 96%, but single-code agreement median kappa 0.55 - levels depend on the mention threshold, rankings and contrasts are stable (Part C 4.12). Length: Spearman 0.54 with number of principles; with controls 39% of notable voice differences and 44% of regional differences remain (Part C 4.12). Supporting results, one sentence each with pointers to Appendix K: regions (4.4), kinds of machine and sectors (4.5), seven source types as regions of a continuum (silhouette 0.10, ARI 0.90; Cramer's V of type with physical focus 0.72) (4.7), diversity (95% of principles after ~162 random sources) (4.8), grounds, harms, participants, instruments (4.11; e.g. physical injury or death 70% vs 13%). Types are not camps (notes.md rule 6).",
+    "search_type": "targeted",
+    "task_id": "T109"
+  },
+  {
+    "section": "5. Implications for Specifying and Evaluating Embodied AI - 5.1 Model specifications for embodied systems",
+    "focus": "Bai et al. (Constitutional AI: Harmlessness from AI Feedback)",
+    "context": "Must-have citation for section covering: A specification built from generic AI-ethics lists omits what physical-AI governance asks for most (operate within defined conditions, physical safety near machines, fail-safe fallback, human control over force, liability) and imports principles physical-AI governance asks for less (fairness, privacy, participation) (idea.md implications; Part D A, B; Part G). The second gap is a finding about governance, not a licence to drop those principles: embodied systems carry cameras into homes and workplaces (idea.md).",
+    "search_type": "targeted",
+    "task_id": "T110"
+  },
+  {
+    "section": "5. Implications for Specifying and Evaluating Embodied AI - 5.2 Aggregation and pluralistic alignment",
+    "focus": "Sorensen et al. (A Roadmap to Pluralistic Alignment)",
+    "context": "Must-have citation for section covering: The aggregation rule is a design decision with measurable consequences; the released aggregate tables let one compute them (Part D B, C). Missing voices are the gap the sources themselves name least (4.9% of gap-naming sources), so a target-builder cannot rely on the record to flag its own omissions (Part C 4.10).",
+    "search_type": "targeted",
+    "task_id": "T113"
+  },
+  {
+    "section": "Appendix - E. Full agreement tables",
+    "focus": "Hayes and Krippendorff (Answering the call for a standard reliability measure for coding data)",
+    "context": "Must-have citation for section covering: A.9.1 first-pass single-choice fields; A.9.2 multiple-choice fields and statement matching; A.9.3 assignment; A.9.4 second pass pooled for three pairs; A.9.5 per-principle bands, weakest and strongest principles, families for three pairs; A.9.6 by kind of source; A.9.7 agreement with screens; repeat run (A.9.8).",
+    "search_type": "targeted",
+    "task_id": "T126"
+  },
+  {
+    "section": "Appendix - J. Supporting results: voices, regions, machines, time, types, diversity, grounds",
+    "focus": "Chao et al. (Rarefaction and extrapolation with Hill numbers: a framework for sampling and estimation in species diversity studies)",
+    "context": "Must-have citation for section covering: Voices in detail (Part C 4.3), regions and income groups with their three cautions (4.4), machines and sectors with the caution on service robots and industrial arms (kappa 0.47, 0.44; A.9.2) (4.5), change over time with hedges (4.6), Table 4 types as regions of a continuum (4.7), diversity and voice removal (4.8), grounds, harms, protected groups, framing, participants, instruments as lower bounds (4.11), nine ideas carried by thin voices (Table 6, 5.7). Mark every supplement-based number.",
+    "search_type": "targeted",
+    "task_id": "T134"
+  },
+  {
+    "section": "Appendix - J. Supporting results: voices, regions, machines, time, types, diversity, grounds",
+    "focus": "Monroe, Colaresi and Quinn (Fightin' words: Lexical feature selection and evaluation for identifying the content of political conflict)",
+    "context": "Must-have citation for section covering: Voices in detail (Part C 4.3), regions and income groups with their three cautions (4.4), machines and sectors with the caution on service robots and industrial arms (kappa 0.47, 0.44; A.9.2) (4.5), change over time with hedges (4.6), Table 4 types as regions of a continuum (4.7), diversity and voice removal (4.8), grounds, harms, protected groups, framing, participants, instruments as lower bounds (4.11), nine ideas carried by thin voices (Table 6, 5.7). Mark every supplement-based number.",
+    "search_type": "targeted",
+    "task_id": "T142"
+  },
+  {
+    "section": "Appendix - J. Supporting results: voices, regions, machines, time, types, diversity, grounds",
+    "focus": "research paper or official text introducing the 'EU Artificial Intelligence Act (Regulation (EU) 2024/1689)'",
+    "context": "Must-have citation for section covering: Voices in detail (Part C 4.3), regions and income groups with their three cautions (4.4), machines and sectors with the caution on service robots and industrial arms (kappa 0.47, 0.44; A.9.2) (4.5), change over time with hedges (4.6), Table 4 types as regions of a continuum (4.7), diversity and voice removal (4.8), grounds, harms, protected groups, framing, participants, instruments as lower bounds (4.11), nine ideas carried by thin voices (Table 6, 5.7). Mark every supplement-based number.",
+    "search_type": "targeted",
+    "task_id": "T143"
+  },
+  {
+    "section": "Appendix - J. Supporting results: voices, regions, machines, time, types, diversity, grounds",
+    "focus": "official text introducing the 'Convention on Certain Conventional Weapons'",
+    "context": "Must-have citation for section covering: Voices in detail (Part C 4.3), regions and income groups with their three cautions (4.4), machines and sectors with the caution on service robots and industrial arms (kappa 0.47, 0.44; A.9.2) (4.5), change over time with hedges (4.6), Table 4 types as regions of a continuum (4.7), diversity and voice removal (4.8), grounds, harms, protected groups, framing, participants, instruments as lower bounds (4.11), nine ideas carried by thin voices (Table 6, 5.7). Mark every supplement-based number.",
+    "search_type": "targeted",
+    "task_id": "T145"
+  }
+]

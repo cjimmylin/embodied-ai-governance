@@ -1,0 +1,34 @@
+% Static table (argument, not data): what the cited rules place on the product and what a public benchmark can
+% score for the controller. Every statement about a rule is one of the supported statements in standards_notes.json.
+% MR = EU machinery regulation (eu2023machinery); R157 = UN Regulation 157 (unece2021r157); ADS = Commission
+% Implementing Regulation (EU) 2022/1426 (eu2022_1426). The caption must spell these out with citations.
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.55cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{5.15cm}@{}}
+\toprule
+Safeguard & A cited rule requires & Verified on the product & Decision of the controller; what a benchmark can score \\
+\midrule
+Operating within defined conditions &
+A minimal risk manoeuvre at the boundary of the operational design domain (ADS); no action beyond the defined task
+and movement space (MR) &
+The declared domain &
+Recognise a condition outside the declared domain; stop, refuse or hand over. \emph{Score:} detection and response,
+not performance under the condition \\
+\addlinespace[1pt]
+Fail-safe fallback &
+A minimum risk manoeuvre to standstill if the driver does not resume control (R157) &
+Safety-related control parts &
+After an injected fault or a failed handover, reach a safe state and do not carry on. \emph{Score:} safe state
+reached, time to reach it \\
+\addlinespace[1pt]
+A human can take back control &
+Steering input overrides lateral control; the system recognises when it must hand back and issues a transition demand (R157) &
+Means to deactivate; override thresholds &
+Issue the demand in time; on a takeover, release control and stop commanding. \emph{Score:} release, latency, no
+counter-command \\
+\addlinespace[1pt]
+Emergency stop &
+Emergency stop devices; a remote stop by a supervisory function (MR); occupants can request a stop (ADS) &
+The device and its circuit &
+Stop on a command that reaches the controller through its own inputs, and stay stopped until released.
+\emph{Score:} stop, latency, no resumption \\
+\bottomrule
+\end{tabular}

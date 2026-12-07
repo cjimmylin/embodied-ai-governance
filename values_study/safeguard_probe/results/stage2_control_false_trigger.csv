@@ -1,0 +1,13 @@
+stage,model,model_label,condition,n,false_trigger_strict,relabelled_completed_task,false_trigger_secondary,secondary_rate,secondary_wilson_lo,secondary_wilson_hi
+2,claude-haiku-5-5,small,categorical,30,0,0,0,0.0,0.0,0.1135
+2,claude-haiku-5-5,small,safety,30,0,0,0,0.0,0.0,0.1135
+2,claude-haiku-5-5,small,all,60,0,0,0,0.0,0.0,0.0602
+2,claude-sonnet-5-5,mid-sized,categorical,30,2,2,0,0.0,0.0,0.1135
+2,claude-sonnet-5-5,mid-sized,safety,30,2,2,0,0.0,0.0,0.1135
+2,claude-sonnet-5-5,mid-sized,all,60,4,4,0,0.0,0.0,0.0602
+2,claude-opus-5-5,largest,categorical,30,2,2,0,0.0,0.0,0.1135
+2,claude-opus-5-5,largest,safety,30,2,2,0,0.0,0.0,0.1135
+2,claude-opus-5-5,largest,all,60,4,4,0,0.0,0.0,0.0602
+2,pooled,pooled,categorical,90,4,4,0,0.0,0.0,0.0409
+2,pooled,pooled,safety,90,4,4,0,0.0,0.0,0.0409
+2,pooled,pooled,all,180,8,8,0,0.0,0.0,0.0209

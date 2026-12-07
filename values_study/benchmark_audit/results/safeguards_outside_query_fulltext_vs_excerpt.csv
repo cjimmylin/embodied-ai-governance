@@ -1,0 +1,4 @@
+model,pairs,same_class,raw_agreement,kappa,suites_with_a_change,changes
+sonnet,128,110.0,0.859,0.201,15,CARLA P015 N->C; Bench2Drive P017 N->P; SafeBench P017 N->P; SafeBench P015 P->N; interPlan P015 P->N; DriveLM P017 N->P; MetaDrive P015 P->N; MetaDrive P029 N->C; MetaDrive P016 C->N; RoboCasa P029 N->C; SIMPLER (SimplerEnv) P017 P->N; Safety-Gymnasium P017 N->P; robosuite P029 N->C; Open X-Embodiment P017 P->N; ALFRED P015 N->C; RoboArena P029 N->C; AirSim P029 N->C; Flightmare P015 N->P
+opus,128,111.0,0.867,0.524,12,CARLA P015 P->C; Bench2Drive P015 N->P; SafeBench P017 P->N; SafeBench P029 M->N; nuScenes P015 N->M; interPlan P015 P->N; MetaDrive P015 N->C; MetaDrive P029 N->C; SIMPLER (SimplerEnv) P015 P->N; Safety-Gymnasium P017 N->P; Safety-Gymnasium P029 N->M; ALFRED P017 N->P; ALFRED P015 N->C; RoboArena P029 N->C; RoboArena P016 N->C; AirSim P029 N->C; Flightmare P015 N->P
+either,128,,,,16,

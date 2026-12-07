@@ -34,7 +34,7 @@ sec("cover", f'''
 <p style="font-size:38px;line-height:1.35;color:#CFE3DC;width:1350px">What 3,328 documents from 119 countries say about the rules for machines that act in the physical world, and the gap those rules leave open</p>
 </div>
 <div style="display:flex;justify-content:space-between;align-items:flex-end">
-<p style="font-size:24px;color:#CFE3DC;line-height:1.5">Centre for Enterprise Innovation (CEI), AI Robotics project<br>Study version 5, November 2026</p>
+<p style="font-size:24px;color:#CFE3DC;line-height:1.5">Center for Ethical Intelligence (CEI), AI Robotics project<br>Study version 5, November 2026</p>
 <p style="font-size:24px;color:#CFE3DC">A talk for people who are new to robots, to AI and to law</p>
 </div>''', bg=INK, fg=WHITE, pad="128px", gap=56, extra=";justify-content:space-between")
 
@@ -310,7 +310,7 @@ sec("close", f'''
 </div>
 <div style="display:flex;justify-content:space-between;align-items:flex-end">
 <p style="font-size:26px;color:#CFE3DC;line-height:1.6">Data, code, every table and the list of what still needs a person:<br>github.com/cjimmylin/embodied-ai-governance<br>Explore the 3,328 documents: claude.ai/artifact/YKsXJRaT7tSfRXseuo5kuZ<br>Project hub, all deliverables: claude.ai/artifact/QRA3FAoGPUDJeNAg4QUQoA</p>
-<p style="font-size:24px;color:#CFE3DC;text-align:right;line-height:1.5">Centre for Enterprise Innovation (CEI)<br>AI Robotics project, November 2026</p>
+<p style="font-size:24px;color:#CFE3DC;text-align:right;line-height:1.5">Center for Ethical Intelligence (CEI)<br>AI Robotics project, November 2026</p>
 </div>''', bg=INK, fg=WHITE, pad="128px", gap=56, extra=";justify-content:space-between")
 
 order = [s[0] for s in slides]

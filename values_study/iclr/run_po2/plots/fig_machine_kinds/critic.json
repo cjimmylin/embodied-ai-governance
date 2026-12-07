@@ -1,0 +1,17 @@
+[
+ {
+  "round": 1,
+  "critic_suggestions": "Saved image was 6.5 in wide, so 8 pt text would print at about 6.8 pt at 5.5 in; '107.42' overflowed its cell into the neighbors; 45-degree column labels overhung the right edge. Rotate column labels 90 degrees, place the grid in inches, widen the force column, add the colorbar direction labels above the bar.",
+  "changed": true
+ },
+ {
+  "round": 2,
+  "critic_suggestions": "Image still 5.72 in wide (row labels and the separator line extended left). Narrow the grid to 3.52 in and shorten the separator so the saved width is at most 5.5 in. All values verified programmatically against the log's compact-view table (15 rows, n and every cell including the q < 0.05 marks).",
+  "changed": true
+ },
+ {
+  "round": 3,
+  "critic_suggestions": "At print size (5.47 in) the colorbar title '(log scale)' sat very close to the '<=1/8' tick label; move it up slightly. Otherwise no overlaps, no clipped text, all text >= 8 pt.",
+  "changed": true
+ }
+]

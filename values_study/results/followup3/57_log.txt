@@ -1,0 +1,39 @@
+## H1. Share of testable-principle statements in binding rules, by how benchmarks treat the principle
+
+- binding (348 sources, 190 organizations, 1,245 statements of the 29 testable principles): central in no benchmark (14 principles) 181 = 14.5% (7.0% to 20.6%); central in at most 3 (21 principles) 763 = 61.3% (57.7% to 66.5%); central in at most 5 (23 principles) 840 = 67.5% (64.9% to 70.8%); measured at all in at most 4 (14 principles) 289 = 23.2% (17.3% to 27.6%); central in more than 5 (6 principles) 405 = 32.5% (29.2% to 35.1%)
+- all normative physical-AI (2,018 sources, 1,440 organizations, 5,899 statements of the 29 testable principles): central in no benchmark (14 principles) 1688 = 28.6% (26.4% to 30.7%); central in at most 3 (21 principles) 3391 = 57.5% (56.0% to 59.0%); central in at most 5 (23 principles) 3899 = 66.1% (64.7% to 67.5%); measured at all in at most 4 (14 principles) 1797 = 30.5% (28.5% to 32.5%); central in more than 5 (6 principles) 2000 = 33.9% (32.5% to 35.3%)
+- voluntary (243 sources, 177 organizations, 1,052 statements of the 29 testable principles): central in no benchmark (14 principles) 310 = 29.5% (24.1% to 34.3%); central in at most 3 (21 principles) 575 = 54.7% (50.2% to 59.1%); central in at most 5 (23 principles) 662 = 62.9% (58.9% to 66.7%); measured at all in at most 4 (14 principles) 335 = 31.8% (26.9% to 36.5%); central in more than 5 (6 principles) 390 = 37.1% (33.3% to 41.1%)
+
+## H2. Rank correlation between binding demand and benchmark counts, with intervals and variants
+
+- binding, all 348 (348); all 29 (29); central, any coder: Spearman 0.66 (0.36 to 0.84), Kendall 0.51, permutation p 0.0002
+- binding, all 348 (348); all 29 (29); measured, any coder: Spearman 0.59 (0.27 to 0.81), Kendall 0.45, permutation p 0.0011
+- binding, all 348 (348); all 29 (29); measured, both coders: Spearman 0.61 (0.31 to 0.82), Kendall 0.46, permutation p 0.0006
+- binding, all 348 (348); without P011 (28); central, any coder: Spearman 0.63 (0.30 to 0.82), Kendall 0.48, permutation p 0.0005
+- binding, all 348 (348); without P011 (28); measured, any coder: Spearman 0.55 (0.21 to 0.80), Kendall 0.41, permutation p 0.0033
+- binding, all 348 (348); without P011 (28); measured, both coders: Spearman 0.57 (0.24 to 0.80), Kendall 0.43, permutation p 0.0018
+- binding, all 348 (348); without P011 and P014 (27); central, any coder: Spearman 0.61 (0.26 to 0.82), Kendall 0.47, permutation p 0.0009
+- binding, all 348 (348); without P011 and P014 (27); measured, any coder: Spearman 0.53 (0.16 to 0.80), Kendall 0.40, permutation p 0.0054
+- binding, all 348 (348); without P011 and P014 (27); measured, both coders: Spearman 0.55 (0.20 to 0.80), Kendall 0.42, permutation p 0.0037
+- binding, all 348 (348); without P022 (drones) (28); central, any coder: Spearman 0.66 (0.35 to 0.84), Kendall 0.51, permutation p 0.0002
+- binding, all 348 (348); without P022 (drones) (28); measured, any coder: Spearman 0.60 (0.27 to 0.82), Kendall 0.46, permutation p 0.0011
+- binding, all 348 (348); without P022 (drones) (28); measured, both coders: Spearman 0.62 (0.30 to 0.83), Kendall 0.48, permutation p 0.0004
+- binding, all 348 (348); 19 unanimous-testable (19); central, any coder: Spearman 0.51 (0.03 to 0.82), Kendall 0.39, permutation p 0.0262
+- binding, all 348 (348); 19 unanimous-testable (19); measured, any coder: Spearman 0.35 (-0.13 to 0.72), Kendall 0.26, permutation p 0.1448
+- binding, all 348 (348); 19 unanimous-testable (19); measured, both coders: Spearman 0.42 (-0.04 to 0.75), Kendall 0.31, permutation p 0.0772
+- binding without drone sources (171); all 29 (29); central, any coder: Spearman 0.64 (0.32 to 0.84), Kendall 0.50, permutation p 0.0004
+- binding without drone sources (171); all 29 (29); measured, any coder: Spearman 0.60 (0.26 to 0.83), Kendall 0.45, permutation p 0.0009
+- binding without drone sources (171); all 29 (29); measured, both coders: Spearman 0.61 (0.29 to 0.83), Kendall 0.47, permutation p 0.0005
+- binding, drone sources only (177); all 29 (29); central, any coder: Spearman 0.47 (0.10 to 0.75), Kendall 0.36, permutation p 0.0123
+- binding, drone sources only (177); all 29 (29); measured, any coder: Spearman 0.41 (0.03 to 0.72), Kendall 0.32, permutation p 0.0275
+- binding, drone sources only (177); all 29 (29); measured, both coders: Spearman 0.42 (0.06 to 0.72), Kendall 0.33, permutation p 0.0229
+- binding, road-vehicle sources only (132); all 29 (29); central, any coder: Spearman 0.64 (0.33 to 0.85), Kendall 0.52, permutation p 0.0003
+- binding, road-vehicle sources only (132); all 29 (29); measured, any coder: Spearman 0.61 (0.30 to 0.83), Kendall 0.47, permutation p 0.0008
+- binding, road-vehicle sources only (132); all 29 (29); measured, both coders: Spearman 0.64 (0.34 to 0.84), Kendall 0.51, permutation p 0.0003
+
+## H3. Principles added or rewritten in the review step, among the testable principles
+
+Added principles among the 29 testable: P007 ethics built into machine behaviour, P074 no machine decision to kill. Among the 14: P074. Rewritten definitions among the 29: P073; among the 14: P073.
+- none removed: testable 29; no benchmark 7; one to four 7; central in none 14; Spearman binding demand vs central 0.66
+- without the ten added: testable 27; no benchmark 6; one to four 7; central in none 13; Spearman binding demand vs central 0.77
+- without added and rewritten: testable 26; no benchmark 5; one to four 7; central in none 12; Spearman binding demand vs central 0.76

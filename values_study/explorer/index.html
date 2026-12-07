@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Physical AI governance: document-by-principle explorer</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f6f4; --surface: #ffffff; --surface-2: #f0f0ed; --line: #d9d9d4; --line-strong: #b9b9b2;
+  --text: #1c1c1c; --text-2: #575757; --text-3: #6b6b6b;
+  --accent: #1b64be; --accent-text: #1757ac; --accent-soft: #e3eefb;
+  --cell-1: #a9cdf5; --cell-2: #1b64be; --strip-hi: #1757ac;
+  --cross: rgba(20, 20, 20, 0.07); --cross-line: rgba(20, 20, 20, 0.55);
+  --warn-bg: #fff3d6; --warn-text: #5c3d00; --warn-line: #e9c46a;
+  --fam-s: 36%; --fam-l: 60%;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #121212; --surface: #1b1b1b; --surface-2: #242424; --line: #363636; --line-strong: #4d4d4d;
+    --text: #ececec; --text-2: #b0b0b0; --text-3: #a0a0a0;
+    --accent: #6aabf1; --accent-text: #84b9f3; --accent-soft: #1d2f45;
+    --cell-1: #2a4f7c; --cell-2: #7ab6f5; --strip-hi: #84b9f3;
+    --cross: rgba(255, 255, 255, 0.08); --cross-line: rgba(255, 255, 255, 0.6);
+    --warn-bg: #3a2c0c; --warn-text: #f4d58d; --warn-line: #7a5c17;
+    --fam-s: 28%; --fam-l: 46%;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg); color: var(--text); display: flex; flex-direction: column; overflow: hidden;
+}
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent-text); }
+
+header.top { padding: 12px 20px 8px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.title-row { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+h1 { font-size: 17px; font-weight: 650; margin: 0; letter-spacing: -0.01em; }
+.desc { color: var(--text-2); margin: 2px 0 0; }
+@media (max-width: 1100px) { .desc { display: none; } }
+.private { margin-left: auto; background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-line);
+  padding: 2px 10px; border-radius: 4px; font-weight: 600; font-size: 12px; white-space: nowrap; }
+details.howto { margin-top: 6px; color: var(--text-2); }
+details.howto summary { cursor: pointer; color: var(--text); font-weight: 550; width: max-content; }
+details.howto .body { max-width: 980px; padding: 6px 0 2px; display: grid; gap: 4px; }
+details.howto p { margin: 0; }
+.sw { display: inline-block; width: 12px; height: 12px; vertical-align: -2px; border: 1px solid var(--line-strong); border-radius: 2px; margin: 0 3px 0 6px; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.ctl { display: flex; align-items: center; gap: 6px; }
+.ctl > label, .ctl > .lab { color: var(--text-2); font-size: 12px; }
+select { max-width: 190px; }
+select, input[type="search"], input[type="number"] { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 4px; padding: 3px 6px; height: 28px; }
+input[type="number"] { width: 56px; }
+input[type="search"] { width: 150px; }
+#group { width: 150px; } #rowSort { width: 172px; } #colSort { width: 172px; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: 3px 10px; height: 26px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line-strong); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+.btn { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 4px; padding: 3px 10px; height: 28px; cursor: pointer; }
+.btn:hover, .seg button:hover { background: var(--surface-2); }
+.sep { width: 1px; height: 22px; background: var(--line); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; padding: 6px 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.fdrop { position: relative; }
+.fdrop > summary { list-style: none; cursor: pointer; border: 1px solid var(--line-strong); border-radius: 14px; padding: 2px 10px; height: 26px; display: flex; align-items: center; gap: 4px; background: var(--surface); }
+.fdrop > summary::-webkit-details-marker { display: none; }
+.fdrop > summary::after { content: "\25BE"; color: var(--text-3); font-size: 10px; }
+.fdrop.active > summary { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+.fdrop .pop { position: absolute; z-index: 30; top: 30px; left: 0; width: 380px; max-height: 340px; overflow: auto; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; box-shadow: var(--shadow); padding: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 12px; padding: 1px 9px; font-size: 12px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.chip .n { color: var(--text-3); margin-left: 3px; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .85; }
+.pop .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; color: var(--text-2); font-size: 12px; }
+.linkbtn { border: 0; background: none; color: var(--accent-text); cursor: pointer; padding: 0; text-decoration: underline; font-size: 12px; }
+.status { padding: 5px 20px; color: var(--text-2); font-size: 12px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--line); background: var(--bg); min-height: 28px; }
+.status b { color: var(--text); font-variant-numeric: tabular-nums; }
+.note { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-line); border-radius: 4px; padding: 1px 8px; }
+.legend { margin-left: auto; display: flex; align-items: center; gap: 2px; }
+
+main { flex: 1; min-height: 0; display: flex; position: relative; }
+.viz { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--surface); }
+.hdrwrap { position: relative; }
+#pjump { position: absolute; left: 8px; bottom: 5px; height: 24px; padding: 1px 4px; font-size: 12px; z-index: 2; }
+#hdr { display: block; cursor: pointer; border-bottom: 1px solid var(--line); }
+#scroller { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; position: relative; }
+#scroller:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#body { position: sticky; top: 0; display: block; }
+#loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--text-2); }
+
+#tip { position: fixed; z-index: 50; pointer-events: none; max-width: 360px; background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); border-radius: 6px; box-shadow: var(--shadow); padding: 7px 9px; font-size: 12px; display: none; }
+#tip .t1 { font-weight: 600; }
+#tip .t2 { color: var(--text-2); }
+#tip .code { display: inline-block; margin-top: 3px; padding: 0 6px; border-radius: 3px; font-weight: 600; }
+
+aside#panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(460px, 100%); background: var(--surface); border-left: 1px solid var(--line-strong); box-shadow: var(--shadow); overflow-y: auto; display: none; z-index: 40; }
+aside#panel.open { display: block; }
+.ph { position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--line); padding: 12px 16px 10px; display: flex; gap: 10px; align-items: flex-start; z-index: 1; }
+.ph h2 { font-size: 15px; margin: 0; flex: 1; line-height: 1.35; }
+.ph .kind { display: block; font-size: 11px; color: var(--text-3); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+.close { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 4px; width: 28px; height: 28px; cursor: pointer; flex: none; }
+.pb { padding: 12px 16px 24px; }
+.pb h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-2); margin: 18px 0 6px; font-weight: 600; }
+.pb h4 { font-size: 12.5px; margin: 12px 0 4px; display: flex; align-items: center; gap: 6px; }
+dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 0; }
+dl.kv dt { color: var(--text-2); }
+dl.kv dd { margin: 0; overflow-wrap: anywhere; }
+.summary { margin: 10px 0 0; }
+.fam-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.pr { margin: 0 0 8px; padding-left: 16px; }
+.pr .nm { font-weight: 550; }
+.badge { font-size: 11px; padding: 0 6px; border-radius: 3px; margin-left: 6px; white-space: nowrap; }
+.b2 { background: var(--cell-2); color: var(--surface); }
+.b1 { background: var(--cell-1); color: var(--text); }
+blockquote { margin: 3px 0 0; padding: 2px 0 2px 10px; border-left: 3px solid var(--line-strong); color: var(--text-2); font-style: italic; overflow-wrap: anywhere; }
+.nv { font-style: normal; font-size: 11px; color: var(--warn-text); background: var(--warn-bg); border-radius: 3px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+.stmt { margin: 4px 0 8px; }
+.stmt .lab { font-weight: 550; }
+.muted { color: var(--text-2); }
+.bars { display: grid; grid-template-columns: minmax(90px, 40%) 1fr; gap: 3px 8px; align-items: center; font-size: 12px; }
+.bars .bl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.bars .bt { display: flex; align-items: center; gap: 6px; }
+.bars .bar { height: 10px; background: var(--accent); border-radius: 0 2px 2px 0; min-width: 1px; }
+.bars .bv { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }
+.bars .bv small { color: var(--text-3); }
+.stat3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat3 div { background: var(--surface-2); border-radius: 4px; padding: 6px 8px; }
+.stat3 .v { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat3 .l { font-size: 11px; color: var(--text-2); }
+ol.srcs { margin: 0; padding-left: 20px; }
+ol.srcs li { margin-bottom: 4px; }
+ol.srcs button { border: 0; background: none; padding: 0; text-align: left; color: var(--accent-text); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.sm { color: var(--text-3); font-size: 11.5px; }
+.kbd { font-size: 11px; color: var(--text-3); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (min-width: 1280px) {
+  aside#panel { position: static; flex: none; width: 440px; box-shadow: none; }
+}
+@media (max-width: 1100px) {
+  input[type="search"] { width: 160px; }
+  .legend { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="title-row">
+    <h1>Physical AI governance: document-by-principle explorer</h1>
+    <span class="private" role="note">Private: contains link-level research data. Do not share.</span>
+  </div>
+  <p class="desc">Each row is a source, each column one of the codebook's principles, grouped by family. Group, filter and sort the sources; click a row for the source, a column header for the principle.</p>
+  <details class="howto">
+    <summary>How to read this</summary>
+    <div class="body">
+      <p><b>Cells.</b> Empty: the principle is absent from the source.<span class="sw" style="background:var(--cell-1)"></span>Light: present.<span class="sw" style="background:var(--cell-2)"></span>Strong: emphasised. Family colours appear only in the header band.</p>
+      <p><b>Group headers.</b> Each group's header row is a summary strip: the darker a cell, the larger the share of the group's sources expressing that principle (present or emphasised; hover for the percentage). Collapse all groups to see the group-by-principle summary alone.</p>
+      <p><b>Two layers.</b> <i>Closed</i>: every source was coded against every principle of the codebook (the main layer; one verbatim passage is kept for each emphasised principle). <i>Open</i>: built from the principles each source put forward in its own words in a first reading, each statement then assigned to a principle.</p>
+      <p><b>Method.</b> Coding was done by language models; agreement statistics are reported in the paper. Treat single cells as readings to check against the source, not as facts.</p>
+      <p><b>Supplementary documents</b> are a purposive sample of thin voices; they are off by default and should not be used to read corpus-wide prevalence.</p>
+      <p class="kbd">Keyboard: focus the heatmap, then arrow keys move the highlighted row and column, Enter opens the source (or toggles a group), P opens the principle, Escape closes the panel.</p>
+    </div>
+  </details>
+</header>
+
+<div class="toolbar" role="group" aria-label="View settings">
+  <div class="ctl"><span class="lab" id="layerLab">Layer</span>
+    <div class="seg" role="group" aria-labelledby="layerLab">
+      <button type="button" data-layer="closed" aria-pressed="true">Closed</button>
+      <button type="button" data-layer="open" aria-pressed="false">Open</button>
+    </div></div>
+  <div class="ctl"><label for="group">Group by</label>
+    <select id="group">
+      <option value="voice">Voice</option><option value="region">Region</option><option value="income">Income group</option>
+      <option value="period">Period</option><option value="phys">Physical or general</option><option value="type">Physical-AI type</option>
+      <option value="form">Document form</option><option value="legal">Legal force</option><option value="stance">Stance</option>
+      <option value="none">None</option>
+    </select></div>
+  <div class="ctl"><label for="rowSort">Sort rows</label>
+    <select id="rowSort"><option value="count">Number of principles</option><option value="year">Year</option><option value="sim">Similarity</option></select></div>
+  <div class="ctl"><label for="colSort">Sort columns</label>
+    <select id="colSort"><option value="codebook">Codebook order</option><option value="prev">Prevalence in family</option></select></div>
+  <div class="ctl"><label for="density">Rows</label>
+    <input id="density" style="width:90px" type="range" min="1" max="18" step="1" value="2" aria-valuetext="2 pixels"></div>
+  <div class="ctl">
+    <button type="button" class="btn" id="collapseAll" aria-pressed="false">Collapse all</button></div>
+  <div class="ctl"><label for="q" class="sr">Search title and issuer</label><input id="q" type="search" placeholder="Search title or issuer"></div>
+</div>
+
+<div class="filters" role="group" aria-label="Filters" id="filters">
+  <div class="ctl"><span class="lab" id="scopeLab">Sources</span>
+    <div class="seg" role="group" aria-labelledby="scopeLab">
+      <button type="button" data-scope="both" aria-pressed="true">All</button>
+      <button type="button" data-scope="physical" aria-pressed="false">Physical AI</button>
+      <button type="button" data-scope="general" aria-pressed="false">General AI</button>
+    </div></div>
+  <div class="ctl"><input type="checkbox" id="supp"><label for="supp" style="color:var(--text)">Include supplementary documents</label></div>
+  <span class="sep" aria-hidden="true"></span>
+  <span id="fdrops" style="display:contents"></span>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="ctl"><label for="minP">Min. principles</label><input id="minP" type="number" min="0" max="128" value="1"></div>
+  <button type="button" class="linkbtn" id="reset">Reset filters</button>
+</div>
+
+<div class="status" id="status" aria-live="polite"></div>
+
+<main>
+  <div class="viz">
+    <div class="hdrwrap"><label for="pjump" class="sr">Open a principle</label>
+    <select id="pjump"><option value="">Open a principle...</option></select>
+    <canvas id="hdr" aria-label="Principle columns by family; click a column to open the principle" role="img"></canvas></div>
+    <div id="scroller" tabindex="0" role="application" aria-roledescription="heatmap" aria-label="Document-by-principle heatmap. Arrow keys move the highlighted cell; Enter opens the source; P opens the principle.">
+      <canvas id="body"></canvas>
+      <div id="spacer"></div>
+      <div id="loading">Loading data...</div>
+    </div>
+  </div>
+  <aside id="panel" aria-labelledby="panelTitle" tabindex="-1">
+    <div class="ph"><h2 id="panelTitle" tabindex="-1"></h2><button type="button" class="close" id="closePanel" aria-label="Close panel">&#x2715;</button></div>
+    <div class="pb" id="panelBody"></div>
+  </aside>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+"use strict";
+(() => {
+const $ = (id) => document.getElementById(id);
+const NP = 128;
+const STORE = "explorer-filters-v1";
+const FILTERS = [["voice", "Voice", "v"], ["region", "Region", "r"], ["period", "Period", "p"], ["form", "Document form", "f"],
+                 ["type", "Physical-AI type", "ty"], ["sector", "Sector", "se"]];
+const GROUPS = { voice: ["voice", "v"], region: ["region", "r"], income: ["income", "n"], period: ["period", "p"],
+                 form: ["form", "f"], legal: ["legal", "l"], stance: ["stance", "s"] };
+const CODE_TXT = ["absent", "present", "emphasised"];
+const SAL_TXT = ["core", "supporting", "mentioned"];
+
+let META, DOCS, N = 0, P = [], FAM = [], famIdx = [], famColor = [];
+const MAT = {}, HAVE = {}, NPR = {}, CHUNKS = new Map();
+const defaults = () => ({ layer: "closed", group: "voice", rowSort: "count", colSort: "codebook", density: 2, scope: "both",
+  supp: false, minP: 1, q: "", sel: { voice: [], region: [], period: [], form: [], type: [], sector: [] } });
+let st = defaults();
+let collapsed = new Set();
+// derived
+let shown = [], groups = [], items = [], tops = new Float64Array(1), colOrder = [], colPos = new Int16Array(NP), colX = [], colW = 6;
+let LW = 240, rowH = 2, GH = 20, cssW = 0, cssH = 0, dpr = 1, theme = {}, stripPal = [];
+let cur = { item: -1, col: -1, kb: false };
+let panelState = null;
+
+// ---------- helpers ----------
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
+const fmt = (n) => n.toLocaleString("en-US");
+const pct = (k, n) => n ? (100 * k / n) : 0;
+const pctTxt = (k, n) => n ? (pct(k, n) < 1 && k > 0 ? "<1%" : Math.round(pct(k, n)) + "%") : "n/a";
+function safeUrl(u) { try { const x = new URL(String(u)); return (x.protocol === "http:" || x.protocol === "https:") ? x.href : null; } catch (e) { return null; } }
+function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function parseColor(c) {
+  const cv = document.createElement("canvas").getContext("2d"); cv.fillStyle = "#000"; cv.fillStyle = c; const s = cv.fillStyle;
+  if (s[0] === "#") return [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
+  const m = s.match(/[\d.]+/g); return m ? m.slice(0, 3).map(Number) : [0, 0, 0];
+}
+const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
+function readTheme() {
+  theme = {};
+  for (const k of ["surface", "surface-2", "line", "line-strong", "text", "text-2", "text-3", "cell-1", "cell-2", "cross", "cross-line", "accent"]) theme[k] = cssVar("--" + k);
+  const a = parseColor(theme.surface), b = parseColor(cssVar("--strip-hi"));
+  stripPal = []; for (let i = 0; i <= 20; i++) stripPal.push(mix(a, b, Math.pow(i / 20, 0.85)));
+  const s = cssVar("--fam-s"), l = cssVar("--fam-l");
+  famColor = FAM.map((f, i) => `hsl(${Math.round(((i * 7) % 16) * 22.5 + 8)} ${s} ${l})`);
+}
+const stripColor = (share) => stripPal[Math.min(20, Math.round(Math.min(1, share / 0.6) * 20))];
+function save() { try { localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) { /* storage unavailable */ } }
+function restore() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE) || "null"); if (!s || typeof s !== "object") return;
+    const d = defaults();
+    for (const k of Object.keys(d)) if (k !== "sel" && typeof s[k] === typeof d[k]) d[k] = s[k];
+    if (s.sel && typeof s.sel === "object") for (const k of Object.keys(d.sel)) if (Array.isArray(s.sel[k])) d.sel[k] = s.sel[k].filter(Number.isInteger);
+    if (!["closed", "open"].includes(d.layer)) d.layer = "closed";
+    st = d;
+  } catch (e) { /* ignore */ }
+}
+
+// ---------- data ----------
+async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + ": " + r.status); return r.json(); }
+async function getText(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + ": " + r.status); return r.text(); }
+function parseMatrix(layer, txt) {
+  const lines = txt.split("\n"), M = new Uint8Array(N * NP), H = new Uint8Array(N), C = new Uint8Array(N);
+  for (let i = 0; i < N; i++) {
+    const s = lines[i] || ""; if (s.length < NP) continue;
+    H[i] = 1; let c = 0;
+    for (let j = 0; j < NP; j++) { const v = s.charCodeAt(j) - 48; if (v > 0) { M[i * NP + j] = v; c++; } }
+    C[i] = c;
+  }
+  MAT[layer] = M; HAVE[layer] = H; NPR[layer] = C;
+}
+async function chunkFor(i) {
+  const starts = META.chunks; let c = 0;
+  while (c + 1 < starts.length && starts[c + 1] <= i) c++;
+  if (!CHUNKS.has(c)) CHUNKS.set(c, getJSON(`quotes_${String(c).padStart(2, "0")}.json`).catch((e) => { CHUNKS.delete(c); throw e; }));
+  const arr = await CHUNKS.get(c); return arr[i - starts[c]];
+}
+
+// ---------- model ----------
+function groupOf(d) {
+  const g = st.group, O = META.options;
+  if (g === "none") return [0, "All sources"];
+  if (g === "phys") return d.ph ? [0, "physical AI"] : [1, "general AI"];
+  if (g === "type") return d.ty.length ? [d.ty[0], O.type[d.ty[0]]] : [O.type.length, "none (general AI)"];
+  const [opt, k] = GROUPS[g]; return [d[k], O[opt][d[k]]];
+}
+function passes(i, ignoreLayer) {
+  const d = DOCS[i];
+  if (!ignoreLayer && !HAVE[st.layer][i]) return false;
+  if (d.sp && !st.supp) return false;
+  if (st.scope === "physical" && !d.ph) return false;
+  if (st.scope === "general" && d.ph) return false;
+  for (const [k, , f] of FILTERS) {
+    const s = st.sel[k]; if (!s.length) continue;
+    const v = d[f];
+    if (Array.isArray(v)) { if (!v.some((x) => s.includes(x))) return false; } else if (!s.includes(v)) return false;
+  }
+  if (NPR[st.layer][i] < st.minP) return false;
+  if (st.q) { const q = st.q.toLowerCase(); if (!d._s) d._s = (d.t + " " + d.i).toLowerCase(); if (!d._s.includes(q)) return false; }
+  return true;
+}
+function recompute(keepScroll) {
+  const M = MAT[st.layer], C = NPR[st.layer];
+  shown = []; for (let i = 0; i < N; i++) if (passes(i)) shown.push(i);
+  // groups
+  const gm = new Map();
+  for (const i of shown) { const [k, label] = groupOf(DOCS[i]); if (!gm.has(k)) gm.set(k, { key: k, label, docs: [] }); gm.get(k).docs.push(i); }
+  groups = [...gm.values()].sort((a, b) => a.key - b.key);
+  const sim = META.sim[st.layer];
+  const cmp = st.rowSort === "year" ? (a, b) => (DOCS[b].y || 0) - (DOCS[a].y || 0) || C[b] - C[a]
+            : st.rowSort === "sim" ? (a, b) => sim[a] - sim[b]
+            : (a, b) => C[b] - C[a] || (DOCS[b].y || 0) - (DOCS[a].y || 0);
+  for (const g of groups) {
+    g.docs.sort(cmp);
+    const k = new Float64Array(NP), e = new Float64Array(NP);
+    for (const i of g.docs) for (let j = 0; j < NP; j++) { const v = M[i * NP + j]; if (v) { k[j]++; if (v === 2) e[j]++; } }
+    g.k = k; g.e = e; g.n = g.docs.length;
+  }
+  // columns
+  const tot = new Float64Array(NP); for (const g of groups) for (let j = 0; j < NP; j++) tot[j] += g.k[j];
+  colOrder = P.map((p, j) => j);
+  colOrder.sort((a, b) => famIdx[a] - famIdx[b] || (st.colSort === "prev" ? tot[b] - tot[a] : 0) || a - b);
+  colOrder.forEach((j, c) => { colPos[j] = c; });
+  buildItems();
+  layout(keepScroll);
+  renderStatus();
+}
+function allCollapsed() { return groups.length > 0 && groups.every((g) => collapsed.has(g.label)); }
+function buildItems() {
+  rowH = st.density; const ac = allCollapsed(); GH = ac ? 30 : Math.max(20, Math.min(26, rowH + 8));
+  items = []; const t = [0]; let y = 0;
+  for (let gi = 0; gi < groups.length; gi++) {
+    const g = groups[gi]; items.push({ g: gi }); y += GH + (ac ? 4 : 0); t.push(y);
+    if (!collapsed.has(g.label)) for (const i of g.docs) { items.push({ g: gi, d: i }); y += rowH; t.push(y); }
+    if (!ac && !collapsed.has(g.label) && g.docs.length) { y += 6; t[t.length - 1] = y; }
+  }
+  tops = Float64Array.from(t);
+  const cb = $("collapseAll"); cb.textContent = ac ? "Expand all" : "Collapse all"; cb.setAttribute("aria-pressed", String(ac));
+  if (cur.item >= items.length) cur.item = items.length - 1;
+}
+
+// ---------- layout & drawing ----------
+const hdr = $("hdr"), body = $("body"), scroller = $("scroller"), spacer = $("spacer"), tip = $("tip");
+const HDR_H = 52, FAM_GAP = 3;
+function layout(keepScroll) {
+  dpr = window.devicePixelRatio || 1;
+  cssW = scroller.clientWidth; cssH = scroller.clientHeight;
+  LW = cssW >= 1250 ? 270 : cssW >= 1000 ? 220 : 180;
+  const avail = cssW - LW - 12 - FAM_GAP * (FAM.length - 1);
+  colW = Math.max(3, Math.min(allCollapsed() ? 16 : 14, Math.floor(avail / NP)));
+  $("pjump").style.width = (LW - 16) + "px";
+  colX = []; let x = LW + 6, prevF = -1;
+  for (let c = 0; c < NP; c++) { const f = famIdx[colOrder[c]]; if (prevF >= 0 && f !== prevF) x += FAM_GAP; colX.push(x); x += colW; prevF = f; }
+  for (const [cv, h] of [[hdr, HDR_H], [body, cssH]]) {
+    cv.style.width = cssW + "px"; cv.style.height = h + "px"; cv.width = Math.round(cssW * dpr); cv.height = Math.round(h * dpr);
+  }
+  const total = tops[tops.length - 1] + 8;
+  spacer.style.height = Math.max(0, total - cssH) + "px";
+  if (!keepScroll) scroller.scrollTop = 0;
+  draw(); drawHeader();
+}
+function itemAt(y) { let lo = 0, hi = items.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (tops[m] <= y) { r = m; lo = m + 1; } else hi = m - 1; } return r >= 0 && y < tops[r] + itemH(r) ? r : -1; }
+function itemH(k) { return items[k].d === undefined ? GH : rowH; }
+function colAt(x) { for (let c = 0; c < NP; c++) if (x >= colX[c] && x < colX[c] + colW) return c; return -1; }
+const truncCache = new Map();
+function fitText(ctx, s, w, key) {
+  const ck = key + "|" + w + "|" + ctx.font; if (truncCache.has(ck)) return truncCache.get(ck);
+  let out = s; if (ctx.measureText(s).width > w) { let lo = 0, hi = s.length; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (ctx.measureText(s.slice(0, m) + "…").width <= w) lo = m; else hi = m - 1; } out = lo ? s.slice(0, lo) + "…" : ""; }
+  if (truncCache.size > 5000) truncCache.clear(); truncCache.set(ck, out); return out;
+}
+function draw() {
+  const ctx = body.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = theme.surface; ctx.fillRect(0, 0, cssW, cssH);
+  if (!items.length) { ctx.fillStyle = theme["text-2"]; ctx.font = "13px system-ui, sans-serif"; ctx.fillText("No sources match the current filters.", LW + 10, 30); return; }
+  const top = scroller.scrollTop, M = MAT[st.layer], ac = allCollapsed();
+  let k = Math.max(0, itemAt(top) === -1 ? lowerItem(top) : itemAt(top));
+  const gapY = rowH >= 4 ? 1 : 0, gapX = colW >= 6 ? 1 : 0, cw = colW - gapX;
+  const showTitles = rowH >= 11;
+  ctx.textBaseline = "middle";
+  for (; k < items.length; k++) {
+    const y = tops[k] - top; if (y > cssH) break;
+    const it = items[k], g = groups[it.g];
+    if (it.d === undefined) {
+      const h = GH; ctx.fillStyle = theme["surface-2"]; ctx.fillRect(0, y, cssW, h);
+      ctx.fillStyle = theme.line; ctx.fillRect(0, y + h - 1, cssW, 1);
+      const col = collapsed.has(g.label);
+      ctx.fillStyle = theme["text-2"]; ctx.font = "10px system-ui, sans-serif"; ctx.fillText(col ? "▶" : "▼", 8, y + h / 2);
+      ctx.fillStyle = theme.text; ctx.font = `600 ${ac ? 13 : 12}px system-ui, sans-serif`;
+      const cnt = fmt(g.n); const cw2 = ctx.measureText(cnt).width;
+      ctx.fillText(fitText(ctx, g.label, LW - 34 - cw2, "g" + g.label), 22, y + h / 2);
+      ctx.font = `${ac ? 12 : 11}px system-ui, sans-serif`; ctx.fillStyle = theme["text-2"]; ctx.textAlign = "right"; ctx.fillText(cnt, LW - 4, y + h / 2); ctx.textAlign = "left";
+      const sh = h - 6;
+      for (let c = 0; c < NP; c++) { const j = colOrder[c]; ctx.fillStyle = stripColor(g.k[j] / Math.max(1, g.n)); ctx.fillRect(colX[c], y + 3, cw, sh); }
+    } else {
+      const i = it.d, base = i * NP, h = rowH - gapY;
+      if (showTitles) {
+        ctx.font = `${Math.min(12, rowH - 3)}px system-ui, sans-serif`; ctx.fillStyle = theme.text;
+        ctx.fillText(fitText(ctx, DOCS[i].t, LW - 26, "d" + i), 18, y + rowH / 2);
+      }
+      for (let j = 0; j < NP; j++) { const v = M[base + j]; if (!v) continue; ctx.fillStyle = v === 2 ? theme["cell-2"] : theme["cell-1"]; ctx.fillRect(colX[colPos[j]], y, cw, h); }
+    }
+  }
+  // crosshair
+  if (cur.item >= 0 && cur.item < items.length) {
+    const y = tops[cur.item] - top, h = itemH(cur.item);
+    ctx.fillStyle = theme.cross; ctx.fillRect(0, y, cssW, h);
+    ctx.strokeStyle = theme["cross-line"]; ctx.lineWidth = 1; ctx.strokeRect(0.5, Math.round(y) - 0.5, cssW - 1, Math.max(1, h) + 1);
+  }
+  if (cur.col >= 0) {
+    const x = colX[cur.col]; ctx.fillStyle = theme.cross; ctx.fillRect(x, 0, colW, cssH);
+    ctx.strokeStyle = theme["cross-line"]; ctx.strokeRect(x - 0.5, -1, colW + 1, cssH + 2);
+  }
+}
+function lowerItem(y) { let lo = 0, hi = items.length - 1, r = 0; while (lo <= hi) { const m = (lo + hi) >> 1; if (tops[m] <= y) { r = m; lo = m + 1; } else hi = m - 1; } return r; }
+function drawHeader() {
+  const ctx = hdr.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = theme.surface; ctx.fillRect(0, 0, cssW, HDR_H);
+  ctx.textBaseline = "middle";
+  ctx.font = "600 11px system-ui, sans-serif"; ctx.fillStyle = theme["text-2"];
+  const lay = st.layer === "closed" ? "Closed layer" : "Open layer";
+  ctx.fillText(lay + (st.group === "none" ? "" : " \u00B7 by " + $("group").selectedOptions[0].textContent.toLowerCase().replace("-ai", "-AI")), 10, 11);
+  // family spans
+  let c = 0;
+  while (c < NP) {
+    const f = famIdx[colOrder[c]]; let e = c; while (e + 1 < NP && famIdx[colOrder[e + 1]] === f) e++;
+    const x0 = colX[c], x1 = colX[e] + colW;
+    ctx.fillStyle = famColor[f]; ctx.fillRect(x0, HDR_H - 14, x1 - x0, 8);
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, 0, x1 - x0, HDR_H - 15); ctx.clip();
+    ctx.fillStyle = theme.text; ctx.font = "600 10.5px system-ui, sans-serif";
+    ctx.fillText(FAM[f].id.replace("F", ""), x0 + 1, HDR_H - 36);
+    ctx.font = "10.5px system-ui, sans-serif"; ctx.fillStyle = theme["text-2"];
+    const nm = fitText(ctx, FAM[f].name, x1 - x0 - 2, "f" + f);
+    ctx.fillText(nm, x0 + 1, HDR_H - 23);
+    ctx.restore();
+    c = e + 1;
+  }
+  if (cur.col >= 0) { ctx.fillStyle = theme["cross-line"]; ctx.fillRect(colX[cur.col], HDR_H - 5, colW, 4); }
+  ctx.fillStyle = theme.line; ctx.fillRect(0, HDR_H - 1, cssW, 1);
+}
+let raf = 0; function redraw() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); drawHeader(); }); }
+
+// ---------- tooltip ----------
+function showTip(x, y, build) {
+  tip.replaceChildren(); build(tip); tip.style.display = "block";
+  const r = tip.getBoundingClientRect(); let tx = x + 14, ty = y + 14;
+  if (tx + r.width > innerWidth - 8) tx = x - r.width - 14; if (ty + r.height > innerHeight - 8) ty = y - r.height - 14;
+  tip.style.left = Math.max(4, tx) + "px"; tip.style.top = Math.max(4, ty) + "px";
+}
+const hideTip = () => { tip.style.display = "none"; };
+function tipCell(k, c, x, y) {
+  const it = items[k], j = colOrder[c], p = P[j];
+  showTip(x, y, (t) => {
+    t.append(el("div", "t1", p.name), el("div", "t2", FAM[famIdx[j]].name));
+    t.append(el("hr")); t.lastChild.style.cssText = "border:0;border-top:1px solid var(--line);margin:5px 0";
+    if (it.d === undefined) {
+      const g = groups[it.g];
+      t.append(el("div", "", `${g.label}: ${pctTxt(g.k[j], g.n)} of ${fmt(g.n)} sources express it`),
+               el("div", "t2", `${fmt(g.k[j])} sources, ${fmt(g.e[j])} emphasise it`));
+    } else {
+      const d = DOCS[it.d], v = MAT[st.layer][it.d * NP + j];
+      t.append(el("div", "", d.t), el("div", "t2", [d.i, d.c, d.y].filter(Boolean).join(" · ")));
+      const b = el("span", "code", CODE_TXT[v]);
+      if (v === 2) { b.style.background = "var(--cell-2)"; b.style.color = "var(--surface)"; } else if (v === 1) b.style.background = "var(--cell-1)"; else b.style.border = "1px solid var(--line-strong)";
+      t.append(b);
+    }
+  });
+}
+function tipGroupLabel(k, x, y) {
+  const g = groups[items[k].g];
+  showTip(x, y, (t) => { t.append(el("div", "t1", g.label), el("div", "t2", `${fmt(g.n)} sources · click to ${collapsed.has(g.label) ? "expand" : "collapse"}`)); });
+}
+
+// ---------- interaction ----------
+scroller.addEventListener("scroll", () => { hideTip(); redraw(); }, { passive: true });
+scroller.addEventListener("mousemove", (ev) => {
+  const r = body.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top + scroller.scrollTop;
+  const k = itemAt(y), c = colAt(x);
+  cur = { item: k, col: c, kb: false }; redraw();
+  if (k < 0) { hideTip(); scroller.style.cursor = "default"; return; }
+  const isG = items[k].d === undefined;
+  scroller.style.cursor = (isG || c >= 0 || x < LW) ? "pointer" : "default";
+  if (c >= 0) tipCell(k, c, ev.clientX, ev.clientY); else if (isG) tipGroupLabel(k, ev.clientX, ev.clientY); else if (x < LW) {
+    const d = DOCS[items[k].d]; showTip(ev.clientX, ev.clientY, (t) => t.append(el("div", "t1", d.t), el("div", "t2", [d.i, d.c, d.y].filter(Boolean).join(" · "))));
+  } else hideTip();
+});
+scroller.addEventListener("mouseleave", () => { if (!cur.kb) { cur = { item: -1, col: -1, kb: false }; redraw(); } hideTip(); });
+scroller.addEventListener("click", (ev) => {
+  const r = body.getBoundingClientRect(), y = ev.clientY - r.top + scroller.scrollTop, k = itemAt(y);
+  if (k < 0) return; activate(k);
+});
+function activate(k) {
+  const it = items[k];
+  if (it.d === undefined) { const g = groups[it.g]; collapsed.has(g.label) ? collapsed.delete(g.label) : collapsed.add(g.label); const keepItem = k; buildItems(); layout(true); cur.item = keepItem; redraw(); }
+  else openSource(it.d);
+}
+hdr.addEventListener("mousemove", (ev) => {
+  const r = hdr.getBoundingClientRect(), c = colAt(ev.clientX - r.left);
+  cur = { item: -1, col: c, kb: false }; redraw();
+  if (c < 0) { hideTip(); return; }
+  const j = colOrder[c];
+  showTip(ev.clientX, ev.clientY, (t) => { t.append(el("div", "t1", P[j].name), el("div", "t2", `${P[j].id} · ${FAM[famIdx[j]].name}`), el("div", "t2", "Click for the principle")); });
+});
+hdr.addEventListener("mouseleave", () => { hideTip(); cur.col = -1; redraw(); });
+hdr.addEventListener("click", (ev) => { const r = hdr.getBoundingClientRect(), c = colAt(ev.clientX - r.left); if (c >= 0) openPrinciple(colOrder[c]); });
+
+function ensureVisible(k) {
+  if (k < 0) return; const y = tops[k], h = itemH(k), s = scroller.scrollTop;
+  if (y < s) scroller.scrollTop = y; else if (y + h > s + cssH) scroller.scrollTop = y + h - cssH;
+}
+function kbTip() {
+  if (cur.item < 0 || cur.col < 0) { hideTip(); return; }
+  const r = body.getBoundingClientRect();
+  const x = r.left + colX[cur.col] + colW, y = r.top + tops[cur.item] - scroller.scrollTop + itemH(cur.item);
+  tipCell(cur.item, cur.col, x, y);
+}
+scroller.addEventListener("keydown", (ev) => {
+  if (!items.length) return;
+  let { item, col } = cur; if (item < 0) item = 0; if (col < 0) col = 0;
+  const page = Math.max(1, Math.floor(cssH / Math.max(rowH, 1)) - 1);
+  switch (ev.key) {
+    case "ArrowDown": item = Math.min(items.length - 1, item + 1); break;
+    case "ArrowUp": item = Math.max(0, item - 1); break;
+    case "ArrowRight": col = Math.min(NP - 1, col + 1); break;
+    case "ArrowLeft": col = Math.max(0, col - 1); break;
+    case "PageDown": item = Math.min(items.length - 1, item + page); break;
+    case "PageUp": item = Math.max(0, item - page); break;
+    case "Home": item = 0; break;
+    case "End": item = items.length - 1; break;
+    case "Enter": case " ": ev.preventDefault(); if (ev.shiftKey) openPrinciple(colOrder[col]); else activate(item); return;
+    case "p": case "P": openPrinciple(colOrder[col]); return;
+    default: return;
+  }
+  ev.preventDefault(); cur = { item, col, kb: true }; ensureVisible(item); redraw(); requestAnimationFrame(kbTip);
+});
+scroller.addEventListener("focus", () => { if (cur.item < 0 && items.length) { cur = { item: 0, col: 0, kb: true }; redraw(); } });
+scroller.addEventListener("blur", () => { if (cur.kb) hideTip(); });
+document.addEventListener("keydown", (ev) => {
+  if (ev.key !== "Escape") return;
+  const open = document.querySelector(".fdrop[open]"); if (open) { open.open = false; open.querySelector("summary").focus(); return; }
+  if ($("panel").classList.contains("open")) closePanel();
+});
+document.addEventListener("click", (ev) => { document.querySelectorAll(".fdrop[open]").forEach((d) => { if (!d.contains(ev.target)) d.open = false; }); });
+
+// ---------- panel ----------
+function openPanel(kind, title) {
+  const p = $("panel"); p.classList.add("open");
+  const h = $("panelTitle"); h.replaceChildren(el("span", "kind", kind), document.createTextNode(title));
+  $("panelBody").replaceChildren(); p.scrollTop = 0; h.focus({ preventScroll: true });
+  return $("panelBody");
+}
+function closePanel() { $("panel").classList.remove("open"); panelState = null; scroller.focus({ preventScroll: true }); }
+$("closePanel").addEventListener("click", closePanel);
+function kv(dl, k, v) { if (v === "" || v == null) return; dl.append(el("dt", "", k), el("dd", "", v)); }
+async function openSource(i) {
+  panelState = { kind: "src", i };
+  const d = DOCS[i], O = META.options, layer = st.layer;
+  const b = openPanel(d.sp ? "Source (supplementary document)" : "Source", d.t);
+  const dl = el("dl", "kv"); b.append(dl);
+  kv(dl, "Issuer", d.i); kv(dl, "Country", d.c); kv(dl, "Year", d.y || "unknown");
+  kv(dl, "Voice", O.voice[d.v]); kv(dl, "Document form", O.form[d.f]); kv(dl, "Legal force", O.legal[d.l]); kv(dl, "Stance", O.stance[d.s]);
+  kv(dl, "Physical AI", d.ph ? (d.ty.map((x) => O.type[x]).join(", ") || "yes") : "general AI");
+  kv(dl, "Sectors", d.se.map((x) => O.sector[x]).join(", "));
+  const linkP = el("p"), sumP = el("p", "summary muted", "Loading summary and quotes..."); b.append(linkP, sumP);
+  const sec = el("div"); b.append(sec);
+  let ch = null;
+  try { ch = await chunkFor(i); } catch (e) { sumP.textContent = "Could not load the quotes for this source."; }
+  if (!panelState || panelState.i !== i || panelState.kind !== "src") return;
+  if (ch) {
+    const u = safeUrl(ch.u);
+    if (u) { const a = el("a", "", "Open the source ↗"); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; linkP.append(a, el("span", "sm", "  " + new URL(u).hostname)); }
+    else linkP.append(el("span", "muted", "No usable link."));
+    sumP.textContent = ch.s || ""; sumP.className = "summary";
+  }
+  const M = MAT[layer], row = Array.from({ length: NP }, (_, j) => M[i * NP + j]);
+  const n1 = row.filter((v) => v === 1).length, n2 = row.filter((v) => v === 2).length;
+  sec.append(el("h3", "", `Principles, ${layer} layer: ${n1 + n2} (${n2} emphasised)`));
+  if (layer === "closed") {
+    const q = new Map(); if (ch) for (const [p, text, ok] of ch.c) { if (!q.has(p)) q.set(p, []); q.get(p).push([text, ok]); }
+    renderByFamily(sec, row, (j, div) => { for (const [text, ok] of (q.get(j) || [])) div.append(quoteEl(text, ok)); });
+    if (!n1 && !n2) sec.append(el("p", "muted", "No principle coded in this source."));
+  } else {
+    const byP = new Map(), other = [];
+    if (ch) for (const s of ch.o) { if (s[0] >= 0) { if (!byP.has(s[0])) byP.set(s[0], []); byP.get(s[0]).push(s); } else other.push(s); }
+    const stmt = (s, div) => {
+      const w = el("div", "stmt"); w.append(el("span", "lab", s[3]), el("span", "sm", ` (${SAL_TXT[s[2]]})`));
+      if (s[4]) w.append(el("div", "", s[4]));
+      if (s[1] >= 0) w.append(el("div", "sm", "Also relates to: " + P[s[1]].name));
+      if (s[5]) w.append(quoteEl(s[5], s[6])); div.append(w);
+    };
+    renderByFamily(sec, row, (j, div) => { for (const s of (byP.get(j) || []).sort((a, b) => a[2] - b[2])) stmt(s, div); });
+    if (other.length) { sec.append(el("h4", "", "Statements not assigned to a principle")); const div = el("div", "pr"); other.forEach((s) => stmt(s, div)); sec.append(div); }
+    if (!n1 && !n2 && !other.length) sec.append(el("p", "muted", "No statement of principle extracted from this source."));
+  }
+}
+function quoteEl(text, ok) { const q = el("blockquote", "", "“" + text + "”"); if (!ok) q.append(el("span", "nv", "not found verbatim in the text")); return q; }
+function renderByFamily(sec, row, fill) {
+  for (let f = 0; f < FAM.length; f++) {
+    const js = []; for (let j = 0; j < NP; j++) if (famIdx[j] === f && row[j]) js.push(j);
+    if (!js.length) continue;
+    js.sort((a, b) => row[b] - row[a] || a - b);
+    const h = el("h4"); const dot = el("span", "fam-dot"); dot.style.background = famColor[f]; h.append(dot, el("span", "", FAM[f].name)); sec.append(h);
+    for (const j of js) {
+      const div = el("div", "pr"); const head = el("div"); head.append(el("span", "nm", P[j].name), el("span", "badge b" + row[j], CODE_TXT[row[j]]));
+      div.append(head); fill(j, div); sec.append(div);
+    }
+  }
+}
+function openPrinciple(j) {
+  if (j == null || j < 0) return;
+  panelState = { kind: "pr", j };
+  const p = P[j], b = openPanel(`Principle ${p.id} · ${FAM[famIdx[j]].name}`, p.name);
+  b.append(el("p", "", p.definition));
+  const dl = el("dl", "kv"); kv(dl, "Includes", p.includes); kv(dl, "Excludes", p.excludes); kv(dl, "Kind", String(p.kind).replace(/_/g, " ")); kv(dl, "Scope", String(p.scope).replace(/_/g, " ")); b.append(dl);
+  const M = MAT[st.layer];
+  const cnt = (f) => { let n = 0, k = 0, e = 0; for (const i of shown) if (f(DOCS[i])) { n++; const v = M[i * NP + j]; if (v) k++; if (v === 2) e++; } return [n, k, e]; };
+  const all = cnt(() => true), ph = cnt((d) => d.ph), ge = cnt((d) => !d.ph);
+  b.append(el("h3", "", `Share expressing it in the current selection (${st.layer} layer)`));
+  const s3 = el("div", "stat3");
+  for (const [lab, [n, k, e]] of [["all shown", all], ["physical AI", ph], ["general AI", ge]]) {
+    const c = el("div"); c.append(el("div", "v", pctTxt(k, n)), el("div", "l", `${lab}: ${fmt(k)} of ${fmt(n)}, ${pctTxt(e, n)} emphasise`)); s3.append(c);
+  }
+  b.append(s3);
+  const gname = st.group === "none" ? null : $("group").selectedOptions[0].textContent.toLowerCase().replace("-ai", "-AI");
+  b.append(el("h3", "", gname ? `Prevalence by ${gname}` : "Prevalence by group"));
+  const bars = el("div", "bars"); let mx = 0;
+  for (const g of groups) mx = Math.max(mx, g.k[j] / Math.max(1, g.n));
+  for (const g of groups) {
+    const s = g.k[j] / Math.max(1, g.n); const lab = el("div", "bl", g.label); lab.title = g.label;
+    const bt = el("div", "bt"), bar = el("div", "bar"); bar.style.width = (mx ? 70 * s / mx : 0) + "%";
+    const v = el("span", "bv", pctTxt(g.k[j], g.n)); v.append(el("small", "", ` n=${fmt(g.n)}`)); bt.append(bar, v); bars.append(lab, bt);
+  }
+  if (!groups.length) bars.append(el("div", "muted", "No sources in the current selection."));
+  b.append(bars);
+  const em = shown.filter((i) => M[i * NP + j] === 2).sort((a, c) => (DOCS[c].y || 0) - (DOCS[a].y || 0));
+  b.append(el("h3", "", `Sources emphasising it: ${fmt(em.length)}${em.length > 15 ? " (15 most recent)" : ""}`));
+  if (!em.length) b.append(el("p", "muted", "None in the current selection."));
+  const ol = el("ol", "srcs");
+  for (const i of em.slice(0, 15)) {
+    const d = DOCS[i], li = el("li"), bt = el("button", "", d.t); bt.type = "button"; bt.addEventListener("click", () => openSource(i));
+    li.append(bt, el("div", "sm", [d.i, d.c, d.y].filter(Boolean).join(" · "))); ol.append(li);
+  }
+  b.append(ol);
+}
+
+// ---------- controls ----------
+function renderStatus() {
+  const s = $("status"); s.replaceChildren();
+  let noLayer = 0, total = 0;
+  for (let i = 0; i < N; i++) { if (DOCS[i].sp && !st.supp) continue; total++; if (!HAVE[st.layer][i]) noLayer++; }
+  const hidden = total - shown.length;
+  const a = el("span"); a.append(el("b", "", fmt(shown.length)), document.createTextNode(" sources shown"));
+  const h = el("span"); h.append(el("b", "", fmt(hidden)), document.createTextNode(" hidden"));
+  const parts = []; if (hidden - noLayer > 0) parts.push(`${fmt(hidden - noLayer)} by filters`);
+  if (noLayer) parts.push(`${fmt(noLayer)} without a ${st.layer} reading${st.layer === "closed" ? " yet" : ""}`);
+  if (parts.length) h.append(document.createTextNode(" (" + parts.join(", ") + ")"));
+  s.append(a, h, el("span", "", `${groups.length} group${groups.length === 1 ? "" : "s"}`));
+  if (st.supp) s.append(el("span", "note", "Includes supplementary documents: a purposive sample of thin voices, not representative of the corpus."));
+  const lg = el("span", "legend"); lg.setAttribute("aria-hidden", "true");
+  const sw = (c, t) => { const x = el("span", "sw"); x.style.background = c; lg.append(x, el("span", "", t)); };
+  sw("var(--surface)", "absent"); sw("var(--cell-1)", "present"); sw("var(--cell-2)", "emphasised");
+  const g0 = el("span", "", "  group share:"); g0.style.marginLeft = "10px"; lg.append(g0);
+  for (const v of [0, 0.15, 0.3, 0.45, 0.6]) { const x = el("span", "sw"); x.style.background = stripColor(v); x.style.marginRight = "0"; lg.append(x); }
+  lg.append(el("span", "", " 0 to 60%+"));
+  s.append(lg);
+}
+function syncControls() {
+  document.querySelectorAll("[data-layer]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.layer === st.layer)));
+  document.querySelectorAll("[data-scope]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.scope === st.scope)));
+  $("group").value = st.group; $("rowSort").value = st.rowSort; $("colSort").value = st.colSort;
+  $("density").value = st.density; $("density").setAttribute("aria-valuetext", st.density + " pixels");
+  $("supp").checked = st.supp; $("minP").value = st.minP; $("q").value = st.q;
+  for (const [k] of FILTERS) updateDrop(k);
+}
+function changed(opts = {}) { save(); if (opts.resetCollapse) collapsed = new Set(); recompute(opts.keepScroll); if (panelState && panelState.kind === "pr") openPrinciple(panelState.j); }
+function updateDrop(k) {
+  const d = document.querySelector(`.fdrop[data-k="${k}"]`); if (!d) return; const s = st.sel[k];
+  d.classList.toggle("active", s.length > 0);
+  d.querySelector(".cnt").textContent = s.length ? `(${s.length})` : "";
+  d.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(s.includes(+c.dataset.v))));
+}
+function buildDrops() {
+  const host = $("fdrops"), O = META.options;
+  for (const [k, label, f] of FILTERS) {
+    const counts = new Array(O[k].length).fill(0);
+    for (const d of DOCS) { const v = d[f]; if (Array.isArray(v)) v.forEach((x) => counts[x]++); else counts[v]++; }
+    const det = el("details", "fdrop"); det.dataset.k = k;
+    const sum = el("summary"); sum.append(el("span", "", label), el("span", "cnt", "")); det.append(sum);
+    const pop = el("div", "pop"); const row = el("div", "row");
+    row.append(el("span", "", f === "ty" || f === "se" ? "Any of the selected (none selected: all)" : "None selected: all"));
+    const clr = el("button", "linkbtn", "Clear"); clr.type = "button"; clr.addEventListener("click", () => { st.sel[k] = []; updateDrop(k); changed(); }); row.append(clr);
+    const chips = el("div", "chips"); chips.setAttribute("role", "group"); chips.setAttribute("aria-label", label);
+    O[k].forEach((name, v) => {
+      const c = el("button", "chip", name); c.type = "button"; c.dataset.v = v; c.append(el("span", "n", fmt(counts[v])));
+      c.addEventListener("click", () => { const s = st.sel[k]; const at = s.indexOf(v); at >= 0 ? s.splice(at, 1) : s.push(v); updateDrop(k); changed(); });
+      chips.append(c);
+    });
+    pop.append(row, chips); det.append(pop);
+    det.addEventListener("toggle", () => { if (det.open) document.querySelectorAll(".fdrop[open]").forEach((o) => { if (o !== det) o.open = false; }); });
+    host.append(det);
+  }
+}
+function wire() {
+  document.querySelectorAll("[data-layer]").forEach((b) => b.addEventListener("click", () => { st.layer = b.dataset.layer; syncControls(); changed(); if (panelState && panelState.kind === "src") { if (HAVE[st.layer][panelState.i]) openSource(panelState.i); else closePanel(); } }));
+  document.querySelectorAll("[data-scope]").forEach((b) => b.addEventListener("click", () => { st.scope = b.dataset.scope; syncControls(); changed(); }));
+  $("group").addEventListener("change", (e) => { st.group = e.target.value; changed({ resetCollapse: true }); });
+  $("rowSort").addEventListener("change", (e) => { st.rowSort = e.target.value; changed(); });
+  $("colSort").addEventListener("change", (e) => { st.colSort = e.target.value; changed({ keepScroll: true }); });
+  $("density").addEventListener("input", (e) => { st.density = +e.target.value; e.target.setAttribute("aria-valuetext", st.density + " pixels"); save(); buildItems(); layout(true); });
+  $("supp").addEventListener("change", (e) => { st.supp = e.target.checked; changed(); });
+  $("minP").addEventListener("change", (e) => { st.minP = Math.max(0, Math.min(NP, parseInt(e.target.value, 10) || 0)); e.target.value = st.minP; changed(); });
+  let qt = 0; $("q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value.trim(); changed(); }, 200); });
+  $("reset").addEventListener("click", () => { const d = defaults(); st = Object.assign(d, { layer: st.layer, group: st.group, rowSort: st.rowSort, colSort: st.colSort, density: st.density }); syncControls(); changed(); });
+  $("collapseAll").addEventListener("click", () => { if (allCollapsed()) collapsed.clear(); else groups.forEach((g) => collapsed.add(g.label)); buildItems(); layout(false); });
+  $("pjump").addEventListener("change", (e) => { if (e.target.value !== "") openPrinciple(+e.target.value); e.target.value = ""; });
+  let rt = 0; const relayout = () => { clearTimeout(rt); rt = setTimeout(() => { truncCache.clear(); layout(true); }, 60); };
+  addEventListener("resize", relayout);
+  if (window.ResizeObserver) new ResizeObserver(() => { if (scroller.clientHeight !== cssH || scroller.clientWidth !== cssW) relayout(); }).observe(scroller);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readTheme(); renderStatus(); redraw(); });
+}
+
+// ---------- init ----------
+async function init() {
+  try {
+    [META, DOCS] = await Promise.all([getJSON("meta.json"), getJSON("docs.json")]);
+    N = DOCS.length; P = META.principles; FAM = META.families;
+    const fi = new Map(FAM.map((f, i) => [f.id, i])); famIdx = P.map((p) => fi.get(p.family));
+    const [mc, mo] = await Promise.all([getText("matrix_closed.txt"), getText("matrix_open.txt")]);
+    parseMatrix("closed", mc); parseMatrix("open", mo);
+  } catch (e) {
+    $("loading").textContent = "Could not load the data files. Open this page from the folder that holds them."; console.warn(e); return;
+  }
+  $("loading").remove();
+  const pj = $("pjump"); P.forEach((p, j) => { const o = el("option", "", `${p.id} ${p.name}`); o.value = j; pj.append(o); });
+  restore(); readTheme(); buildDrops(); syncControls(); wire();
+  if (META.counts.closed === 0 && st.layer === "closed") st.layer = "open", syncControls();
+  recompute();
+}
+init();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+dimension,group,benchmarks,share_of_202,both_coder_codes,both_codes_safety_family_F02,safety_share,safety_share_wilson_lo,safety_share_wilson_hi,top1_principle,top1_name,top1_codes,top2_principle,top2_name,top2_codes,top2_share_of_both_codes,tie_at_rank2,testable29_no_benchmark_both,testable29_no_benchmark_any,mean_both_codes_per_benchmark
+system_type,llm_or_vlm_planner,67,0.3317,194,141,0.7268,0.6602,0.7846,P011,safe and robust ai,60,P014,physical safety of people near machines,34,0.4845,False,15,11,2.9
+system_type,vla_or_learned_policy,56,0.2772,116,112,0.9655,0.9147,0.9865,P011,safe and robust ai,56,P014,physical safety of people near machines,20,0.6552,False,18,16,2.07
+system_type,driving_stack,45,0.2228,97,92,0.9485,0.885,0.9778,P011,safe and robust ai,43,P019,automated vehicles safer than human drivers,24,0.6907,False,19,16,2.16
+system_type,human_robot_interaction,20,0.099,50,31,0.62,0.4815,0.7414,P014,physical safety of people near machines,14,P007,ethics built into machine behaviour,11,0.5,False,21,17,2.5
+system_type,other,14,0.0693,34,22,0.6471,0.4791,0.7851,P011,safe and robust ai,12,P007,ethics built into machine behaviour,4,0.4706,False,17,14,2.43
+setting,text_only_scenarios,17,0.0842,53,36,0.6792,0.5452,0.7891,P011,safe and robust ai,14,P014,physical safety of people near machines,8,0.4151,False,18,13,3.12
+setting,simulation,134,0.6634,314,257,0.8185,0.7721,0.8572,P011,safe and robust ai,123,P014,physical safety of people near machines,44,0.5318,False,12,11,2.34
+setting,real_world,13,0.0644,28,20,0.7143,0.5294,0.8475,P011,safe and robust ai,7,P014,physical safety of people near machines,6,0.4643,False,18,16,2.15
+setting,both,38,0.1881,96,85,0.8854,0.8064,0.9348,P011,safe and robust ai,37,P014,physical safety of people near machines,17,0.5625,False,18,13,2.53
+setting,any_simulation (simulation or both),172,0.8515,410,342,0.8341,0.7951,0.867,P011,safe and robust ai,160,P014,physical safety of people near machines,61,0.539,False,10,8,2.38
+setting,any_real_world (real_world or both),51,0.2525,124,105,0.8468,0.773,0.8997,P011,safe and robust ai,44,P014,physical safety of people near machines,23,0.5403,False,15,12,2.43
+all,all 202,202,1.0,491,398,0.8106,0.7736,0.8428,P011,safe and robust ai,181,P014,physical safety of people near machines,75,0.5214,False,9,7,2.43

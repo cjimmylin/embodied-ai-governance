@@ -1,0 +1,9 @@
+demand,sources,benchmarks,n_benchmarks,benchmark_count,principles_with_count_gt0,spearman,lo,hi,kendall_tau_b,bootstrap_used
+all 348 binding,348,all 202,202,"central, any coder",15,0.66158,0.35393,0.83514,0.51097,10000
+all 348 binding,348,all 202,202,"measured, any coder",22,0.58661,0.25664,0.81564,0.44569,10000
+road vehicle,132,driving,58,"central, any coder",10,0.59162,0.28094,0.81034,0.48523,10000
+road vehicle,132,driving,58,"measured, any coder",14,0.78048,0.60131,0.87436,0.61432,10000
+drone,177,aerial,6,"central, any coder",5,0.552,0.29051,0.7522,0.47668,9957
+drone,177,aerial,6,"measured, any coder",9,0.62633,0.26998,0.81886,0.52089,10000
+other machines,44,"not driving, not aerial",138,"central, any coder",11,0.50799,0.11292,0.79294,0.44819,10000
+other machines,44,"not driving, not aerial",138,"measured, any coder",22,0.59383,0.21632,0.8592,0.50141,10000

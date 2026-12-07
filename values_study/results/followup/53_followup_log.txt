@@ -1,0 +1,477 @@
+Check passed: the 16 family models reproduce script 50 (n = 5,279; physical 2,018, general 3,261; 3,108 organizations).
+
+## G1. Coverage by a short list, with and without selection on the evaluated group
+
+Expressions (principles coded present or emphasized) per source: physical mean 13.60 (median 10), general mean 13.49 (median 9). Principles with a share of at least 10%: physical 55, general 48.
+
+Coverage = share of a group's expressions (source-principle or source-family pairs) that fall on the listed units, as in script 50. Physical 2,018 and general 3,261 normative main sources. Split-sample: 500 random halves of sources (seed 53) and, as an extra check, 500 random halves of issuing organizations (seed 54).
+
+- 128 principles, top 20, (a) list chosen on all general-AI sources: physical 35.1%, general 50.9%, general minus physical 15.8 points.
+- 128 principles, top 20, (b) list chosen on all physical-AI sources: physical 39.7%, general 45.7%, general minus physical 5.9 points.
+- 100 non-specific principles, top 20, (a) list chosen on all general-AI sources: physical 43.2%, general 51.8%, general minus physical 8.6 points.
+- 100 non-specific principles, top 20, (b) list chosen on all physical-AI sources: physical 48.3%, general 46.8%, general minus physical -1.6 points.
+- 16 families, top 5, (a) list chosen on all general-AI sources: physical 44.6%, general 44.7%, general minus physical 0.0 points.
+- 16 families, top 5, (b) list chosen on all physical-AI sources: physical 46.9%, general 43.2%, general minus physical -3.7 points.
+
+**128 principles, top 20, split by organizations**
+
+- (c) general-half list: coverage of held-out general half: mean 50.8% (2.5 to 97.5 percentile 49.8% to 51.7%)
+- (c) general-half list: coverage of all physical: mean 35.5% (2.5 to 97.5 percentile 35.1% to 36.3%)
+- (c) gap, held-out general minus all physical, points: mean 15.3 (2.5 to 97.5 percentile 14.1 to 16.5)
+- (c) gap, held-out general half minus held-out physical half, points: mean 15.3 (2.5 to 97.5 percentile 13.8 to 16.7)
+- (c) in-sample optimism on general (selection half minus held-out half), points: mean 0.2 (2.5 to 97.5 percentile -1.7 to 2.2)
+- (c) members shared with list (a): mean 19.54 (2.5 to 97.5 percentile 19.00 to 20.00)
+- (d) physical-half list: coverage of held-out physical half: mean 39.5% (2.5 to 97.5 percentile 38.3% to 40.6%)
+- (d) physical-half list: coverage of all general: mean 43.4% (2.5 to 97.5 percentile 40.3% to 45.7%)
+- (d) gap, held-out physical minus all general, points: mean -3.9 (2.5 to 97.5 percentile -6.5 to -0.9)
+- (d) gap, held-out physical half minus held-out general half, points: mean -3.9 (2.5 to 97.5 percentile -6.7 to -0.8)
+- (d) in-sample optimism on physical (selection half minus held-out half), points: mean 0.4 (2.5 to 97.5 percentile -1.7 to 2.6)
+- (d) members shared with list (b): mean 19.03 (2.5 to 97.5 percentile 18.00 to 20.00)
+- (extra) pooled-half list: coverage of held-out general half: mean 50.3% (2.5 to 97.5 percentile 49.1% to 51.4%)
+- (extra) pooled-half list: coverage of held-out physical half: mean 37.3% (2.5 to 97.5 percentile 36.6% to 38.2%)
+- (extra) pooled-half list: gap, general minus physical, points: mean 13.0 (2.5 to 97.5 percentile 11.2 to 14.4)
+- (decomposition) own-list coverage, held-out general half minus held-out physical half, points: mean 11.3 (2.5 to 97.5 percentile 9.8 to 12.9)
+- (decomposition) held-out physical half: own (physical-half) list minus general-half list, points: mean 4.0 (2.5 to 97.5 percentile 2.7 to 5.2)
+- (decomposition) held-out general half: own (general-half) list minus physical-half list, points: mean 7.4 (2.5 to 97.5 percentile 4.9 to 10.8)
+
+**128 principles, top 20, split by sources**
+
+- (c) general-half list: coverage of held-out general half: mean 50.8% (2.5 to 97.5 percentile 50.2% to 51.4%)
+- (c) general-half list: coverage of all physical: mean 35.3% (2.5 to 97.5 percentile 35.1% to 36.3%)
+- (c) gap, held-out general minus all physical, points: mean 15.5 (2.5 to 97.5 percentile 14.3 to 16.3)
+- (c) gap, held-out general half minus held-out physical half, points: mean 15.5 (2.5 to 97.5 percentile 14.2 to 16.6)
+- (c) in-sample optimism on general (selection half minus held-out half), points: mean 0.0 (2.5 to 97.5 percentile -1.0 to 1.3)
+- (c) members shared with list (a): mean 19.70 (2.5 to 97.5 percentile 19.00 to 20.00)
+- (d) physical-half list: coverage of held-out physical half: mean 39.6% (2.5 to 97.5 percentile 39.0% to 40.2%)
+- (d) physical-half list: coverage of all general: mean 44.0% (2.5 to 97.5 percentile 40.3% to 45.7%)
+- (d) gap, held-out physical minus all general, points: mean -4.4 (2.5 to 97.5 percentile -6.4 to -1.1)
+- (d) gap, held-out physical half minus held-out general half, points: mean -4.5 (2.5 to 97.5 percentile -6.5 to -1.1)
+- (d) in-sample optimism on physical (selection half minus held-out half), points: mean 0.2 (2.5 to 97.5 percentile -1.0 to 1.3)
+- (d) members shared with list (b): mean 19.35 (2.5 to 97.5 percentile 18.00 to 20.00)
+- (extra) pooled-half list: coverage of held-out general half: mean 50.5% (2.5 to 97.5 percentile 49.8% to 51.0%)
+- (extra) pooled-half list: coverage of held-out physical half: mean 37.2% (2.5 to 97.5 percentile 36.7% to 37.8%)
+- (extra) pooled-half list: gap, general minus physical, points: mean 13.2 (2.5 to 97.5 percentile 12.3 to 14.1)
+- (decomposition) own-list coverage, held-out general half minus held-out physical half, points: mean 11.2 (2.5 to 97.5 percentile 10.4 to 12.1)
+- (decomposition) held-out physical half: own (physical-half) list minus general-half list, points: mean 4.3 (2.5 to 97.5 percentile 3.2 to 5.1)
+- (decomposition) held-out general half: own (general-half) list minus physical-half list, points: mean 6.8 (2.5 to 97.5 percentile 5.0 to 10.5)
+
+**100 non-specific principles, top 20, split by organizations**
+
+- (c) general-half list: coverage of held-out general half: mean 51.7% (2.5 to 97.5 percentile 50.7% to 52.7%)
+- (c) general-half list: coverage of all physical: mean 43.7% (2.5 to 97.5 percentile 43.2% to 44.7%)
+- (c) gap, held-out general minus all physical, points: mean 8.0 (2.5 to 97.5 percentile 6.7 to 9.3)
+- (c) gap, held-out general half minus held-out physical half, points: mean 8.0 (2.5 to 97.5 percentile 6.0 to 9.8)
+- (c) in-sample optimism on general (selection half minus held-out half), points: mean 0.2 (2.5 to 97.5 percentile -1.6 to 2.3)
+- (c) members shared with list (a): mean 19.54 (2.5 to 97.5 percentile 19.00 to 20.00)
+- (d) physical-half list: coverage of held-out physical half: mean 48.2% (2.5 to 97.5 percentile 46.7% to 49.9%)
+- (d) physical-half list: coverage of all general: mean 46.7% (2.5 to 97.5 percentile 44.6% to 46.9%)
+- (d) gap, held-out physical minus all general, points: mean 1.5 (2.5 to 97.5 percentile -0.1 to 3.4)
+- (d) gap, held-out physical half minus held-out general half, points: mean 1.5 (2.5 to 97.5 percentile -0.6 to 3.5)
+- (d) in-sample optimism on physical (selection half minus held-out half), points: mean 0.2 (2.5 to 97.5 percentile -2.8 to 3.5)
+- (d) members shared with list (b): mean 19.64 (2.5 to 97.5 percentile 19.00 to 20.00)
+- (extra) pooled-half list: coverage of held-out general half: mean 51.3% (2.5 to 97.5 percentile 50.1% to 52.3%)
+- (extra) pooled-half list: coverage of held-out physical half: mean 46.0% (2.5 to 97.5 percentile 44.8% to 47.5%)
+- (extra) pooled-half list: gap, general minus physical, points: mean 5.2 (2.5 to 97.5 percentile 3.1 to 7.2)
+- (decomposition) own-list coverage, held-out general half minus held-out physical half, points: mean 3.5 (2.5 to 97.5 percentile 1.5 to 5.6)
+- (decomposition) held-out physical half: own (physical-half) list minus general-half list, points: mean 4.5 (2.5 to 97.5 percentile 3.1 to 5.7)
+- (decomposition) held-out general half: own (general-half) list minus physical-half list, points: mean 5.0 (2.5 to 97.5 percentile 4.5 to 7.1)
+
+**100 non-specific principles, top 20, split by sources**
+
+- (c) general-half list: coverage of held-out general half: mean 51.8% (2.5 to 97.5 percentile 51.2% to 52.3%)
+- (c) general-half list: coverage of all physical: mean 43.5% (2.5 to 97.5 percentile 43.2% to 44.7%)
+- (c) gap, held-out general minus all physical, points: mean 8.2 (2.5 to 97.5 percentile 6.9 to 9.1)
+- (c) gap, held-out general half minus held-out physical half, points: mean 8.3 (2.5 to 97.5 percentile 6.7 to 9.4)
+- (c) in-sample optimism on general (selection half minus held-out half), points: mean 0.0 (2.5 to 97.5 percentile -1.1 to 1.2)
+- (c) members shared with list (a): mean 19.70 (2.5 to 97.5 percentile 19.00 to 20.00)
+- (d) physical-half list: coverage of held-out physical half: mean 48.3% (2.5 to 97.5 percentile 47.5% to 49.0%)
+- (d) physical-half list: coverage of all general: mean 46.7% (2.5 to 97.5 percentile 44.6% to 46.9%)
+- (d) gap, held-out physical minus all general, points: mean 1.5 (2.5 to 97.5 percentile 0.7 to 2.9)
+- (d) gap, held-out physical half minus held-out general half, points: mean 1.5 (2.5 to 97.5 percentile 0.5 to 3.1)
+- (d) in-sample optimism on physical (selection half minus held-out half), points: mean 0.1 (2.5 to 97.5 percentile -1.5 to 1.6)
+- (d) members shared with list (b): mean 19.87 (2.5 to 97.5 percentile 19.00 to 20.00)
+- (extra) pooled-half list: coverage of held-out general half: mean 51.4% (2.5 to 97.5 percentile 50.8% to 52.0%)
+- (extra) pooled-half list: coverage of held-out physical half: mean 45.9% (2.5 to 97.5 percentile 45.2% to 46.6%)
+- (extra) pooled-half list: gap, general minus physical, points: mean 5.6 (2.5 to 97.5 percentile 4.7 to 6.5)
+- (decomposition) own-list coverage, held-out general half minus held-out physical half, points: mean 3.5 (2.5 to 97.5 percentile 2.6 to 4.5)
+- (decomposition) held-out physical half: own (physical-half) list minus general-half list, points: mean 4.8 (2.5 to 97.5 percentile 3.5 to 5.7)
+- (decomposition) held-out general half: own (general-half) list minus physical-half list, points: mean 5.0 (2.5 to 97.5 percentile 4.6 to 6.9)
+
+**16 families, top 5, split by organizations**
+
+- (c) general-half list: coverage of held-out general half: mean 44.4% (2.5 to 97.5 percentile 43.7% to 45.0%)
+- (c) general-half list: coverage of all physical: mean 43.6% (2.5 to 97.5 percentile 38.4% to 44.6%)
+- (c) gap, held-out general minus all physical, points: mean 0.8 (2.5 to 97.5 percentile -0.7 to 5.9)
+- (c) gap, held-out general half minus held-out physical half, points: mean 0.8 (2.5 to 97.5 percentile -1.3 to 6.0)
+- (c) in-sample optimism on general (selection half minus held-out half), points: mean 0.4 (2.5 to 97.5 percentile -0.8 to 1.6)
+- (c) members shared with list (a): mean 4.40 (2.5 to 97.5 percentile 4.00 to 5.00)
+- (d) physical-half list: coverage of held-out physical half: mean 47.0% (2.5 to 97.5 percentile 46.0% to 48.3%)
+- (d) physical-half list: coverage of all general: mean 43.2% (2.5 to 97.5 percentile 43.2% to 43.2%)
+- (d) gap, held-out physical minus all general, points: mean 3.7 (2.5 to 97.5 percentile 2.7 to 5.0)
+- (d) gap, held-out physical half minus held-out general half, points: mean 3.8 (2.5 to 97.5 percentile 2.6 to 5.1)
+- (d) in-sample optimism on physical (selection half minus held-out half), points: mean -0.0 (2.5 to 97.5 percentile -2.5 to 2.2)
+- (d) members shared with list (b): mean 5.00 (2.5 to 97.5 percentile 5.00 to 5.00)
+- (extra) pooled-half list: coverage of held-out general half: mean 44.1% (2.5 to 97.5 percentile 42.9% to 44.9%)
+- (extra) pooled-half list: coverage of held-out physical half: mean 45.4% (2.5 to 97.5 percentile 43.6% to 47.5%)
+- (extra) pooled-half list: gap, general minus physical, points: mean -1.3 (2.5 to 97.5 percentile -4.5 to 1.0)
+- (decomposition) own-list coverage, held-out general half minus held-out physical half, points: mean -2.6 (2.5 to 97.5 percentile -4.0 to -1.4)
+- (decomposition) held-out physical half: own (physical-half) list minus general-half list, points: mean 3.3 (2.5 to 97.5 percentile 1.9 to 9.0)
+- (decomposition) held-out general half: own (general-half) list minus physical-half list, points: mean 1.2 (2.5 to 97.5 percentile 0.5 to 1.7)
+
+**16 families, top 5, split by sources**
+
+- (c) general-half list: coverage of held-out general half: mean 44.5% (2.5 to 97.5 percentile 44.1% to 45.0%)
+- (c) general-half list: coverage of all physical: mean 44.0% (2.5 to 97.5 percentile 38.4% to 44.6%)
+- (c) gap, held-out general minus all physical, points: mean 0.5 (2.5 to 97.5 percentile -0.4 to 5.7)
+- (c) gap, held-out general half minus held-out physical half, points: mean 0.5 (2.5 to 97.5 percentile -0.7 to 5.7)
+- (c) in-sample optimism on general (selection half minus held-out half), points: mean 0.2 (2.5 to 97.5 percentile -0.6 to 1.0)
+- (c) members shared with list (a): mean 4.44 (2.5 to 97.5 percentile 4.00 to 5.00)
+- (d) physical-half list: coverage of held-out physical half: mean 47.0% (2.5 to 97.5 percentile 46.3% to 47.6%)
+- (d) physical-half list: coverage of all general: mean 43.2% (2.5 to 97.5 percentile 43.2% to 43.2%)
+- (d) gap, held-out physical minus all general, points: mean 3.7 (2.5 to 97.5 percentile 3.1 to 4.4)
+- (d) gap, held-out physical half minus held-out general half, points: mean 3.7 (2.5 to 97.5 percentile 3.0 to 4.5)
+- (d) in-sample optimism on physical (selection half minus held-out half), points: mean -0.0 (2.5 to 97.5 percentile -1.3 to 1.2)
+- (d) members shared with list (b): mean 5.00 (2.5 to 97.5 percentile 5.00 to 5.00)
+- (extra) pooled-half list: coverage of held-out general half: mean 44.2% (2.5 to 97.5 percentile 43.0% to 44.9%)
+- (extra) pooled-half list: coverage of held-out physical half: mean 45.4% (2.5 to 97.5 percentile 44.1% to 46.9%)
+- (extra) pooled-half list: gap, general minus physical, points: mean -1.2 (2.5 to 97.5 percentile -3.9 to 0.6)
+- (decomposition) own-list coverage, held-out general half minus held-out physical half, points: mean -2.4 (2.5 to 97.5 percentile -3.2 to -1.7)
+- (decomposition) held-out physical half: own (physical-half) list minus general-half list, points: mean 2.9 (2.5 to 97.5 percentile 2.0 to 8.4)
+- (decomposition) held-out general half: own (general-half) list minus physical-half list, points: mean 1.3 (2.5 to 97.5 percentile 0.9 to 1.6)
+
+## G2. Within one document form
+
+Distribution of document forms (first-pass reading), normative main sources:
+
+- academic_paper: physical 761 (37.7%), general 282 (8.6%)
+- law_or_regulation: physical 249 (12.3%), general 216 (6.6%)
+- web_page: physical 156 (7.7%), general 537 (16.5%)
+- news_or_press_release: physical 149 (7.4%), general 682 (20.9%)
+- report: physical 124 (6.1%), general 381 (11.7%)
+- strategy_or_plan: physical 122 (6.0%), general 205 (6.3%)
+- guideline_or_code: physical 79 (3.9%), general 266 (8.2%)
+- submission_or_testimony: physical 78 (3.9%), general 49 (1.5%)
+- policy_or_white_paper: physical 70 (3.5%), general 146 (4.5%)
+- declaration_or_statement: physical 67 (3.3%), general 148 (4.5%)
+- commentary_or_blog: physical 62 (3.1%), general 79 (2.4%)
+- bill_or_draft_law: physical 54 (2.7%), general 113 (3.5%)
+- other: physical 36 (1.8%), general 97 (3.0%)
+- treaty_or_international_instrument: physical 4 (0.2%), general 10 (0.3%)
+- technical_standard: physical 3 (0.1%), general 3 (0.1%)
+- court_decision: physical 2 (0.1%), general 8 (0.2%)
+- principles_or_ethics_framework: physical 2 (0.1%), general 39 (1.2%)
+
+Forms with at least 100 normative sources in each group: academic_paper, law_or_regulation, web_page, news_or_press_release, report, strategy_or_plan. Model of script 50 without the form covariate, fitted within each form; clustered by organization; q is Benjamini-Hochberg within family across these forms.
+
+**Fairness, inclusion and non-discrimination**
+
+- all normative sources (script 50 model): n 2018 / 3261; shares 28.0% / 50.3%; OR unadj 0.38 (0.32 to 0.46); OR adj 0.27 (0.23 to 0.32); q 
+- academic_paper: n 761 / 282; shares 31.9% / 53.2%; OR unadj 0.41 (0.31 to 0.55); OR adj 0.47 (0.35 to 0.63); q <0.0001
+- law_or_regulation: n 249 / 216; shares 20.9% / 38.4%; OR unadj 0.42 (0.16 to 1.10); OR adj 0.21 (0.10 to 0.45); q <0.0001
+- web_page: n 156 / 537; shares 8.3% / 38.9%; OR unadj 0.14 (0.07 to 0.27); OR adj 0.16 (0.07 to 0.37); q <0.0001
+- news_or_press_release: n 149 / 682; shares 7.4% / 28.7%; OR unadj 0.20 (0.10 to 0.39); OR adj 0.19 (0.08 to 0.45); q 0.00016
+- report: n 124 / 381; shares 38.7% / 71.4%; OR unadj 0.25 (0.16 to 0.40); OR adj 0.21 (0.12 to 0.35); q <0.0001
+- strategy_or_plan: n 122 / 205; shares 58.2% / 81.0%; OR unadj 0.33 (0.19 to 0.55); OR adj 0.33 (0.18 to 0.59); q 0.0002
+
+**Privacy, data and surveillance**
+
+- all normative sources (script 50 model): n 2018 / 3261; shares 29.3% / 49.8%; OR unadj 0.42 (0.34 to 0.51); OR adj 0.27 (0.23 to 0.33); q 
+- academic_paper: n 761 / 282; shares 28.4% / 47.2%; OR unadj 0.44 (0.33 to 0.59); OR adj 0.46 (0.34 to 0.63); q <0.0001
+- law_or_regulation: n 249 / 216; shares 46.2% / 52.8%; OR unadj 0.77 (0.49 to 1.20); OR adj 0.38 (0.21 to 0.66); q 0.00086
+- web_page: n 156 / 537; shares 9.6% / 41.0%; OR unadj 0.15 (0.08 to 0.28); OR adj 0.14 (0.07 to 0.29); q <0.0001
+- news_or_press_release: n 149 / 682; shares 4.0% / 24.3%; OR unadj 0.13 (0.05 to 0.33); OR adj 0.10 (0.03 to 0.33); q 0.00022
+- report: n 124 / 381; shares 29.0% / 66.9%; OR unadj 0.20 (0.12 to 0.34); OR adj 0.14 (0.07 to 0.27); q <0.0001
+- strategy_or_plan: n 122 / 205; shares 68.0% / 80.0%; OR unadj 0.53 (0.32 to 0.89); OR adj 0.50 (0.25 to 1.03); q 0.061
+
+**Human dignity, ethics and the human-machine relationship**
+
+- all normative sources (script 50 model): n 2018 / 3261; shares 50.3% / 63.8%; OR unadj 0.57 (0.48 to 0.68); OR adj 0.27 (0.23 to 0.33); q 
+- academic_paper: n 761 / 282; shares 73.2% / 74.1%; OR unadj 0.95 (0.69 to 1.32); OR adj 1.14 (0.81 to 1.60); q 0.47
+- law_or_regulation: n 249 / 216; shares 17.3% / 64.8%; OR unadj 0.11 (0.05 to 0.26); OR adj 0.03 (0.01 to 0.06); q <0.0001
+- web_page: n 156 / 537; shares 11.5% / 42.3%; OR unadj 0.18 (0.10 to 0.31); OR adj 0.17 (0.09 to 0.34); q <0.0001
+- news_or_press_release: n 149 / 682; shares 12.8% / 52.8%; OR unadj 0.13 (0.07 to 0.23); OR adj 0.14 (0.07 to 0.25); q <0.0001
+- report: n 124 / 381; shares 52.4% / 71.7%; OR unadj 0.44 (0.27 to 0.71); OR adj 0.40 (0.22 to 0.71); q 0.0027
+- strategy_or_plan: n 122 / 205; shares 77.9% / 88.3%; OR unadj 0.47 (0.25 to 0.89); OR adj 0.47 (0.20 to 1.10); q 0.099
+
+**Transparency and explainability**
+
+- all normative sources (script 50 model): n 2018 / 3261; shares 38.5% / 47.6%; OR unadj 0.69 (0.59 to 0.81); OR adj 0.49 (0.41 to 0.59); q 
+- academic_paper: n 761 / 282; shares 41.1% / 52.1%; OR unadj 0.64 (0.48 to 0.85); OR adj 0.62 (0.46 to 0.84); q 0.0053
+- law_or_regulation: n 249 / 216; shares 55.0% / 58.3%; OR unadj 0.87 (0.52 to 1.46); OR adj 0.48 (0.25 to 0.95); q 0.041
+- web_page: n 156 / 537; shares 14.7% / 45.4%; OR unadj 0.21 (0.12 to 0.35); OR adj 0.23 (0.13 to 0.41); q <0.0001
+- news_or_press_release: n 149 / 682; shares 2.7% / 19.1%; OR unadj 0.12 (0.03 to 0.42); OR adj 0.11 (0.03 to 0.46); q 0.0053
+- report: n 124 / 381; shares 41.9% / 57.2%; OR unadj 0.54 (0.34 to 0.86); OR adj 0.56 (0.34 to 0.94); q 0.041
+- strategy_or_plan: n 122 / 205; shares 49.2% / 60.0%; OR unadj 0.65 (0.41 to 1.01); OR adj 0.74 (0.42 to 1.29); q 0.28
+
+**Democracy, participation and who decides**
+
+- all normative sources (script 50 model): n 2018 / 3261; shares 32.7% / 50.4%; OR unadj 0.48 (0.41 to 0.56); OR adj 0.38 (0.32 to 0.44); q 
+- academic_paper: n 761 / 282; shares 29.3% / 45.4%; OR unadj 0.50 (0.38 to 0.66); OR adj 0.50 (0.37 to 0.68); q <0.0001
+- law_or_regulation: n 249 / 216; shares 27.7% / 52.3%; OR unadj 0.35 (0.18 to 0.66); OR adj 0.24 (0.13 to 0.45); q <0.0001
+- web_page: n 156 / 537; shares 14.1% / 29.8%; OR unadj 0.39 (0.23 to 0.64); OR adj 0.40 (0.23 to 0.72); q 0.0023
+- news_or_press_release: n 149 / 682; shares 13.4% / 34.0%; OR unadj 0.30 (0.18 to 0.51); OR adj 0.32 (0.18 to 0.57); q 0.00016
+- report: n 124 / 381; shares 48.4% / 71.1%; OR unadj 0.38 (0.24 to 0.61); OR adj 0.32 (0.18 to 0.57); q 0.00016
+- strategy_or_plan: n 122 / 205; shares 82.0% / 83.9%; OR unadj 0.87 (0.42 to 1.80); OR adj 1.04 (0.42 to 2.61); q 0.93
+
+**Safety of people and reliability of machines**
+
+- all normative sources (script 50 model): n 2018 / 3261; shares 65.3% / 51.5%; OR unadj 1.77 (1.51 to 2.08); OR adj 1.71 (1.45 to 2.01); q 
+- academic_paper: n 761 / 282; shares 59.4% / 49.3%; OR unadj 1.50 (1.14 to 1.99); OR adj 1.38 (1.03 to 1.86); q 0.063
+- law_or_regulation: n 249 / 216; shares 85.5% / 59.7%; OR unadj 3.99 (2.42 to 6.59); OR adj 5.08 (2.80 to 9.23); q <0.0001
+- web_page: n 156 / 537; shares 54.5% / 48.8%; OR unadj 1.26 (0.85 to 1.86); OR adj 1.58 (1.01 to 2.47); q 0.065
+- news_or_press_release: n 149 / 682; shares 36.2% / 24.3%; OR unadj 1.77 (1.11 to 2.82); OR adj 1.60 (0.97 to 2.64); q 0.077
+- report: n 124 / 381; shares 69.4% / 58.0%; OR unadj 1.64 (1.06 to 2.54); OR adj 1.94 (1.16 to 3.24); q 0.034
+- strategy_or_plan: n 122 / 205; shares 86.9% / 80.5%; OR unadj 1.61 (0.79 to 3.26); OR adj 1.63 (0.65 to 4.08); q 0.29
+
+**Peace, security and the use of force**
+
+- all normative sources (script 50 model): n 2018 / 3261; shares 27.4% / 13.9%; OR unadj 2.34 (1.96 to 2.79); OR adj 3.29 (2.52 to 4.29); q 
+- academic_paper: n 761 / 282; shares 12.9% / 6.0%; OR unadj 2.30 (1.35 to 3.93); OR adj 2.06 (1.16 to 3.67); q 0.021
+- law_or_regulation: n 249 / 216; shares 24.5% / 21.8%; OR unadj 1.17 (0.70 to 1.95); OR adj 1.40 (0.75 to 2.58); q 0.29
+- web_page: n 156 / 537; shares 18.6% / 4.8%; OR unadj 4.49 (2.66 to 7.59); OR adj 5.91 (3.05 to 11.45); q <0.0001
+- news_or_press_release: n 149 / 682; shares 22.8% / 8.5%; OR unadj 3.18 (1.86 to 5.44); OR adj 3.78 (2.11 to 6.77); q <0.0001
+- report: n 124 / 381; shares 47.6% / 13.1%; OR unadj 6.01 (3.41 to 10.57); OR adj 8.12 (4.44 to 14.86); q <0.0001
+- strategy_or_plan: n 122 / 205; shares 52.5% / 50.7%; OR unadj 1.07 (0.61 to 1.88); OR adj 1.67 (0.78 to 3.57); q 0.22
+
+## G3. Within terciles of text length
+
+Terciles of text length (words) over the 5,279 normative main sources (ties broken by order): short 3 to 1,121 (median 576); middle 1,122 to 5,431 (median 2,518); long 5,431 to 652,073 (median 10,925). Median length: physical 4,325, general 1,841. Model of script 50 without the length covariate; q within family across terciles.
+
+**Fairness, inclusion and non-discrimination**
+
+- short: n 496 / 1264; shares 8.1% / 28.8%; OR unadj 0.22 (0.15 to 0.32); OR adj 0.17 (0.11 to 0.27); q <0.0001
+- middle: n 633 / 1126; shares 24.5% / 56.0%; OR unadj 0.26 (0.20 to 0.32); OR adj 0.26 (0.20 to 0.34); q <0.0001
+- long: n 889 / 871; shares 41.6% / 74.2%; OR unadj 0.25 (0.18 to 0.34); OR adj 0.36 (0.26 to 0.48); q <0.0001
+
+**Privacy, data and surveillance**
+
+- short: n 496 / 1264; shares 10.5% / 25.6%; OR unadj 0.34 (0.24 to 0.49); OR adj 0.22 (0.15 to 0.33); q <0.0001
+- middle: n 633 / 1126; shares 25.9% / 58.4%; OR unadj 0.25 (0.20 to 0.31); OR adj 0.23 (0.18 to 0.31); q <0.0001
+- long: n 889 / 871; shares 42.2% / 73.7%; OR unadj 0.26 (0.19 to 0.36); OR adj 0.39 (0.30 to 0.50); q <0.0001
+
+**Human dignity, ethics and the human-machine relationship**
+
+- short: n 496 / 1264; shares 21.6% / 48.7%; OR unadj 0.29 (0.21 to 0.40); OR adj 0.20 (0.14 to 0.28); q <0.0001
+- middle: n 633 / 1126; shares 53.6% / 67.7%; OR unadj 0.55 (0.44 to 0.70); OR adj 0.29 (0.21 to 0.40); q <0.0001
+- long: n 889 / 871; shares 64.0% / 80.7%; OR unadj 0.42 (0.33 to 0.54); OR adj 0.34 (0.25 to 0.47); q <0.0001
+
+**Transparency and explainability**
+
+- short: n 496 / 1264; shares 13.1% / 26.3%; OR unadj 0.42 (0.29 to 0.62); OR adj 0.34 (0.22 to 0.51); q <0.0001
+- middle: n 633 / 1126; shares 34.3% / 54.3%; OR unadj 0.44 (0.36 to 0.54); OR adj 0.43 (0.33 to 0.56); q <0.0001
+- long: n 889 / 871; shares 55.7% / 69.9%; OR unadj 0.54 (0.37 to 0.78); OR adj 0.73 (0.53 to 1.00); q 0.053
+
+**Democracy, participation and who decides**
+
+- short: n 496 / 1264; shares 14.5% / 31.3%; OR unadj 0.37 (0.27 to 0.51); OR adj 0.33 (0.24 to 0.46); q <0.0001
+- middle: n 633 / 1126; shares 30.2% / 54.1%; OR unadj 0.37 (0.30 to 0.45); OR adj 0.37 (0.28 to 0.48); q <0.0001
+- long: n 889 / 871; shares 44.7% / 73.4%; OR unadj 0.29 (0.23 to 0.38); OR adj 0.45 (0.34 to 0.61); q <0.0001
+
+**Safety of people and reliability of machines**
+
+- short: n 496 / 1264; shares 46.4% / 32.4%; OR unadj 1.81 (1.40 to 2.34); OR adj 1.49 (1.11 to 2.00); q 0.0085
+- middle: n 633 / 1126; shares 67.6% / 56.1%; OR unadj 1.63 (1.31 to 2.04); OR adj 2.03 (1.56 to 2.65); q <0.0001
+- long: n 889 / 871; shares 74.2% / 73.2%; OR unadj 1.05 (0.77 to 1.45); OR adj 1.88 (1.37 to 2.58); q 0.00015
+
+**Peace, security and the use of force**
+
+- short: n 496 / 1264; shares 28.0% / 8.7%; OR unadj 4.08 (3.01 to 5.55); OR adj 4.15 (2.78 to 6.18); q <0.0001
+- middle: n 633 / 1126; shares 29.7% / 12.3%; OR unadj 3.02 (2.33 to 3.92); OR adj 4.86 (3.29 to 7.19); q <0.0001
+- long: n 889 / 871; shares 25.3% / 23.4%; OR unadj 1.11 (0.86 to 1.44); OR adj 2.07 (1.37 to 3.14); q 0.00056
+
+## G4. Emphasized codes only (code 2)
+
+Family counted when at least one of its principles is coded 2 (emphasized) in the source. Same set (5,279 normative main sources), covariates and clustering as script 50; q Benjamini-Hochberg across the 16 families within each variant. 'Present OR' is the adjusted odds ratio with present-or-emphasized codes (script 50; for the second variant, the script 51 A1 refit).
+
+**all principles**
+
+- Human dignity, ethics and the human-machine relationship: emphasized physical 343/2018 (17.0%), general 758/3261 (23.2%); OR unadj 0.68 (0.55 to 0.84) q 0.00047; OR adj 0.44 (0.36 to 0.53) q <0.0001; present OR 0.27; emphasized among present: physical 33.8%, general 36.4%
+- Safety of people and reliability of machines: emphasized physical 445/2018 (22.1%), general 463/3261 (14.2%); OR unadj 1.71 (1.35 to 2.16) q <0.0001; OR adj 2.02 (1.63 to 2.51) q <0.0001; present OR 1.71; emphasized among present: physical 33.8%, general 27.6%
+- Human control and oversight: emphasized physical 167/2018 (8.3%), general 330/3261 (10.1%); OR unadj 0.80 (0.61 to 1.06) q 0.13; OR adj 0.68 (0.52 to 0.89) q 0.0058; present OR 1.02; emphasized among present: physical 22.2%, general 31.8%
+- Accountability, liability and redress: emphasized physical 275/2018 (13.6%), general 407/3261 (12.5%); OR unadj 1.11 (0.91 to 1.34) q 0.32; OR adj 0.90 (0.71 to 1.13) q 0.41; present OR 0.74; emphasized among present: physical 33.0%, general 31.5%
+- Transparency and explainability: emphasized physical 205/2018 (10.2%), general 605/3261 (18.6%); OR unadj 0.50 (0.39 to 0.64) q <0.0001; OR adj 0.41 (0.31 to 0.55) q <0.0001; present OR 0.49; emphasized among present: physical 26.4%, general 39.0%
+- Fairness, inclusion and non-discrimination: emphasized physical 168/2018 (8.3%), general 578/3261 (17.7%); OR unadj 0.42 (0.30 to 0.58) q <0.0001; OR adj 0.38 (0.28 to 0.51) q <0.0001; present OR 0.27; emphasized among present: physical 29.7%, general 35.2%
+- Privacy, data and surveillance: emphasized physical 210/2018 (10.4%), general 618/3261 (19.0%); OR unadj 0.50 (0.35 to 0.70) q <0.0001; OR adj 0.37 (0.28 to 0.47) q <0.0001; present OR 0.27; emphasized among present: physical 35.5%, general 38.1%
+- Work and economic justice: emphasized physical 90/2018 (4.5%), general 138/3261 (4.2%); OR unadj 1.06 (0.74 to 1.50) q 0.76; OR adj 1.02 (0.66 to 1.59) q 0.93; present OR 0.80; emphasized among present: physical 20.7%, general 18.7%
+- Care, education and protected groups: emphasized physical 66/2018 (3.3%), general 150/3261 (4.6%); OR unadj 0.70 (0.50 to 0.98) q 0.053; OR adj 0.54 (0.37 to 0.79) q 0.0021; present OR 0.59; emphasized among present: physical 26.5%, general 30.9%
+- Peace, security and the use of force: emphasized physical 294/2018 (14.6%), general 83/3261 (2.5%); OR unadj 6.53 (4.86 to 8.78) q <0.0001; OR adj 10.89 (7.44 to 15.94) q <0.0001; present OR 3.29; emphasized among present: physical 53.3%, general 18.4%
+- Democracy, participation and who decides: emphasized physical 165/2018 (8.2%), general 458/3261 (14.0%); OR unadj 0.54 (0.42 to 0.70) q <0.0001; OR adj 0.50 (0.39 to 0.64) q <0.0001; present OR 0.38; emphasized among present: physical 25.0%, general 27.9%
+- Sovereignty, global justice and plural worldviews: emphasized physical 170/2018 (8.4%), general 430/3261 (13.2%); OR unadj 0.61 (0.48 to 0.77) q <0.0001; OR adj 0.66 (0.52 to 0.82) q 0.00035; present OR 0.78; emphasized among present: physical 25.4%, general 33.0%
+- Environment and sustainable development: emphasized physical 62/2018 (3.1%), general 208/3261 (6.4%); OR unadj 0.47 (0.32 to 0.68) q 0.00014; OR adj 0.57 (0.38 to 0.84) q 0.0058; present OR 1.01; emphasized among present: physical 15.4%, general 27.9%
+- Innovation, knowledge, skills and public goals: emphasized physical 458/2018 (22.7%), general 1264/3261 (38.8%); OR unadj 0.46 (0.38 to 0.56) q <0.0001; OR adj 0.48 (0.40 to 0.59) q <0.0001; present OR 0.38; emphasized among present: physical 38.3%, general 47.8%
+- Regulatory approach and legal frameworks: emphasized physical 296/2018 (14.7%), general 413/3261 (12.7%); OR unadj 1.19 (0.97 to 1.45) q 0.11; OR adj 0.99 (0.80 to 1.22) q 0.93; present OR 1.00; emphasized among present: physical 31.4%, general 31.0%
+- Assurance and enforcement mechanisms: emphasized physical 539/2018 (26.7%), general 647/3261 (19.8%); OR unadj 1.47 (1.21 to 1.80) q 0.00023; OR adj 1.73 (1.36 to 2.19) q <0.0001; present OR 1.52; emphasized among present: physical 42.7%, general 36.0%
+
+**without the 28 physical-AI-specific principles**
+
+- Human dignity, ethics and the human-machine relationship: emphasized physical 340/2018 (16.8%), general 758/3261 (23.2%); OR unadj 0.67 (0.54 to 0.83) q 0.00042; OR adj 0.43 (0.36 to 0.52) q <0.0001; present OR 0.27; emphasized among present: physical 33.9%, general 36.6%
+- Safety of people and reliability of machines: emphasized physical 279/2018 (13.8%), general 453/3261 (13.9%); OR unadj 0.99 (0.77 to 1.29) q 0.97; OR adj 1.00 (0.80 to 1.27) q 0.97; present OR 0.95; emphasized among present: physical 25.5%, general 27.1%
+- Human control and oversight: emphasized physical 124/2018 (6.1%), general 330/3261 (10.1%); OR unadj 0.58 (0.43 to 0.79) q 0.00082; OR adj 0.49 (0.36 to 0.66) q <0.0001; present OR 0.89; emphasized among present: physical 17.9%, general 31.8%
+- Accountability, liability and redress: emphasized physical 219/2018 (10.9%), general 407/3261 (12.5%); OR unadj 0.85 (0.70 to 1.04) q 0.15; OR adj 0.68 (0.53 to 0.87) q 0.003; present OR 0.66; emphasized among present: physical 28.0%, general 31.5%
+- Transparency and explainability: emphasized physical 205/2018 (10.2%), general 605/3261 (18.6%); OR unadj 0.50 (0.39 to 0.64) q <0.0001; OR adj 0.41 (0.31 to 0.55) q <0.0001; present OR 0.49; emphasized among present: physical 26.4%, general 39.0%
+- Fairness, inclusion and non-discrimination: emphasized physical 166/2018 (8.2%), general 578/3261 (17.7%); OR unadj 0.42 (0.30 to 0.58) q <0.0001; OR adj 0.37 (0.27 to 0.50) q <0.0001; present OR 0.25; emphasized among present: physical 30.6%, general 35.2%
+- Privacy, data and surveillance: emphasized physical 194/2018 (9.6%), general 618/3261 (19.0%); OR unadj 0.45 (0.32 to 0.64) q <0.0001; OR adj 0.33 (0.26 to 0.43) q <0.0001; present OR 0.23; emphasized among present: physical 36.3%, general 38.1%
+- Work and economic justice: emphasized physical 90/2018 (4.5%), general 138/3261 (4.2%); OR unadj 1.06 (0.74 to 1.50) q 0.81; OR adj 1.02 (0.66 to 1.59) q 0.97; present OR 0.80; emphasized among present: physical 20.7%, general 18.7%
+- Care, education and protected groups: emphasized physical 52/2018 (2.6%), general 150/3261 (4.6%); OR unadj 0.55 (0.38 to 0.79) q 0.0021; OR adj 0.43 (0.29 to 0.64) q <0.0001; present OR 0.53; emphasized among present: physical 23.6%, general 31.2%
+- Peace, security and the use of force: emphasized physical 59/2018 (2.9%), general 63/3261 (1.9%); OR unadj 1.53 (1.07 to 2.18) q 0.026; OR adj 2.12 (1.33 to 3.36) q 0.002; present OR 1.36; emphasized among present: physical 22.3%, general 16.2%
+- Democracy, participation and who decides: emphasized physical 165/2018 (8.2%), general 458/3261 (14.0%); OR unadj 0.54 (0.42 to 0.70) q <0.0001; OR adj 0.50 (0.39 to 0.64) q <0.0001; present OR 0.38; emphasized among present: physical 25.0%, general 27.9%
+- Sovereignty, global justice and plural worldviews: emphasized physical 170/2018 (8.4%), general 430/3261 (13.2%); OR unadj 0.61 (0.48 to 0.77) q <0.0001; OR adj 0.66 (0.52 to 0.82) q 0.00035; present OR 0.78; emphasized among present: physical 25.4%, general 33.0%
+- Environment and sustainable development: emphasized physical 56/2018 (2.8%), general 208/3261 (6.4%); OR unadj 0.42 (0.28 to 0.63) q <0.0001; OR adj 0.51 (0.33 to 0.77) q 0.002; present OR 0.80; emphasized among present: physical 16.0%, general 28.0%
+- Innovation, knowledge, skills and public goals: emphasized physical 393/2018 (19.5%), general 1264/3261 (38.8%); OR unadj 0.38 (0.31 to 0.47) q <0.0001; OR adj 0.36 (0.29 to 0.45) q <0.0001; present OR 0.30; emphasized among present: physical 35.2%, general 47.8%
+- Regulatory approach and legal frameworks: emphasized physical 220/2018 (10.9%), general 411/3261 (12.6%); OR unadj 0.85 (0.66 to 1.09) q 0.23; OR adj 0.70 (0.56 to 0.89) q 0.0033; present OR 0.80; emphasized among present: physical 26.0%, general 30.9%
+- Assurance and enforcement mechanisms: emphasized physical 539/2018 (26.7%), general 647/3261 (19.8%); OR unadj 1.47 (1.21 to 1.80) q 0.00028; OR adj 1.73 (1.36 to 2.19) q <0.0001; present OR 1.52; emphasized among present: physical 42.7%, general 36.0%
+
+Principle level: 6 of the 13 principles of the fairness and privacy families are emphasized by at least 100 normative main sources; q across these principles.
+
+- Non-discrimination and bias prevention (Fairness, inclusion and non-discrimination): emphasized physical 5.7%, general 12.4%; OR unadj 0.43 (0.28 to 0.66) q 0.00016; OR adj 0.37 (0.25 to 0.55) q <0.0001; present OR adj (script 50) 0.29
+- Equitable access, no one left behind (Fairness, inclusion and non-discrimination): emphasized physical 2.0%, general 5.6%; OR unadj 0.35 (0.23 to 0.54) q <0.0001; OR adj 0.37 (0.24 to 0.56) q <0.0001; present OR adj (script 50) 0.35
+- Protect privacy and personal data (Privacy, data and surveillance): emphasized physical 5.6%, general 15.0%; OR unadj 0.33 (0.25 to 0.45) q <0.0001; OR adj 0.24 (0.18 to 0.32) q <0.0001; present OR adj (script 50) 0.23
+- Consent and data subject rights (Privacy, data and surveillance): emphasized physical 0.7%, general 3.7%; OR unadj 0.18 (0.10 to 0.32) q <0.0001; OR adj 0.08 (0.04 to 0.16) q <0.0001; present OR adj (script 50) 0.34
+- Data minimization and privacy by design (Privacy, data and surveillance): emphasized physical 0.9%, general 3.3%; OR unadj 0.26 (0.15 to 0.45) q <0.0001; OR adj 0.11 (0.06 to 0.20) q <0.0001; present OR adj (script 50) 0.28
+- Data governed for public benefit (Privacy, data and surveillance): emphasized physical 2.1%, general 3.6%; OR unadj 0.58 (0.33 to 1.02) q 0.058; OR adj 0.59 (0.39 to 0.90) q 0.014; present OR adj (script 50) 0.40
+
+## G5. Differential false-positive rate needed to produce the fairness and privacy contrasts
+
+Model: observed share p_g = s * pi_g + f_g * (1 - pi_g), with the same sensitivity s in both groups and group-specific false-positive rates f_g. 'Whole gap': pi_physical = pi_general = pi. 'Half the gap, points': true general prevalence exceeds true physical prevalence by half the observed difference in points. 'Half the gap, log odds': the true odds ratio is the square root of the observed unadjusted odds ratio. The grid runs over pi_physical in steps of 0.005 over the values for which both false-positive rates lie in [0, 1]. Unadjusted shares among normative main sources.
+
+- Fairness, inclusion and non-discrimination (family), observed 28.0% / 50.3%, s = 0.80, whole gap: feasible pi_physical 0.000 to 0.345; smallest f_general - f_physical 0.223 (at pi_physical 0.000: f_physical 0.280, f_general 0.503); at mid-range pi_physical 0.269
+- Fairness, inclusion and non-discrimination (family), observed 28.0% / 50.3%, s = 0.80, half the gap, points: feasible pi_physical 0.000 to 0.345; smallest f_general - f_physical 0.186 (at pi_physical 0.000: f_physical 0.280, f_general 0.466); at mid-range pi_physical 0.213
+- Fairness, inclusion and non-discrimination (family), observed 28.0% / 50.3%, s = 0.80, half the gap, log odds: feasible pi_physical 0.005 to 0.345; smallest f_general - f_physical 0.223 (at pi_physical 0.005: f_physical 0.277, f_general 0.501); at mid-range pi_physical 0.231
+- Fairness, inclusion and non-discrimination (family), observed 28.0% / 50.3%, s = 0.93, whole gap: feasible pi_physical 0.000 to 0.300; smallest f_general - f_physical 0.223 (at pi_physical 0.000: f_physical 0.280, f_general 0.503); at mid-range pi_physical 0.262
+- Fairness, inclusion and non-discrimination (family), observed 28.0% / 50.3%, s = 0.93, half the gap, points: feasible pi_physical 0.000 to 0.300; smallest f_general - f_physical 0.169 (at pi_physical 0.000: f_physical 0.280, f_general 0.449); at mid-range pi_physical 0.186
+- Fairness, inclusion and non-discrimination (family), observed 28.0% / 50.3%, s = 0.93, half the gap, log odds: feasible pi_physical 0.005 to 0.300; smallest f_general - f_physical 0.206 (at pi_physical 0.300: f_physical 0.001, f_general 0.208); at mid-range pi_physical 0.216
+- Fairness, inclusion and non-discrimination (family), observed 28.0% / 50.3%, s = 1.00, whole gap: feasible pi_physical 0.000 to 0.275; smallest f_general - f_physical 0.223 (at pi_physical 0.000: f_physical 0.280, f_general 0.503); at mid-range pi_physical 0.258
+- Fairness, inclusion and non-discrimination (family), observed 28.0% / 50.3%, s = 1.00, half the gap, points: feasible pi_physical 0.000 to 0.275; smallest f_general - f_physical 0.161 (at pi_physical 0.000: f_physical 0.280, f_general 0.441); at mid-range pi_physical 0.173
+- Fairness, inclusion and non-discrimination (family), observed 28.0% / 50.3%, s = 1.00, half the gap, log odds: feasible pi_physical 0.005 to 0.275; smallest f_general - f_physical 0.192 (at pi_physical 0.275: f_physical 0.007, f_general 0.199); at mid-range pi_physical 0.210
+- Non-discrimination and bias prevention (most common principle of the family), observed 17.3% / 34.2%, s = 0.80, whole gap: feasible pi_physical 0.000 to 0.215; smallest f_general - f_physical 0.169 (at pi_physical 0.000: f_physical 0.173, f_general 0.342); at mid-range pi_physical 0.189
+- Non-discrimination and bias prevention (most common principle of the family), observed 17.3% / 34.2%, s = 0.80, half the gap, points: feasible pi_physical 0.000 to 0.215; smallest f_general - f_physical 0.127 (at pi_physical 0.000: f_physical 0.173, f_general 0.300); at mid-range pi_physical 0.136
+- Non-discrimination and bias prevention (most common principle of the family), observed 17.3% / 34.2%, s = 0.80, half the gap, log odds: feasible pi_physical 0.005 to 0.215; smallest f_general - f_physical 0.143 (at pi_physical 0.215: f_physical 0.001, f_general 0.144); at mid-range pi_physical 0.158
+- Non-discrimination and bias prevention (most common principle of the family), observed 17.3% / 34.2%, s = 0.93, whole gap: feasible pi_physical 0.000 to 0.185; smallest f_general - f_physical 0.169 (at pi_physical 0.000: f_physical 0.173, f_general 0.342); at mid-range pi_physical 0.186
+- Non-discrimination and bias prevention (most common principle of the family), observed 17.3% / 34.2%, s = 0.93, half the gap, points: feasible pi_physical 0.000 to 0.185; smallest f_general - f_physical 0.115 (at pi_physical 0.000: f_physical 0.173, f_general 0.288); at mid-range pi_physical 0.120
+- Non-discrimination and bias prevention (most common principle of the family), observed 17.3% / 34.2%, s = 0.93, half the gap, log odds: feasible pi_physical 0.005 to 0.185; smallest f_general - f_physical 0.131 (at pi_physical 0.185: f_physical 0.001, f_general 0.132); at mid-range pi_physical 0.152
+- Non-discrimination and bias prevention (most common principle of the family), observed 17.3% / 34.2%, s = 1.00, whole gap: feasible pi_physical 0.000 to 0.170; smallest f_general - f_physical 0.169 (at pi_physical 0.000: f_physical 0.173, f_general 0.342); at mid-range pi_physical 0.185
+- Non-discrimination and bias prevention (most common principle of the family), observed 17.3% / 34.2%, s = 1.00, half the gap, points: feasible pi_physical 0.000 to 0.170; smallest f_general - f_physical 0.108 (at pi_physical 0.000: f_physical 0.173, f_general 0.281); at mid-range pi_physical 0.112
+- Non-discrimination and bias prevention (most common principle of the family), observed 17.3% / 34.2%, s = 1.00, half the gap, log odds: feasible pi_physical 0.005 to 0.170; smallest f_general - f_physical 0.126 (at pi_physical 0.170: f_physical 0.004, f_general 0.130); at mid-range pi_physical 0.150
+- Privacy, data and surveillance (family), observed 29.3% / 49.8%, s = 0.80, whole gap: feasible pi_physical 0.000 to 0.365; smallest f_general - f_physical 0.205 (at pi_physical 0.000: f_physical 0.293, f_general 0.498); at mid-range pi_physical 0.250
+- Privacy, data and surveillance (family), observed 29.3% / 49.8%, s = 0.80, half the gap, points: feasible pi_physical 0.000 to 0.365; smallest f_general - f_physical 0.171 (at pi_physical 0.000: f_physical 0.293, f_general 0.463); at mid-range pi_physical 0.198
+- Privacy, data and surveillance (family), observed 29.3% / 49.8%, s = 0.80, half the gap, log odds: feasible pi_physical 0.005 to 0.365; smallest f_general - f_physical 0.205 (at pi_physical 0.005: f_physical 0.290, f_general 0.496); at mid-range pi_physical 0.214
+- Privacy, data and surveillance (family), observed 29.3% / 49.8%, s = 0.93, whole gap: feasible pi_physical 0.000 to 0.310; smallest f_general - f_physical 0.205 (at pi_physical 0.000: f_physical 0.293, f_general 0.498); at mid-range pi_physical 0.243
+- Privacy, data and surveillance (family), observed 29.3% / 49.8%, s = 0.93, half the gap, points: feasible pi_physical 0.000 to 0.310; smallest f_general - f_physical 0.156 (at pi_physical 0.000: f_physical 0.293, f_general 0.449); at mid-range pi_physical 0.172
+- Privacy, data and surveillance (family), observed 29.3% / 49.8%, s = 0.93, half the gap, log odds: feasible pi_physical 0.005 to 0.310; smallest f_general - f_physical 0.191 (at pi_physical 0.310: f_physical 0.007, f_general 0.198); at mid-range pi_physical 0.199
+- Privacy, data and surveillance (family), observed 29.3% / 49.8%, s = 1.00, whole gap: feasible pi_physical 0.000 to 0.290; smallest f_general - f_physical 0.205 (at pi_physical 0.000: f_physical 0.293, f_general 0.498); at mid-range pi_physical 0.240
+- Privacy, data and surveillance (family), observed 29.3% / 49.8%, s = 1.00, half the gap, points: feasible pi_physical 0.000 to 0.290; smallest f_general - f_physical 0.148 (at pi_physical 0.000: f_physical 0.293, f_general 0.441); at mid-range pi_physical 0.160
+- Privacy, data and surveillance (family), observed 29.3% / 49.8%, s = 1.00, half the gap, log odds: feasible pi_physical 0.005 to 0.290; smallest f_general - f_physical 0.177 (at pi_physical 0.290: f_physical 0.004, f_general 0.181); at mid-range pi_physical 0.193
+- Protect privacy and personal data (most common principle of the family), observed 22.6% / 43.5%, s = 0.80, whole gap: feasible pi_physical 0.000 to 0.280; smallest f_general - f_physical 0.208 (at pi_physical 0.000: f_physical 0.226, f_general 0.435); at mid-range pi_physical 0.242
+- Protect privacy and personal data (most common principle of the family), observed 22.6% / 43.5%, s = 0.80, half the gap, points: feasible pi_physical 0.000 to 0.280; smallest f_general - f_physical 0.166 (at pi_physical 0.000: f_physical 0.226, f_general 0.392); at mid-range pi_physical 0.184
+- Protect privacy and personal data (most common principle of the family), observed 22.6% / 43.5%, s = 0.80, half the gap, log odds: feasible pi_physical 0.005 to 0.280; smallest f_general - f_physical 0.201 (at pi_physical 0.280: f_physical 0.003, f_general 0.205); at mid-range pi_physical 0.205
+- Protect privacy and personal data (most common principle of the family), observed 22.6% / 43.5%, s = 0.93, whole gap: feasible pi_physical 0.000 to 0.240; smallest f_general - f_physical 0.208 (at pi_physical 0.000: f_physical 0.226, f_general 0.435); at mid-range pi_physical 0.237
+- Protect privacy and personal data (most common principle of the family), observed 22.6% / 43.5%, s = 0.93, half the gap, points: feasible pi_physical 0.000 to 0.240; smallest f_general - f_physical 0.151 (at pi_physical 0.000: f_physical 0.226, f_general 0.377); at mid-range pi_physical 0.161
+- Protect privacy and personal data (most common principle of the family), observed 22.6% / 43.5%, s = 0.93, half the gap, log odds: feasible pi_physical 0.005 to 0.240; smallest f_general - f_physical 0.177 (at pi_physical 0.240: f_physical 0.004, f_general 0.181); at mid-range pi_physical 0.195
+- Protect privacy and personal data (most common principle of the family), observed 22.6% / 43.5%, s = 1.00, whole gap: feasible pi_physical 0.000 to 0.225; smallest f_general - f_physical 0.208 (at pi_physical 0.000: f_physical 0.226, f_general 0.435); at mid-range pi_physical 0.234
+- Protect privacy and personal data (most common principle of the family), observed 22.6% / 43.5%, s = 1.00, half the gap, points: feasible pi_physical 0.000 to 0.225; smallest f_general - f_physical 0.143 (at pi_physical 0.000: f_physical 0.226, f_general 0.369); at mid-range pi_physical 0.150
+- Protect privacy and personal data (most common principle of the family), observed 22.6% / 43.5%, s = 1.00, half the gap, log odds: feasible pi_physical 0.005 to 0.225; smallest f_general - f_physical 0.167 (at pi_physical 0.225: f_physical 0.002, f_general 0.169); at mid-range pi_physical 0.191
+
+Audit sample (model against model, no human codes): share of the primary coder's (Haiku) positives that the second coder does not confirm (codes no principle of the unit), by group, with Wilson 95% intervals; difference general minus physical with a Newcombe interval; Fisher p. Main-corpus sources only. 'Primary emphasized' takes only Haiku's code-2 positives; the second coder confirms with any code.
+
+- Haiku vs Sonnet, Fairness, inclusion and non-discrimination (family), primary present or emphasized: physical 4/45 unconfirmed (8.9%, 3.5% to 20.7%); general 2/52 (3.8%, 1.1% to 13.0%); difference -5.0 points (-17.2 to 5.6), Fisher p 0.41; second-coder-only positives physical 8, general 11
+- Haiku vs Sonnet, Fairness, inclusion and non-discrimination (family), primary emphasized: physical 0/15 unconfirmed (0.0%, 0.0% to 20.4%); general 0/18 (0.0%, 0.0% to 17.6%); difference 0.0 points (-20.4 to 17.6), Fisher p 1; second-coder-only positives physical 34, general 43
+- Haiku vs Sonnet, Non-discrimination and bias prevention (principle), primary present or emphasized: physical 1/26 unconfirmed (3.8%, 0.7% to 18.9%); general 2/30 (6.7%, 1.8% to 21.3%); difference 2.8 points (-13.0 to 17.8), Fisher p 1; second-coder-only positives physical 4, general 5
+- Haiku vs Sonnet, Non-discrimination and bias prevention (principle), primary emphasized: physical 0/10 unconfirmed (0.0%, 0.0% to 27.8%); general 0/9 (0.0%, 0.0% to 29.9%); difference 0.0 points (-27.8 to 29.9), Fisher p 1; second-coder-only positives physical 19, general 24
+- Haiku vs Sonnet, Privacy, data and surveillance (family), primary present or emphasized: physical 3/49 unconfirmed (6.1%, 2.1% to 16.5%); general 2/54 (3.7%, 1.0% to 12.5%); difference -2.4 points (-13.2 to 7.3), Fisher p 0.67; second-coder-only positives physical 5, general 8
+- Haiku vs Sonnet, Privacy, data and surveillance (family), primary emphasized: physical 1/13 unconfirmed (7.7%, 1.4% to 33.3%); general 0/21 (0.0%, 0.0% to 15.5%); difference -7.7 points (-33.3 to 9.0), Fisher p 0.38; second-coder-only positives physical 39, general 39
+- Haiku vs Sonnet, Protect privacy and personal data (principle), primary present or emphasized: physical 3/38 unconfirmed (7.9%, 2.7% to 20.8%); general 1/45 (2.2%, 0.4% to 11.6%); difference -5.7 points (-18.7 to 5.0), Fisher p 0.33; second-coder-only positives physical 3, general 6
+- Haiku vs Sonnet, Protect privacy and personal data (principle), primary emphasized: physical 1/9 unconfirmed (11.1%, 2.0% to 43.5%); general 0/16 (0.0%, 0.0% to 19.4%); difference -11.1 points (-43.5 to 10.3), Fisher p 0.36; second-coder-only positives physical 30, general 34
+- Haiku vs Opus, Fairness, inclusion and non-discrimination (family), primary present or emphasized: physical 3/8 unconfirmed (37.5%, 13.7% to 69.4%); general 1/9 (11.1%, 2.0% to 43.5%); difference -26.4 points (-59.6 to 13.8), Fisher p 0.29; second-coder-only positives physical 0, general 1
+- Haiku vs Opus, Fairness, inclusion and non-discrimination (family), primary emphasized: physical 0/1 unconfirmed (0.0%, 0.0% to 79.3%); general 0/2 (0.0%, 0.0% to 65.8%); difference 0.0 points (-79.3 to 65.8), Fisher p 1; second-coder-only positives physical 4, general 7
+- Haiku vs Opus, Non-discrimination and bias prevention (principle), primary present or emphasized: physical 0/3 unconfirmed (0.0%, 0.0% to 56.2%); general 0/5 (0.0%, 0.0% to 43.4%); difference 0.0 points (-56.2 to 43.4), Fisher p 1; second-coder-only positives physical 0, general 1
+- Haiku vs Opus, Non-discrimination and bias prevention (principle), primary emphasized: physical 0/1 unconfirmed (0.0%, 0.0% to 79.3%); general 0/2 (0.0%, 0.0% to 65.8%); difference 0.0 points (-79.3 to 65.8), Fisher p 1; second-coder-only positives physical 2, general 4
+- Haiku vs Opus, Privacy, data and surveillance (family), primary present or emphasized: physical 0/11 unconfirmed (0.0%, 0.0% to 25.9%); general 1/9 (11.1%, 2.0% to 43.5%); difference 11.1 points (-16.3 to 43.5), Fisher p 0.45; second-coder-only positives physical 0, general 2
+- Haiku vs Opus, Privacy, data and surveillance (family), primary emphasized: physical 0/2 unconfirmed (0.0%, 0.0% to 65.8%); general 0/3 (0.0%, 0.0% to 56.2%); difference 0.0 points (-65.8 to 56.2), Fisher p 1; second-coder-only positives physical 9, general 7
+- Haiku vs Opus, Protect privacy and personal data (principle), primary present or emphasized: physical 1/7 unconfirmed (14.3%, 2.6% to 51.3%); general 1/8 (12.5%, 2.2% to 47.1%); difference -1.8 points (-40.2 to 34.7), Fisher p 1; second-coder-only positives physical 0, general 1
+- Haiku vs Opus, Protect privacy and personal data (principle), primary emphasized: physical 0/0 unconfirmed (,  to ); general 0/3 (0.0%, 0.0% to 56.2%); difference nan points (nan to nan), Fisher p 1; second-coder-only positives physical 6, general 5
+
+## G6. Agreement on the physical-AI label
+
+Physical = physical_ai_relevance 'central' or 'relevant' in the first-pass reading (derive.py, line `D['physical'] = D.physical_ai_relevance.isin(cr)`). The primary label is Haiku's main-run reading (it differs from the label in the analysis tables in 0 of the 460 double-read sources; one source read in both the main and the supplement run has 'relevant' in the main run and 'passing' in the supplement run, and the main-run reading is used, as in the analysis tables). Second reader: Sonnet, first pass, 460 sources. Opus did not do the first pass (it coded only principles in the second pass), so no Haiku-against-Opus agreement on this label exists.
+
+- all double-read sources (460): agreement 91.3%, kappa 0.83; Haiku physical and Sonnet physical 208, Haiku physical and Sonnet general 38, Haiku general and Sonnet physical 2, both general 212
+- main corpus (analysis set main) (324): agreement 90.1%, kappa 0.79; Haiku physical and Sonnet physical 181, Haiku physical and Sonnet general 30, Haiku general and Sonnet physical 2, both general 111
+- normative main sources (259): agreement 91.9%, kappa 0.84; Haiku physical and Sonnet physical 137, Haiku physical and Sonnet general 19, Haiku general and Sonnet physical 2, both general 101
+
+Four-level cross-tabulation, normative main sources (rows Haiku, columns Sonnet):
+
+| Haiku \ Sonnet | central | relevant | passing | irrelevant |
+|---|---|---|---|---|
+| central | 95 | 9 | 0 | 0 |
+| relevant | 1 | 32 | 19 | 0 |
+| passing | 0 | 2 | 46 | 6 |
+| irrelevant | 0 | 0 | 4 | 45 |
+
+Audit sample, normative main sources read by both (259; 21 with disagreement on the label). Unadjusted odds ratios (0.5 added to each cell), Haiku's principle codes:
+
+- Fairness, inclusion and non-discrimination, Haiku label, all: n 156 / 103; shares 28.8% / 50.5%; OR 0.40 (0.24 to 0.67)
+- Fairness, inclusion and non-discrimination, Sonnet label, all: n 139 / 120; shares 21.6% / 55.8%; OR 0.22 (0.13 to 0.38)
+- Fairness, inclusion and non-discrimination, label agreed, disagreements dropped: n 137 / 101; shares 21.9% / 51.5%; OR 0.27 (0.15 to 0.47)
+- Fairness, inclusion and non-discrimination, full normative set, unadjusted (reference): n 2018 / 3261; shares 28.0% / 50.3%; OR 0.38 (0.34 to 0.43)
+- Privacy, data and surveillance, Haiku label, all: n 156 / 103; shares 31.4% / 52.4%; OR 0.42 (0.25 to 0.70)
+- Privacy, data and surveillance, Sonnet label, all: n 139 / 120; shares 25.2% / 56.7%; OR 0.26 (0.15 to 0.44)
+- Privacy, data and surveillance, label agreed, disagreements dropped: n 137 / 101; shares 24.8% / 52.5%; OR 0.30 (0.17 to 0.52)
+- Privacy, data and surveillance, full normative set, unadjusted (reference): n 2018 / 3261; shares 29.3% / 49.8%; OR 0.42 (0.37 to 0.47)
+- Human dignity, ethics and the human-machine relationship, Haiku label, all: n 156 / 103; shares 53.2% / 67.0%; OR 0.56 (0.34 to 0.94)
+- Human dignity, ethics and the human-machine relationship, Sonnet label, all: n 139 / 120; shares 48.9% / 70.0%; OR 0.41 (0.25 to 0.69)
+- Human dignity, ethics and the human-machine relationship, label agreed, disagreements dropped: n 137 / 101; shares 49.6% / 68.3%; OR 0.46 (0.27 to 0.79)
+- Human dignity, ethics and the human-machine relationship, full normative set, unadjusted (reference): n 2018 / 3261; shares 50.3% / 63.8%; OR 0.57 (0.51 to 0.64)
+- Transparency and explainability, Haiku label, all: n 156 / 103; shares 41.0% / 43.7%; OR 0.90 (0.54 to 1.48)
+- Transparency and explainability, Sonnet label, all: n 139 / 120; shares 36.7% / 48.3%; OR 0.62 (0.38 to 1.02)
+- Transparency and explainability, label agreed, disagreements dropped: n 137 / 101; shares 37.2% / 44.6%; OR 0.74 (0.44 to 1.24)
+- Transparency and explainability, full normative set, unadjusted (reference): n 2018 / 3261; shares 38.5% / 47.6%; OR 0.69 (0.62 to 0.77)
+- Democracy, participation and who decides, Haiku label, all: n 156 / 103; shares 34.6% / 51.5%; OR 0.50 (0.30 to 0.83)
+- Democracy, participation and who decides, Sonnet label, all: n 139 / 120; shares 27.3% / 57.5%; OR 0.28 (0.17 to 0.47)
+- Democracy, participation and who decides, label agreed, disagreements dropped: n 137 / 101; shares 27.7% / 52.5%; OR 0.35 (0.20 to 0.60)
+- Democracy, participation and who decides, full normative set, unadjusted (reference): n 2018 / 3261; shares 32.7% / 50.4%; OR 0.48 (0.43 to 0.54)
+- Safety of people and reliability of machines, Haiku label, all: n 156 / 103; shares 64.7% / 44.7%; OR 2.26 (1.36 to 3.75)
+- Safety of people and reliability of machines, Sonnet label, all: n 139 / 120; shares 66.2% / 45.8%; OR 2.30 (1.39 to 3.79)
+- Safety of people and reliability of machines, label agreed, disagreements dropped: n 137 / 101; shares 65.7% / 43.6%; OR 2.46 (1.46 to 4.16)
+- Safety of people and reliability of machines, full normative set, unadjusted (reference): n 2018 / 3261; shares 65.3% / 51.5%; OR 1.77 (1.58 to 1.99)
+- Peace, security and the use of force, Haiku label, all: n 156 / 103; shares 26.9% / 9.7%; OR 3.31 (1.60 to 6.85)
+- Peace, security and the use of force, Sonnet label, all: n 139 / 120; shares 25.9% / 13.3%; OR 2.23 (1.18 to 4.24)
+- Peace, security and the use of force, label agreed, disagreements dropped: n 137 / 101; shares 26.3% / 9.9%; OR 3.13 (1.49 to 6.58)
+- Peace, security and the use of force, full normative set, unadjusted (reference): n 2018 / 3261; shares 27.4% / 13.9%; OR 2.34 (2.03 to 2.69)
+
+Extra, full corpus: normative main sources in both earlier relevance-filter sets (4,601; their physical ratings come from the two earlier filters, whose models are not this study's), restricted to those on which all three readers agree (4,282: 1,648 physical, 2,634 general). Model of script 50; q within subset over the 7 families.
+
+- Fairness, inclusion and non-discrimination, in both earlier filter sets, all three readers agree: n 1648 / 2634; OR adj 0.23 (0.19 to 0.28); q <0.0001
+- Fairness, inclusion and non-discrimination, in both earlier filter sets, all: n 1829 / 2772; OR adj 0.28 (0.23 to 0.33); q <0.0001
+- Privacy, data and surveillance, in both earlier filter sets, all three readers agree: n 1648 / 2634; OR adj 0.24 (0.20 to 0.29); q <0.0001
+- Privacy, data and surveillance, in both earlier filter sets, all: n 1829 / 2772; OR adj 0.28 (0.23 to 0.34); q <0.0001
+- Human dignity, ethics and the human-machine relationship, in both earlier filter sets, all three readers agree: n 1648 / 2634; OR adj 0.24 (0.19 to 0.30); q <0.0001
+- Human dignity, ethics and the human-machine relationship, in both earlier filter sets, all: n 1829 / 2772; OR adj 0.28 (0.23 to 0.34); q <0.0001
+- Transparency and explainability, in both earlier filter sets, all three readers agree: n 1648 / 2634; OR adj 0.43 (0.36 to 0.53); q <0.0001
+- Transparency and explainability, in both earlier filter sets, all: n 1829 / 2772; OR adj 0.51 (0.42 to 0.61); q <0.0001
+- Democracy, participation and who decides, in both earlier filter sets, all three readers agree: n 1648 / 2634; OR adj 0.35 (0.29 to 0.43); q <0.0001
+- Democracy, participation and who decides, in both earlier filter sets, all: n 1829 / 2772; OR adj 0.38 (0.32 to 0.45); q <0.0001
+- Safety of people and reliability of machines, in both earlier filter sets, all three readers agree: n 1648 / 2634; OR adj 1.54 (1.29 to 1.84); q <0.0001
+- Safety of people and reliability of machines, in both earlier filter sets, all: n 1829 / 2772; OR adj 1.63 (1.37 to 1.94); q <0.0001
+- Peace, security and the use of force, in both earlier filter sets, all three readers agree: n 1648 / 2634; OR adj 3.73 (2.81 to 4.93); q <0.0001
+- Peace, security and the use of force, in both earlier filter sets, all: n 1829 / 2772; OR adj 3.22 (2.45 to 4.23); q <0.0001
+
+## G7. Sources by voice in three bases
+
+Voices outside the 15-level list: none.
+- government: 2,692 / 2,497 / 2,499
+- regulator: 535 / 483 / 483
+- intergovernmental: 766 / 722 / 727
+- standards body: 32 / 29 / 29
+- industry: 169 / 136 / 136
+- academia: 2,299 / 1,149 / 1,152
+- think tank: 83 / 83 / 87
+- professional body: 9 / 9 / 24
+- civil society: 40 / 40 / 117
+- labor: 1 / 1 / 81
+- faith: 1 / 1 / 43
+- indigenous: 0 / 0 / 19
+- multistakeholder: 39 / 38 / 40
+- news media: 54 / 48 / 48
+- other: 45 / 43 / 44
+- total: 6,765 / 5,279 / 5,529
+

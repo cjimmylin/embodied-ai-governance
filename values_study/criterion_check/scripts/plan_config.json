@@ -1,0 +1,33 @@
+{
+ "_note": "Pre-specified analysis parameters, fixed 2026-12-07 before any coding, crosswalk or agreement computation. Read by c05_agreement.py and c06_adjudicate.py. Do not edit; departures go in the plan's Deviations section.",
+ "fixed_on": "2026-12-07",
+ "seed": 20261207,
+ "bootstrap_resamples": 2000,
+ "interval": 0.95,
+ "primary": {"coder": "claude-haiku-5-5", "threshold": 1, "mapping": "primary"},
+ "mappings": {"primary": "votes >= 2 of 3", "strict": "votes == 3", "broad": "votes >= 1"},
+ "secondary": [
+  {"name": "emphasised only", "coder": "claude-haiku-5-5", "threshold": 2, "mapping": "primary"},
+  {"name": "strict mapping", "coder": "claude-haiku-5-5", "threshold": 1, "mapping": "strict"},
+  {"name": "broad mapping", "coder": "claude-haiku-5-5", "threshold": 1, "mapping": "broad"},
+  {"name": "Sonnet coder", "coder": "claude-sonnet-5-5", "threshold": 1, "mapping": "primary"},
+  {"name": "corrected mapping (only if corrections made)", "coder": "claude-haiku-5-5", "threshold": 1, "mapping": "corrected"}
+ ],
+ "subgroups": ["source: live vs archive", "language: English vs other", "truncated: no vs yes (Haiku excerpt_is_truncated)"],
+ "analysis_set": "usable retrieved documents with a Haiku output not marked not_codable; Sonnet uses the same documents, codes as given",
+ "jaccard_both_empty": 1.0,
+ "ac1": "two raters, binary: pe = 2*pi*(1-pi), pi = mean of the two raters' positive rates",
+ "prevalence_index": "(a - d)/n, a = both positive, d = both negative",
+ "bias_index": "(c - b)/n, c = model only, b = human only (positive = model codes more)",
+ "macro": "unweighted mean over categories where the measure is defined",
+ "adjudication": {"model": "claude-opus-5-5", "per_group": 40, "groups": ["human yes, model no", "model yes, human no"],
+                   "stratify": "category, proportional allocation, largest remainder, reallocate shortfall", "seed": 20261207,
+                   "interval": "Wilson 95%"},
+ "version_check": {"normalise": "lowercase, letters and digits only, collapse whitespace", "ngram": 5, "findable_share": 0.5, "min_words": 5},
+ "retrieval": {"min_words": 300, "wayback_timestamps": ["20220101", "20210101", "20200101"],
+               "identity_pass": "title-word share >= 0.5, or >= 0.3 with an institution word present; failures reviewed by hand"},
+ "closed_pass": {"codebook": "values_study/codebook_pass2.md", "schema": "values_study/schema_pass2.json", "head": 100000, "mid": 6000, "tail": 4000,
+                  "expected_prompt_hash_haiku": "56b4cf229bf8"},
+ "crosswalk": {"models": ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"], "batch_size": 16,
+                "agreement": ["pairwise Cohen kappa and raw agreement over 128x17 decisions", "Fleiss kappa", "share of principles with identical sets"]}
+}

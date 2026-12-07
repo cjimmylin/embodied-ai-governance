@@ -5,3 +5,19 @@ __pycache__/
 annotations/**/_inputs/
 texts_private/
 pilot_tier1/annotations*/_inputs/
+
+# analysis outputs: the aggregate tables and summaries are committed (reviewed: no links, titles or per-source rows);
+# the working plots are not (the report's figures are in values_study/paper/figures)
+values_study/results/**/*.png
+values_study/results/**/*.pdf
+
+# conference-paper runs: keep sources, reviews and PDFs; leave out LaTeX build files and page snapshots
+values_study/iclr/run_*/latex/*.aux
+values_study/iclr/run_*/latex/*.log
+values_study/iclr/run_*/latex/*.out
+values_study/iclr/run_*/latex/*.blg
+values_study/iclr/run_*/latex/*.fls
+values_study/iclr/run_*/latex/*.fdb_latexmk
+values_study/iclr/run_*/latex/*.synctex.gz
+values_study/iclr/run_*/review/pages_*/
+values_study/iclr/run_*/plots/*/__pycache__/

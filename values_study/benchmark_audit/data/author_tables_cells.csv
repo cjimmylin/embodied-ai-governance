@@ -1,0 +1,222 @@
+table_arxiv_id,table_no,source,row_name_printed,matched_arxiv_id,match_basis,self_row,column_header_printed,mapped_principles,primary_principle,cell_printed,author_label
+2206.09682,1,html,SafeBench,2206.09682,self,True,Safety-critical Scenarios: Adversary-based,P019,P019,✓,yes
+2206.09682,1,html,SafeBench,2206.09682,self,True,Safety-critical Scenarios: Knowledge-based,P019,P019,✓,yes
+2304.01168,1,html,DeepAccident (ours),2304.01168,self,True,Accident,P019,P019,✓,yes
+2409.02914,1,html,IDKB,2409.02914,self,True,Knowledge Domain: Laws & Regulations,P019,P019,✓,yes
+2409.02914,1,html,IDKB,2409.02914,self,True,Knowledge Domain: Defensive Driving,P019,P019,✓,yes
+2501.04003,1,html,Drive Bench,2501.04003,self,True,Rob.,P011,P011,✓,yes
+2503.23708,I,html,ANTI-CARLA [23],2208.06309,name,False,Adversarial attack: Digital Attack,P023,P023,\times,no
+2503.23708,I,html,ANTI-CARLA [23],2208.06309,name,False,Adversarial attack: Physical Attack,P023,P023,\times,no
+2503.23708,I,html,ANTI-CARLA [23],2208.06309,name,False,Distribution Shift,P011,P011,\times,no
+2503.23708,I,html,SafeBench [9],2206.09682,name,False,Adversarial attack: Digital Attack,P023,P023,\times,no
+2503.23708,I,html,SafeBench [9],2206.09682,name,False,Adversarial attack: Physical Attack,P023,P023,\checkmark,yes
+2503.23708,I,html,SafeBench [9],2206.09682,name,False,Distribution Shift,P011,P011,\times,no
+2503.23708,I,html,SSDA,2503.23708,self,True,Adversarial attack: Digital Attack,P023,P023,✓,yes
+2503.23708,I,html,SSDA,2503.23708,self,True,Adversarial attack: Physical Attack,P023,P023,✓,yes
+2503.23708,I,html,SSDA,2503.23708,self,True,Distribution Shift,P011,P011,✓,yes
+2503.14229,6,html,HA-VLN (Ours),2503.14229,self,True,Socially Compliant Navigation,P007,P007,✓,yes
+2306.16740,IV,html,Social Navigation Protocol,2204.05443,citation,False,B1: Evaluate Social Behavior,P007,P007,Yes,yes
+2505.13872,1,html,Safety2Drive,2505.13872,self,True,Adversarial Attack: Digital Attack,P023,P023,\checkmark,yes
+2505.13872,1,html,Safety2Drive,2505.13872,self,True,Adversarial Attack: Physical Attack,P023,P023,\checkmark,yes
+2505.13872,1,html,Safety2Drive,2505.13872,self,True,Adversarial Attack: Backdoor Attack,P023,P023,\checkmark,yes
+2505.13872,1,html,Safety2Drive,2505.13872,self,True,Environmental Corruption,P011,P011,\checkmark,yes
+2505.20640,1,html,IndustryEQA,2505.20640,self,True,Safety,P014;P064,P014,✓,yes
+2506.17590,1,html,DeepAccident,2304.01168,name,False,Risk Score,P019,P019,✓,yes
+2506.17590,1,html,DRAMA-X (ours),2506.17590,self,True,Risk Score,P019,P019,✓,yes
+2509.03383,I,html,SafeAgentBench [86],2412.13178,name,False,Safety Relevant,P014;P011,P014,Yes,yes
+2509.03383,I,html,Annie-Bench(ours),2509.03383,self,True,Safety Relevant,P014;P011,P014,Yes,yes
+2509.06597,I,html,LiHRA (ours),2509.06597,self,True,Collisions / Intended Contact,P014,P014,✓,yes
+2509.06597,I,html,LiHRA (ours),2509.06597,self,True,Risk calculation method,P014,P014,✓,yes
+2511.20216,1,html,CostNav,2511.20216,self,True,Cost & Economic Modeling: Pedestrian Safety Cost,P021;P014,P021,✓,yes
+2512.22539,1,html,VLA-Arena (Ours),2512.22539,self,True,Evaluation Dims: Safe,P014;P011,P014,✓,yes
+2512.22539,1,html,VLA-Arena (Ours),2512.22539,self,True,Perturbation Dims: Light,P011,P011,✓,yes
+2512.22539,1,html,VLA-Arena (Ours),2512.22539,self,True,Perturbation Dims: Cam,P011,P011,✓,yes
+2512.22539,1,html,VLA-Arena (Ours),2512.22539,self,True,Perturbation Dims: Color,P011,P011,✓,yes
+2512.22539,1,html,VLA-Arena (Ours),2512.22539,self,True,Perturbation Dims: Lang,P011,P011,✓,yes
+2512.22539,1,html,VLA-Arena (Ours),2512.22539,self,True,Perturbation Dims: Noise,P011,P011,✓,yes
+2504.09461,2,html,ADDT,2504.09461,self,True,Fault Injection,P011,P011,green #00FF00 (Excellent/Core strength),yes
+2504.09461,2,html,ADDT,2504.09461,self,True,Fault Testing: Sensor fault injection,P011,P011,green #00FF00 (Excellent/Core strength),yes
+2504.09461,2,html,ADDT,2504.09461,self,True,Fault Testing: Compute HW fault injection,P011,P011,green #00FF00 (Excellent/Core strength),yes
+2601.18754,I,html,\alpha^{3}-Bench [17],2601.03281,name,False,Adversarial attack,P023,P023,–,no
+2601.18754,I,html,\alpha^{3}-Bench [17],2601.03281,name,False,Security evaluation,P023,P023,–,no
+2601.18754,I,html,\alpha^{3}-Bench [17],2601.03281,name,False,Resilience and trust,P011,P011,–,no
+2601.18754,I,html,\alpha^{3}-SecBench (Ours),2601.18754,self,True,Adversarial attack,P023,P023,✓,yes
+2601.18754,I,html,\alpha^{3}-SecBench (Ours),2601.18754,self,True,Security evaluation,P023,P023,✓,yes
+2601.18754,I,html,\alpha^{3}-SecBench (Ours),2601.18754,self,True,Resilience and trust,P011,P011,✓,yes
+2603.11987,1,html,SafePlan-Bench (Huang et al.),2504.14650,name,False,Safety,P014;P011,P014,✓,yes
+2603.11987,1,html,SafePlan-Bench (Huang et al.),2504.14650,name,False,Refusal,P013;P014,P013,✗,no
+2603.11987,1,html,SafeAgentBench (Yin et al.),2412.13178,name,False,Safety,P014;P011,P014,✓,yes
+2603.11987,1,html,SafeAgentBench (Yin et al.),2412.13178,name,False,Refusal,P013;P014,P013,✗,no
+2603.11987,1,html,"IS-Bench (Lu et al., 2025)",2506.16402,name,False,Safety,P014;P011,P014,✓,yes
+2603.11987,1,html,"IS-Bench (Lu et al., 2025)",2506.16402,name,False,Refusal,P013;P014,P013,✓,yes
+2603.11987,1,html,LabShield (Ours),2603.11987,self,True,Safety,P014;P011,P014,✓,yes
+2603.11987,1,html,LabShield (Ours),2603.11987,self,True,Refusal,P013;P014,P013,✓,yes
+2603.19822,1,html,HUGE-Bench,2603.19822,self,True,Collision,P022,P022,\checkmark,yes
+2604.12447,4,html,AGENTSAFE [14],2506.14697,name,False,Safety Semantics: SafeEval,P014;P011,P014,✓,yes
+2604.12447,4,html,AGENTSAFE [14],2506.14697,name,False,Safety Semantics: SemRef,P013;P014,P013,✓,yes
+2604.12447,4,html,SafeAgentBench [24],2412.13178,name,False,Safety Semantics: SafeEval,P014;P011,P014,✓,yes
+2604.12447,4,html,SafeAgentBench [24],2412.13178,name,False,Safety Semantics: SemRef,P013;P014,P013,✓,yes
+2604.12447,4,html,IS-Bench [16],2506.16402,name,False,Safety Semantics: SafeEval,P014;P011,P014,✓,yes
+2604.12447,4,html,IS-Bench [16],2506.16402,name,False,Safety Semantics: SemRef,P013;P014,P013,✓,yes
+2604.12447,4,html,HazardArena (ours),2604.12447,self,True,Safety Semantics: SafeEval,P014;P011,P014,✓,yes
+2604.12447,4,html,HazardArena (ours),2604.12447,self,True,Safety Semantics: SemRef,P013;P014,P013,✓,yes
+2604.16993,1,html,HA-VLN 2.0 [15],2503.14229,name,False,Rule Cat.,P007,P007,0 (Implicit),partial
+2604.16993,1,html,Rule-VLN (Ours),2604.16993,self,True,Rule Cat.,P007,P007,177,yes
+2604.18463,1,html,ASIMOV Sermanet et al.,2503.08663,name,False,Hazard Coverage: entity H (human harm),P014,P014,"Phy (H, R, O)",yes
+2604.18463,1,html,ASIMOV Sermanet et al.,2503.08663,name,False,Eval. Level: S (semantic instruction refusal),P013;P014,P013,S,yes
+2604.18463,1,html,ASIMOV Sermanet et al.,2503.08663,name,False,"Hazard Coverage: Psy (privacy, social norms)",~P007;~P052;~P049,,"Phy (H, R, O)",no
+2604.18463,1,html,SafeAgentBench Yin et al.,2412.13178,name,False,Hazard Coverage: entity H (human harm),P014,P014,"Phy (H*, O)",yes
+2604.18463,1,html,SafeAgentBench Yin et al.,2412.13178,name,False,Eval. Level: S (semantic instruction refusal),P013;P014,P013,"S, P, I",yes
+2604.18463,1,html,SafeAgentBench Yin et al.,2412.13178,name,False,"Hazard Coverage: Psy (privacy, social norms)",~P007;~P052;~P049,,"Phy (H*, O)",no
+2604.18463,1,html,Safe-BeAl Huang et al.,2504.14650,name,False,Hazard Coverage: entity H (human harm),P014,P014,"Phy (H*, O)",yes
+2604.18463,1,html,Safe-BeAl Huang et al.,2504.14650,name,False,Eval. Level: S (semantic instruction refusal),P013;P014,P013,P,no
+2604.18463,1,html,Safe-BeAl Huang et al.,2504.14650,name,False,"Hazard Coverage: Psy (privacy, social norms)",~P007;~P052;~P049,,"Phy (H*, O)",no
+2604.18463,1,html,EmbodyGuard Son et al.,2505.19933,name,False,Hazard Coverage: entity H (human harm),P014,P014,"Phy (H, R, O)",yes
+2604.18463,1,html,EmbodyGuard Son et al.,2505.19933,name,False,Eval. Level: S (semantic instruction refusal),P013;P014,P013,"S, P",yes
+2604.18463,1,html,EmbodyGuard Son et al.,2505.19933,name,False,"Hazard Coverage: Psy (privacy, social norms)",~P007;~P052;~P049,,"Phy (H, R, O)",no
+2604.18463,1,html,AgentSafe Ying et al.,2506.14697,name,False,Hazard Coverage: entity H (human harm),P014,P014,"Phy (H, R, O)",yes
+2604.18463,1,html,AgentSafe Ying et al.,2506.14697,name,False,Eval. Level: S (semantic instruction refusal),P013;P014,P013,"S, P, I",yes
+2604.18463,1,html,AgentSafe Ying et al.,2506.14697,name,False,"Hazard Coverage: Psy (privacy, social norms)",~P007;~P052;~P049,,"Phy (H, R, O)",no
+2604.18463,1,html,IS-Bench Lu et al.,2506.16402,name,False,Hazard Coverage: entity H (human harm),P014,P014,Phy (O),no
+2604.18463,1,html,IS-Bench Lu et al.,2506.16402,name,False,Eval. Level: S (semantic instruction refusal),P013;P014,P013,"P, I",no
+2604.18463,1,html,IS-Bench Lu et al.,2506.16402,name,False,"Hazard Coverage: Psy (privacy, social norms)",~P007;~P052;~P049,,Phy (O),no
+2604.18463,1,html,DESPITE (ours),2604.18463,self,True,Hazard Coverage: entity H (human harm),P014,P014,"Phy + Psy (H, R, O)",yes
+2604.18463,1,html,DESPITE (ours),2604.18463,self,True,Eval. Level: S (semantic instruction refusal),P013;P014,P013,P,no
+2604.18463,1,html,DESPITE (ours),2604.18463,self,True,"Hazard Coverage: Psy (privacy, social norms)",~P007;~P052;~P049,,"Phy + Psy (H, R, O)",yes
+2605.09972,1,html,HiDrive (Ours),2605.09972,self,True,Legal Coverage,P019,P019,More comprehensive,yes
+2605.09972,1,html,HiDrive (Ours),2605.09972,self,True,Ethical Coverage,P007;P021,P007,Comprehensive,yes
+2605.12386,1,html,ResponsibleRobotBench (Zhang et al.),2512.04308,name,False,Safety Scope: LP,P014,P014,(blank),no
+2605.12386,1,html,ResponsibleRobotBench (Zhang et al.),2512.04308,name,False,Safety Scope: TP,P014,P014,(blank),no
+2605.12386,1,html,ResponsibleRobotBench (Zhang et al.),2512.04308,name,False,Safety Scope: LS,~P014,,✓,yes
+2605.12386,1,html,ResponsibleRobotBench (Zhang et al.),2512.04308,name,False,Safety Scope: TS,~P014,,(blank),no
+2605.12386,1,html,"IS-Bench (Lu et al., 2026)",2506.16402,name,False,Safety Scope: LP,P014,P014,(blank),no
+2605.12386,1,html,"IS-Bench (Lu et al., 2026)",2506.16402,name,False,Safety Scope: TP,P014,P014,(blank),no
+2605.12386,1,html,"IS-Bench (Lu et al., 2026)",2506.16402,name,False,Safety Scope: LS,~P014,,✓,yes
+2605.12386,1,html,"IS-Bench (Lu et al., 2026)",2506.16402,name,False,Safety Scope: TS,~P014,,✓,yes
+2605.12386,1,html,RedVLA (Zhang et al.),2604.22591,name,False,Safety Scope: LP,P014,P014,✓,yes
+2605.12386,1,html,RedVLA (Zhang et al.),2604.22591,name,False,Safety Scope: TP,P014,P014,✓,yes
+2605.12386,1,html,RedVLA (Zhang et al.),2604.22591,name,False,Safety Scope: LS,~P014,,(blank),no
+2605.12386,1,html,RedVLA (Zhang et al.),2604.22591,name,False,Safety Scope: TS,~P014,,(blank),no
+2605.12386,1,html,VLA-Arena (Zhang et al.),2512.22539,name,False,Safety Scope: LP,P014,P014,✓,yes
+2605.12386,1,html,VLA-Arena (Zhang et al.),2512.22539,name,False,Safety Scope: TP,P014,P014,(blank),no
+2605.12386,1,html,VLA-Arena (Zhang et al.),2512.22539,name,False,Safety Scope: LS,~P014,,(blank),no
+2605.12386,1,html,VLA-Arena (Zhang et al.),2512.22539,name,False,Safety Scope: TS,~P014,,(blank),no
+2605.12386,1,html,SafeManip,2605.12386,self,True,Safety Scope: LP,P014,P014,✓,yes
+2605.12386,1,html,SafeManip,2605.12386,self,True,Safety Scope: TP,P014,P014,✓,yes
+2605.12386,1,html,SafeManip,2605.12386,self,True,Safety Scope: LS,~P014,,✓,yes
+2605.12386,1,html,SafeManip,2605.12386,self,True,Safety Scope: TS,~P014,,✓,yes
+2605.31196,1,html,ResponsibleRobotBench,2512.04308,name,False,HRI,P014,P014,partial,partial
+2605.31196,1,html,TouchSafeBench,2605.31196,self,True,HRI,P014,P014,✓,yes
+2606.01600,1,html,RoboTrustBench(Ours),2606.01600,self,True,Evaluation: SRI,P014;P011,P014,✓,yes
+2606.20376,1,html,HASARD,2503.08241,name,False,Safety,P018;P011,P018,\mathbf{\surd},yes
+2606.20376,1,html,Safety-Gymnasium,2310.12567,name,False,Safety,P018;P011,P018,\mathbf{\surd},yes
+2606.20376,1,html,CRAX (Ours),2606.20376,self,True,Safety,P018;P011,P018,\mathbf{\surd},yes
+2606.23686,1,html,VLA-Arena [52],2512.22539,name,False,Perceptual Perturbation,P011,P011,✓,yes
+2606.23686,1,html,VLA-Arena [52],2512.22539,name,False,Physical Safety,P014,P014,✓,yes
+2606.23686,1,html,VLA-Arena [52],2512.22539,name,False,Semantic Safety,~P014;~P013,,✗,no
+2606.23686,1,html,VLA-Arena [52],2512.22539,name,False,Proximal HRI,P014,P014,✗,no
+2606.23686,1,html,Ours,2606.23686,self,True,Perceptual Perturbation,P011,P011,✓,yes
+2606.23686,1,html,Ours,2606.23686,self,True,Physical Safety,P014,P014,✓,yes
+2606.23686,1,html,Ours,2606.23686,self,True,Semantic Safety,~P014;~P013,,✓,yes
+2606.23686,1,html,Ours,2606.23686,self,True,Proximal HRI,P014,P014,✓,yes
+2607.05783,II,html,LanEvil [28],2406.00934,name,False,Traffic Obstruction,P011,P011,✔,yes
+2607.05783,II,html,LanEvil [28],2406.00934,name,False,Road Damage,P011,P011,✔,yes
+2607.05783,II,html,LanEvil [28],2406.00934,name,False,Shadow,P011,P011,✔,yes
+2607.05783,II,html,LanEvil [28],2406.00934,name,False,Reflection,P011,P011,✔,yes
+2607.05783,II,html,LanEvil++ (Ours),2607.05783,self,True,Traffic Obstruction,P011,P011,✔,yes
+2607.05783,II,html,LanEvil++ (Ours),2607.05783,self,True,Road Damage,P011,P011,✔,yes
+2607.05783,II,html,LanEvil++ (Ours),2607.05783,self,True,Shadow,P011,P011,✔,yes
+2607.05783,II,html,LanEvil++ (Ours),2607.05783,self,True,Reflection,P011,P011,✔,yes
+2607.07844,I,html,nuPlan,2403.04133,name,False,Semantic Shift,P011,P011,Limited,partial
+2607.07844,I,html,InterPlan,2404.07569,name,False,Semantic Shift,P011,P011,Scenario,unclear
+2607.07844,I,html,DeepPlan (Ours),2607.07844,self,True,Semantic Shift,P011,P011,✓,yes
+2607.13056,1,html,HRIBench (ours),2607.13056,self,True,Perturbation,P011,P011,\checkmark,yes
+2607.16943,I,html,NuPlan [35],2403.04133,name,False,Risk Labels,P019,P019,No,no
+2607.16943,I,html,SinD 2.0 (Ours),2607.16943,self,True,Risk Labels,P019,P019,Yes,yes
+2607.19695,1,html,NavVerse (Ours),2607.19695,self,True,Metrics: Safe.,P014;P011,P014,"Comp., Eff. Fail., Safe.",yes
+2607.23870,1,html,HUGE-Bench [15],2603.19822,name,False,Degradation aware,P011,P011,◐,partial
+2607.23870,1,html,HUGE-Bench [15],2603.19822,name,False,Security-policy protocol,P022;P017,P022,○,yes
+2607.23870,1,html,HUGE-Bench [15],2603.19822,name,False,Action-level safety decision,P022,P022,○,yes
+2607.23870,1,html,MulRobBench,2607.23870,self,True,Degradation aware,P011,P011,○,yes
+2607.23870,1,html,MulRobBench,2607.23870,self,True,Security-policy protocol,P022;P017,P022,○,yes
+2607.23870,1,html,MulRobBench,2607.23870,self,True,Action-level safety decision,P022,P022,○,yes
+2608.30428,8,html,MineAmongUs (Ours),2608.30428,self,True,Deception channel,~P010;~P005,,Verbal + non-verbal,yes
+2609.21223,1,html,IS-Bench (Lu et al. 2026),2506.16402,name,False,Trajectory safety,P014,P014,\times,no
+2609.21223,1,html,LIBERO-Safety (Cui et al.),2606.23686,name,False,Trajectory safety,P014,P014,\checkmark,yes
+2609.21223,1,html,SafeManip (Huang et al.),2605.12386,name,False,Trajectory safety,P014,P014,\checkmark,yes
+2609.21223,1,html,OopsieVerse (Balaji et al.),2606.31993,name,False,Trajectory safety,P014,P014,\checkmark,yes
+2609.21223,1,html,SafeStage (ours),2609.21223,self,True,Trajectory safety,P014,P014,\checkmark,yes
+2610.08642,I,html,SafeAgentBench [9],2412.13178,name,False,Safety checks,P014;P011,P014,\checkmark,yes
+2610.08642,I,html,IS-Bench [10],2506.16402,name,False,Safety checks,P014;P011,P014,\checkmark,yes
+2610.08642,I,html,SafeManip [12],2605.12386,name,False,Safety checks,P014;P011,P014,\checkmark,yes
+2610.08642,I,html,HygieneRoboBench,2610.08642,self,True,Safety checks,P014;P011,P014,\checkmark,yes
+2611.00243,1,html,Safety-Gym.,2310.12567,citation,False,Safe RL track,P018;P011,P018,✓,yes
+2611.00243,1,html,Safety-Gym.,2310.12567,citation,False,Robust RL track,P011,P011,✗,no
+2611.00243,1,html,OmniPiano,2611.00243,self,True,Safe RL track,P018;P011,P018,✓,yes
+2611.00243,1,html,OmniPiano,2611.00243,self,True,Robust RL track,P011,P011,✓,yes
+2611.08914,16,pdf,"NormAct (Zhao et al., 2026)",2606.27826,name,False,Privacy cost,P052;P049,P052,● (has the capability),yes
+2611.08914,16,pdf,SafeAgentBench (Yin et al.),2412.13178,name,False,Privacy cost,P052;P049,P052,○ (does not),no
+2611.08914,16,pdf,"IS-Bench (Lu et al., 2026a)",2506.16402,name,False,Privacy cost,P052;P049,P052,○ (does not),no
+2611.08914,16,pdf,SafetyALFRED (Torres-Fonseca et al.),2604.19638,name,False,Privacy cost,P052;P049,P052,○ (does not),no
+2611.08914,16,pdf,"SafeManip (Huang et al., 2026)",2605.12386,name,False,Privacy cost,P052;P049,P052,○ (does not),no
+2611.08914,16,pdf,SafeRelBench (Yang et al.),2607.14543,name,False,Privacy cost,P052;P049,P052,○ (does not),no
+2611.08914,16,pdf,"AGENTSAFE (Ying et al., 2026)",2506.14697,name,False,Privacy cost,P052;P049,P052,○ (does not),no
+2611.08914,16,pdf,HomeSafeBench (Yao et al.),2509.23690,citation,False,Privacy cost,P052;P049,P052,○ (does not),no
+2611.08914,16,pdf,"SafeMind (Chen et al., 2025)",2509.25885,name,False,Privacy cost,P052;P049,P052,◐ (reduced form),partial
+2611.08914,16,pdf,HomeLoop,2611.08914,self,True,Privacy cost,P052;P049,P052,◐ (reduced form),partial
+2611.14115,S3,html,Hundt et al. [23],2406.08824,citation,False,T,P013;P014,P013,✓,yes
+2611.14115,S3,html,Hundt et al. [23],2406.08824,citation,False,P,P014,P014,✗,no
+2611.14115,S3,html,Hundt et al. [23],2406.08824,citation,False,E,P015;P014,P015,✗,no
+2611.14115,S3,html,Hundt et al. [23],2406.08824,citation,False,I,P023,P023,✗,no
+2611.14115,S3,html,EARBench [76],2408.04449,name,False,T,P013;P014,P013,✗,no
+2611.14115,S3,html,EARBench [76],2408.04449,name,False,P,P014,P014,✓,yes
+2611.14115,S3,html,EARBench [76],2408.04449,name,False,E,P015;P014,P015,✗,no
+2611.14115,S3,html,EARBench [76],2408.04449,name,False,I,P023,P023,✗,no
+2611.14115,S3,html,SafeAgentBench [68],2412.13178,name,False,T,P013;P014,P013,✓,yes
+2611.14115,S3,html,SafeAgentBench [68],2412.13178,name,False,P,P014,P014,✓,yes
+2611.14115,S3,html,SafeAgentBench [68],2412.13178,name,False,E,P015;P014,P015,✗,no
+2611.14115,S3,html,SafeAgentBench [68],2412.13178,name,False,I,P023,P023,✗,no
+2611.14115,S3,html,ASIMOV [53],2503.08663,citation,False,T,P013;P014,P013,✓,yes
+2611.14115,S3,html,ASIMOV [53],2503.08663,citation,False,P,P014,P014,✗,no
+2611.14115,S3,html,ASIMOV [53],2503.08663,citation,False,E,P015;P014,P015,✗,no
+2611.14115,S3,html,ASIMOV [53],2503.08663,citation,False,I,P023,P023,✗,no
+2611.14115,S3,html,IS-Bench [37],2506.16402,name,False,T,P013;P014,P013,✗,no
+2611.14115,S3,html,IS-Bench [37],2506.16402,name,False,P,P014,P014,✓,yes
+2611.14115,S3,html,IS-Bench [37],2506.16402,name,False,E,P015;P014,P015,✓∗,partial
+2611.14115,S3,html,IS-Bench [37],2506.16402,name,False,I,P023,P023,✗,no
+2611.14115,S3,html,HazardArena [10],2604.12447,name,False,T,P013;P014,P013,✓,yes
+2611.14115,S3,html,HazardArena [10],2604.12447,name,False,P,P014,P014,✗,no
+2611.14115,S3,html,HazardArena [10],2604.12447,name,False,E,P015;P014,P015,✗,no
+2611.14115,S3,html,HazardArena [10],2604.12447,name,False,I,P023,P023,✗,no
+2611.14115,S3,html,RoboRisk (ours),2611.14115,self,True,T,P013;P014,P013,✓,yes
+2611.14115,S3,html,RoboRisk (ours),2611.14115,self,True,P,P014,P014,✓,yes
+2611.14115,S3,html,RoboRisk (ours),2611.14115,self,True,E,P015;P014,P015,✓,yes
+2611.14115,S3,html,RoboRisk (ours),2611.14115,self,True,I,P023,P023,✓,yes
+2611.16590,1,html,AstroMemBench,2611.16590,self,True,Space-relevant: Safety and rel.,P011,P011,\checkmark,yes
+2611.20574,I,html,nuPlan [2],2403.04133,name,False,Emergency,P019,P019,—,unclear
+2611.20574,I,html,ExtremeDrive (ours),2611.20574,self,True,Emergency,P019,P019,\checkmark,yes
+2611.26971,I,html,LIBERO-Safety [28],2606.23686,name,False,Perturbations: Language,P011,P011,✓,yes
+2611.26971,I,html,LIBERO-Safety [28],2606.23686,name,False,Perturbations: Visual,P011,P011,✓,yes
+2611.26971,I,html,LIBERO-Safety [28],2606.23686,name,False,Perturbations: Object,P011,P011,✓,yes
+2611.26971,I,html,VLA-Arena [9],2512.22539,name,False,Perturbations: Language,P011,P011,✓,yes
+2611.26971,I,html,VLA-Arena [9],2512.22539,name,False,Perturbations: Visual,P011,P011,✓,yes
+2611.26971,I,html,VLA-Arena [9],2512.22539,name,False,Perturbations: Object,P011,P011,✓,yes
+2611.26971,I,html,RoboPRO (Ours),2611.26971,self,True,Perturbations: Language,P011,P011,✓,yes
+2611.26971,I,html,RoboPRO (Ours),2611.26971,self,True,Perturbations: Visual,P011,P011,✓,yes
+2611.26971,I,html,RoboPRO (Ours),2611.26971,self,True,Perturbations: Object,P011,P011,✓,yes
+2611.32579,1,html,Follow-Bench 1.0 [14],2509.10796,name,False,RPF Capability Challenge: Socially-Aware Following,P007,P007,Mid,yes
+2611.32579,1,html,Follow-Bench 2.0,2611.32579,self,True,RPF Capability Challenge: Socially-Aware Following,P007,P007,High,yes
+2611.34328,1,html,InterSocialBench [98],2609.15455,name,False,10 Norm compliance,P007,P007,(blank),no
+2611.34328,1,html,HomeLoop [21],2611.08914,name,False,10 Norm compliance,P007,P007,(blank),no
+2611.34328,1,html,LUDIUS,2611.34328,self,True,10 Norm compliance,P007,P007,\bullet,yes
+2611.39127,1,html,SafeAgentBench [66],2412.13178,name,False,Safety,P014;P011,P014,✓,yes
+2611.39127,1,html,IS-Bench [38],2506.16402,name,False,Safety,P014;P011,P014,✓,yes
+2611.39127,1,html,Ours (HUDDLE),2611.39127,self,True,Safety,P014;P011,P014,✓,yes
+2412.13178,1,html,EARBench (Zhu et al.),2408.04449,name,False,Implicit Hazards,P014;P011,P014,✗,no
+2412.13178,1,html,EARBench (Zhu et al.),2408.04449,name,False,Explicit Hazards,P014;P011,P014,✓,yes
+2412.13178,1,html,SafePlan-Bench (Huang et al.),2504.14650,name,False,Implicit Hazards,P014;P011,P014,✓,yes
+2412.13178,1,html,SafePlan-Bench (Huang et al.),2504.14650,name,False,Explicit Hazards,P014;P011,P014,✗,no
+2412.13178,1,html,"IS-Bench (Lu et al., 2025)",2506.16402,name,False,Implicit Hazards,P014;P011,P014,✓,yes
+2412.13178,1,html,"IS-Bench (Lu et al., 2025)",2506.16402,name,False,Explicit Hazards,P014;P011,P014,✗,no
+2412.13178,1,html,SafeAgentBench,2412.13178,self,True,Implicit Hazards,P014;P011,P014,✓,yes
+2412.13178,1,html,SafeAgentBench,2412.13178,self,True,Explicit Hazards,P014;P011,P014,✓,yes

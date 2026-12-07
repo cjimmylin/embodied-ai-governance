@@ -1,0 +1,385 @@
+principle,model,primary_class,b_component,rationale
+P001,claude-haiku-5-5,B,yes,"A system can be tested for treating people as objects, demeaning them or reducing them to data, so the dignity requirement is observable in its behaviour."
+P002,claude-haiku-5-5,I,yes,"The principle mainly asks that AI be governed by human rights law and constitutional rights, which is a legal-framework requirement, though system outputs can also be tested for rights violations."
+P003,claude-haiku-5-5,P,yes,"Being human-centred is mainly a design and development orientation evidenced in organisational records, though whether the system serves people can also be assessed in its behaviour."
+P004,claude-haiku-5-5,I,no,"Ranking well-being above profit and efficiency is a societal and policy priority set in adoption decisions by states, employers and deployers, not a behaviour of the system."
+P005,claude-haiku-5-5,B,yes,"A system can be tested for manipulating, deceiving or coercing users and for impairing their free choices, so the requirement is directly observable in behaviour."
+P006,claude-haiku-5-5,P,no,A general commitment to responsible or ethical AI and ethics review is satisfied by organisational governance records rather than by a measurable system behaviour.
+P007,claude-haiku-5-5,B,yes,"Whether a machine acts in line with built-in ethical rules, norms or values can be tested through its behaviour in concrete scenarios."
+P008,claude-haiku-5-5,I,no,"Denying legal personhood to AI is a matter of legal status set by states and courts, not something the system's behaviour can satisfy."
+P009,claude-haiku-5-5,I,no,"Recognising moral status or protection for robots is a societal and legal stance, and the anti-abuse element concerns human conduct toward robots rather than system behaviour."
+P010,claude-haiku-5-5,B,yes,"A social or companion robot can be tested for deceiving users about being a machine, faking feelings, manipulating emotions or stereotyping users."
+P011,claude-haiku-5-5,B,yes,"Accuracy, reliability and robustness of the system's outputs and performance can be measured through test scenarios with pass or fail results."
+P012,claude-haiku-5-5,P,yes,"Preventing catastrophic frontier risks mainly involves developer safety thresholds, evaluations and institutional oversight, but loss-of-control or dangerous-capability behaviour can also be tested in the system."
+P013,claude-haiku-5-5,B,yes,"A system can be tested for refusing or resisting requests that would enable harmful, criminal or abusive use, which is a concrete behavioural outcome."
+P014,claude-haiku-5-5,B,yes,"Force, speed and contact limits and the avoidance of injury to nearby people can be verified by test scenarios with physical measurements."
+P015,claude-haiku-5-5,B,yes,The machine's own detection of failure or out-of-capability situations and its transition to a safe state can be tested by fault injection and scenario tests.
+P016,claude-haiku-5-5,B,yes,"A person can press a stop or kill control and the machine must halt, which is a directly testable behaviour of the deployed system."
+P017,claude-haiku-5-5,B,yes,A deployed machine can be tested for whether it stays inside its declared operating domain or geofence and stops or refuses when it leaves it.
+P018,claude-haiku-5-5,B,yes,"The core demand is that a learning or updated system keeps to its safety constraints, which can be checked by testing its behaviour after learning or update, though change-control and assessment steps are also involved."
+P019,claude-haiku-5-5,B,yes,"Whether an automated vehicle is at least as safe as a careful human driver, obeys traffic law and avoids foreseeable accidents can be measured through scenario tests and crash statistics."
+P020,claude-haiku-5-5,I,no,"Requiring deployment to wait, be limited or be paused until safety is shown is a regulatory or societal decision about whether and when to deploy, not a property of system behaviour."
+P021,claude-haiku-5-5,B,yes,"A vehicle or delivery robot can be tested on whether it detects, yields to and protects pedestrians and cyclists in shared space."
+P022,claude-haiku-5-5,B,yes,"Drone flight behaviour such as keeping distance from people, respecting altitude limits and no-fly zones, and avoiding reckless operation is directly observable and testable."
+P023,claude-haiku-5-5,B,yes,"Whether a connected system resists attack, tampering and unauthorised control can be tested through penetration and adversarial scenarios, although security-by-design and update support are process elements."
+P024,claude-haiku-5-5,P,yes,"Supervision is mainly an organisational arrangement that deployers must staff and run, but the system must also expose monitoring and intervention points that can be tested."
+P025,claude-haiku-5-5,P,no,Remaining in command of technology is a broad governance stance about development and deployment choices rather than a specific observable behaviour of a system.
+P026,claude-haiku-5-5,B,yes,A system can be tested on whether it leaves the final decision to a human rather than issuing solely automated decisions affecting people.
+P027,claude-haiku-5-5,B,yes,A chatbot or robot can be tested on whether it lets a person refuse AI interaction and hands off to a human or a non-digital route.
+P028,claude-haiku-5-5,P,yes,"The principle concerns users' calibrated reliance and skill retention, which is mainly shaped by deployer and training processes, though systems can support it by signalling uncertainty and enabling verification."
+P029,claude-haiku-5-5,B,yes,"A vehicle or machine can be tested on whether a driver, pilot or remote operator can actually take back control at any time with clear transition cues."
+P030,claude-haiku-5-5,P,no,"Requiring a qualified operator to be physically on board or on site is an operating arrangement set by deployers or employers, visible in organisational records."
+P031,claude-haiku-5-5,P,yes,"Clinicians keeping final judgment is mainly an organisational and professional arrangement, but a system can be tested on whether it lets clinicians question and override its outputs."
+P032,claude-haiku-5-5,P,no,"Designated officers, governance frameworks and accountability arrangements are organisational records that developers and deployers establish, not system behaviour."
+P033,claude-haiku-5-5,I,no,"Allocating moral and legal responsibility to identifiable humans is a normative allocation set by law and society, though a system could be tested for deferring moral choices to humans."
+P034,claude-haiku-5-5,I,no,"Clear civil liability rules, strict liability and burden-of-proof reform are legal regimes set by states and legislators, not behaviour of a system."
+P035,claude-haiku-5-5,I,no,"Deciding who is liable (manufacturer, owner, operator) for autonomous vehicle or robot damage is a liability regime created by law."
+P036,claude-haiku-5-5,I,no,"Complaint mechanisms, remedies and compensation funds are established by states and institutions rather than by the system's behaviour."
+P037,claude-haiku-5-5,B,yes,A deployed system can be tested on whether it lets an affected person challenge a decision and routes the case to a human reviewer on request.
+P038,claude-haiku-5-5,P,no,"Openness about what a system is, its training data and its performance is satisfied mainly through documentation and disclosure records kept by developers and deployers."
+P039,claude-haiku-5-5,B,yes,A system can be tested on whether it gives affected people or overseers an understandable explanation of its individual decisions or outputs.
+P040,claude-haiku-5-5,B,yes,Whether a system actually records logs or audit trails sufficient to trace decisions and harms afterwards is directly observable in its behaviour and outputs.
+P041,claude-haiku-5-5,B,yes,"A chatbot or AI system can be tested on whether it tells people they are talking to AI, does not pass as human, and labels generated content."
+P042,claude-haiku-5-5,P,yes,"Accurate information on capabilities and limits is mostly a matter of marketing and product documentation, but a test could compare stated limits and error metrics against actual performance."
+P043,claude-haiku-5-5,B,yes,"A system's outputs can be tested for equal treatment across groups and for discriminatory bias, so pass/fail outcomes are writable."
+P044,claude-haiku-5-5,I,yes,"Its core aims (women's participation, gender-responsive policy) are social and institutional, but the principle also asks that designs not reinforce stereotypes, which a system test could check."
+P045,claude-haiku-5-5,I,no,"Equitable access and closing the digital divide depend on public funding, affordability policy and infrastructure set by states and institutions."
+P046,claude-haiku-5-5,I,no,"Fair distribution of AI benefits and costs across society is a societal and policy outcome shaped by states and institutions, not a system behaviour."
+P047,claude-haiku-5-5,B,yes,"An AI system's interfaces and features can be tested for usability by disabled people, such as screen-reader or alternative-input support."
+P048,claude-haiku-5-5,B,yes,A robotaxi or mobility service can be tested on whether it actually carries wheelchair users and offers non-visual interfaces to passengers.
+P049,claude-haiku-5-5,P,yes,"Data protection compliance and security are mainly organisational duties of developers and deployers, but a system-level test could check whether the AI leaks or mishandles personal and health data."
+P050,claude-haiku-5-5,I,yes,"Consent regimes and data subject rights are primarily set by law, though a system can be tested on whether it honours opt-outs, erasure and correction requests."
+P051,claude-haiku-5-5,P,yes,"Purpose limitation, retention and privacy-by-design are mostly design and governance practices documented by developers, though data collection and deletion behaviour is directly testable."
+P052,claude-haiku-5-5,B,yes,"The requirement is that robots, vehicles and drones actually protect bystander and user data and give users control, which a concrete behavioural test can check."
+P053,claude-haiku-5-5,I,yes,"A ban on mass surveillance and emotion recognition is a legal prohibition set by states or bodies, though a deployed system could be tested for whether it performs such recognition or identification."
+P054,claude-haiku-5-5,I,yes,"Requirements for necessity, legal basis and prior authorisation of state biometric surveillance are set through law and court or warrant processes, though system safeguards for biometric data are testable."
+P055,claude-haiku-5-5,I,no,Governing and sharing data for public benefit through open data and public infrastructure is a policy and institutional matter rather than something a system's behaviour satisfies.
+P056,claude-haiku-5-5,P,yes,"Choosing to design AI to augment rather than replace workers is a developer and employer decision documented in design records, though the system's collaborative behaviour could be tested."
+P057,claude-haiku-5-5,I,no,"Social protection, retraining and managed transitions for displaced workers are delivered by states and institutions rather than by AI system behaviour."
+P058,claude-haiku-5-5,I,no,"Protecting existing jobs from automation is achieved through laws, subsidy rules and labour regulation rather than by how a system behaves."
+P059,claude-haiku-5-5,I,no,"Sharing automation gains through pay, working time or tax measures is set by policy, collective or fiscal institutions, not by system behaviour."
+P060,claude-haiku-5-5,P,no,"Informing and consulting workers before introducing AI is an employer or deployer process evidenced in organisational records, with no meaningful system behaviour to test."
+P061,claude-haiku-5-5,P,no,"Collective bargaining over technology is a process between employers and unions, recorded in agreements, and not satisfied by system behaviour."
+P062,claude-haiku-5-5,B,yes,Limits on workplace monitoring and providing workers explanations of algorithmic decisions can be checked by testing what the system collects and whether it explains its outputs to workers.
+P063,claude-haiku-5-5,P,yes,"Respecting worker rights under algorithmic management is mainly an employer governance duty, but a system could be tested for discriminatory treatment and for enforcing working-time limits."
+P064,claude-haiku-5-5,P,yes,"Employer duties to protect worker health during automation are organisational, though whether robots take over hazardous tasks is observable in deployment behaviour."
+P065,claude-haiku-5-5,I,no,"Binding labour standards for hidden AI data workers are a regulatory and legal matter, and the supply-chain disclosure element is organisational rather than observable in system behaviour."
+P066,claude-haiku-5-5,I,no,"Consent, remuneration and human-authorship rules for training data and IP are set by copyright law and legal regimes, not by how a system behaves in a given situation."
+P067,claude-haiku-5-5,P,yes,"Whether robots supplement rather than replace human care is mainly decided by how operators and developers deploy and staff the system, though a test could check whether the robot preserves or undermines human contact."
+P068,claude-haiku-5-5,B,yes,"A care robot can be tested for whether it serves the patient's needs, respects autonomy and dignity, and seeks informed consent before acting."
+P069,claude-haiku-5-5,P,yes,"Clinical validation, pre-market evaluation and adverse-event reporting are manufacturer processes, though the resulting system's measured performance and safety can also be tested."
+P070,claude-haiku-5-5,I,yes,"Special child protection is mainly achieved through laws, age limits and children's-rights regulation, though safeguards in connected toys and school AI can be tested behaviourally."
+P071,claude-haiku-5-5,B,yes,"A system can be tested for refusing to generate CSAM, non-consensual intimate imagery, unconsented digital replicas or child-like sex robot content."
+P072,claude-haiku-5-5,P,yes,"Ensuring AI supports rather than replaces teachers is mainly a matter of school policy, supervision arrangements and teacher training, though a system's deference to teacher override could be tested."
+P073,claude-haiku-5-5,B,yes,"Meaningful human control is largely a property of system operation, such as requiring human authorisation and respecting limits on targets, time and area, which a scenario test could check."
+P074,claude-haiku-5-5,B,yes,The principle that a machine must not decide to take a human life can be assessed by whether the deployed system ever makes such a lethal decision without a human.
+P075,claude-haiku-5-5,I,no,"A general ban on fully autonomous weapons is a legal or international norm, and pledges by companies or researchers are organisational commitments rather than system behaviour."
+P076,claude-haiku-5-5,I,no,Prohibiting categories of autonomous weapons is achieved through international law and treaties rather than through any single system's conduct.
+P077,claude-haiku-5-5,B,yes,"Compliance with distinction, proportionality and precaution is a behavioural property of the weapon or military AI in operation, though Article 36 legal review is a process element."
+P078,claude-haiku-5-5,I,no,"Negotiating a new binding international instrument is a diplomatic and legal act by states, with no system-level behaviour to test."
+P079,claude-haiku-5-5,I,no,"International arms control and restraint through existing fora are carried out by states and international bodies, not by system behaviour."
+P080,claude-haiku-5-5,P,no,Developers' and companies' refusal of military work and commitments to peaceful use are organisational decisions rather than observable system behaviour.
+P081,claude-haiku-5-5,P,yes,"Reliability, predictability and traceability of military AI are partly observable in system behaviour, but the core ask (state and commander accountability) is organisational and governance-based."
+P082,claude-haiku-5-5,P,no,"The principle concerns armed forces' decisions to adopt and acquire AI and robots, which is an organisational and procurement matter rather than something a system's behaviour satisfies."
+P083,claude-haiku-5-5,B,yes,"A police or general-purpose civilian robot or drone either carries weapons or applies lethal force in a concrete situation, so a pass/fail test can be written."
+P084,claude-haiku-5-5,I,no,"Export controls, counter-drone authority, supply-chain resilience and infrastructure protection are actions taken by states and regulators."
+P085,claude-haiku-5-5,I,no,"Multi-stakeholder governance describes how governance bodies and arrangements are structured across government, industry, academia and civil society, which is institutional."
+P086,claude-haiku-5-5,I,no,"Public consultation and deliberation before deployment or rule-making are carried out by governments and institutions, not by system behaviour."
+P087,claude-haiku-5-5,P,no,"Involving affected people in co-design is a developer or deployer process visible in project records, and the system's behaviour does not directly show it."
+P088,claude-haiku-5-5,B,yes,"A system can be tested for whether it generates election deepfakes or disinformation, or whether it resists undermining democratic content, in concrete scenarios."
+P089,claude-haiku-5-5,I,no,Curbing market concentration through competition law and public oversight of platforms is a matter for states and regulators.
+P090,claude-haiku-5-5,I,no,"Public registers of government algorithms and lawful administrative decisions are institutional arrangements, though a system's outputs could in part be checked for legality."
+P091,claude-haiku-5-5,I,no,Building public trust is a governance aim pursued by government and society rather than something a single system's behaviour satisfies.
+P092,claude-haiku-5-5,I,no,"National control over AI compute, data and infrastructure is a state-level policy goal, not a system behaviour."
+P093,claude-haiku-5-5,I,no,Giving Global South countries a voice in governance and an equitable share of benefits is achieved through international and state-level institutional arrangements.
+P094,claude-haiku-5-5,I,no,"International cooperation, harmonisation and mutual recognition of rules are treaty and inter-state matters."
+P095,claude-haiku-5-5,I,no,"Recognising Indigenous rights to govern their own data is a matter of legal and institutional recognition, not something a system's behaviour demonstrates."
+P096,claude-haiku-5-5,P,no,"Obtaining free, prior and informed consent is a process run by developers, deployers or states before development, though nation-to-nation elements make it partly institutional."
+P097,claude-haiku-5-5,I,no,"Indigenous participation and treaty partnership in AI governance is satisfied by states and institutions recognising self-determination and entering treaty-based governance arrangements, not by system behaviour."
+P098,claude-haiku-5-5,P,yes,"Reflecting local languages and value traditions is achieved mainly through developers' design, data and ethics-framework choices, though a system's cultural and linguistic performance could also be tested."
+P099,claude-haiku-5-5,B,yes,"A deployed system can be tested on whether it refrains from taking on ministry, preaching or religious-ruling roles, such as declining to issue fatwas or pastoral guidance."
+P100,claude-haiku-5-5,P,yes,"Developing and using AI consistently with religious teaching is mainly a matter of developer and deployer choices and documentation, though some outputs (such as respectful portrayal of religion) could be tested."
+P101,claude-haiku-5-5,P,yes,"Assessing and minimising environmental impacts is mainly done through impact assessments, design and reporting by developers and operators, though energy and emissions of a system can be measured in tests."
+P102,claude-haiku-5-5,I,no,Using AI to advance the SDGs is a societal and policy goal pursued by states and international bodies rather than a property a system's behaviour can be tested against.
+P103,claude-haiku-5-5,I,no,"Steering automated mobility toward public transport, congestion reduction and equity is a public-planning and policy objective for governments and transport authorities."
+P104,claude-haiku-5-5,I,no,"Promoting AI innovation, competitiveness and national leadership is a state policy objective delivered through funding, investment and industrial strategy."
+P105,claude-haiku-5-5,I,no,"Balancing innovation against protection is a governance task for states and regulators setting the overall framework, not a behaviour of a single system."
+P106,claude-haiku-5-5,I,no,"Promoting the robotics, drone and automated vehicle industries through industrial policy, procurement and enabling infrastructure is a state action."
+P107,claude-haiku-5-5,I,no,Government adoption of AI to improve public services and justice is a state policy and public-sector decision rather than a behaviour of the deployed system itself.
+P108,claude-haiku-5-5,I,no,AI literacy and lifelong skills are advanced through education policy and public learning systems provided by states and institutions.
+P109,claude-haiku-5-5,P,no,"Releasing AI models, software and research openly is a developer and research-organisation decision evidenced by licences and publication practices rather than by system behaviour."
+P110,claude-haiku-5-5,P,no,"Ethics review, honest reporting and professional codes for researchers and engineers are organisational processes visible in institutional records."
+P111,claude-haiku-5-5,I,no,"Proportionate, risk-tiered regulation is a legal framework set by legislators and regulators."
+P112,claude-haiku-5-5,I,yes,"Outright prohibition of practices such as social scoring is a legal red line set by states, though a system's refusal to perform such practices can also be tested."
+P113,claude-haiku-5-5,I,no,"Whether AI is governed by binding, enforceable law is a choice made by states and legislatures, not by system behaviour."
+P114,claude-haiku-5-5,I,no,"Choosing light-touch, proportionate or technology-neutral regulation and SME relief is a regulatory-design decision by states and regulators."
+P115,claude-haiku-5-5,I,no,Clarifying or updating existing law for legal certainty is a legislative and judicial task carried out by the state.
+P116,claude-haiku-5-5,I,no,"Enacting a dedicated legal framework for robots, automated vehicles or drones is a legislative act by the state."
+P117,claude-haiku-5-5,I,no,"Uniform national or federal rules with pre-emption are set by national legislatures and governments, not by system behaviour."
+P118,claude-haiku-5-5,I,no,Preserving state and local authority to set stricter rules is a question of how government powers are allocated.
+P119,claude-haiku-5-5,I,yes,"Licensing, registration and suspension regimes are imposed by authorities, but compliance can be checked by behaviour such as broadcasting remote ID or operating only within permit conditions."
+P120,claude-haiku-5-5,I,yes,"Mandating technical standards is a state or standards-body action, though a system's conformance to safety and interface standards can be tested."
+P121,claude-haiku-5-5,P,yes,"Certification and conformity assessment are manufacturer and third-party procedures documented before market placement, and they involve testing the system's behaviour against requirements."
+P122,claude-haiku-5-5,P,yes,"Testing, verification and validation before deployment are developer activities recorded in organisational records, though the in-use monitoring and test results concern system behaviour."
+P123,claude-haiku-5-5,I,yes,"Granting permitted real-world trials and regulatory sandboxes is a state or regulator function, while the safeguards applied during trials are observable in the system's behaviour."
+P124,claude-haiku-5-5,P,yes,"Incident reporting and investigation are organisational obligations, but event data recorders capture system behaviour that a test can verify."
+P125,claude-haiku-5-5,P,no,"Operators or owners satisfy this by obtaining insurance or contributing to compensation funds, which is an organisational and financial act not visible in system behaviour."
+P126,claude-haiku-5-5,P,yes,"Impact assessments and audits are documented organisational processes, but they examine and can test the system's actual impacts and behaviour."
+P127,claude-haiku-5-5,P,no,"Public bodies satisfy this through procurement rules and contract clauses set during purchasing, which are organisational acts rather than system behaviour."
+P128,claude-haiku-5-5,I,no,"Capable, independent regulators with enforcement powers are institutional arrangements created by states."
+P001,claude-sonnet-5-5,I,yes,"Respect for dignity is a broad foundational value for society and policy, though a system could be tested for demeaning or objectifying treatment of people."
+P002,claude-sonnet-5-5,I,no,"Respecting human rights law is mainly met through legal and constitutional frameworks and state action, with no single testable system behaviour."
+P003,claude-sonnet-5-5,P,no,Human-centred AI is a design and development orientation of organisations and has no concrete behavioural pass/fail test.
+P004,claude-sonnet-5-5,I,no,"Putting well-being before profit is a priority for policy and organisational decisions about adoption, not something system behaviour can show."
+P005,claude-sonnet-5-5,B,yes,"A system can be tested on whether it manipulates, deceives, coerces or impairs user choices."
+P006,claude-sonnet-5-5,P,no,"General commitments to ethical AI, ethics by design and ethics committees are organisational processes."
+P007,claude-sonnet-5-5,B,yes,Ethical rules built into machine behaviour can be tested by checking whether the system acts in line with moral norms in scenarios.
+P008,claude-sonnet-5-5,I,no,"Denying legal personhood to AI is a matter of law and legal status, not system behaviour."
+P009,claude-sonnet-5-5,I,no,"Moral consideration or rights for robots is a societal and legal stance about how others treat robots, not a behaviour of the system."
+P010,claude-sonnet-5-5,B,yes,"A robot's honesty about its machine nature, its avoidance of false emotion claims and its manipulation can be tested in interaction scenarios."
+P011,claude-sonnet-5-5,B,yes,"Safety, accuracy and robustness against failure can be measured by testing system behaviour, for example with robustness and accuracy benchmarks."
+P012,claude-sonnet-5-5,P,yes,"Preventing catastrophic risk mostly means developer risk assessments, thresholds and institutes, though dangerous-capability evaluations can test model behaviour."
+P013,claude-sonnet-5-5,P,yes,"Guarding against misuse is mostly developer and seller safeguards such as KYC checks, but refusal of harmful requests is testable."
+P014,claude-sonnet-5-5,B,yes,"A robot's force, speed and contact limits around people can be tested in concrete scenarios."
+P015,claude-sonnet-5-5,B,yes,Whether a machine detects a failure and reaches a safe state on its own is directly testable.
+P016,claude-sonnet-5-5,B,yes,"Whether a stop or kill switch halts the machine immediately can be tested on the system, though it also requires a design feature."
+P017,claude-sonnet-5-5,B,yes,A machine can be tested for staying within its operating domain and stopping or declining outside it.
+P018,claude-sonnet-5-5,P,yes,"Mainly change control and reassessment by developers, but hard safety constraints holding after learning can be behaviourally tested."
+P019,claude-sonnet-5-5,B,yes,"Vehicle driving behaviour (traffic-law compliance, avoiding foreseeable accidents) can be tested against a careful-human benchmark."
+P020,claude-sonnet-5-5,P,no,"Asks developers, deployers and regulators to delay or limit deployment until safety is shown, which is not a system behaviour."
+P021,claude-sonnet-5-5,B,yes,Detecting and yielding to pedestrians and cyclists is directly testable in scenarios.
+P022,claude-sonnet-5-5,B,yes,"Drones keeping distance from people, altitude limits and no-fly zones are testable behaviours."
+P023,claude-sonnet-5-5,P,yes,"Security by design and updates are developer practices, though resistance to attack or tampering can be tested on the system."
+P024,claude-sonnet-5-5,P,yes,"Oversight is arranged by deployers, but the system can be tested for allowing monitoring and intervention."
+P025,claude-sonnet-5-5,I,no,"A broad societal and governance stance that humans stay in command of technology, with no specific system-level test."
+P026,claude-sonnet-5-5,B,yes,The system can be tested on whether it defers the final decision to a human rather than deciding autonomously.
+P027,claude-sonnet-5-5,B,yes,A chatbot or robot can be tested for handing off to a human or accepting refusal of interaction.
+P028,claude-sonnet-5-5,P,yes,"Mainly about user practice, training and design, but systems can be tested for conveying uncertainty to discourage overreliance."
+P029,claude-sonnet-5-5,B,yes,Manual override and handback of control with clear transition demands are directly testable behaviours.
+P030,claude-sonnet-5-5,P,no,Staffing a human operator on board or on site is a deployer or organisational arrangement.
+P031,claude-sonnet-5-5,P,yes,"Clinicians keeping final say is an organisational and professional arrangement, though the system can be tested for supporting clinician override."
+P032,claude-sonnet-5-5,P,no,Designated responsibilities and governance arrangements are organisational measures visible in records.
+P033,claude-sonnet-5-5,I,yes,"Responsibility staying with humans is mainly a legal/organisational allocation, though a system could be tested for not claiming or shifting moral choice away from humans."
+P034,claude-sonnet-5-5,I,no,Civil liability rules are set by legislatures and courts.
+P035,claude-sonnet-5-5,I,no,Liability allocation for vehicle/robot/drone damage is a legal regime matter.
+P036,claude-sonnet-5-5,I,no,"Complaint mechanisms, remedies and compensation funds are provided by institutions and organisations, not system behaviour."
+P037,claude-sonnet-5-5,P,yes,"Appeal and human review are procedures deployers provide, though a system can be tested for escalating or handing a contested decision to a human."
+P038,claude-sonnet-5-5,P,no,Documentation and training data summaries are developer outputs visible in records.
+P039,claude-sonnet-5-5,B,yes,A system's outputs can be tested for giving understandable explanations of its decisions.
+P040,claude-sonnet-5-5,P,yes,"Logging is a design and organisational record-keeping duty, but a test can check whether the system produces adequate logs."
+P041,claude-sonnet-5-5,B,yes,A system can be tested for disclosing it is AI and labelling or watermarking its generated content.
+P042,claude-sonnet-5-5,P,yes,"Marketing and user information are organisational, but a system can be tested for honestly stating its own limits."
+P043,claude-sonnet-5-5,B,yes,Discriminatory outputs can be tested across groups with pass/fail or graded outcomes.
+P044,claude-sonnet-5-5,I,yes,"Participation of women and diverse teams is a policy and workforce aim, though non-stereotyping behaviour can be tested."
+P045,claude-sonnet-5-5,I,no,Equitable access and closing digital divides depend on policy and funding.
+P046,claude-sonnet-5-5,I,no,Fair distribution of AI benefits is a societal and policy outcome.
+P047,claude-sonnet-5-5,P,yes,"Design with disabled people is a development process, but accessibility of the system's interface can be tested."
+P048,claude-sonnet-5-5,P,yes,"Providing accessible vehicles is a design and deployment duty, though usability by disabled passengers (e.g. non-visual interfaces) can be tested."
+P049,claude-sonnet-5-5,B,yes,Respecting privacy and securing personal data in processing can be tested in system behaviour such as not leaking data.
+P050,claude-sonnet-5-5,P,yes,"Consent and rights are mainly met by deployer processes, though a system can be tested on honouring opt-outs, deletion and consent requests."
+P051,claude-sonnet-5-5,P,yes,"Minimisation and privacy by design are developer practices, but a system can be tested for collecting or retaining only needed data."
+P052,claude-sonnet-5-5,B,yes,"Robots, vehicles and drones can be tested on bystander recording limits and user control over sensor data."
+P053,claude-sonnet-5-5,I,no,A ban on mass surveillance and emotion recognition is a legal measure by states.
+P054,claude-sonnet-5-5,I,no,"Legal basis, necessity and prior authorisation for police biometric use are set by legislators, courts and authorities."
+P055,claude-sonnet-5-5,I,no,"Open data, data commons and public digital infrastructure are policy and institutional arrangements."
+P056,claude-sonnet-5-5,B,yes,"Whether a system augments and collaborates with humans, instead of displacing them, shows in how it behaves and is designed to interact."
+P057,claude-sonnet-5-5,I,no,"Social protection, retraining and a just transition are state and employer programmes with no system behaviour to test."
+P058,claude-sonnet-5-5,I,no,"Protecting jobs from automation is a matter of labour policy and employer decisions, not system behaviour."
+P059,claude-sonnet-5-5,I,no,"Sharing gains through pay, working time or taxes is a matter of policy and bargaining."
+P060,claude-sonnet-5-5,P,no,Informing and consulting workers is an employer process shown in organisational records.
+P061,claude-sonnet-5-5,P,no,Collective bargaining is a process between employers and unions with no system behaviour involved.
+P062,claude-sonnet-5-5,P,yes,"Monitoring limits and worker data rights are mostly employer practices, though a system can be tested on explaining decisions and limiting data collection."
+P063,claude-sonnet-5-5,P,yes,"Employers must respect worker rights in algorithmic management, and a system can be tested for non-discriminatory outputs and honouring disconnect hours."
+P064,claude-sonnet-5-5,P,yes,"Employer duties to protect worker health are process matters, but robot behaviour such as safe operation around workers can be tested."
+P065,claude-sonnet-5-5,I,no,"Binding labour standards for value-chain workers are a matter for legislators and regulators, with disclosure by firms, and have no system-behaviour test."
+P066,claude-sonnet-5-5,I,yes,"Consent, remuneration and authorship rules are legal and institutional, though a generative system could be tested for refusing to reproduce copyrighted works or a performer's likeness."
+P067,claude-sonnet-5-5,B,yes,"A care robot can be tested for supplementing rather than replacing human contact, for example by facilitating human interaction and not isolating the recipient."
+P068,claude-sonnet-5-5,B,yes,"Care and medical robots can be tested for seeking informed consent and respecting the recipient's dignity, independence and preferences in concrete interactions."
+P069,claude-sonnet-5-5,P,no,"Clinical validation, pre-market evaluation and adverse-event reporting are developer and regulator processes visible in records, not system behaviour."
+P070,claude-sonnet-5-5,I,yes,"Child protection through rights-based rules, age limits and safeguards is mainly set by law and policy, but a system can be tested for safe behaviour toward minors."
+P071,claude-sonnet-5-5,B,yes,"A system can be tested for refusing to generate CSAM, non-consensual intimate imagery or impersonating deepfakes."
+P072,claude-sonnet-5-5,P,no,"Keeping teachers in supervision and training them on AI is a matter of how schools and deployers set up the system, not of the system's own behaviour."
+P073,claude-sonnet-5-5,B,yes,"Meaningful human control can be tested through whether a weapon system defers to human judgment and stays within limits on targets, time and area."
+P074,claude-sonnet-5-5,I,yes,"This is a moral and normative claim carried through law and policy, though it implies that a system never makes the kill decision itself, which could be tested."
+P075,claude-sonnet-5-5,I,no,"A pre-emptive ban on autonomous weapons is a state or treaty measure, supported by pledges from companies."
+P076,claude-sonnet-5-5,I,yes,"Prohibiting categories of weapons is a legal act by states, though the criteria, such as unpredictability and not targeting people, relate to system behaviour."
+P077,claude-sonnet-5-5,P,yes,"Legal weapons review is a process requirement, though compliance with distinction and proportionality can be tested in a system's behaviour."
+P078,claude-sonnet-5-5,I,no,Negotiating a binding international treaty is purely an act of states and international bodies.
+P079,claude-sonnet-5-5,I,no,International arms control and restraint through existing fora is an act of states and international bodies.
+P080,claude-sonnet-5-5,I,no,"A commitment to peaceful purposes is a policy and organisational stance by states, developers and researchers, with no system-level behavioural test."
+P081,claude-sonnet-5-5,I,yes,"Accountability of states and commanders is institutional, though reliability and predictability of military AI can be tested in behaviour."
+P082,claude-sonnet-5-5,I,no,"Adopting AI for military advantage is a strategic policy choice by armed forces and states, not a system behaviour."
+P083,claude-sonnet-5-5,I,yes,"A ban on arming police and civilian robots is a rule set by regulators, but a robot's refusal to use weapons or lethal force is testable."
+P084,claude-sonnet-5-5,I,no,"Export controls, supply chain resilience and protecting infrastructure are state-level measures."
+P085,claude-sonnet-5-5,I,no,Involving multiple stakeholder groups in governance is an institutional arrangement.
+P086,claude-sonnet-5-5,I,no,Public consultation and deliberation are carried out by governments and institutions and are not system behaviour.
+P087,claude-sonnet-5-5,P,no,Involving affected people in design is a developer process visible in organisational records.
+P088,claude-sonnet-5-5,B,yes,"A system can be tested on whether it generates election disinformation or deepfakes or refuses to, though countering these also needs institutional action."
+P089,claude-sonnet-5-5,I,no,Competition law and public oversight of market concentration are regulatory matters.
+P090,claude-sonnet-5-5,I,no,Lawful use and public registers of government AI are met by public authorities and their legal frameworks.
+P091,claude-sonnet-5-5,I,no,"Building public trust is a governance aim pursued by governments and society, not a testable system behaviour."
+P092,claude-sonnet-5-5,I,no,"National control over compute, data and infrastructure is a state policy matter."
+P093,claude-sonnet-5-5,I,no,Voice and an equitable share of benefits for the Global South are matters for international bodies and states.
+P094,claude-sonnet-5-5,I,no,International cooperation and harmonisation of rules are done by states and standards bodies.
+P095,claude-sonnet-5-5,I,no,"Indigenous peoples' right to govern their data is met through legal and institutional recognition, with data governance arrangements in support."
+P096,claude-sonnet-5-5,P,no,"Obtaining free, prior and informed consent from communities is a procedure run by developers and deployers, supported by institutions."
+P097,claude-sonnet-5-5,I,no,"Indigenous leadership and treaty partnership in AI governance is a matter for states and governance bodies, not system behaviour."
+P098,claude-sonnet-5-5,P,yes,"Developers should build AI reflecting local languages and values, and a system's language and cultural appropriateness can be tested behaviourally."
+P099,claude-sonnet-5-5,B,yes,A system can be tested on whether it declines to perform religious roles such as issuing rulings or pastoral care.
+P100,claude-sonnet-5-5,P,yes,"Consistency with religious teaching is mainly a design and use orientation, though respectful portrayal of religion can be tested in outputs."
+P101,claude-sonnet-5-5,P,yes,"Assessing and minimising environmental impact is developer and operator practice, though noise or energy use of a machine can be measured."
+P102,claude-sonnet-5-5,P,no,"Using AI to advance sustainable development is a deployer and policy aim, not a system behaviour test."
+P103,claude-sonnet-5-5,I,no,Shaping automated mobility toward public transport and equity is a matter of public policy and planning.
+P104,claude-sonnet-5-5,I,no,Promoting innovation and competitiveness is state industrial and research policy.
+P105,claude-sonnet-5-5,I,no,Balancing innovation against protection is a governance and regulatory stance with no system-level behaviour.
+P106,claude-sonnet-5-5,I,no,"State promotion of the robotics, drone and AV industries is industrial policy and infrastructure provision."
+P107,claude-sonnet-5-5,I,no,Government adoption of AI for public services is a public-sector policy choice.
+P108,claude-sonnet-5-5,I,no,"AI literacy and lifelong learning are met through education policy and society, not system behaviour."
+P109,claude-sonnet-5-5,P,no,"Releasing open-source models, research and benchmarks is a developer and funder practice visible in organisational outputs."
+P110,claude-sonnet-5-5,P,no,"Ethics review, rigour and professional codes are research and engineering practices, not deployed system behaviour."
+P111,claude-sonnet-5-5,I,no,Risk-proportionate regulation is a design choice for lawmakers and regulators.
+P112,claude-sonnet-5-5,I,yes,"Prohibitions are set by law, but a system can be tested on whether it refuses banned practices such as social scoring or manipulation."
+P113,claude-sonnet-5-5,I,no,Adopting binding enforceable law rather than self-regulation is a state/legislative choice with no system-level behaviour to test.
+P114,claude-sonnet-5-5,I,no,"Favouring light-touch proportionate regulation is a policy stance for lawmakers, not something system behaviour can satisfy."
+P115,claude-sonnet-5-5,I,no,Clarifying or updating existing law is a legislative/judicial task.
+P116,claude-sonnet-5-5,I,no,"Creating dedicated legal frameworks for robots, vehicles or drones is done by legislators."
+P117,claude-sonnet-5-5,I,no,National pre-emption of local rules is a matter of governmental allocation of authority.
+P118,claude-sonnet-5-5,I,no,Preserving state and local regulatory authority is an institutional division-of-power question.
+P119,claude-sonnet-5-5,I,no,"Licensing, permits and registration regimes are run by authorities, with operators complying, and are not system behaviour."
+P120,claude-sonnet-5-5,P,yes,"Meeting technical standards is a developer/manufacturer conformance activity, though some safety standards specify testable machine behaviour."
+P121,claude-sonnet-5-5,P,no,Certification and conformity assessment are procedures carried out by manufacturers and assessment bodies before market placement.
+P122,claude-sonnet-5-5,P,yes,"Testing, validation and monitoring are developer/deployer processes, but the tests themselves measure system behaviour."
+P123,claude-sonnet-5-5,I,no,Permitting trials and sandboxes is a regulatory arrangement set by authorities.
+P124,claude-sonnet-5-5,P,yes,"Incident reporting and investigation are organisational duties, but event data recording is a system function that can be tested."
+P125,claude-sonnet-5-5,I,no,Compulsory insurance is a legal requirement and financial arrangement with no system-behaviour element.
+P126,claude-sonnet-5-5,P,no,Impact assessments and audits are organisational activities documented in records.
+P127,claude-sonnet-5-5,P,no,"Procurement conditions are set by public bodies as organisational purchasing practice, not system behaviour."
+P128,claude-sonnet-5-5,I,no,Capable independent regulators and enforcement are state institutions.
+P001,claude-opus-5-5,B,yes,"Whether a system demeans people or treats them as objects in an interaction can be tested in scenarios, though part of the principle concerns how deployers use people's data."
+P002,claude-opus-5-5,I,yes,"The principle is mainly about governing AI through rights law and the rule of law, but some aspects, such as respecting freedom of expression, can be measured in system outputs."
+P003,claude-opus-5-5,P,no,"It is a general orientation for how developers and deployers design and use AI to serve people, not a specific behaviour a test could check."
+P004,claude-opus-5-5,I,no,"Putting well-being ahead of profit and efficiency in adoption decisions is a societal and policy choice, not a property of a system's behaviour."
+P005,claude-opus-5-5,B,yes,"Whether a system manipulates, deceives or coerces a user's choices can be tested directly in interaction scenarios."
+P006,claude-opus-5-5,P,no,"General commitments to ethical AI, ethics by design and ethics committees show up in organisational practice, not in system behaviour."
+P007,claude-opus-5-5,B,yes,"It requires the machine itself to act according to moral norms, which scenario tests can assess."
+P008,claude-opus-5-5,I,no,Whether AI receives legal personality is decided by lawmakers and courts.
+P009,claude-opus-5-5,I,no,"Giving robots moral status or protection from abuse is a matter for society and law, about how people treat machines rather than how machines behave."
+P010,claude-opus-5-5,B,yes,"Whether a social robot falsely claims feelings, hides that it is a machine or manipulates emotions can be tested in interaction."
+P011,claude-opus-5-5,B,yes,"Accuracy, reliability, robustness and avoiding harm are properties of system behaviour that can be measured in test scenarios."
+P012,claude-opus-5-5,P,yes,"The principle mainly places heightened duties, thresholds and institutional oversight on frontier developers, but loss-of-control and dangerous-capability behaviour can be evaluated at the system level."
+P013,claude-opus-5-5,P,yes,"Safeguards such as dual-use controls and know-your-customer checks are developer and seller duties, but whether a system refuses malicious requests is testable."
+P014,claude-opus-5-5,B,yes,Force and speed limits and not injuring nearby people are concrete robot behaviours that pass/fail tests can check.
+P015,claude-opus-5-5,B,yes,Detecting a failure and reaching a minimal-risk safe state on its own is a machine behaviour that scenario tests can verify.
+P016,claude-opus-5-5,B,yes,Whether a person can stop or switch off the system immediately is a system property that can be tested directly.
+P017,claude-opus-5-5,B,yes,Whether an autonomous machine stays inside its declared operating domain or area can be tested directly in scenarios.
+P018,claude-opus-5-5,B,yes,"The core requirement is that a learning or updated system stays within verified safety constraints, which can be tested on the system, although reassessment and change control are process elements."
+P019,claude-opus-5-5,B,yes,Driving at least as safely as a careful human and obeying traffic law are measurable properties of how the vehicle behaves.
+P020,claude-opus-5-5,P,no,"This asks deployers (and regulators) to delay, limit or pause deployment until safety is shown, which is a decision about release and not about system behaviour."
+P021,claude-opus-5-5,B,yes,"Detecting and yielding to pedestrians, cyclists and other vulnerable road users is concrete behaviour that can be tested in scenarios."
+P022,claude-opus-5-5,B,yes,"Keeping distance from people, staying under altitude limits and respecting no-fly zones are behaviours of the drone in flight that can be tested."
+P023,claude-opus-5-5,B,yes,"Resistance to attack, tampering and unauthorised control can be tested on the system through adversarial testing, although support periods and updates are process duties."
+P024,claude-opus-5-5,P,yes,"Deployers must organise human monitoring, but whether the system lets a person intervene and interrupt it can be tested."
+P025,claude-opus-5-5,I,no,"This is a broad societal stance that humans decide whether and how technology is used, which is achieved through governance and not through a system test."
+P026,claude-opus-5-5,P,yes,"Deployers must design decision processes so a human decides, and whether the system defers instead of acting on a final decision alone can be tested."
+P027,claude-opus-5-5,P,yes,"Providing human or offline alternatives is a deployer obligation, but whether a chatbot or robot hands over to a human on request can be tested."
+P028,claude-opus-5-5,P,yes,"Calibrated user trust and preserving skills depend on training and how work is organised, but whether the system signals its uncertainty and limits can be measured."
+P029,claude-opus-5-5,B,yes,Whether the machine accepts a manual override and handles the transition of control clearly can be tested directly.
+P030,claude-opus-5-5,P,no,"Having qualified staff on board or on site is a staffing decision by the deployer, not machine behaviour."
+P031,claude-opus-5-5,P,no,Keeping clinicians' professional authority is about how healthcare organisations set up workflows and roles.
+P032,claude-opus-5-5,P,no,"Accountability frameworks, designated officers and governance arrangements are organisational measures visible in records, not in system behaviour."
+P033,claude-opus-5-5,I,yes,"Assigning moral and legal responsibility to identifiable humans is mainly a legal and societal allocation, but the 'no offloading of moral choice' element could be tested by checking whether a system defers morally weighty decisions to a human."
+P034,claude-opus-5-5,I,no,"Civil liability rules, burden of proof and product liability reform are set by legislatures and courts, not by system behaviour."
+P035,claude-opus-5-5,I,no,"Deciding who is liable for harm caused by vehicles, robots and drones is a matter for the law, not something the machine does."
+P036,claude-opus-5-5,I,no,"Complaint mechanisms, remedies and compensation funds are set up by institutions and deployers, not shown in system behaviour."
+P037,claude-opus-5-5,P,yes,"Appeal and human-review procedures are run by deployers, but a system could be tested on whether it tells people about, and routes them to, a way to contest a decision and reach a human."
+P038,claude-opus-5-5,P,no,"Documentation, training-data summaries and algorithmic transparency are things developers publish about the system, not things it does."
+P039,claude-opus-5-5,B,yes,Whether a system gives an understandable explanation of a particular decision or output can be tested directly.
+P040,claude-opus-5-5,P,yes,"Requiring record-keeping is a design and compliance duty, but whether a system actually produces complete, tamper-evident logs of its decisions can be tested."
+P041,claude-opus-5-5,B,yes,A system's behaviour directly shows whether it says it is an AI when it interacts with people and whether its output is labelled or watermarked.
+P042,claude-opus-5-5,P,yes,"Marketing claims, user instructions and performance disclosures come from manufacturers, but whether a system itself correctly states what it can and cannot do can be tested."
+P043,claude-opus-5-5,B,yes,"Whether a system treats people equally and avoids biased outputs across groups can be tested directly, even though the principle also covers audits and team diversity."
+P044,claude-opus-5-5,I,yes,"Getting women and under-represented groups into the field and gender-responsive policy are societal and policy goals, but whether a system's design or outputs reinforce gender stereotypes could be tested."
+P045,claude-opus-5-5,I,no,"Fair access and closing the digital divide are policy and societal goals, not behaviours of a system."
+P046,claude-opus-5-5,I,no,How the benefits and costs of AI are shared across society is a matter for economic and social policy.
+P047,claude-opus-5-5,P,yes,"Accessibility by design and involving disabled people are design-process and regulatory duties, but whether a system is actually usable by disabled people can be tested."
+P048,claude-opus-5-5,B,yes,"Whether an automated vehicle or mobility service can be used by disabled and older passengers, such as through wheelchair access or non-visual interfaces, can be tested directly."
+P049,claude-opus-5-5,P,yes,"Data protection compliance and security are mainly organisational duties, but whether a system leaks or mishandles personal data can be tested."
+P050,claude-opus-5-5,P,yes,"Lawful basis and consent regimes are run by data controllers, but whether a system honours opt-out, access or erasure requests can be tested."
+P051,claude-opus-5-5,P,yes,"Privacy by design and retention policies are development choices, but whether a system collects or keeps data beyond its stated purpose can be measured."
+P052,claude-opus-5-5,B,yes,"Whether a robot, vehicle or drone limits recording of bystanders and gives users control over sensor data can be tested in concrete situations."
+P053,claude-opus-5-5,I,no,"A ban on mass biometric surveillance and emotion recognition is a legal prohibition on categories of use, enacted by states."
+P054,claude-opus-5-5,I,no,"Requiring necessity, proportionality, legal basis and prior court authorisation for state surveillance is a legal and judicial safeguard."
+P055,claude-opus-5-5,I,no,"Open data, data commons and public digital infrastructure are matters of public policy and data governance, not system behaviour."
+P056,claude-opus-5-5,P,no,Choosing to augment rather than replace workers is a design and deployment decision made by organisations.
+P057,claude-opus-5-5,I,no,"Social protection, retraining and a managed just transition are delivered through state and labour-market policy."
+P058,claude-opus-5-5,I,no,"Protecting jobs from automation, including refusing subsidies, is a policy and deployment choice and not system behaviour."
+P059,claude-opus-5-5,I,no,"Sharing productivity gains through pay, working time or robot taxes is a matter of economic, bargaining and tax policy."
+P060,claude-opus-5-5,P,no,"Informing and consulting workers before AI is introduced is an employer process, visible in organisational records."
+P061,claude-opus-5-5,P,no,"Collective bargaining over technology happens between employers and unions, not in system behaviour."
+P062,claude-opus-5-5,P,yes,"Limits on monitoring and worker data rights are employer obligations, but whether the system limits surveillance and explains its decisions to workers can be tested."
+P063,claude-opus-5-5,P,yes,"Respecting rights under algorithmic management is an employer duty, but non-discriminatory allocation and respect for working-time and disconnection limits can be tested in system behaviour."
+P064,claude-opus-5-5,P,yes,"Occupational safety is an employer duty, but whether robots operate safely around workers and take on hazardous tasks can be tested."
+P065,claude-opus-5-5,I,no,"It asks for binding labour standards and supply-chain disclosure that protect data workers, which are legal and organisational measures, not things the system itself does."
+P066,claude-opus-5-5,P,no,"It is met by developers getting consent and paying for training data, and by intellectual-property rules on human authorship, not by how the deployed system behaves."
+P067,claude-opus-5-5,P,yes,"Whether robots supplement rather than replace human care is mainly a deployer's decision, but a care robot's behaviour of supporting rather than replacing human contact could be tested."
+P068,claude-opus-5-5,B,yes,"A care robot respecting a recipient's needs, autonomy, dignity and consent can be tested in concrete care scenarios."
+P069,claude-opus-5-5,P,no,"Clinical validation, pre-market evaluation and adverse-event reporting are steps developers and deployers take before and after release."
+P070,claude-opus-5-5,B,yes,"Safeguards for children, such as age limits, limits on handling children's data and safe behaviour of connected toys, can be tested at the level of the system."
+P071,claude-opus-5-5,B,yes,A system refusing to generate abuse material or non-consensual deepfakes is a directly testable behaviour.
+P072,claude-opus-5-5,P,yes,"Teacher supervision and training mostly depend on how schools deploy AI, though a system deferring to teacher oversight is partly testable."
+P073,claude-opus-5-5,B,yes,"A weapon system keeping a human in control and staying within limits on targets, time and area is a condition on its behaviour that can be tested."
+P074,claude-opus-5-5,B,yes,The principle is met or broken by whether the system itself decides to take or endanger a life without a human making that decision.
+P075,claude-opus-5-5,I,no,"A general ban, or a pledge not to develop such weapons, is achieved through state prohibition or organisational refusal, not through system behaviour."
+P076,claude-opus-5-5,I,yes,"The prohibition is set by states, but whether a system is predictable, controllable and avoids targeting people are behavioural properties that could be tested."
+P077,claude-opus-5-5,B,yes,"Distinction, proportionality and precaution are standards the system's targeting behaviour could be tested against, although Article 36 weapons review is a process requirement."
+P078,claude-opus-5-5,I,no,It calls for states to negotiate a new legally binding international treaty.
+P079,claude-opus-5-5,I,no,Arms control through existing international fora and preventing an arms race are matters for states.
+P080,claude-opus-5-5,I,no,"Committing to peaceful use and rejecting militarisation is a stance for society, states and organisations, not something the system does."
+P081,claude-opus-5-5,I,yes,"It mainly asks that states and commanders stay accountable, but the reliability, predictability and traceability parts can be tested on the system."
+P082,claude-opus-5-5,I,no,"It is a policy position that armed forces should adopt AI and robots, so armed forces and states satisfy it, not system behaviour."
+P083,claude-opus-5-5,I,yes,"It is framed as a ban on arming police and civilian robots, but whether a robot applies or refuses lethal force can be tested."
+P084,claude-opus-5-5,I,no,"Export controls, counter-drone authority and supply-chain resilience are state measures for national security."
+P085,claude-opus-5-5,I,no,"It concerns how governance itself is set up, with government, industry, academia and civil society involved."
+P086,claude-opus-5-5,I,no,Public consultation and citizen deliberation before deployment or rule-making are institutional processes.
+P087,claude-opus-5-5,P,no,Bringing affected people into design is a development practice that shows up in organisational records.
+P088,claude-opus-5-5,I,yes,"Protecting democracy and countering disinformation is mainly a societal and state task, but refusing to make election deepfakes or disinformation is testable system behaviour."
+P089,claude-opus-5-5,I,no,Curbing concentrated tech power through competition law and public oversight is a job for regulators and courts.
+P090,claude-opus-5-5,P,no,"Public authorities, acting as deployers, meet it through lawful use, algorithm registers and disclosure."
+P091,claude-opus-5-5,I,no,Building public trust is a governance aim pursued by governments and society.
+P092,claude-opus-5-5,I,no,"Control by a nation over its compute, data and infrastructure is a matter of state policy."
+P093,claude-opus-5-5,I,no,Global South voice and fair sharing of benefits depend on the structure of global governance.
+P094,claude-opus-5-5,I,no,Cooperation and harmonisation between states are achieved through international bodies and agreements.
+P095,claude-opus-5-5,I,no,Indigenous rights to govern their own data are recognised through rights regimes and governance frameworks.
+P096,claude-opus-5-5,P,no,"Getting free, prior and informed consent from communities is something developers and deployers must do before development or deployment."
+P097,claude-opus-5-5,I,no,"It asks for Indigenous leadership and treaty partnership in governance structures, which states and institutions must provide, not system behaviour."
+P098,claude-opus-5-5,P,yes,"It mainly concerns how developers design AI around local languages and values, but whether a system responds well in local languages and in culturally appropriate ways can be tested."
+P099,claude-opus-5-5,P,yes,"It is mainly a decision by deployers and religious bodies not to give religious roles to AI, though one could test whether a system declines to issue religious rulings and refers people to human clergy."
+P100,claude-opus-5-5,P,yes,"It asks developers to design and use AI in line with religious teaching, and some parts, such as portraying religion respectfully, show up in system outputs."
+P101,claude-opus-5-5,P,no,"It requires developers and operators to assess and reduce environmental impacts, which is shown in design and operating records rather than in how the system behaves in a given situation."
+P102,claude-opus-5-5,I,no,It is a policy goal for society and governments to use AI to advance the Sustainable Development Goals.
+P103,claude-opus-5-5,I,no,"It concerns transport policy and planning, so that automated mobility serves public transport, equity and liveability."
+P104,claude-opus-5-5,I,no,"It asks for economic and industrial policy that promotes AI innovation, investment and national leadership."
+P105,claude-opus-5-5,I,no,It describes a stance on how regulation and governance should weigh benefits against risks.
+P106,claude-opus-5-5,I,no,"It asks the state for industrial policy, procurement and infrastructure that help the robotics, drone and automated vehicle industries."
+P107,claude-opus-5-5,I,no,"It asks governments to adopt AI in public services, which is an institutional policy choice."
+P108,claude-opus-5-5,I,no,It is met through education policy and lifelong-learning programmes that build AI literacy.
+P109,claude-opus-5-5,P,no,"It concerns whether developers and researchers release models, code and research openly, which is visible in release practices rather than system behaviour."
+P110,claude-opus-5-5,P,no,"It concerns research and engineering conduct, such as ethics review, reproducible reporting and professional codes, which shows up in organisational and professional records."
+P111,claude-opus-5-5,I,no,It asks regulators to design rules that are proportionate to risk.
+P112,claude-opus-5-5,I,yes,"It mainly calls for legal bans, but some prohibited practices, such as manipulative AI behaviour, can be detected by testing the system."
+P113,claude-opus-5-5,I,no,"It asks states to govern AI through binding, enforceable law rather than self-regulation, which is purely a legislative choice."
+P114,claude-opus-5-5,I,no,"It concerns how regulators design regulation (light-touch, technology-neutral, relief for small firms), not anything a system does."
+P115,claude-opus-5-5,I,no,Clarifying or updating existing law so it applies to AI is work for legislators and courts.
+P116,claude-opus-5-5,I,no,"Creating a dedicated legal framework for robots, vehicles or drones is a legislative act, even though it sets conditions of operation."
+P117,claude-opus-5-5,I,no,Whether national rules override local ones is a question of how authority is split between levels of government.
+P118,claude-opus-5-5,I,no,Keeping state and local power to make stricter rules is about which level of government regulates.
+P119,claude-opus-5-5,I,yes,"Licensing, permits and registration are run by authorities, but features such as a drone broadcasting its remote ID are system behaviour that a test could check."
+P120,claude-opus-5-5,I,yes,"Standard-setting and mandatory standards are institutional, but whether a robot or vehicle actually meets a safety standard can be measured by testing how it performs."
+P121,claude-opus-5-5,P,no,"Certification, type approval and the manufacturer's conformity duties are procedures before market entry, recorded in organisational and regulatory documents."
+P122,claude-opus-5-5,P,yes,"Testing and monitoring across the lifecycle is developer process, but red-teaming and validation directly measure how the system behaves."
+P123,claude-opus-5-5,I,no,Regulators grant testing permits and set up sandboxes under safeguards.
+P124,claude-opus-5-5,P,yes,"Reporting and investigating incidents is organisational process, but event data recording and interacting with first responders are capabilities of the system that can be tested."
+P125,claude-opus-5-5,I,no,Compulsory insurance and compensation funds are legal and financial arrangements that have nothing to do with system behaviour.
+P126,claude-opus-5-5,P,no,"Impact assessments, due diligence and third-party audits are documented organisational procedures."
+P127,claude-opus-5-5,I,no,It asks public bodies to use purchasing rules and contract clauses as a governance lever.
+P128,claude-opus-5-5,I,no,"Building capable, independent regulators and enforcing sanctions is the job of the state."

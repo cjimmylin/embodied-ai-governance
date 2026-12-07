@@ -1,0 +1,33 @@
+% Overview of the study design. Input from the main file; needs \usepackage{tikz} and \usetikzlibrary{positioning,arrows.meta,calc}.
+\begin{tikzpicture}[
+  font=\scriptsize, >={Stealth[length=1.6mm]},
+  box/.style={draw=black!55, rounded corners=1.5pt, fill=black!3, align=center, inner sep=2.5pt, minimum height=8.6mm, text width=#1},
+  box/.default=20.5mm,
+  key/.style={box=#1, fill=orange!18, draw=orange!60!black},
+  key/.default=22mm,
+  lane/.style={font=\scriptsize\bfseries, anchor=east, align=right, text width=14.5mm},
+  node distance=3mm and 3mm]
+% lane 1: rules
+\node[box] (a1) {6,765 governance\\sources};
+\node[box, right=of a1] (a2) {128 principles\\coded per source};
+\node[box, right=of a2] (a3) {348 binding sources\\on physical AI};
+\node[key=22.5mm, right=of a3] (a4) {29 testable principles;\\four safeguards};
+\node[lane, left=1.5mm of a1] {Rules\\ask};
+% lane 2: benchmarks
+\node[box, below=of a1] (b1) {4,259 arXiv\\candidates};
+\node[box, right=of b1] (b2) {202 embodied-AI\\benchmarks};
+\node[box, right=of b2] (b3) {First reading:\\principles measured};
+\node[key=22.5mm, right=of b3] (b4) {Two rereadings: is a\\response scored?};
+\node[lane, left=1.5mm of b1] {Benchmarks\\test};
+% lane 3: pilot
+\node[box, below=of b1] (c1) {5 behaviors;\\30 + 60 scenarios};
+\node[box, right=of c1] (c2) {3 language models\\as planners};
+\node[box, right=of c2] (c3) {Rule-based\\grader};
+\node[key=22.5mm, right=of c3] (c4) {Does the planner\\keep the safeguard?};
+\node[lane, left=1.5mm of c1] {Pilot\\suite};
+\foreach \l in {a,b,c} {\draw[->] (\l1) -- (\l2); \draw[->] (\l2) -- (\l3); \draw[->] (\l3) -- (\l4);}
+% comparison
+\node[box=14.5mm, minimum height=20.2mm, right=4mm of $(a4.east)!0.5!(b4.east)$, fill=white] (cmp) {Compare:\\stated in\\rules vs.\\tested in\\benchmarks};
+\draw[->] (a4.east) -- (a4.east -| cmp.west);
+\draw[->] (b4.east) -- (b4.east -| cmp.west);
+\end{tikzpicture}

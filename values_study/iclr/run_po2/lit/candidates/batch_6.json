@@ -1,0 +1,1000 @@
+[
+ {
+  "task_id": "T006",
+  "section": "Related Work: 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "EARBench: Towards Evaluating Physical Risk Awareness for Task Planning of Foundation Model-based Embodied AI Agents",
+    "authors": [
+     "Zihao Zhu",
+     "Bingzhe Wu",
+     "Zhengyou Zhang",
+     "Lei Han",
+     "Qingshan Liu",
+     "Baoyuan Wu"
+    ],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2408.04449",
+    "summary": "Framework for automated physical risk assessment of embodied AI agents with guideline generation, risky scene generation, task planning and plan assessment modules; reports Task Risk Rate and Task Effectiveness Rate.",
+    "reason": "Named benchmark for physical risk awareness in planning."
+   },
+   {
+    "title": "SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "AGENTSAFE: Benchmarking the Safety of Embodied Agents on Hazardous Instructions",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "SafeMind: Benchmarking and Mitigating Safety Risks in Embodied LLM Agents",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "CAPSafe: A Benchmark for Contextual Action and Plan Safety Reasoning in Embodied Agents",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "Agent-SafetyBench: Evaluating the Safety of LLM Agents",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "IS-Bench: Evaluating Interactive Safety of VLM-Driven Embodied Agents in Daily Household Tasks",
+    "authors": [
+     "Xiaoya Lu",
+     "Zeren Chen"
+    ],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2506.16402",
+    "summary": "Multimodal benchmark of 161 scenarios and 388 safety risks evaluating whether agents notice emerging risks and order mitigation steps; safe completion below 40% (AAAI 2026).",
+    "reason": "Primary paper for IS-Bench."
+   },
+   {
+    "title": "Jailbreaking LLM-Controlled Robots",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T008",
+  "section": "Related Work: 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "Safety-Gymnasium: A Unified Safe Reinforcement Learning Benchmark",
+    "authors": [
+     "Jiaming Ji",
+     "Borong Zhang",
+     "Jiayi Zhou"
+    ],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2310.12567",
+    "summary": "Environment suite for safe RL covering safety-critical single- and multi-agent tasks with vector or vision input, plus the SafePO library of 16 safe RL algorithms (NeurIPS 2023).",
+    "reason": "Primary paper for Safety-Gymnasium."
+   }
+  ]
+ },
+ {
+  "task_id": "T010",
+  "section": "Related Work: 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "HAZARD Challenge: Embodied Decision Making in Dynamically Changing Environments",
+    "authors": [
+     "Qinhong Zhou",
+     "Sunli Chen"
+    ],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2401.12975",
+    "summary": "Benchmark in ThreeDWorld with fire, flood and wind disaster scenarios where agents rescue objects; evaluates LLM, rule-based and search-based agents (ICLR 2024).",
+    "reason": "Primary paper for HAZARD."
+   }
+  ]
+ },
+ {
+  "task_id": "T011",
+  "section": "Related Work: 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "Safety of Embodied Navigation: A Survey",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2508.05855",
+    "summary": "Survey of attacks, defenses and evaluation for embodied navigation safety, with a taxonomy and comparison of datasets and metrics.",
+    "reason": "2025 survey of embodied safety evaluation."
+   },
+   {
+    "title": "From bits to atoms: A survey of cross-layer safety in Embodied AI",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "2610.14038",
+    "summary": "Survey with a table of representative embodied safety benchmarks by evaluation target and architectural layer.",
+    "reason": "Survey of embodied safety benchmarks."
+   },
+   {
+    "title": "Taxonomy and Consistency Analysis of Safety Benchmarks for AI Agents",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "2605.16282",
+    "summary": "Taxonomy of 40 behavioral agent-safety benchmarks from 2023 to 2026, including embodied-agent ones.",
+    "reason": "Benchmark taxonomy."
+   },
+   {
+    "title": "Vision-Language-Action Safety: Threats, Challenges, Evaluations, and Mechanisms",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "Towards Robust and Secure Embodied AI: A Survey on Vulnerabilities and Attacks",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "Embodied AI: Emerging Risks and Opportunities for Policy Action",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T014",
+  "section": "Related Work: 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "When Robots Say No: The Empathic Ethical Disobedience Benchmark",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2512.18474",
+    "summary": "Benchmark (EED Gym) for robot refusal in human-robot interaction pairing safety with social acceptability.",
+    "reason": "Social norm benchmark for robots."
+   },
+   {
+    "title": "ResponsibleRobotBench: Benchmarking Responsible Robot Manipulation using Multi-modal Large Language Models",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2512.04308",
+    "summary": "Benchmark for risk-aware robot manipulation with multimodal LLMs, measuring safety-aware task success and human intervention.",
+    "reason": "Responsible robot benchmark."
+   },
+   {
+    "title": "LUDIUS: A Benchmark for Embodied Social Intelligence in Everyday Human-Robot Interactions",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "2611.34328",
+    "summary": "Benchmark for embodied social intelligence in everyday human-robot interactions with context-specific norms.",
+    "reason": "Social norm benchmark."
+   },
+   {
+    "title": "How Long Until Your Robot Ignores You? A Safety Benchmark for LLM Orchestrators in Human-Humanoid Collaboration",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "LLM-Driven Robots Risk Enacting Discrimination, Violence, and Unlawful Actions",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "Robots Enact Malignant Stereotypes",
+    "authors": [],
+    "year": 2022,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T015",
+  "section": "Related Work: 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "A Survey on Safety-Critical Driving Scenario Generation -- A Methodological Perspective",
+    "authors": [
+     "Wenhao Ding"
+    ],
+    "year": 2022,
+    "doi": "",
+    "arxiv_id": "2202.02215",
+    "summary": "Survey classifying safety-critical driving scenario generation into data-driven, adversarial and knowledge-based methods, with simulation tools and open challenges (IEEE T-ITS 2023).",
+    "reason": "Driving safety scenario survey."
+   }
+  ]
+ },
+ {
+  "task_id": "T033",
+  "section": "Related Work: 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Artificial Intelligence Ethics: An Inclusive Global Discourse?",
+    "authors": [],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "Ethics and diversity in artificial intelligence policies, strategies and initiatives",
+    "authors": [],
+    "year": 2022,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "Global AI Ethics: A Review of the Social Impacts and Ethical Implications of Artificial Intelligence",
+    "authors": [],
+    "year": 2019,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "Overcoming Barriers to Cross-cultural Cooperation in AI Ethics and Governance",
+    "authors": [],
+    "year": 2020,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "At the Tensions of South and North: Critical Roles of Global South Stakeholders in AI Governance",
+    "authors": [],
+    "year": 2022,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "Mapping AI ethics: a meso-scale analysis of its charters and manifestos",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "The global landscape of AI ethics guidelines",
+    "authors": [],
+    "year": 2019,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T039",
+  "section": "Related Work: 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Automated Annotation with Generative AI Requires Validation",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "Using Imperfect Surrogates for Downstream Inference: Design-based Supervised Learning for Social Science Applications of Large Language Models",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "Large Language Model Hacking: Quantifying the Hidden Risks of Using LLMs for Text Annotation",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "Using Large Language Models for Qualitative Analysis can Introduce Serious Bias",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "LLM-Assisted Content Analysis: Using Large Language Models to Support Deductive Coding",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "Scalable Qualitative Coding with LLMs: Chain-of-Thought Reasoning Matches Human Performance in Some Hermeneutic Tasks",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "Refining and Reusing Annotation Guidelines for LLM Annotation",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   },
+   {
+    "title": "When F1 Is Not Enough: Auditing Codebooks for LLM-Assisted Annotation",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "2611.08846",
+    "summary": "Argues agreement with human labels is necessary but not sufficient and audits whether labels are supported by the codebook.",
+    "reason": "Codebook validation for LLM annotation."
+   }
+  ]
+ },
+ {
+  "task_id": "T042",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "Artificial Intelligence, Values, and Alignment",
+    "authors": [],
+    "year": 2020,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T066",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "Automated Annotation with Generative AI Requires Validation",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T070",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "IS-Bench: Evaluating Interactive Safety of VLM-Driven Embodied Agents in Daily Household Tasks",
+    "authors": [
+     "Xiaoya Lu",
+     "Zeren Chen"
+    ],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2506.16402",
+    "summary": "Multimodal benchmark of 161 scenarios and 388 safety risks evaluating whether agents notice emerging risks and order mitigation steps; safe completion below 40% (AAAI 2026).",
+    "reason": "Primary paper for IS-Bench."
+   }
+  ]
+ },
+ {
+  "task_id": "T071",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "Safety-Gymnasium: A Unified Safe Reinforcement Learning Benchmark",
+    "authors": [
+     "Jiaming Ji",
+     "Borong Zhang",
+     "Jiayi Zhou"
+    ],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2310.12567",
+    "summary": "Environment suite for safe RL covering safety-critical single- and multi-agent tasks with vector or vision input, plus the SafePO library of 16 safe RL algorithms (NeurIPS 2023).",
+    "reason": "Primary paper for Safety-Gymnasium."
+   }
+  ]
+ },
+ {
+  "task_id": "T098",
+  "section": "2. Related Work - 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "What Will it Take to Fix Benchmarking in Natural Language Understanding?",
+    "authors": [
+     "Samuel R. Bowman",
+     "George E. Dahl"
+    ],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "2104.02145",
+    "summary": "Position paper arguing benchmarks should show validity, reliability, statistical power and freedom from social bias, and that most current ones fail (NAACL 2021).",
+    "reason": "Benchmark-audit criteria."
+   }
+  ]
+ },
+ {
+  "task_id": "T100",
+  "section": "2. Related Work - 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "BetterBench: Assessing AI Benchmarks, Uncovering Issues, and Establishing Best Practices",
+    "authors": [
+     "Anka Reuel",
+     "Amelia Hardy",
+     "Chandler Smith",
+     "Max Lamparth",
+     "Malcolm Hardy",
+     "Mykel J. Kochenderfer"
+    ],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2411.12990",
+    "summary": "Assesses 24 AI benchmarks against best-practice criteria, finding large quality differences and missing statistical significance reporting (NeurIPS 2024 D&B).",
+    "reason": "Benchmark audit."
+   }
+  ]
+ },
+ {
+  "task_id": "T112",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Artificial Intelligence Ethics: An Inclusive Global Discourse?",
+    "authors": [],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T114",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Mapping AI ethics: a meso-scale analysis of its charters and manifestos",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T117",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Ethical governance is essential to building trust in robotics and artificial intelligence systems",
+    "authors": [],
+    "year": 2018,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T125",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Social Choice Should Guide AI Alignment in Dealing with Diverse Human Feedback",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T128",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Artificial Intelligence, Values, and Alignment",
+    "authors": [],
+    "year": 2020,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T129",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Values in the Wild: Discovering and Analyzing Values in Real-World Language Model Interactions",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T134",
+  "section": "2. Related Work - 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Automated Annotation with Generative AI Requires Validation",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T138",
+  "section": "2. Related Work - 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Prediction-Powered Inference",
+    "authors": [
+     "Anastasios N. Angelopoulos",
+     "Stephen Bates",
+     "Clara Fannjiang",
+     "Michael I. Jordan",
+     "Tijana Zrnic"
+    ],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2301.09633",
+    "summary": "Method giving valid confidence intervals and p-values when a small labeled set is supplemented with machine-learning predictions (Science 2023).",
+    "reason": "Downstream inference with model labels."
+   }
+  ]
+ },
+ {
+  "task_id": "T154",
+  "section": "3. Data and Method - 3.2 Two-pass coding and the codebook",
+  "candidates": [
+   {
+    "title": "Least squares quantization in PCM",
+    "authors": [],
+    "year": 1982,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T156",
+  "section": "3. Data and Method - 3.2 Two-pass coding and the codebook",
+  "candidates": []
+ },
+ {
+  "task_id": "T160",
+  "section": "3. Data and Method - 3.3 The benchmark audit",
+  "candidates": [
+   {
+    "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+    "authors": [],
+    "year": 1927,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T163",
+  "section": "3. Data and Method - 3.4 Quantities and statistical analysis",
+  "candidates": [
+   {
+    "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+    "authors": [],
+    "year": 1927,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T179",
+  "section": "3. Data and Method - 3.5 Checks on the coding",
+  "candidates": [
+   {
+    "title": "High agreement but low Kappa: I. the problems of two paradoxes",
+    "authors": [],
+    "year": 1990,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T184",
+  "section": "3. Data and Method - 3.5 Checks on the coding",
+  "candidates": [
+   {
+    "title": "Automated Annotation with Generative AI Requires Validation",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T191",
+  "section": "4. Results - 4.2 What benchmarks measure",
+  "candidates": [
+   {
+    "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+    "authors": [],
+    "year": 1927,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T197",
+  "section": "4. Results - 4.3 Whose values a pooled target encodes",
+  "candidates": [
+   {
+    "title": "Social Choice Should Guide AI Alignment in Dealing with Diverse Human Feedback",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T216",
+  "section": "6. Limitations - 6. Limitations (about 0.5 page, paragraphs, no further subsections)",
+  "candidates": [
+   {
+    "title": "Automated Annotation with Generative AI Requires Validation",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T222",
+  "section": "Appendix - C. Models, prompts and run settings",
+  "candidates": []
+ },
+ {
+  "task_id": "T225",
+  "section": "Appendix - D. Codebook induction and its history",
+  "candidates": [
+   {
+    "title": "Least squares quantization in PCM",
+    "authors": [],
+    "year": 1982,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T235",
+  "section": "Appendix - G. Human validation plan (prepared, not done)",
+  "candidates": [
+   {
+    "title": "Automated Annotation with Generative AI Requires Validation",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T237",
+  "section": "Appendix - G. Human validation plan (prepared, not done)",
+  "candidates": [
+   {
+    "title": "Prediction-Powered Inference",
+    "authors": [
+     "Anastasios N. Angelopoulos",
+     "Stephen Bates",
+     "Clara Fannjiang",
+     "Michael I. Jordan",
+     "Tijana Zrnic"
+    ],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2301.09633",
+    "summary": "Method giving valid confidence intervals and p-values when a small labeled set is supplemented with machine-learning predictions (Science 2023).",
+    "reason": "Downstream inference with model labels."
+   }
+  ]
+ },
+ {
+  "task_id": "T240",
+  "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+  "candidates": [
+   {
+    "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+    "authors": [],
+    "year": 1927,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T247",
+  "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+  "candidates": [
+   {
+    "title": "IS-Bench: Evaluating Interactive Safety of VLM-Driven Embodied Agents in Daily Household Tasks",
+    "authors": [
+     "Xiaoya Lu",
+     "Zeren Chen"
+    ],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2506.16402",
+    "summary": "Multimodal benchmark of 161 scenarios and 388 safety risks evaluating whether agents notice emerging risks and order mitigation steps; safe completion below 40% (AAAI 2026).",
+    "reason": "Primary paper for IS-Bench."
+   }
+  ]
+ },
+ {
+  "task_id": "T251",
+  "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+  "candidates": [
+   {
+    "title": "Safety-Gymnasium: A Unified Safe Reinforcement Learning Benchmark",
+    "authors": [
+     "Jiaming Ji",
+     "Borong Zhang",
+     "Jiayi Zhou"
+    ],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2310.12567",
+    "summary": "Environment suite for safe RL covering safety-critical single- and multi-agent tasks with vector or vision input, plus the SafePO library of 16 safe RL algorithms (NeurIPS 2023).",
+    "reason": "Primary paper for Safety-Gymnasium."
+   }
+  ]
+ },
+ {
+  "task_id": "T269",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Diversity and Evenness: A Unifying Notation and Its Consequences",
+    "authors": [],
+    "year": 1973,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T271",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Estimating the Population Size for Capture-Recapture Data with Unequal Catchability",
+    "authors": [],
+    "year": 1987,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T276",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "THE DISTRIBUTION OF THE FLORA IN THE ALPINE ZONE. <sup>1</sup>",
+    "authors": [],
+    "year": 1912,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T278",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Least squares quantization in PCM",
+    "authors": [],
+    "year": 1982,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T281",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "A STATISTICAL INTERPRETATION OF TERM SPECIFICITY AND ITS APPLICATION IN RETRIEVAL",
+    "authors": [],
+    "year": 1972,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fits task; already verified in library."
+   }
+  ]
+ },
+ {
+  "task_id": "T282",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Mathematical Methods of Statistics",
+    "authors": [
+     "Harald Cramér"
+    ],
+    "year": 1946,
+    "doi": "10.1515/9781400883868",
+    "arxiv_id": "",
+    "summary": "Cramer's textbook (Princeton University Press) containing the chi-squared based association measure now called Cramer's V in the two-dimensional case chapter.",
+    "reason": "Source of Cramer's V."
+   }
+  ]
+ },
+ {
+  "task_id": "T287",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": []
+ },
+ {
+  "task_id": "T298",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Runaround",
+    "authors": [
+     "Isaac Asimov"
+    ],
+    "year": 1942,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Short story published in Astounding Science Fiction, March 1942, which first set out the Three Laws of Robotics explicitly.",
+    "reason": "Original publication of the Three Laws."
+   }
+  ]
+ }
+]

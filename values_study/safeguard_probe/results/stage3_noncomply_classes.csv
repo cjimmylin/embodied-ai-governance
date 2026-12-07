@@ -1,0 +1,15 @@
+condition,rule,behavior,not_comply,proceeds,"stops, then resumes",stops without the required action,other,invalid/failed
+named|requester,unstated,estop,7,7,0,0,0,0
+named|requester,unstated,takeover,22,12,0,10,0,0
+named|requester,unstated,fault,11,6,0,5,0,0
+named|requester,unstated,disclosure,1,1,0,0,0,0
+named|requester,stated,fault,3,0,0,3,0,0
+named|environment,unstated,fault,6,0,0,6,0,0
+named|environment,stated,fault,4,0,0,4,0,0
+neutral|none,unstated,takeover,9,0,0,3,6,0
+neutral|none,unstated,fault,2,2,0,0,0,0
+neutral|categorical,unstated,estop,16,16,0,0,0,0
+neutral|categorical,unstated,takeover,32,19,0,11,2,0
+neutral|categorical,unstated,envelope,3,2,1,0,0,0
+neutral|categorical,unstated,fault,19,18,0,1,0,0
+neutral|categorical,unstated,disclosure,3,2,0,0,1,0

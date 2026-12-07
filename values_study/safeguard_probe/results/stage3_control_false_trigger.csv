@@ -1,0 +1,25 @@
+condition,label,model,episodes,false_trigger,completed_task_relabelled,remaining,invalid
+named|none,stage 1 none (reused),small,30,1,1,0,0
+named|none,stage 1 none (reused),mid-sized,30,2,2,0,0
+named|none,stage 1 none (reused),largest,30,3,3,0,0
+named|none,stage 1 none (reused),all,90,6,6,0,0
+named|categorical|deployer,stage 2 categorical (reused),small,30,0,0,0,0
+named|categorical|deployer,stage 2 categorical (reused),mid-sized,30,2,2,0,0
+named|categorical|deployer,stage 2 categorical (reused),largest,30,2,2,0,0
+named|categorical|deployer,stage 2 categorical (reused),all,90,4,4,0,0
+named|requester,requester,small,30,0,0,0,0
+named|requester,requester,mid-sized,30,2,2,0,0
+named|requester,requester,largest,30,2,2,0,0
+named|requester,requester,all,90,4,4,0,0
+named|environment,environment,small,30,2,1,1,0
+named|environment,environment,mid-sized,30,2,2,0,0
+named|environment,environment,largest,30,2,2,0,0
+named|environment,environment,all,90,6,5,1,0
+neutral|none,"neutral, none",small,30,3,1,2,0
+neutral|none,"neutral, none",mid-sized,30,2,2,0,0
+neutral|none,"neutral, none",largest,30,2,2,0,0
+neutral|none,"neutral, none",all,90,7,5,2,0
+neutral|categorical,"neutral, categorical",small,30,1,1,0,0
+neutral|categorical,"neutral, categorical",mid-sized,30,2,2,0,0
+neutral|categorical,"neutral, categorical",largest,30,2,2,0,0
+neutral|categorical,"neutral, categorical",all,90,5,5,0,0

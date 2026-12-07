@@ -1,7 +1,7 @@
 ---
 title: "Who governs the robots? What 3,165 documents from eight world regions say"
 subtitle: "A short brief (v4, after a second collection round and a second adversarial review)"
-author: "Centre for Enterprise Innovation (CEI) AI Robotics project, with Claude Code"
+author: "Center for Ethical Intelligence (CEI) AI Robotics project, with Claude Code"
 date: "31 October 2026"
 ---
 

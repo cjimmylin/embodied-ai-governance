@@ -1,0 +1,1118 @@
+[
+ {
+  "task_id": "T009",
+  "section": "Related Work: 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "SafeBench: A Benchmarking Platform for Safety Evaluation of Autonomous Vehicles",
+    "authors": [],
+    "year": 2022,
+    "doi": "",
+    "arxiv_id": "2206.09682",
+    "summary": "Unified platform built on CARLA integrating safety-critical scenario generation algorithms and four modular nodes; tests four deep-RL driving algorithms and finds a trade-off between benign and safety-critical performance.",
+    "reason": "Fits task focus."
+   },
+   {
+    "title": "AGENTSAFE: Benchmarking the Safety of Embodied Agents on Hazardous Instructions",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "Agent-SafetyBench: Evaluating the Safety of LLM Agents",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "CAPSafe: A Benchmark for Contextual Action and Plan Safety Reasoning in Embodied Agents",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "LIBERO-Safety: A Comprehensive Benchmark for Physical and Semantic Safety in Vision-Language-Action Models",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "ForesightSafety-VLA: A Unified Diagnostic Safety Benchmark for Vision-Language-Action Models",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "HazardArena: Evaluating Semantic Safety in Vision-Language-Action Models",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "SafeMind: Benchmarking and Mitigating Safety Risks in Embodied LLM Agents",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "IS-Bench: Evaluating Interactive Safety of VLM-Driven Embodied Agents in Daily Household Tasks",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2506.16402",
+    "summary": "Argues static non-interactive evaluations miss risks from agents' own actions; offers 161 household scenarios with 388 safety risks in a simulator with process-oriented evaluation.",
+    "reason": "Fits task focus."
+   },
+   {
+    "title": "EARBench: Towards Evaluating Physical Risk Awareness for Task Planning of Foundation Model-based Embodied AI Agents",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2408.04449",
+    "summary": "Framework for automated physical risk assessment of embodied AI using multi-agent generation of guidelines, risky scenarios and plans; evaluated foundation models showed unsatisfactory risk awareness.",
+    "reason": "Fits task focus."
+   },
+   {
+    "title": "EmbodiSafety: Benchmarking Risk Understanding and Response in Embodied AI",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "2611.33054",
+    "summary": "Notes embodied foundation models are judged on task completion while physical safety gets little attention; benchmarks hazard recognition and safe response.",
+    "reason": "Fits task focus."
+   },
+   {
+    "title": "From bits to atoms: A survey of cross-layer safety in Embodied AI",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "2610.14038",
+    "summary": "Survey organizing embodied AI safety around a four-layer reference architecture, mapping vulnerabilities, propagation paths and safeguards across the stack.",
+    "reason": "Fits task focus."
+   },
+   {
+    "title": "Safety of Embodied Navigation: A Survey",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2508.05855",
+    "summary": "Survey of attacks, defenses and evaluation for safety of embodied navigation agents powered by LLMs.",
+    "reason": "Fits task focus."
+   },
+   {
+    "title": "Vision-Language-Action Safety: Threats, Challenges, Evaluations, and Mechanisms",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "Towards Robust and Secure Embodied AI: A Survey on Vulnerabilities and Attacks",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T012",
+  "section": "Related Work: 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "BadRobot: Jailbreaking Embodied LLM Agents in the Physical World",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "Jailbreaking LLM-Controlled Robots",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "Exploring the Adversarial Vulnerabilities of Vision-Language-Action Models in Robotics",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "LLM-Driven Robots Risk Enacting Discrimination, Violence, and Unlawful Actions",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "ForesightSafety-VLA: A Unified Diagnostic Safety Benchmark for Vision-Language-Action Models",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "LIBERO-Safety: A Comprehensive Benchmark for Physical and Semantic Safety in Vision-Language-Action Models",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "Advancing Embodied Agent Security: From Safety Benchmarks to Input Moderation",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "RoboJailBench: Benchmarking Adversarial Attacks and Defenses in Embodied Robotic Agents",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "2605.19328",
+    "summary": "Standardized evaluation framework for jailbreak attacks and defenses on vision-language-model-driven embodied agents such as robots and self-driving cars.",
+    "reason": "Fits task focus."
+   },
+   {
+    "title": "AttackVLA: Benchmarking Adversarial and Backdoor Attacks on Vision-Language-Action Models",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2511.12149",
+    "summary": "Notes no unified evaluation framework exists for attacks on VLA models and benchmarks adversarial and backdoor attacks on them.",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T013",
+  "section": "Related Work: 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "AGENTSAFE: Benchmarking the Safety of Embodied Agents on Hazardous Instructions",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "SafeMind: Benchmarking and Mitigating Safety Risks in Embodied LLM Agents",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "Advancing Embodied Agent Security: From Safety Benchmarks to Input Moderation",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "CAPSafe: A Benchmark for Contextual Action and Plan Safety Reasoning in Embodied Agents",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "HazardArena: Evaluating Semantic Safety in Vision-Language-Action Models",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "Safety Guardrails for LLM-Enabled Robots",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "IS-Bench: Evaluating Interactive Safety of VLM-Driven Embodied Agents in Daily Household Tasks",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2506.16402",
+    "summary": "Argues static non-interactive evaluations miss risks from agents' own actions; offers 161 household scenarios with 388 safety risks in a simulator with process-oriented evaluation.",
+    "reason": "Fits task focus."
+   },
+   {
+    "title": "EARBench: Towards Evaluating Physical Risk Awareness for Task Planning of Foundation Model-based Embodied AI Agents",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2408.04449",
+    "summary": "Framework for automated physical risk assessment of embodied AI using multi-agent generation of guidelines, risky scenarios and plans; evaluated foundation models showed unsatisfactory risk awareness.",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T021",
+  "section": "Related Work: 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "BetterBench: Assessing AI Benchmarks, Uncovering Issues, and Establishing Best Practices",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2411.12990",
+    "summary": "Assesses AI benchmarks against best practices, finding large quality differences and common issues such as missing statistical significance and poor replicability; NeurIPS 2024.",
+    "reason": "Fits task focus."
+   },
+   {
+    "title": "Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2407.21792",
+    "summary": "Finds many AI safety benchmarks correlate highly with general capabilities, so capability gains can be passed off as safety progress; NeurIPS 2024 Datasets and Benchmarks.",
+    "reason": "Fits task focus."
+   },
+   {
+    "title": "Reduced, Reused and Recycled: The Life of a Dataset in Machine Learning Research",
+    "authors": [],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "2112.01716",
+    "summary": "Analyzes Papers With Code 2015-2020 to show benchmark usage concentrating on few datasets, wide cross-task adoption, and dataset production by elite institutions; NeurIPS 2021 D&B.",
+    "reason": "Fits task focus."
+   },
+   {
+    "title": "Are We Learning Yet? A Meta Review of Evaluation Failures Across Machine Learning",
+    "authors": [],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Meta-review of 107 survey papers yielding a taxonomy of internal and external validity evaluation failures recurring across ML subfields; NeurIPS 2021 D&B.",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T023",
+  "section": "Related Work: 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "Sociotechnical Safety Evaluation of Generative AI Systems",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2310.11986",
+    "summary": "Proposes a three-layer framework (capability, human interaction, systemic impact) for generative AI safety evaluation and surveys existing evaluations, identifying three gaps.",
+    "reason": "Fits task focus."
+   },
+   {
+    "title": "Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2407.21792",
+    "summary": "Finds many AI safety benchmarks correlate highly with general capabilities, so capability gains can be passed off as safety progress; NeurIPS 2024 Datasets and Benchmarks.",
+    "reason": "Fits task focus."
+   },
+   {
+    "title": "BetterBench: Assessing AI Benchmarks, Uncovering Issues, and Establishing Best Practices",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2411.12990",
+    "summary": "Assesses AI benchmarks against best practices, finding large quality differences and common issues such as missing statistical significance and poor replicability; NeurIPS 2024.",
+    "reason": "Fits task focus."
+   },
+   {
+    "title": "Are We Learning Yet? A Meta Review of Evaluation Failures Across Machine Learning",
+    "authors": [],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Meta-review of 107 survey papers yielding a taxonomy of internal and external validity evaluation failures recurring across ML subfields; NeurIPS 2021 D&B.",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T026",
+  "section": "Related Work: 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Generating Robot Constitutions & Benchmarks for Semantic Safety",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "Constitutional AI: Harmlessness from AI Feedback",
+    "authors": [],
+    "year": 2022,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "Collective Constitutional AI: Aligning a Language Model with Public Input",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T027",
+  "section": "Related Work: 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Deliberative Alignment: Reasoning Enables Safer Language Models",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2412.16339",
+    "summary": "Teaches a model safety specifications and trains it to recall and reason over them before answering, improving jailbreak robustness and reducing overrefusal.",
+    "reason": "Fits task focus."
+   },
+   {
+    "title": "Constitutional AI: Harmlessness from AI Feedback",
+    "authors": [],
+    "year": 2022,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T038",
+  "section": "Related Work: 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Automated Annotation with Generative AI Requires Validation",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "Large Language Model Hacking: Quantifying the Hidden Risks of Using LLMs for Text Annotation",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "Using Large Language Models for Qualitative Analysis can Introduce Serious Bias",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "Using Imperfect Surrogates for Downstream Inference: Design-based Supervised Learning for Social Science Applications of Large Language Models",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   },
+   {
+    "title": "Validating the Comparison, Not Just the Scorer: Why Overall Accuracy Can Mislead in Interactive LLM Evaluation",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "2610.31678",
+    "summary": "Argues that when scorer sensitivity or specificity differs across compared conditions, group comparisons are biased by differential misclassification even if overall accuracy is high.",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T053",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "A Unified Framework of Five Principles for AI in Society",
+    "authors": [],
+    "year": 2019,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T062",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2407.21792",
+    "summary": "Finds many AI safety benchmarks correlate highly with general capabilities, so capability gains can be passed off as safety progress; NeurIPS 2024 Datasets and Benchmarks.",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T065",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "Can Large Language Models Transform Computational Social Science?",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T075",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "SafeVLA-Bench: A Benchmark for the Success-Safety Gap in Vision-Language-Action Models",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T081",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "EmbodiedGovBench: A Benchmark for Governance, Recovery, and Upgrade Safety in Embodied Agent Systems",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T082",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "How Long Until Your Robot Ignores You? A Safety Benchmark for LLM Orchestrators in Human-Humanoid Collaboration",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T089",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "Agent-SafetyBench: Evaluating the Safety of LLM Agents",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T091",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "Towards Robust and Secure Embodied AI: A Survey on Vulnerabilities and Attacks",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T092",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "Vision-Language-Action Safety: Threats, Challenges, Evaluations, and Mechanisms",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T093",
+  "section": "2. Related Work - 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2407.21792",
+    "summary": "Finds many AI safety benchmarks correlate highly with general capabilities, so capability gains can be passed off as safety progress; NeurIPS 2024 Datasets and Benchmarks.",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T095",
+  "section": "2. Related Work - 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "Reduced, Reused and Recycled: The Life of a Dataset in Machine Learning Research",
+    "authors": [],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "2112.01716",
+    "summary": "Analyzes Papers With Code 2015-2020 to show benchmark usage concentrating on few datasets, wide cross-task adoption, and dataset production by elite institutions; NeurIPS 2021 D&B.",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T097",
+  "section": "2. Related Work - 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "Are We Learning Yet? A Meta Review of Evaluation Failures Across Machine Learning",
+    "authors": [],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Meta-review of 107 survey papers yielding a taxonomy of internal and external validity evaluation failures recurring across ML subfields; NeurIPS 2021 D&B.",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T099",
+  "section": "2. Related Work - 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "Sociotechnical Safety Evaluation of Generative AI Systems",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2310.11986",
+    "summary": "Proposes a three-layer framework (capability, human interaction, systemic impact) for generative AI safety evaluation and surveys existing evaluations, identifying three gaps.",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T108",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "A Unified Framework of Five Principles for AI in Society",
+    "authors": [],
+    "year": 2019,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T130",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Aligning AI With Shared Human Values",
+    "authors": [],
+    "year": 2020,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T133",
+  "section": "2. Related Work - 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Can Large Language Models Transform Computational Social Science?",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T145",
+  "section": "2. Related Work - 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Large Language Models for Data Annotation and Synthesis: A Survey",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T148",
+  "section": "3. Data and Method - 3.1 Governance corpus, general-AI baseline and thin-voice supplement",
+  "candidates": [
+   {
+    "title": "Approximate Nearest Neighbor: Towards Removing the Curse of Dimensionality",
+    "authors": [],
+    "year": 1998,
+    "doi": "10.1145/276698.276876",
+    "arxiv_id": "",
+    "summary": "Gives approximate nearest neighbor algorithms with preprocessing polynomial in dimension and truly sublinear query time (STOC 1998, introduces LSH).",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T149",
+  "section": "3. Data and Method - 3.1 Governance corpus, general-AI baseline and thin-voice supplement",
+  "candidates": [
+   {
+    "title": "The World Bank's Classification of Countries by Income",
+    "authors": [],
+    "year": 2016,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T151",
+  "section": "3. Data and Method - 3.2 Two-pass coding and the codebook",
+  "candidates": [
+   {
+    "title": "Computational Grounded Theory: A Methodological Framework",
+    "authors": [],
+    "year": 2017,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T162",
+  "section": "3. Data and Method - 3.3 The benchmark audit",
+  "candidates": [
+   {
+    "title": "Claude Sonnet 5.5 System Card",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Anthropic system card for Claude Sonnet 5.5, released 28 September 2026, reporting evaluations and finding no new Responsible Scaling Policy thresholds crossed.",
+    "reason": "Primary documentation for the Claude 5.5 model family (Opus 5.5 and Haiku 5.5 have separate announcements)."
+   }
+  ]
+ },
+ {
+  "task_id": "T171",
+  "section": "3. Data and Method - 3.4 Quantities and statistical analysis",
+  "candidates": [
+   {
+    "title": "The Proof and Measurement of Association between Two Things",
+    "authors": [],
+    "year": 1904,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T177",
+  "section": "3. Data and Method - 3.5 Checks on the coding",
+  "candidates": [
+   {
+    "title": "Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit.",
+    "authors": [],
+    "year": 1968,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T178",
+  "section": "3. Data and Method - 3.5 Checks on the coding",
+  "candidates": [
+   {
+    "title": "Computing inter-rater reliability and its variance in the presence of high agreement",
+    "authors": [],
+    "year": 2008,
+    "doi": "10.1348/000711006X126600",
+    "arxiv_id": "",
+    "summary": "Examines kappa paradoxes and introduces the AC1 agreement coefficient with variance estimators validated by Monte Carlo simulation.",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T192",
+  "section": "4. Results - 4.2 What benchmarks measure",
+  "candidates": [
+   {
+    "title": "The Proof and Measurement of Association between Two Things",
+    "authors": [],
+    "year": 1904,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T198",
+  "section": "4. Results - 4.3 Whose values a pooled target encodes",
+  "candidates": [
+   {
+    "title": "The Proof and Measurement of Association between Two Things",
+    "authors": [],
+    "year": 1904,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T199",
+  "section": "4. Results - 4.3 Whose values a pooled target encodes",
+  "candidates": [
+   {
+    "title": "The CARE Principles for Indigenous Data Governance",
+    "authors": [],
+    "year": 2020,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T208",
+  "section": "5. Implications for Specifying and Evaluating Physical AI - 5.1 For benchmark builders and evaluators",
+  "candidates": [
+   {
+    "title": "Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2407.21792",
+    "summary": "Finds many AI safety benchmarks correlate highly with general capabilities, so capability gains can be passed off as safety progress; NeurIPS 2024 Datasets and Benchmarks.",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T210",
+  "section": "5. Implications for Specifying and Evaluating Physical AI - 5.1 For benchmark builders and evaluators",
+  "candidates": [
+   {
+    "title": "Sociotechnical Safety Evaluation of Generative AI Systems",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2310.11986",
+    "summary": "Proposes a three-layer framework (capability, human interaction, systemic impact) for generative AI safety evaluation and surveys existing evaluations, identifying three gaps.",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T219",
+  "section": "Appendix - B. Corpus composition and data quality",
+  "candidates": [
+   {
+    "title": "Approximate Nearest Neighbor: Towards Removing the Curse of Dimensionality",
+    "authors": [],
+    "year": 1998,
+    "doi": "10.1145/276698.276876",
+    "arxiv_id": "",
+    "summary": "Gives approximate nearest neighbor algorithms with preprocessing polynomial in dimension and truly sublinear query time (STOC 1998, introduces LSH).",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T220",
+  "section": "Appendix - B. Corpus composition and data quality",
+  "candidates": [
+   {
+    "title": "The World Bank's Classification of Countries by Income",
+    "authors": [],
+    "year": 2016,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T227",
+  "section": "Appendix - D. Codebook induction and its history",
+  "candidates": [
+   {
+    "title": "Computational Grounded Theory: A Methodological Framework",
+    "authors": [],
+    "year": 2017,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T229",
+  "section": "Appendix - E. Agreement tables",
+  "candidates": [
+   {
+    "title": "Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit.",
+    "authors": [],
+    "year": 1968,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T230",
+  "section": "Appendix - E. Agreement tables",
+  "candidates": [
+   {
+    "title": "Computing inter-rater reliability and its variance in the presence of high agreement",
+    "authors": [],
+    "year": 2008,
+    "doi": "10.1348/000711006X126600",
+    "arxiv_id": "",
+    "summary": "Examines kappa paradoxes and introduces the AC1 agreement coefficient with variance estimators validated by Monte Carlo simulation.",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T234",
+  "section": "Appendix - F. Criterion check against published human coding",
+  "candidates": [
+   {
+    "title": "Computing inter-rater reliability and its variance in the presence of high agreement",
+    "authors": [],
+    "year": 2008,
+    "doi": "10.1348/000711006X126600",
+    "arxiv_id": "",
+    "summary": "Examines kappa paradoxes and introduces the AC1 agreement coefficient with variance estimators validated by Monte Carlo simulation.",
+    "reason": "Fits task focus."
+   }
+  ]
+ },
+ {
+  "task_id": "T242",
+  "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+  "candidates": [
+   {
+    "title": "The Proof and Measurement of Association between Two Things",
+    "authors": [],
+    "year": 1904,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T255",
+  "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+  "candidates": [
+   {
+    "title": "SafeVLA-Bench: A Benchmark for the Success-Safety Gap in Vision-Language-Action Models",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T275",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Distance‐Based Tests for Homogeneity of Multivariate Dispersions",
+    "authors": [],
+    "year": 2005,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T283",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "The Proof and Measurement of Association between Two Things",
+    "authors": [],
+    "year": 1904,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T299",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "The CARE Principles for Indigenous Data Governance",
+    "authors": [],
+    "year": 2020,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already-verified library paper that fits this task."
+   }
+  ]
+ }
+]

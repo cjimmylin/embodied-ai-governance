@@ -1,6 +1,6 @@
 ---
 title: "Governing machines that act in the world: a content analysis of embodied-AI governance documents from eight world regions"
-author: "Jimmy Lin (Centre for Enterprise Innovation) with the CEI regional collection teams; second-round collection, annotation and analysis carried out by AI agents (Claude) through Claude Code."
+author: "Jimmy Lin (Center for Ethical Intelligence) with the CEI regional collection teams; second-round collection, annotation and analysis carried out by AI agents (Claude) through Claude Code."
 date: "31 October 2026 (working paper, venue-agnostic)"
 ---
 
