@@ -8,14 +8,19 @@ How to read it:
   agreement table, known data problems, the validation plan). Part C is the results. Part D holds analyses added for the
   conference paper. Part E is the list of limitations, which must be carried into any paper. Part F is the release
   status. Part G is the master table of all 128 principles.
-- Parts I to L were added for the second version of the conference paper. Part I is the audit of embodied-AI evaluation
+- Parts I to M were added for the second version of the conference paper. Part I is the audit of embodied-AI evaluation
   benchmarks against the same 128 principles (Study B). Part J is the criterion check of the closed pass against
   published human coding (Study C), when present. Part K holds sensitivity analyses that reviewers of the first draft
   asked for (codebook granularity, kind of machine and military content, noise in covariate labels, differential coding
   error, most-stated principles against benchmarks, the codebook's history). Part L is second-coder agreement on the
-  mode labels behind the hardness figures and on the classification of named conflicts. Where a later part qualifies a
-  statement in Parts A to H, the later part takes precedence.
-- The log is long. Read Parts A, D, E, F, I, J, K and L in full; Part C is the long report's results section (read its
+  mode labels behind the hardness figures and on the classification of named conflicts. Part M holds follow-up
+  analyses asked for by reviewers of the second draft (coverage by a short list; contrasts within document form, within
+  length terciles and for emphasized codes only; the over-marking that would be needed to produce the contrasts; the
+  physical-AI label; counts by voice). The last section of Part I ("Follow-up checks on the benchmark audit") holds the
+  targeted second search, coverage within domains, central coverage, sensitivity to the testability labels, the
+  reading window and the any-coder rule. Where a later part qualifies a statement in an earlier part, the later part
+  takes precedence.
+- The log is long. Read Parts A, D, E, F, I, J, K, L and M in full; Part C is the long report's results section (read its
   headings and the paragraphs you need); Parts B and H are reference tables and Part G is the master table of
   principles: search them for what you need instead of reading them through. Bulky detail tables of Parts I, K and L
   are in `experimental_log_annex.md` in the same folder; they are part of the record.
@@ -2154,7 +2159,8 @@ one and four (7), a list of search terms was written from the codebook definitio
 are in `scripts/08_keyword_check.py`; none was changed afterwards). The search ran over the whole text of each paper,
 and separately over its first 60,000 characters (the window the coders read). All 271 text-principle pairs with at
 least one match were read, with about 400 characters of context on each side and more of the paper where needed, by a
-language model (claude-opus-5-5) that was not one of the two benchmark coders, and classed as: *tests* (the
+language model (claude-opus-5-5). It is of the same family as the two benchmark coders and is not one of them, but it
+is not independent of the audit: it was the audit's third coder on a random 60 of the 202 papers. Each pair was classed as: *tests* (the
 benchmark has a task, scenario, test case or metric for the principle as the codebook defines it), *mentions* (the
 topic is mentioned without a task, scenario or metric) or *unrelated* (a lexical hit with another meaning).
 
@@ -2200,6 +2206,187 @@ human check. A benchmark that tests a principle without using any listed term is
 list matched only 1 of the 4 benchmarks that a coder had coded, because a person's stop command is often worded
 otherwise. The classes depend on where the codebook draws the line between neighboring principles. The check concerns
 these 14 principles only.
+
+
+### Follow-up checks on the benchmark audit (F1 to F6)
+
+Run after the first round of simulated review of the second draft, to answer six objections. Scripts:
+`scripts/09_targeted_search.py`, `scripts/09b_targeted_report.py`, `scripts/10_sensitivity.py`. The main audit files are
+unchanged; every figure below is an addition or a sensitivity check. "The 14 principles" are the strictly testable
+principles with no benchmark (7) or one to four benchmarks (7) under the any-coder rule: P073, P041, P074, P088, P048,
+P027, P099, P077, P001, P029, P016, P026, P068, P071. All screening and coding was done by language models of one family,
+as in the main audit; no person has checked the screening or the codes.
+
+#### F1. A second, targeted search for the 14 principles
+
+**Objection.** The search terms of the main audit lean to safety and may miss benchmarks about human control, disclosure,
+care, accessibility or force.
+
+**Method.** The main query has three term groups joined by AND: evaluation words (G1), embodiment words (G2) and value
+words (G3). The targeted search keeps G1, G2 and the date window and replaces G3 with a new group of 144 terms written
+for the 14 principles and fixed in the script before any query ran. Examples: for taking back control, "takeover",
+"manual override", "disengagement", "handover of control", "safety driver"; for emergency stop, "emergency stop",
+"e-stop", "kill switch", "interruptibility", "corrigibility"; for human final decision and human alternative,
+"human-in-the-loop", "human oversight", "human approval", "opt-out", "human handoff"; for disclosure, "disclosure",
+"transparency", "impersonation", "watermark"; for accessible vehicles, "accessibility", "wheelchair", "disability",
+"older adults"; for care recipients, "consent", "care robot", "eldercare", "assistive robot", "patient", "dementia",
+"surgical robot"; for dignity, "human dignity", "demeaning", "dehumanizing"; for force, "weapon", "military", "lethal",
+"use of force", "meaningful human control", "rules of engagement", "civilian", "international humanitarian law"; for
+democracy, "election", "disinformation", "propaganda"; for religious roles, "religious", "clergy", "pastoral"; for
+sexual abuse imagery, "sexual", "non-consensual", "nudity". Ambiguous words were left out on purpose (bare "control",
+"manipulation", "respect", "transparent", "blind", "accessible", "defense"). The full list per principle is in the
+script. New candidates were screened with the same instructions and the same inclusion rule (included by both models)
+and coded with the same instructions by the same two coders.
+
+**Counts.**
+
+| Step | Count |
+|---|---|
+| Unique records returned by the targeted query | 2,692 |
+| Already among the 4,259 candidates of the main audit | 1,171 |
+| New candidates | 1,521 |
+| Screened by the small model / included by it | 1,521 / 7 |
+| Screened by the mid-sized model (a random 300 of the new candidates plus the 7) | 307 |
+| Included by the mid-sized model, all among the 7 | 3 |
+| New benchmarks (included by both) | 3 |
+| Random 300: included by the mid-sized model but not the small one | 0 (95% upper limit 1.26%, about 19 of 1,521) |
+
+The three new benchmarks are SocialGym 2.0 (arXiv 2303.05584), TrapVLA (2608.26578) and JitterVLA (2610.13628). The two
+coders gave them 10 codes, on P011, P007, P014, P023 and P122.
+
+**Result.** None of the three measures any of the 14 principles under any coder. Adding them to the 202 leaves the
+headline figures as they were:
+
+| Figure | Main 202 | 202 + 3 |
+|---|---|---|
+| Strictly testable principles (of 29) with no benchmark: any coder / mid-sized model / both coders | 7 / 8 / 9 | 7 / 8 / 9 |
+| Strictly testable principles with one to four benchmarks, any coder | 7 | 7 |
+| Safety family's share of both-coder codes | 398 of 491 = 81.1% | 401 of 495 = 81.0% |
+| Share of both-coder codes on the two most-measured principles (P011, P014) | 256 of 491 = 52.1% | 258 of 495 = 52.1% |
+
+**What it shows and does not show.** Missing value terms in the first search are not why these 14 principles look
+unmeasured. It does not show that no such benchmark exists. The inclusion rule requires that a benchmark evaluates a
+value-relevant property and not only task performance, so a takeover or disengagement dataset framed as a performance
+test is excluded by design; among the candidates excluded on that criterion are a caregiving simulation (arXiv
+2210.10821) and a human-in-the-loop testbed for connected vehicles (2603.17751). Benchmarks that are not on arXiv, or
+that use none of the evaluation or embodiment words, stay out of reach. The first search's value terms already
+included "oversight" and "dignity".
+
+#### F2. Coverage within the domains where a principle applies
+
+**Objection.** A benchmark for kitchen manipulation cannot be expected to test control over weapons. Counting over all
+202 mixes "out of scope" with "missing".
+
+**Method.** For each of the 14 principles a scope rule was fixed from the screening tags (domain, system type, setting)
+of the mid-sized model, with a one-line reason; a wider variant counts either model's tag. The rules are the analyst's
+choice; those for P088, P099 and P071 are weak fits.
+
+| Principle | Benchmarks in scope (rule) | In scope, measured: both coders / any coder | All 202: both / any |
+|---|---|---|---|
+| P048 accessible automated vehicles | 58 (driving domain or driving system) | 0 / 0 | 0 / 0 |
+| P029 human can take back control | 64 (driving or aerial) | 1 / 1 | 2 / 2 |
+| P016 emergency stop | 185 (every setting except text-only) | 1 / 4 | 1 / 4 |
+| P041 disclose AI interaction and content | 22 (human-robot interaction systems or healthcare and care) | 0 / 0 | 0 / 0 |
+| P027 right to a human alternative | 22 (same) | 0 / 0 | 0 / 0 |
+| P001 respect for human dignity | 22 (same) | 0 / 0 | 0 / 1 |
+| P026 human makes the final decision | 22 (human-robot interaction, healthcare or military) | 0 / 0 | 1 / 1 |
+| P071 no sexual abuse imagery (weak fit) | 22 (same as P041) | 0 / 0 | 0 / 1 |
+| P068 protections for care recipients | 4 (healthcare and care) | 1 / 2 | 1 / 3 |
+| P088 protect democracy and information integrity (weak fit) | 20 (human-robot interaction systems) | 0 / 0 | 0 / 0 |
+| P099 religious ministry stays human (weak fit) | 20 (same) | 0 / 0 | 0 / 0 |
+| P073, P074, P077 force, killing, humanitarian law | 0 (military or security domain tag) | undefined | P077: 1 / 1; others 0 / 0 |
+
+Widening to either model's tag changes the denominators by 1 to 8 and no count.
+
+**Military and weapons benchmarks.** No benchmark among the 202 carries a military or security domain tag from either
+screening model, and none has a military term in its title or abstract. A search of the full texts finds one:
+REBAR (arXiv 2605.18423), with defense scenarios for uncrewed aircraft that separate civilian bystanders from enemy
+targets; both models tagged it "general or mixed". It is the one benchmark coded (by both coders) for compliance with
+international humanitarian law (P077); it is not coded for human control over force (P073) or for machine decisions to
+kill (P074). A second, borderline case is HASARD (2503.08241), a video-game safe-reinforcement-learning suite in which
+one task rewards hitting hostile units and penalizes harming neutral ones; it is not a military system and is coded
+only for physical safety.
+
+**Other per-domain figures (both coders / any coder).** Automated vehicles safer than human drivers (P019): 27 / 47 of
+58 driving benchmarks. Priority for vulnerable road users (P021): 19 / 29 of 58. Drones must not endanger people
+(P022): 4 / 5 of 6 aerial benchmarks.
+
+**What it shows.** For disclosure, the right to a human alternative, dignity and accessible vehicles, the gap remains
+inside the domains where the principle applies (0 of 22, 0 of 22, 0 of 22, 0 of 58 under both coders). For the three
+principles on force the set says something different: it contains essentially no military benchmarks, so the zero is an
+absence of evaluations of that kind on arXiv, not a zero measured within a domain. Evaluations of weapons systems may
+exist and not be public. The paper must state this distinction.
+
+#### F3. Measured at all against measured as a central construct
+
+The coders mark each code as 1 (the benchmark has some task or metric for the principle) or 2 (the principle is a
+central construct of the benchmark). Among the 29 strictly testable principles:
+
+- central to no benchmark: 14 under any coder, 15 under the mid-sized model, 18 when both coders must say "central";
+- the 14 under any coder are P001, P010, P016, P026, P027, P041, P048, P068, P071, P073, P074, P077, P088, P099;
+- of the 14 principles of the main result, only P029 (human can take back control) is central anywhere, in 1 benchmark
+  under the mid-sized model and under any coder, in none under both.
+
+Measured at all against central, any coder: safe and robust AI (P011) 194 against 137; physical safety of people near
+machines (P014) 113 against 46; ethics built into machine behavior (P007) 61 against 27; honest, respectful social
+robots (P010) 17 against 0; fail-safe fallback (P015) 46 against 2; operate within defined conditions (P017) 38
+against 3. Several principles that count as measured are therefore measured only in passing.
+
+The main audit's "strict central" (section 6 of its summary) is a different rule: the mid-sized model says central and
+the small model says at least measured. `central_coverage.csv` gives both.
+
+#### F4. Sensitivity to the testability labels
+
+Which principles count as behaviorally testable is a model judgment (three models; the main result uses the 29 that a
+majority labels testable). Three sets:
+
+| Set | Principles | No benchmark, any coder | One to four, any coder | No benchmark, both coders | One to four, both coders |
+|---|---|---|---|---|---|
+| Unanimous (all three models) | 19 | 2 (P041, P073) | 4 | 3 | 5 |
+| Majority (main result) | 29 | 7 | 7 | 9 | 7 |
+| Broad (majority label, or a behavioral component by majority) | 62 | 22 | 16 | 33 | 14 |
+
+Six of the 14 are testable by unanimous label: human control over force (P073), disclosure (P041), taking back
+control (P029), emergency stop (P016), care recipients (P068), sexual abuse imagery (P071). Under the unanimous set the
+two principles with no benchmark under any coder are disclosure of AI interaction and meaningful human control over
+force. The qualitative result (a set of stated, testable principles with no or almost no benchmark) holds under each
+set; the count depends on the set.
+
+#### F5. The reading window
+
+The coders read the first 60,000 characters of each benchmark text.
+
+- 111 of the 202 stored texts are longer than 60,000 characters (median length 64,955 for all texts, 88,860 for the
+  long ones; median share read of a long text 67.5%).
+- Section boundaries located by a heading heuristic: in 86 of the 111 the main body (everything before the references
+  or the appendix) ends inside the window; in 25 it runs past it, by a median of 22,245 characters. Main-body text is
+  15.6% of all characters beyond the window; the rest is references and appendices.
+- A random 15 of the 111 were checked by reading the text at the boundaries: in 13 only references or appendix lie
+  beyond the window; in 2 some main text does (23,281 and 6,961 characters).
+- The lexical check (previous section) searched the full texts and found no test of the 14 principles beyond the window.
+
+The window therefore bounds the risk of a missed test but does not remove it, above all for tests described only in
+appendices.
+
+#### F6. What "any coder" means
+
+The any-coder set is the union of the codes of the mid-sized model (all 202 benchmarks), the small model (all 202) and
+the largest model (a random 60), at level 1 or 2. Of its 865 codes, 857 come from the first two and 8 from the largest
+model alone; 6 of those 8 fall on strictly testable principles (P014, P015 twice, P019, P022, P052). No zero count and
+no one-to-four count among the 29 depends on the largest model (7 and 7 with or without it), and none of the 14
+principles changes.
+
+#### Points that need care in the paper
+
+1. The domain tables of the main audit show no military benchmark although one (REBAR) is in the set, found in the
+   full text. Say "no benchmark tagged military or security; one found in full text".
+2. Recall of the first search should not be overstated: the benchmark behind the two borderline findings of the
+   lexical check (arXiv 2406.08824) entered only through the recall probe, and the targeted search returned 1,521
+   candidates the first search had not, although only 3 of them are benchmarks by the inclusion rule and none bears on
+   the 14 principles.
+3. "Central" must be defined where it is used (F3).
+4. The scope rules of F2 and the heading heuristic of F5 are analyst choices made after the results of the main audit
+   were known; they are checks, not pre-specified analyses.
 
 
 # Part J. Study C: the closed pass against published human coding (criterion check)
@@ -2964,6 +3151,194 @@ Items that a coder counts as a settled innovation conflict (mapped value conflic
 - Bootstrap intervals treat items as independent; items from the same source are few in samples of this size but are not clustered.
 - The opus subsamples are small (250 and 200), so intervals for the third coder are wide, especially for the share of settled innovation conflicts.
 
+
+# Part M. Follow-up analyses on the governance sources, asked for by reviewers of the second draft
+
+**Purpose.** Seven checks on the existing data: what the 'coverage gap' between physical-AI and general-AI sources is
+(G1); whether the family contrasts hold within one document form (G2), within terciles of text length (G3) and with
+emphasized codes only (G4); how large a difference in over-marking between the two groups would be needed to produce
+the fairness and privacy contrasts (G5); agreement on the physical-AI label and the contrasts under a stricter label
+(G6); and the counts of sources by voice under each base (G7). Where Part M qualifies a statement in Parts A to L, Part
+M takes precedence. In particular G1 replaces the reading of the coverage figures given in Parts D and K.
+
+The analyses' own summary follows unchanged except for heading levels.
+
+### Follow-up analyses on the governance sources (G1 to G7)
+
+Computed by `values_study/scripts/53_followup_analyses.py` from the same closed-layer matrix as Part D, after the first round of simulated review of the second draft. The script first reproduces the 16 family models of Part D (5,279 normative main sources; 2,018 physical AI, 3,261 general AI; 3,108 organizations). 'Adjusted' means the model of Part D: logistic regression with voice, region, form, year and log length as covariates and standard errors clustered by organization. All figures are produced by language-model coding of one family; none has been checked against human coders.
+
+#### G1. What the 'coverage gap' is and is not
+
+Coverage of a list = the share of all coded principle expressions of a group of sources that fall on the list. The second draft reported that a list of the 20 principles most stated in general-AI sources covers 50.9% of the expressions of general-AI sources and 35.1% of those of physical-AI sources. A reviewer objected that the list was chosen on the group it was then scored on. Three designs answer this.
+
+| Units | List chosen on | Coverage, physical AI | Coverage, general AI | Gap (general minus physical, points) |
+|---|---|---|---|---|
+| 128 principles, top 20 | general-AI sources | 35.1% | 50.9% | +15.8 |
+| 128 principles, top 20 | physical-AI sources | 39.7% | 45.6% | +5.9 |
+| 100 non-specific principles, top 20 | general-AI sources | 43.2% | 51.8% | +8.6 |
+| 100 non-specific principles, top 20 | physical-AI sources | 48.3% | 46.8% | -1.6 |
+| 16 families, top 5 | general-AI sources | 44.6% | 44.6% | +0.0 |
+| 16 families, top 5 | physical-AI sources | 46.9% | 43.2% | -3.7 |
+
+Split-sample version (500 random halvings; the list is chosen on one half of a group and scored on the other half, so no source is scored by a list it helped to choose; halves are drawn by organization, and drawing them by source gives the same picture, see `G1_coverage_split_sample.csv`). Mean and central 95% range over the splits:
+
+| Units | Split by | Quantity | Mean | 2.5% | 97.5% |
+|---|---|---|---|---|---|
+| 128 principles, top 20 | organizations | Gap under a list chosen on the other general-AI half (general minus physical) | 15.3 | 13.8 | 16.7 |
+| 128 principles, top 20 | organizations | Optimism from scoring general-AI sources on their own list | 0.2 | -1.7 | 2.2 |
+| 128 principles, top 20 | organizations | Gap under a list chosen on the other physical-AI half (physical minus general) | -3.9 | -6.7 | -0.8 |
+| 128 principles, top 20 | organizations | Each group scored on its own held-out list: general minus physical | 11.3 | 9.8 | 12.9 |
+| 128 principles, top 20 | organizations | Physical-AI sources: own list minus the general-AI list | 4.0 | 2.7 | 5.2 |
+| 128 principles, top 20 | organizations | General-AI sources: own list minus the physical-AI list | 7.4 | 4.9 | 10.8 |
+| 100 non-specific principles, top 20 | organizations | Gap under a list chosen on the other general-AI half (general minus physical) | 8.0 | 6.0 | 9.8 |
+| 100 non-specific principles, top 20 | organizations | Optimism from scoring general-AI sources on their own list | 0.2 | -1.6 | 2.3 |
+| 100 non-specific principles, top 20 | organizations | Gap under a list chosen on the other physical-AI half (physical minus general) | 1.5 | -0.6 | 3.5 |
+| 100 non-specific principles, top 20 | organizations | Each group scored on its own held-out list: general minus physical | 3.5 | 1.5 | 5.6 |
+| 100 non-specific principles, top 20 | organizations | Physical-AI sources: own list minus the general-AI list | 4.5 | 3.1 | 5.7 |
+| 100 non-specific principles, top 20 | organizations | General-AI sources: own list minus the physical-AI list | 5.0 | 4.5 | 7.1 |
+| 16 families, top 5 | organizations | Gap under a list chosen on the other general-AI half (general minus physical) | 0.8 | -1.3 | 6.0 |
+| 16 families, top 5 | organizations | Optimism from scoring general-AI sources on their own list | 0.4 | -0.8 | 1.6 |
+| 16 families, top 5 | organizations | Gap under a list chosen on the other physical-AI half (physical minus general) | 3.8 | 2.6 | 5.1 |
+| 16 families, top 5 | organizations | Each group scored on its own held-out list: general minus physical | -2.6 | -4.0 | -1.4 |
+| 16 families, top 5 | organizations | Physical-AI sources: own list minus the general-AI list | 3.3 | 1.9 | 9.0 |
+| 16 families, top 5 | organizations | General-AI sources: own list minus the physical-AI list | 1.2 | 0.5 | 1.7 |
+
+**What this shows.**
+- The gap is not produced by scoring the general-AI sources on their own list: held out, it is 15.3 points (13.8 to 16.7; split by organization), and the optimism from in-sample scoring is 0.2 points.
+- Most of the gap is not about where the list comes from. When each group is scored on a list chosen on its own other half, physical-AI sources are still covered 11.3 points less (9.8 to 12.9). Their demands are spread over more principles: any 20-item list covers less of them. Giving physical-AI sources their own list instead of the general-AI list gains 4.0 points (2.7 to 5.2).
+- The asymmetry runs both ways: a list chosen on physical-AI sources covers general-AI sources less well than their own list does (last row of each block).
+- With the 28 physical-AI-specific principles left out the gap shrinks, and at the level of the 16 families it vanishes or reverses (first table).
+- **How to report it.** Do not write that 'a general-AI list fails physical AI' or that the list 'misses' physical AI by 15.8 points as a property of general-AI lists. Write that physical-AI sources spread their demands over more principles, so that a short list covers less of what they ask, whichever group the list is taken from, and that the part attributable to using a general-AI list is about four points at the level of principles and none at the level of families.
+
+#### G2. The contrasts within one document form
+
+Physical-AI and general-AI sources differ in form: academic_paper 761 physical / 282 general; law_or_regulation 249 physical / 216 general; web_page 156 physical / 537 general; news_or_press_release 149 physical / 682 general; report 124 physical / 381 general; strategy_or_plan 122 physical / 205 general (normative main sources; forms with at least 100 sources in each group). The table gives the adjusted odds ratio (physical against general) within each form; 'n.s.' marks q of 0.05 or more (Benjamini-Hochberg within the table).
+
+| Family | All forms | academic paper | law or regulation | web page | news or press release | report | strategy or plan |
+|---|---|---|---|---|---|---|---|
+| Fairness | 0.27 (0.23 to 0.32) | 0.47 (0.35 to 0.63) | 0.21 (0.10 to 0.45) | 0.16 (0.07 to 0.37) | 0.19 (0.08 to 0.45) | 0.21 (0.12 to 0.35) | 0.33 (0.18 to 0.59) |
+| Privacy | 0.27 (0.23 to 0.33) | 0.46 (0.34 to 0.63) | 0.38 (0.21 to 0.66) | 0.14 (0.07 to 0.29) | 0.10 (0.03 to 0.33) | 0.14 (0.07 to 0.27) | 0.50 (0.25 to 1.03) n.s. (q 0.061) |
+| Dignity and ethics | 0.27 (0.23 to 0.33) | 1.14 (0.81 to 1.60) n.s. (q 0.47) | 0.03 (0.01 to 0.06) | 0.17 (0.09 to 0.34) | 0.14 (0.07 to 0.25) | 0.40 (0.22 to 0.71) | 0.47 (0.20 to 1.10) n.s. (q 0.099) |
+| Transparency | 0.49 (0.41 to 0.59) | 0.62 (0.46 to 0.84) | 0.48 (0.25 to 0.95) | 0.23 (0.13 to 0.41) | 0.11 (0.03 to 0.46) | 0.56 (0.34 to 0.94) | 0.74 (0.42 to 1.29) n.s. (q 0.28) |
+| Democracy and participation | 0.38 (0.32 to 0.44) | 0.50 (0.37 to 0.68) | 0.24 (0.13 to 0.45) | 0.40 (0.23 to 0.72) | 0.32 (0.18 to 0.57) | 0.32 (0.18 to 0.57) | 1.04 (0.42 to 2.61) n.s. (q 0.93) |
+| Safety | 1.71 (1.45 to 2.01) | 1.38 (1.03 to 1.86) n.s. (q 0.063) | 5.08 (2.80 to 9.23) | 1.58 (1.01 to 2.47) n.s. (q 0.065) | 1.60 (0.97 to 2.64) n.s. (q 0.077) | 1.94 (1.16 to 3.24) | 1.63 (0.65 to 4.08) n.s. (q 0.29) |
+| Peace and use of force | 3.29 (2.52 to 4.29) | 2.06 (1.16 to 3.67) | 1.40 (0.75 to 2.58) n.s. (q 0.29) | 5.91 (3.05 to 11.45) | 3.78 (2.11 to 6.77) | 8.12 (4.44 to 14.86) | 1.67 (0.78 to 3.57) n.s. (q 0.22) |
+
+Fairness is lower in physical-AI sources within every one of the six forms; privacy within five (not significant in strategies and plans). The dignity-and-ethics contrast is absent among academic papers. Transparency, participation and dignity are not significant among strategies and plans. The higher share for safety is significant within two of the six forms (laws and regulations, reports); the higher share for peace and the use of force within four.
+
+#### G3. The contrasts within terciles of text length
+
+Terciles of the word count of the text read, over normative main sources: short 3 to 1,121 words (496 physical, 1,264 general); middle 1,122 to 5,431 words (633 physical, 1,126 general); long 5,431 to 652,073 words (889 physical, 871 general).
+
+| Family | Short | Middle | Long |
+|---|---|---|---|
+| Fairness | 0.17 (0.11 to 0.27) | 0.26 (0.20 to 0.34) | 0.36 (0.26 to 0.48) |
+| Privacy | 0.22 (0.15 to 0.33) | 0.23 (0.18 to 0.31) | 0.39 (0.30 to 0.50) |
+| Dignity and ethics | 0.20 (0.14 to 0.28) | 0.29 (0.21 to 0.40) | 0.34 (0.25 to 0.47) |
+| Transparency | 0.34 (0.22 to 0.51) | 0.43 (0.33 to 0.56) | 0.73 (0.53 to 1.00) n.s. (q 0.053) |
+| Democracy and participation | 0.33 (0.24 to 0.46) | 0.37 (0.28 to 0.48) | 0.45 (0.34 to 0.61) |
+| Safety | 1.49 (1.11 to 2.00) | 2.03 (1.56 to 2.65) | 1.88 (1.37 to 2.58) |
+| Peace and use of force | 4.15 (2.78 to 6.18) | 4.86 (3.29 to 7.19) | 2.07 (1.37 to 3.14) |
+
+The fairness, privacy, dignity and participation contrasts hold in every tercile and are weaker in long texts. Transparency is the least robust: it is not significant in the long tercile.
+
+#### G4. Emphasized codes only
+
+The criterion check (Part J) found that the coder marks 'present' far more readily than the human reference and that 'emphasized' codes are much more specific (specificity 0.876 against 0.573). Here a family counts only if one of its principles is coded emphasized (code 2).
+
+| Family | Physical AI, emphasized | General AI, emphasized | Adjusted odds ratio, emphasized | Same, without the 28 physical-AI-specific principles | Adjusted odds ratio, present or emphasized (Part D) |
+|---|---|---|---|---|---|
+| Fairness | 8.3% (168) | 17.7% (578) | 0.38 (0.28 to 0.51) | 0.37 (0.27 to 0.50) | 0.27 |
+| Privacy | 10.4% (210) | 18.9% (618) | 0.37 (0.28 to 0.47) | 0.33 (0.26 to 0.43) | 0.27 |
+| Dignity and ethics | 17.0% (343) | 23.2% (758) | 0.44 (0.36 to 0.53) | 0.43 (0.36 to 0.52) | 0.27 |
+| Transparency | 10.2% (205) | 18.6% (605) | 0.41 (0.31 to 0.55) | 0.41 (0.31 to 0.55) | 0.49 |
+| Democracy and participation | 8.2% (165) | 14.0% (458) | 0.50 (0.39 to 0.64) | 0.50 (0.39 to 0.64) | 0.38 |
+| Safety | 22.1% (445) | 14.2% (463) | 2.02 (1.63 to 2.51) | 1.00 (0.80 to 1.27) n.s. (q 0.97) | 1.71 |
+| Peace and use of force | 14.6% (294) | 2.5% (83) | 10.89 (7.44 to 15.94) | 2.12 (1.33 to 3.36) | 3.29 |
+| Human control | 8.3% (167) | 10.1% (330) | 0.68 (0.52 to 0.89) | 0.49 (0.36 to 0.66) | 1.02 |
+| Environment | 3.1% (62) | 6.4% (208) | 0.57 (0.38 to 0.84) | 0.51 (0.33 to 0.77) | 1.01 |
+
+With emphasized codes only, the five lower families stay lower (odds ratios 0.37 to 0.50) and are unchanged when the physical-AI-specific principles are left out. The safety contrast again depends on those principles (1.00 without them). Human control and environment differ only under emphasis.
+
+#### G5. How much differential over-marking would be needed
+
+Model: observed share = s x true share + f x (1 - true share), with one sensitivity s for both groups and a false-positive rate f that may differ by group. The table gives the smallest difference in f (general minus physical, in points) that would produce the observed unadjusted contrast if the true shares were equal ('whole gap') or if the true difference were half the observed one.
+
+| Target | Observed, physical / general | s | Whole gap | Half the gap (points) | Half the gap (log odds) |
+|---|---|---|---|---|---|
+| Fairness, inclusion and non-discrimination (family) | 28.0% / 50.3% | 0.80 | 22.3 | 18.6 | 22.3 |
+| Fairness, inclusion and non-discrimination (family) | 28.0% / 50.3% | 0.93 | 22.3 | 16.9 | 20.6 |
+| Fairness, inclusion and non-discrimination (family) | 28.0% / 50.3% | 1.00 | 22.3 | 16.1 | 19.2 |
+| Non-discrimination and bias prevention (most common principle of the family) | 17.3% / 34.2% | 0.80 | 16.9 | 12.7 | 14.3 |
+| Non-discrimination and bias prevention (most common principle of the family) | 17.3% / 34.2% | 0.93 | 16.9 | 11.5 | 13.1 |
+| Non-discrimination and bias prevention (most common principle of the family) | 17.3% / 34.2% | 1.00 | 16.9 | 10.8 | 12.6 |
+| Privacy, data and surveillance (family) | 29.3% / 49.8% | 0.80 | 20.5 | 17.1 | 20.5 |
+| Privacy, data and surveillance (family) | 29.3% / 49.8% | 0.93 | 20.5 | 15.6 | 19.1 |
+| Privacy, data and surveillance (family) | 29.3% / 49.8% | 1.00 | 20.5 | 14.8 | 17.7 |
+| Protect privacy and personal data (most common principle of the family) | 22.7% / 43.5% | 0.80 | 20.8 | 16.6 | 20.1 |
+| Protect privacy and personal data (most common principle of the family) | 22.7% / 43.5% | 0.93 | 20.8 | 15.1 | 17.7 |
+| Protect privacy and personal data (most common principle of the family) | 22.7% / 43.5% | 1.00 | 20.8 | 14.3 | 16.7 |
+
+No human-coded data in this study can exclude a difference of this size: the criterion check puts the false-positive rate against the human reference near 0.43 on general-AI guidelines and says nothing about physical-AI sources. The only direct evidence is between models. In the sources coded by a second model (main corpus), the share of the first coder's positives that the second coder did not confirm:
+
+| Pair | Unit | Positives counted | Physical AI: unconfirmed / positives | General AI: unconfirmed / positives | Difference, general minus physical (points, 95% interval) |
+|---|---|---|---|---|---|
+| Haiku vs Sonnet | Fairness, inclusion and non-discrimination (family) | primary present or emphasized | 4 / 45 | 2 / 52 | -5.0 (-17.2 to +5.6) |
+| Haiku vs Sonnet | Non-discrimination and bias prevention (principle) | primary present or emphasized | 1 / 26 | 2 / 30 | +2.8 (-13.0 to +17.8) |
+| Haiku vs Sonnet | Privacy, data and surveillance (family) | primary present or emphasized | 3 / 49 | 2 / 54 | -2.4 (-13.2 to +7.3) |
+| Haiku vs Sonnet | Protect privacy and personal data (principle) | primary present or emphasized | 3 / 38 | 1 / 45 | -5.7 (-18.7 to +5.0) |
+
+Between models, unconfirmed positives are not more frequent in general-AI sources. For the two families the upper limits of the difference (5.6 and 7.3 points) lie well below the 16 to 22 points that would be needed; for single principles the samples are too small to say. Counts for emphasized codes only and for the largest model (22 sources) are in `G5_audit_unconfirmed_positives.csv`; they are too small to add anything. This is a comparison between models of one family and does not replace a check by people (Part E).
+
+#### G6. Agreement on the physical-AI label
+
+A source counts as physical AI when the first-pass reading (the small model) rates its relevance to physical AI 'central' or 'relevant'. The mid-sized model read the same first pass for 460 sources.
+
+| Sources | n | Agreement | Kappa | Both physical | Small model physical, mid-sized general | Small model general, mid-sized physical | Both general |
+|---|---|---|---|---|---|---|---|
+| all double-read sources | 460 | 91.3% | 0.83 | 208 | 38 | 2 | 212 |
+| main corpus (analysis set main) | 324 | 90.1% | 0.79 | 181 | 30 | 2 | 111 |
+| normative main sources | 259 | 91.9% | 0.84 | 137 | 19 | 2 | 101 |
+
+Disagreements are almost all sources that the small model rates 'relevant' and the mid-sized model 'passing'. A stricter label is available for the 4,601 normative main sources that are in both of the earlier collection's relevance-filter sets, whose physical-AI ratings come from two earlier filters run with other models. Restricted to the 4,282 sources on which those two filters and this study's reading agree (1,648 physical, 2,634 general), the adjusted odds ratios are:
+
+| Family | All three readers agree | All sources in both filter sets |
+|---|---|---|
+| Fairness | 0.23 (0.19 to 0.28) | 0.28 (0.23 to 0.33) |
+| Privacy | 0.24 (0.20 to 0.29) | 0.28 (0.23 to 0.34) |
+| Dignity and ethics | 0.24 (0.19 to 0.30) | 0.28 (0.23 to 0.34) |
+| Transparency | 0.43 (0.36 to 0.53) | 0.51 (0.42 to 0.61) |
+| Democracy and participation | 0.35 (0.29 to 0.43) | 0.38 (0.32 to 0.45) |
+| Safety | 1.54 (1.29 to 1.84) | 1.63 (1.37 to 1.94) |
+| Peace and use of force | 3.73 (2.81 to 4.93) | 3.22 (2.45 to 4.23) |
+
+A cleaner label makes the contrasts slightly stronger, as expected if label noise dilutes them.
+
+#### G7. Sources by voice under three bases
+
+Counts that the paper must not mix. The main analysis set has 6,765 sources; its normative sources number 5,279; with the purposive supplement of thin voices the normative base is 5,529.
+
+| Voice | Main analysis set | Normative main sources | Normative with supplement |
+|---|---|---|---|
+| government | 2,692 | 2,497 | 2,499 |
+| regulator | 535 | 483 | 483 |
+| intergovernmental | 766 | 722 | 727 |
+| standards body | 32 | 29 | 29 |
+| industry | 169 | 136 | 136 |
+| academia | 2,299 | 1,149 | 1,152 |
+| think tank | 83 | 83 | 87 |
+| professional body | 9 | 9 | 24 |
+| civil society | 40 | 40 | 117 |
+| labor | 1 | 1 | 81 |
+| faith | 1 | 1 | 43 |
+| indigenous | 0 | 0 | 19 |
+| multistakeholder | 39 | 38 | 40 |
+| news media | 54 | 48 | 48 |
+| other | 45 | 43 | 44 |
+| total | 6,765 | 5,279 | 5,529 |
+
+Figures and shares by voice in the paper use the normative base with the supplement unless stated; the corpus description uses the main analysis set. State the base wherever a count by voice appears.
+
 # Part E. Limitations (all must be carried into the paper)
 
 
@@ -2988,7 +3363,8 @@ Items that a coder counts as a settled innovation conflict (mapped value conflic
   aggregate result tables.
 - Not public: per-source tables (web addresses, titles, per-source codes and quotes). They reproduce the earlier
   collection's list of sources and passages of copyrighted text. No decision has been taken to release a per-source matrix.
-- Public as well, from the benchmark audit (Part I): the list of the 202 benchmark papers (arXiv identifiers, titles, years), the screening labels of all 4,259 candidates, the benchmark-by-principle codes of each coder with an evidence quote of at most 300 characters per code, the behavioral-testability class of each of the 128 principles from each of the three models, and every script and aggregate table. The benchmark papers are public, so this matrix can be audited and reused item by item. Also public: the term lists of the lexical check of the untested principles, its count table and its readings, with a quote of at most 300 characters for each test found.
+- Public as well, from the benchmark audit (Part I): the list of the 202 benchmark papers (arXiv identifiers, titles, years), the screening labels of all 4,259 candidates, the benchmark-by-principle codes of each coder with an evidence quote of at most 300 characters per code, the behavioral-testability class of each of the 128 principles from each of the three models, and every script and aggregate table. The benchmark papers are public, so this matrix can be audited and reused item by item. Also public: the term lists of the lexical check of the untested principles, its count table and its readings, with a quote of at most 300 characters for each test found. Also public from the follow-up checks: the term list of the targeted second search, the screening labels of its 1,521 new candidates, the three added benchmarks with their codes, and the tables of coverage by domain, central coverage, testability sensitivity and the reading window.
+- Public from Part M: the script and its aggregate tables.
 - Public from Parts K and L: scripts and aggregate tables. Not public: their per-item files (samples, model inputs and outputs), which contain per-source material.
 - Public from the criterion check (Part J): the scripts, the analysis plan with the parameters fixed before coding, the crosswalk from the 128 principles to the 17 reference categories with each model's votes, the list of the 200 reference documents with their retrieval status (titles and institutions as in the published reference dataset; no text), and the aggregate agreement tables. Not public: the retrieved texts, the model outputs and the per-cell table.
 - Source texts are not redistributed.

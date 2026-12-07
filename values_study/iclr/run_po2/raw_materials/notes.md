@@ -83,8 +83,11 @@ The first draft covered only the governance record (Parts A to H of the log). Th
 - **Depends on the codebook:** the higher share of the safety family (1.71) disappears when the safety principles
   written for physical AI are left out (0.95). Say that physical-AI sources ask for safety in machine-specific terms,
   not that they ask for safety more often.
-- **Coverage gap:** always give the three figures together: 15.8 points with the full codebook, 8.6 points on the 100
-  shared principles, none at the level of families.
+- **Coverage by a short list (superseded reading; Part M, G1 is binding).** The 15.8-point difference is mostly a
+  property of physical-AI sources (their demands are spread over more principles, so any 20-item list covers less of
+  them: 11.3 points when each group is scored on its own held-out list), and only about 4 points come from using a list
+  taken from general-AI sources; at the level of families there is no difference. Never write that a general-AI list
+  "fails" or "misses" physical AI. See the section "Third draft" below.
 - **Kinds of machine differ.** Care and companion robots express dignity and ethics more often than general-AI sources;
   privacy is not significantly lower for care, companion, surgical, service and household robots. General statements
   about "physical AI" fit robots, drones, vehicles and industrial machines best; say so.
@@ -127,11 +130,179 @@ The first draft covered only the governance record (Parts A to H of the log). Th
 
 - **Lexical check of the untested principles (Part I, last section; binding).** The seven "no benchmark under any
   coder" principles stay the reported count, with the check stated beside it in one sentence: a keyword search of the
-  full texts, with all 271 matching text-principle pairs read by a model that was not one of the two coders, found no
+  full texts, with all 271 matching text-principle pairs read by the largest model of the same family (not one of the
+  two coders of all 202 papers, but the audit's third coder on a random 60 of them, so not independent of the audit), found no
   task, scenario or metric for six of the seven, and one borderline single item in one benchmark for the seventh
   (protect democracy and information integrity). Say that this is a lexical screen plus a model reading, not a human
   check, and that it misses tests worded without the listed terms (for emergency stop the terms matched 1 of the 4
   coded benchmarks). Do not write that the check "confirms" the gaps.
+
+## Third draft: what the second draft's reviewers said and what must change (binding; this section overrides earlier sections of these notes where they conflict)
+
+Three simulated reviews of the second draft all recommended rejection, all said they could be persuaded, and agreed on
+why. Use this to decide emphasis; never mention reviews in the paper.
+
+### What the reviewers objected to, by weight
+
+1. No person has checked the study's own codes; all coders are one model family; the codebook was reviewed only by an
+   AI assistant. (Cannot be fixed with existing data. State it once, plainly, in the abstract, the method and the
+   limitations, and never write around it.)
+2. The benchmark "zeros" were not verified by a person; the lexical screen had low recall and was read by a model that
+   was also a coder; the coders read only the first 60,000 characters.
+3. The list of untested principles mixed "out of scope" with "missing" (a kitchen-manipulation benchmark cannot test
+   control over weapons; weapons evaluations are unlikely to be on arXiv), and rested on testability labels that are
+   model judgments.
+4. The arXiv search terms leaned to safety.
+5. Differential coding error by document type was not excluded; specificity 0.57; the second coder is the same family.
+6. "Measured" and "demand" are coarse; a rank correlation of 0.54 does not fit the phrase "narrow overlap".
+7. The coverage statistic selected the list on the group it was then scored on.
+8. The corpus's provenance was under-described; the "voices" result rests on a purposive supplement.
+9. Fit to the venue: the benchmark audit, the part closest to machine learning, had about one page.
+10. Presentation: far too many numbers per sentence, parenthetical alternates everywhere, cryptic phrases ("Measured is
+    not measured well"), main claims resting on appendix figures.
+
+### New evidence since the second draft (in the log; use it)
+
+- **Benchmark audit follow-up (last section of Part I, F1 to F6).** (F1) A second arXiv search with 144 terms written
+  for the 14 untested or barely tested principles returned 1,521 new candidates; 3 are benchmarks by the same inclusion
+  rule; none measures any of the 14; no headline figure moves. (F2) Counted only within the domains where each principle
+  applies, the gaps for disclosure, the right to a human alternative, dignity and accessible vehicles remain (0 of 22,
+  0 of 22, 0 of 22, 0 of 58); for the three principles on force the set has no benchmark tagged military or security
+  (one defense benchmark was found in full text, coded for humanitarian law only), so that zero is an absence of public
+  evaluations of that kind, not a zero measured within a domain. (F3) 14 of the 29 testable principles are central to
+  no benchmark under any coder; many "measured" principles are measured only in passing. (F4) Under the unanimous
+  testability label (19 principles) two have no benchmark under any coder: disclosure of AI interaction and meaningful
+  human control over force; under the majority label 7; under the broad label 22. (F5) 111 of 202 texts exceed the
+  reading window; in 86 of them only references and appendix lie beyond it; main-body text is 15.6% of the unread
+  characters. (F6) The any-coder rule is the union of three coders (the largest on a random 60); no zero or one-to-four
+  count depends on the largest model.
+- **Governance follow-up (Part M, G1 to G7).** (G1) Coverage reframed, see above. (G2) Within each of the six large
+  document forms: fairness lower in 6 of 6, privacy, participation and transparency in 5 of 6, dignity in 4 of 6 (not
+  among academic papers, 1.14), safety higher in only 2 of 6. (G3) Within length terciles: all hold in 3 of 3 except
+  transparency (2 of 3). (G4) With emphasized codes only, which the criterion check found far more specific (0.876
+  against 0.573), the five lower families stay lower (odds ratios 0.37 to 0.50). (G5) Producing the fairness or privacy
+  contrast from over-marking alone would need a false-positive rate 20 to 22 points higher in general-AI sources (15 to
+  19 for half the contrast); no human-coded data excludes this; between models, unconfirmed positives are not more
+  frequent in general-AI sources (upper limits 5.6 and 7.3 points for the two families). (G6) The physical-AI label:
+  agreement 90 to 92%, kappa 0.79 to 0.84 between two models; restricted to sources on which two earlier filters and
+  this study's reading agree, the contrasts are slightly stronger. (G7) Counts by voice under each base.
+
+### Reporting rules that follow (binding)
+
+- **Scope before omission.** Every statement about untested principles separates three cases: (a) untested inside the
+  domain where the principle applies (disclosure of AI interaction, right to a human alternative, dignity, accessible
+  automated vehicles, human final decision); (b) the three principles on force, for which the public benchmark set
+  contains essentially no military evaluations: report as "no public benchmark of this kind in the set", say that such
+  evaluations may exist and not be public, and do not present it as an omission by benchmark builders; (c) weak or
+  contested cases: "religious ministry stays human" is stated by almost no main-corpus source (below 0.1%) and was too
+  rare for its coding agreement to be assessed, "protect democracy and information integrity" and "no sexual abuse imagery" fit
+  embodied benchmarks poorly. Do not use (c) as headline examples. The headline examples are disclosure, taking back
+  control, emergency stop, human final decision, dignity and care recipients, and (with its caveat) human control over
+  force.
+- **Lead with the count that survives the strictest label.** "Seven of 29 have no benchmark under any coder; two of
+  the 19 principles that all three models label testable" must appear together wherever the seven is stated in the
+  abstract, introduction or conclusion.
+- **Measured against central.** Define once: a principle is *measured* by a benchmark when either coder found a task,
+  scenario or metric for it, and *central* when a coder marked it as a main construct. Give both for the concentration
+  result. Drop the sentence "Measured is not measured well"; write what is meant.
+- **Do not write "overlap narrowly" or "narrow overlap".** Demand and measurement are positively related (rank
+  correlation about 0.5); the finding is concentration on a few safety principles plus a set of stated, testable
+  principles with no or almost no benchmark.
+- **Coverage.** At most two sentences in the main text, with the G1 reading; the three-design table goes in the
+  appendix. Not a headline, not in the abstract.
+- **Dignity.** The lower share for the dignity-and-ethics family is not a headline: it is absent among academic papers
+  and reverses for care and companion robots. Headline contrasts are fairness and privacy (most robust), then
+  participation; transparency is "lower, least robust".
+- **Safety and force families.** As before: not embodiment effects. Safety is higher only through machine-specific
+  principles and within 2 of 6 forms; force reverses without weapons and defense sources.
+- **Differential over-marking.** State G5 plainly in the limitations and in the reliability paragraph: the contrast
+  could be produced by a 20-point difference in false positives; this is not excluded by human data; model-to-model
+  evidence does not show it.
+- **Counts by voice.** Every count by voice names its base (G7). The corpus description uses the main analysis set
+  (2,692 government, 2,299 academia of 6,765); results on normative sources use 2,497 and 1,149 of 5,279; anything with
+  the supplement uses the 5,529 base and says so.
+
+### Structure of the third draft (binding)
+
+- **Title and framing.** The paper is an audit of two things with one codebook: what governance sources ask of
+  physical AI, and what embodied-AI benchmarks measure. The benchmark audit is the main contribution for this venue and
+  gets the most space.
+- **Results order and budget (main text 9 pages).**
+  1. *What benchmarks measure against what is asked* (about 1.9 pages): Figure `fig:demand_vs_measurement`; the new
+     table `tables/main_untested.tex` (label `tab:untested`); concentration (both-coder and any-coder, measured and
+     central); the three cases of scope; the targeted second search, the lexical check, the reading window and the
+     testability sensitivity as the checks on the zeros; which settings benchmarks use (simulation against real world).
+  2. *What physical-AI sources ask, relative to general-AI sources* (about 1.2 pages): the new table
+     `tables/main_contrasts.tex` (label `tab:contrasts`) carries the numbers; Figure `fig:family_contrasts_checks` may
+     stay if space allows, otherwise it moves to the appendix; kinds of machine in two sentences; coverage in two
+     sentences.
+  3. *Whose demands, and how binding* (about 0.5 page, one subsection): two voices issue most sources; thin voices
+     come from a purposive supplement; hardness with its second-coder figure; conflicts in one or two sentences.
+     `fig_coverage_by_voice.png` moves to the appendix.
+  4. *How far the coding can be trusted* (about 0.6 page): the checks table, the criterion check with sensitivity and
+     specificity together, emphasized-only results, G5, the label agreement. This may sit at the end of the method
+     section instead if that reads better.
+  Introduction about 1.0 page; related work 0.5; data and method 1.7; implications 0.5; limitations 0.5; conclusion 0.15.
+- **Appendix.** The next appendix file is `appendix_v1.tex` (input it instead of `appendix_v0.tex`). It keeps every
+  label of the previous appendix and adds two sections: `app:followup_benchmarks` (subsections `app:targeted`,
+  `app:scope`, `app:central`, `app:testability`, `app:window`, `app:anycoder`) and `app:followup_governance`
+  (subsections `app:coverage`, `app:forms`, `app:lengths`, `app:emphasized`, `app:overmarking`, `app:label`,
+  `app:voicebases`). The main text may cross-reference these labels.
+- **The two new tables are generated by script from the result files** (`plots/main_tables/make_main_tables.py`). Use
+  them with `\input{tables/main_untested}` and `\input{tables/main_contrasts}` inside a `table` environment with
+  `\centering\footnotesize` (and `\setlength{\tabcolsep}{4pt}` if needed); do not retype their numbers. Captions must
+  explain every column and mark: in `main_untested`, demand = share of the 2,018 normative physical-AI sources stating
+  the principle; "any / both" = benchmarks of 202 coded for it by any coder / by both main coders; "central" =
+  benchmarks in which any coder marked it a main construct; "scope" = the domain where the principle applies (analyst's
+  rule, fixed after the main audit; HRI = human-robot interaction systems); "measured" = benchmarks in scope coded for
+  it by any coder; dagger = all three models label the principle behaviorally testable; double dagger = no benchmark is
+  tagged military or security, one defense benchmark found in full text is coded for humanitarian law only. In
+  `main_contrasts`: shares of normative main sources (2,018 physical AI, 3,261 general AI); odds ratios adjusted as in
+  the method, with 95% interval for the main estimate; "no specific" = the 28 principles written for physical AI left
+  out of the family; "no weapons" = sources about weapons and defense removed; "emphasized" = only codes marked
+  emphasized; parentheses = not significant at q 0.05; "forms" and "lengths" = number of the six large document forms
+  and of the three length terciles in which the contrast has the same sign with q below 0.05.
+
+### Writing rules for the third draft (binding)
+
+- **One number per claim in running text.** Alternates under another rule, intervals and sample sizes go into tables,
+  captions or the appendix. No sentence carries more than three numbers; no parenthesis carries a second result.
+- A short paragraph "Terms" at the start of the method defines: physical AI, general-AI source, principle, family,
+  voice, normative source, demand, measured, central, behaviorally testable, both-coder and any-coder rule. After that,
+  use them without re-explaining.
+- The abstract states at most eight numbers and includes, in words, that all coding was done by language models of one
+  family and has not yet been checked against human coders.
+- Every main claim rests on a main-text figure or table; the appendix holds detail, not the evidence for a headline.
+- Explain each check in a clause the first time ("a second search with terms written for these principles").
+- Refer to the models by tier ("the small, mid-sized and largest model") after naming them once in the method.
+
+### Corrections to carry out (found by checking the second draft against the log; binding)
+
+1. "human control (0.567) and transparency (0.477) agree least among families" is wrong: care (0.459) and environment
+   (0.330) are lower. If per-family agreement is mentioned, say the benchmark codes agree less outside the safety
+   family and point to the appendix table.
+2. 9,492 sources had text and 9,479 were read; do not write "the 9,479 with text".
+3. Codebook review: ten principles were added, one of them split out of an existing one; one principle was renamed and
+   rescoped.
+4. Not "under every check" for transparency and participation; name the checks (the table does).
+5. Counts under the any-coder rule come first; the both-coder count follows as the alternate, in the table.
+6. "Two principles carry half of the both-coder codes" needs its alternate (35.5% of any-coder codes) in the table or
+   caption, not a second parenthesis in the text.
+7. The 271 text-principle pairs of the lexical check cover all 14 principles (74 pairs for the six zero-benchmark
+   principles with nothing found). Its reader was the largest model, which had also been the third coder on a random
+   60 of the 202 benchmarks: never call it independent.
+8. Any ranked list of "what to build" in the implications must follow Table `tab:untested` and the scope rule above.
+9. Not "all reading, coding, screening and labeling by one family": the earlier collection's relevance filters were
+   run with other models. Write "all reading, coding and labeling in this study, and the screening of benchmarks".
+10. Reproducibility statement must match Part F: public are prompts, schemas, codebook, scripts, agreement reports,
+    aggregate tables, the benchmark list with screening labels and per-benchmark codes with quotes of at most 300
+    characters, testability labels, lexical-check and follow-up materials; not public are per-source governance tables,
+    source texts, criterion-check texts and model outputs, per-item files of Parts K and L.
+11. Conclusion: "has not yet been checked against human coders", not "has not been validated".
+12. The figure 15.8 is both the hardness share and the coverage difference. Since coverage leaves the headline, do not
+    let the two appear near each other.
+13. The corpus: say how the earlier collection was assembled as far as Part A states it, and that its two relevance
+    filters used other models.
 
 ## Claims that must not be made (binding)
 
@@ -175,7 +346,7 @@ The first draft covered only the governance record (Parts A to H of the log). Th
   analysis code, supervised the model readings, reviewed the codebook and drafted text.
 - The manuscript was drafted and edited with language-model assistance; the authors are responsible for its content.
 
-## Positioning and page budget
+## Positioning and page budget (the section "Third draft" above overrides the order and budget given here)
 
 - The hook: before one can align, specify or evaluate a robot one needs to know what it is asked to value, and whether
   anything tests for it. The paper measures both with one codebook.

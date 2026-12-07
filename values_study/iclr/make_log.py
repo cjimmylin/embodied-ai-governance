@@ -112,14 +112,19 @@ if os.path.exists(extra):
     a = "status. Part G is the master table of all 128 principles."
     assert a in out
     out = out.replace(a, a + """
-- Parts I to L were added for the second version of the conference paper. Part I is the audit of embodied-AI evaluation
+- Parts I to M were added for the second version of the conference paper. Part I is the audit of embodied-AI evaluation
   benchmarks against the same 128 principles (Study B). Part J is the criterion check of the closed pass against
   published human coding (Study C), when present. Part K holds sensitivity analyses that reviewers of the first draft
   asked for (codebook granularity, kind of machine and military content, noise in covariate labels, differential coding
   error, most-stated principles against benchmarks, the codebook's history). Part L is second-coder agreement on the
-  mode labels behind the hardness figures and on the classification of named conflicts. Where a later part qualifies a
-  statement in Parts A to H, the later part takes precedence.
-- The log is long. Read Parts A, D, E, F, I, J, K and L in full; Part C is the long report's results section (read its
+  mode labels behind the hardness figures and on the classification of named conflicts. Part M holds follow-up
+  analyses asked for by reviewers of the second draft (coverage by a short list; contrasts within document form, within
+  length terciles and for emphasized codes only; the over-marking that would be needed to produce the contrasts; the
+  physical-AI label; counts by voice). The last section of Part I ("Follow-up checks on the benchmark audit") holds the
+  targeted second search, coverage within domains, central coverage, sensitivity to the testability labels, the
+  reading window and the any-coder rule. Where a later part qualifies a statement in an earlier part, the later part
+  takes precedence.
+- The log is long. Read Parts A, D, E, F, I, J, K, L and M in full; Part C is the long report's results section (read its
   headings and the paragraphs you need); Parts B and H are reference tables and Part G is the master table of
   principles: search them for what you need instead of reading them through. Bulky detail tables of Parts I, K and L
   are in `experimental_log_annex.md` in the same folder; they are part of the record.""", 1)
@@ -130,7 +135,10 @@ if os.path.exists(extra):
            "most 300 characters per code, the behavioral-testability class of each of the 128 principles from each of the three "
            "models, and every script and aggregate table. The benchmark papers are public, so this matrix can be audited and reused "
            "item by item. Also public: the term lists of the lexical check of the untested principles, its count table and its "
-           "readings, with a quote of at most 300 characters for each test found.\n"
+           "readings, with a quote of at most 300 characters for each test found. Also public from the follow-up checks: the term "
+           "list of the targeted second search, the screening labels of its 1,521 new candidates, the three added benchmarks with "
+           "their codes, and the tables of coverage by domain, central coverage, testability sensitivity and the reading window.\n"
+           "- Public from Part M: the script and its aggregate tables.\n"
            "- Public from Parts K and L: scripts and aggregate tables. Not public: their per-item files (samples, model inputs and "
            "outputs), which contain per-source material.\n")
     crit = os.path.join(STUDY, "criterion_check", "RELEASE.md")

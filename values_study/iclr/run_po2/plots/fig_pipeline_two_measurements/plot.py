@@ -194,7 +194,7 @@ for xx0, w in xs_[1:]:
 box(xs_[0], yc, [("Re-coding", DARK, B_), ("larger models,", DARK, N_),
                  ("repeat run,", DARK, N_), ("quote checks", DARK, N_)], draw=False)
 box(xs_[1], yc, [("Criterion check", DARK, B_), ("published human", DARK, N_),
-                 ("coding of 200", DARK, N_), ("guidelines", DARK, N_)], draw=False)
+                 ("coding, 96 of 200", DARK, N_), ("guidelines", DARK, N_)], draw=False)
 box(xs_[2], yc, [("Sensitivity", DARK, B_), ("codebook, weapons,", DARK, N_),
                  ("machine kinds,", DARK, N_), ("label noise, error", DARK, N_)], draw=False)
 box(xs_[3], yc, [("Second coder", DARK, B_), ("mode labels,", DARK, N_),

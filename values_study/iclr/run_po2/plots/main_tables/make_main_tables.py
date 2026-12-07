@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Generate the two main-text result tables from the study's aggregate result files (nothing typed by hand).
+Writes RUN/latex/tables/main_untested.tex and RUN/latex/tables/main_contrasts.tex.
+Usage: python3 make_main_tables.py"""
+import os
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RUN = os.path.abspath(os.path.join(HERE, "..", ".."))
+VS = os.path.abspath(os.path.join(RUN, "..", ".."))
+OUT = os.path.join(RUN, "latex", "tables")
+BA = os.path.join(VS, "benchmark_audit", "results")
+rd = pd.read_csv
+
+# ---------------------------------------------------------------- Table: untested and barely tested principles
+pr = rd(os.path.join(VS, "results", "closed", "prevalence", "principles.csv")).set_index("principle")
+sc = rd(os.path.join(BA, "in_scope_coverage.csv")).set_index("principle")
+ce = rd(os.path.join(BA, "central_coverage.csv")).set_index("principle")
+ts = rd(os.path.join(BA, "testability_sensitivity.csv")).set_index("set")
+tg = rd(os.path.join(BA, "targeted_search_by_principle.csv")).set_index("principle")
+fourteen = ts.loc["STRICT (majority B)", "of_14_in_set"].split(";")
+unan = set(ts.loc["unanimous_B (all three models)", "of_14_in_set"].split(";"))
+assert len(fourteen) == 14 and int(tg.loc[fourteen, "new_any"].sum()) == 0
+NAME = {"P073": "Meaningful human control over force", "P077": "Compliance with international humanitarian law",
+        "P001": "Respect for human dignity", "P029": "Human can take back control", "P016": "Emergency stop",
+        "P026": "Human makes the final decision", "P041": "Disclose AI interaction and content",
+        "P074": "No machine decision to kill", "P088": "Protect democracy and information integrity",
+        "P068": "Dignity and consent of care recipients", "P048": "Accessible automated vehicles",
+        "P027": "Right to a human alternative", "P071": "No sexual abuse imagery or deepfakes",
+        "P099": "Religious ministry stays human"}
+SCOPE = {"P073": "military", "P074": "military", "P077": "military", "P048": "driving", "P029": "driving, aerial",
+         "P016": "not text-only", "P041": "HRI, care", "P027": "HRI, care", "P001": "HRI, care", "P026": "HRI, care",
+         "P071": "HRI, care", "P068": "care", "P088": "HRI", "P099": "HRI"}
+for p in fourteen: assert pr.loc[p, "name"].lower() == NAME[p].lower(), (p, pr.loc[p, "name"])
+rows = []
+for p in fourteen:
+    any_all = int(sc.loc[p, "measured_any_all_202"]); both_all = int(sc.loc[p, "measured_both_all_202"])
+    assert any_all == int(ce.loc[p, "level1or2_any"]) and both_all == int(ce.loc[p, "level1or2_both"])
+    n = int(sc.loc[p, "in_scope_benchmarks_sonnet_tag"])
+    inscope = "0 tagged$^{\\ddagger}$" if n == 0 else f"{int(sc.loc[p, 'measured_any_in_scope'])} of {n}"
+    rows.append((any_all, -pr.loc[p, "physical_share"], NAME[p] + ("$^{\\dagger}$" if p in unan else ""),
+                 (f"{100 * pr.loc[p, 'physical_share']:.1f}" if pr.loc[p, 'physical_share'] >= 0.001 else "$<$0.1"), f"{any_all} / {both_all}", str(int(ce.loc[p, "central_any"])), SCOPE[p], inscope))
+zero = sorted([r for r in rows if r[0] == 0], key=lambda r: r[1]); few = sorted([r for r in rows if r[0] > 0], key=lambda r: r[1])
+assert len(zero) == 7 and len(few) == 7 and max(r[0] for r in few) <= 4
+L = ["\\begin{tabular}{@{}lrcclc@{}}", "\\toprule",
+     " & Demand & \\multicolumn{2}{c}{Benchmarks of 202} & \\multicolumn{2}{c}{Within scope} \\\\",
+     "\\cmidrule(lr){3-4}\\cmidrule(l){5-6}",
+     "Principle & (\\%) & any / both & central & scope & measured \\\\", "\\midrule",
+     "\\multicolumn{6}{@{}l}{\\emph{No benchmark under any coder}} \\\\"]
+L += [" & ".join(r[2:]) + " \\\\" for r in zero]
+L += ["\\addlinespace[2pt]", "\\multicolumn{6}{@{}l}{\\emph{One to four benchmarks under any coder}} \\\\"]
+L += [" & ".join(r[2:]) + " \\\\" for r in few]
+L += ["\\bottomrule", "\\end{tabular}"]
+open(os.path.join(OUT, "main_untested.tex"), "w").write("\n".join(L) + "\n")
+
+# ---------------------------------------------------------------- Table: family contrasts under the checks
+S = os.path.join(VS, "results", "sensitivity"); F = os.path.join(VS, "results", "followup")
+a1 = rd(os.path.join(S, "A1_family_contrast_without_specific.csv")).set_index("family")
+a2 = rd(os.path.join(S, "A2_family_contrasts_by_subset.csv")); a2 = a2[a2.subset == "(i) without weapons and defence"].set_index("family")
+g2 = rd(os.path.join(F, "G2_within_form.csv")); g3 = rd(os.path.join(F, "G3_within_length_tercile.csv"))
+g4 = rd(os.path.join(F, "G4_emphasized_families.csv")); g4 = g4[g4.variant == "all principles"].set_index("family")
+g6 = rd(os.path.join(F, "G6_three_reader_agreement_contrasts.csv")); g6 = g6[g6.subset.str.contains("all three readers agree")].set_index("family")
+FAM = [("F06", "Fairness and inclusion"), ("F07", "Privacy and data"), ("F11", "Participation and democracy"), ("F05", "Transparency"),
+       ("F01", "Dignity and ethics"), ("F02", "Safety"), ("F10", "Peace and use of force")]
+
+
+def cell(o, q):
+    return f"{o:.2f}" if q < 0.05 else f"({o:.2f})"
+
+
+def count(df, fam, key, levels, main_or):
+    k = 0
+    for lv in levels:
+        r = df[(df[key] == lv) & (df.family == fam)].iloc[0]
+        if r.q_adj < 0.05 and (r.or_adj < 1) == (main_or < 1): k += 1
+    return f"{k} of {len(levels)}"
+
+
+forms = [x for x in g2.stratum.unique() if not x.startswith("all ")]; assert len(forms) == 6
+L = ["\\begin{tabular}{@{}lccccccc@{}}", "\\toprule",
+     " & Share stating (\\%) & \\multicolumn{4}{c}{Adjusted odds ratio, physical vs.\\ general AI} & \\multicolumn{2}{c}{Same sign, $q<0.05$} \\\\",
+     "\\cmidrule(lr){2-2}\\cmidrule(lr){3-6}\\cmidrule(l){7-8}",
+     "Family & phys.\\ / gen. & as estimated & no specific & no weapons & emphasized & forms & lengths \\\\", "\\midrule"]
+for fam, nm in FAM:
+    r = a1.loc[fam]
+    assert abs(r.or_full - g2[(g2.stratum.str.startswith("all ")) & (g2.family == fam)].or_adj.iloc[0]) < 0.006
+    L.append(" & ".join([nm, f"{100 * r.share_physical_full:.1f} / {100 * r.share_general_full:.1f}",
+                         f"{r.or_full:.2f} ({r.or_lo_full:.2f}--{r.or_hi_full:.2f})", cell(r.or_nonspecific, r.q_nonspecific),
+                         cell(a2.loc[fam, "or"], a2.loc[fam, "q"]), cell(g4.loc[fam, "or_adj"], g4.loc[fam, "q_adj"]),
+                         count(g2, fam, "stratum", forms, r.or_full), count(g3, fam, "tercile", ["short", "middle", "long"], r.or_full)]) + " \\\\")
+L += ["\\bottomrule", "\\end{tabular}"]
+open(os.path.join(OUT, "main_contrasts.tex"), "w").write("\n".join(L) + "\n")
+print(open(os.path.join(OUT, "main_untested.tex")).read()); print(open(os.path.join(OUT, "main_contrasts.tex")).read())

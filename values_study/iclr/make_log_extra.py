@@ -127,6 +127,8 @@ The audit's own summary follows unchanged except for heading levels and spelling
     parts.append(intro + "\n" + us(demote(s)) + "\n\n" + us(demote(c.replace("# Coverage under three rules", "# Coverage under three rules (families, sets of principles, demand, concentration)"))))
     KW = os.path.join(A, "KEYWORD_CHECK.md")
     if os.path.exists(KW): parts[-1] += "\n\n" + us(demote(open(KW).read()))
+    FU = os.path.join(A, "FOLLOWUP.md")
+    if os.path.exists(FU): parts[-1] += "\n\n" + us(demote(open(FU).read()))
 
 C = os.path.join(VS, "criterion_check", "results", "SUMMARY.md")
 if os.path.exists(C):
@@ -197,6 +199,21 @@ The study's own summary follows unchanged except for heading levels and spelling
     i2 = l.index("## Part 2."); l = l[:i2] + cut(l[i2:], "### Agreement", "### Headline shares under each coder",
                                              "Part L: agreement tables for the conflict classification (the section 'What the numbers show' in the log states the main figures)")
     parts.append(intro + "\n" + us(demote(l)))
+
+M = os.path.join(VS, "results", "followup", "SUMMARY.md")
+if os.path.exists(M):
+    intro = """# Part M. Follow-up analyses on the governance sources, asked for by reviewers of the second draft
+
+**Purpose.** Seven checks on the existing data: what the 'coverage gap' between physical-AI and general-AI sources is
+(G1); whether the family contrasts hold within one document form (G2), within terciles of text length (G3) and with
+emphasized codes only (G4); how large a difference in over-marking between the two groups would be needed to produce
+the fairness and privacy contrasts (G5); agreement on the physical-AI label and the contrasts under a stricter label
+(G6); and the counts of sources by voice under each base (G7). Where Part M qualifies a statement in Parts A to L, Part
+M takes precedence. In particular G1 replaces the reading of the coverage figures given in Parts D and K.
+
+The analyses' own summary follows unchanged except for heading levels.
+"""
+    parts.append(intro + "\n" + us(demote(open(M).read())))
 
 open(os.path.join(HERE, "log_extra.md"), "w").write("\n\n".join(parts) + "\n")
 os.makedirs(os.path.join(HERE, "raw_materials2"), exist_ok=True)
