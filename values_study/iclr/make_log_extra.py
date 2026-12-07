@@ -138,6 +138,9 @@ it is not a validation of the 128-code matrix, and the human validation planned 
 The study's own summary follows unchanged except for heading levels and spelling.
 """
     parts.append(intro + "\n" + us(demote(open(C).read())))
+    PL = os.path.join(VS, "criterion_check", "results", "ANALYSIS_PLAN.md")
+    if os.path.exists(PL):
+        ANNEX.append("## Part J: the analysis plan of the criterion check, fixed before coding, with its deviations\n\n" + demote(open(PL).read(), 2))
 else:
     parts.append("""# Part J. Study C: the closed pass against published human coding (criterion check)
 

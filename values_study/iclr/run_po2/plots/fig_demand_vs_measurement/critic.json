@@ -1,0 +1,5 @@
+[
+ {"round": 1, "critic_suggestions": "Rendered 6.5 in wide (labels wider than reserved), so 8 pt text would shrink to ~6.8 pt at text width; panel titles and x-axis labels overlapped; '40%' and '0' ticks collided; the concentration box covered the marks of 'Dignity and consent of care recipients' and 'Priority for vulnerable road users'. Fix: lay out in inches, move box and legend above panels, shorter titles, two-line axis labels, ticks 0/20/40.", "changed": true},
+ {"round": 2, "critic_suggestions": "Still 5.52-6.04 in wide; bold zero labels widest; count labels touched open markers; figure taller than needed. Fix: non-bold black labels for zero rows (band + 'none' mark them), narrower panels, point-offset count labels, row pitch 0.14 in, legend column spacing reduced.", "changed": true},
+ {"round": 3, "critic_suggestions": "No changes needed. 5.46 x 5.63 in, all text 8 pt at print size, no overlaps or clipping; all 29 rows verified against the log table by script.", "changed": false}
+]

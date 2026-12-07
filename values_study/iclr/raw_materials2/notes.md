@@ -97,6 +97,34 @@ The first draft covered only the governance record (Parts A to H of the log). Th
   assistant in one step, recorded as code, without a separate rationale memo and without human expert review. Describe
   it in those terms.
 
+- **Criterion check (Part J): what it found and how to report it (binding).** The unchanged closed pass was run on the
+  96 of the 200 reference guidelines that could still be retrieved (all current live copies), and compared with the
+  published human coding on 17 categories through the crosswalk (1,632 document-category cells).
+  - Always report the result as a pair, never the favorable half alone: sensitivity 0.93 with specificity 0.57
+    (kappa 0.47, 95% interval 0.43 to 0.51; AC1 0.45). The closed pass recovers almost every category the human coders
+    recorded and marks considerably more than they did (10.9 against 7.1 categories per document). With emphasized
+    codes only: sensitivity 0.63, specificity 0.88, kappa 0.52. The ordering of categories by prevalence agrees
+    (Spearman 0.81).
+  - On the same cells the two models agree with each other at kappa 0.86. Agreement between models is therefore much
+    higher than agreement with the human coding. Say this plainly: it is the reason the paper's model-to-model
+    agreement figures must be read as consistency, not accuracy.
+  - What the surplus is cannot be settled here. The human coders recorded the principles a guideline lists or defends;
+    the closed pass records any stated position. A third model (not a human) found a qualifying passage in 36 of 40
+    sampled model-only cells and in 30 of 40 reference-only cells; that adjudicator was not calibrated. Report this as
+    a description of the disagreements, with those limits, not as evidence that the closed pass is right.
+  - What it supports: the closed pass rarely misses, at category level and on general-AI guidelines, what human coders
+    recorded (fairness category sensitivity 0.99, privacy 0.97). Together with A4 and A5 this bears on the
+    fairness and privacy contrasts only from the general-AI side; there is no human reference for physical-AI
+    sources. Prevalence levels in the paper are for the unit "any stated position" and are probably higher than a
+    human coder listing headline principles would give.
+  - What it does not show: nothing about the 28 principles written for physical AI, nothing about the fine-grained
+    128 codes, nothing about physical-AI sources. It is not a validation of the matrix. The study's own human
+    validation is still not done. Only 96 of 200 documents were usable; the reference coding had a single final coder
+    and reports no inter-coder agreement; the crosswalk was made by models.
+  - Where it goes: one or two sentences in the method, one row group in the table of checks, one short paragraph in the
+    reliability results (with the pair of numbers and the 0.86 against 0.47 comparison), one clause in the abstract,
+    and the appendix section `app:criterion`.
+
 ## Claims that must not be made (binding)
 
 1. **No claim that the coding is correct.** The coders were language models of one family. Agreement between models,

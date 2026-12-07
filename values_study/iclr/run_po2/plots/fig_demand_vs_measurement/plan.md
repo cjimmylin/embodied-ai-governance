@@ -51,3 +51,13 @@ accessible automated vehicles 2.6 0.2 0 0 0 0
 right to a human alternative 1.7 3.6 0 0 0 0
 no sexual abuse imagery or deepfakes 1.1 4.1 1 0 0 1
 religious ministry stays human 0.0 0.0 0 0 0 0
+
+## Stylist (final)
+House colors: physical AI #D55E00 bars, general AI #0072B2 ticks, benchmarks #CC79A7, grays #4D4D4D (text/axes),
+#999999 (box edge), bands #BDBDBD (no benchmark, any coder) and #E6E6E6 (1-4, any coder). DejaVu Sans, every text
+element 8 pt; figure built at 5.5 in wide (rendered PNG 5.46 x 5.63 in, so printed at \textwidth it is not scaled
+down). Row labels in sentence case, American spelling ("behavior"). Zero rows: black label, dark band, open gray
+marker at 0 plus bold "none". Count labels "both-any" placed by point offsets; >70 placed left of the range.
+Legend top left (2 columns); concentration box (both-coders rule) top right. Light x grid only.
+"Any coder" = Sonnet or Haiku (all 202) or Opus (random 60) codes the principle (log line ~1994).
+Data check: script compared all 29 rows of plot.py to the log table: all match.

@@ -26,75 +26,98 @@ D = [
  ("Regulatory approach and legal frameworks",                [(1.00,0.83,1.21,0.99),(0.80,0.67,0.96,0.022),(1.09,0.87,1.36,0.47)]),
  ("Assurance and enforcement mechanisms",                    [(1.52,1.27,1.82,1.1e-05),(1.52,1.27,1.82,1.2e-05),(1.89,1.54,2.34,5.2e-09)]),
 ]
+
+SHORT = {
+ "Human dignity, ethics and the human-machine relationship": "Dignity and ethics",
+ "Safety of people and reliability of machines": "Safety",
+ "Human control and oversight": "Human control",
+ "Accountability, liability and redress": "Accountability",
+ "Transparency and explainability": "Transparency",
+ "Fairness, inclusion and non-discrimination": "Fairness",
+ "Privacy, data and surveillance": "Privacy",
+ "Work and economic justice": "Work and economic justice",
+ "Care, education and protected groups": "Care and education",
+ "Peace, security and the use of force": "Peace, security, force",
+ "Democracy, participation and who decides": "Participation",
+ "Sovereignty, global justice and plural worldviews": "Sovereignty and global justice",
+ "Environment and sustainable development": "Environment",
+ "Innovation, knowledge, skills and public goals": "Innovation and public goals",
+ "Regulatory approach and legal frameworks": "Regulatory approach",
+ "Assurance and enforcement mechanisms": "Assurance mechanisms",
+}
 # sort by as-estimated OR, highest at top (stable: ties keep log order)
 order = sorted(range(len(D)), key=lambda i: -D[i][1][0][0])
 D = [D[i] for i in order]
 
-EST = [("(i) as estimated", "o", "#000000", 5.2),
-       ("(ii) without the physical-AI-specific principles", "s", "#4D4D4D", 4.6),
-       ("(iii) without weapons and defense sources", "^", "#999999", 5.6)]
-OFF = [-0.24, 0.0, 0.24]   # y offsets (axis inverted: negative = higher)
+EST = [("(i) as estimated", "o", "#000000", 4.0),
+       ("(ii) without the\nphysical-AI-specific\nprinciples", "s", "#4D4D4D", 3.5),
+       ("(iii) without weapons\nand defense sources", "^", "#999999", 4.3)]
+OFF = [-0.27, 0.0, 0.27]   # y offsets within a row (axis inverted: negative = higher)
 
 NOTES = {"Safety of people and reliability of machines":
-             ("(ii) no difference\nwithout the safety\nprinciples written\nfor physical AI", -0.42, "top"),
+             "(ii) no difference without\nthe safety principles\nwritten for physical AI",
          "Peace, security and the use of force":
-             ("(iii) reverses\nwithout weapons\nand defense sources", 0.42, "bottom")}
+             "(iii) reverses without\nweapons and defense sources"}
 
 n = len(D)
-fig = plt.figure(figsize=(5.5, 6.3))
-ax = fig.add_axes([0.33, 0.105, 0.41, 0.745])
+W, H = 5.5, 3.62
+pitch = 0.19
+ax_h = n * pitch
+ax_l, ax_w = 1.62, 1.93
+ax_b = 0.50
+fig = plt.figure(figsize=(W, H))
+ax = fig.add_axes([ax_l / W, ax_b / H, ax_w / W, ax_h / H])
 for r, (fam, ests) in enumerate(D):
     if r % 2 == 0:
         ax.axhspan(r - 0.5, r + 0.5, color="#F2F2F2", lw=0, zorder=0)
     for k, (or_, lo, hi, q) in enumerate(ests):
         name, m, c, ms = EST[k]
         y = r + OFF[k]
-        ax.plot([lo, hi], [y, y], color=c, lw=1.0, zorder=2, solid_capstyle="butt")
-        ax.plot([or_], [y], marker=m, ms=ms, mec=c, mew=1.0,
+        ax.plot([lo, hi], [y, y], color=c, lw=0.8, zorder=2, solid_capstyle="butt")
+        ax.plot([or_], [y], marker=m, ms=ms, mec=c, mew=0.8,
                 mfc=(c if q < 0.05 else "white"), ls="none", zorder=3)
 ax.axvline(1, color="#4D4D4D", lw=0.8, zorder=1)
 ax.set_xscale("log")
 ax.set_xlim(0.17, 5.0)
 ticks = [0.2, 0.3, 0.5, 1, 2, 3, 5]
 ax.set_xticks(ticks); ax.set_xticklabels([f"{t:g}" for t in ticks]); ax.minorticks_off()
-ax.tick_params(axis="x", labelsize=8, length=3)
+ax.tick_params(axis="x", labelsize=8, length=2.5, pad=1.5)
 ax.set_ylim(n - 0.5, -0.5)
 ax.set_yticks(range(n))
-ax.set_yticklabels([textwrap.fill(f, 29, break_on_hyphens=False) for f, _ in D], fontsize=8, linespacing=0.95)
-ax.tick_params(axis="y", pad=3)
-for s in ("top", "right", "left"):
-    ax.spines[s].set_visible(False)
+ax.set_yticklabels([SHORT[f] for f, _ in D], fontsize=8)
+ax.tick_params(axis="y", pad=2)
+for s_ in ("top", "right", "left"):
+    ax.spines[s_].set_visible(False)
 ax.grid(axis="x", color="#E3E3E3", lw=0.5, zorder=0)
 ax.set_axisbelow(True)
-# direction labels directly under the tick labels, axis title below them
-yarr = -0.058
-ax.annotate("", xy=(0.17, yarr), xytext=(0.95, yarr), xycoords=("data", "axes fraction"),
-            arrowprops=dict(arrowstyle="-|>", color="#D55E00", lw=0.8, mutation_scale=7))
-ax.text(0.93, yarr - 0.006, "less often in physical-AI sources", transform=ax.get_xaxis_transform(),
-        ha="right", va="top", fontsize=8, color="#D55E00")
-ax.annotate("", xy=(5.0, yarr), xytext=(1.05, yarr), xycoords=("data", "axes fraction"),
-            arrowprops=dict(arrowstyle="-|>", color="#D55E00", lw=0.8, mutation_scale=7))
-ax.text(1.08, yarr - 0.006, "more often", transform=ax.get_xaxis_transform(),
-        ha="left", va="top", fontsize=8, color="#D55E00")
-ax.set_xlabel("Adjusted odds ratio, physical-AI against general-AI sources (log scale)", fontsize=8)
-ax.xaxis.set_label_coords(0.5, -0.095)
 
-# plain notes for the two contrasts that do not survive a check
+# one line under the tick labels: direction labels with arrows, axis title on the next line
+yd = -0.30 / ax_h   # axes fraction
+ax.annotate("", xy=(0.17, yd), xytext=(0.95, yd), xycoords=("data", "axes fraction"),
+            arrowprops=dict(arrowstyle="-|>", color="#D55E00", lw=0.7, mutation_scale=6))
+ax.text(0.93, yd + 0.012, "less often in physical-AI sources", transform=ax.get_xaxis_transform(),
+        ha="right", va="bottom", fontsize=8, color="#D55E00")
+ax.annotate("", xy=(5.0, yd), xytext=(1.05, yd), xycoords=("data", "axes fraction"),
+            arrowprops=dict(arrowstyle="-|>", color="#D55E00", lw=0.7, mutation_scale=6))
+ax.text(1.08, yd + 0.012, "more often", transform=ax.get_xaxis_transform(),
+        ha="left", va="bottom", fontsize=8, color="#D55E00")
+ax.text(0.5, yd - 0.02, "Adjusted odds ratio, physical-AI against general-AI sources (log scale)",
+        transform=ax.transAxes, ha="center", va="top", fontsize=8)
+
+# notes beside the two contrasts that do not survive a check
+xr = 1.0 + 0.06 / ax_w
 for r, (fam, _) in enumerate(D):
     if fam in NOTES:
-        txt, dy, va = NOTES[fam]
-        ax.text(1.02, r + dy, txt, transform=ax.get_yaxis_transform(), ha="left", va=va,
-                fontsize=8, color="#000000", linespacing=1.05)
+        y0, va = (-0.12, "center") if r == 0 else (0.74, "top")
+        ax.text(xr, y0, NOTES[fam], transform=ax.get_yaxis_transform(), ha="left", va=va,
+                fontsize=8, color="#000000", linespacing=1.0)
 
-# legends above the axes
-h = [Line2D([], [], marker=m, ms=ms, color=c, mfc=c, mec=c, lw=1.0, label=name) for name, m, c, ms in EST]
-leg = fig.legend(handles=h, loc="lower left", bbox_to_anchor=(0.0, 0.87), ncol=1, fontsize=8, frameon=False,
-                 handlelength=1.8, handletextpad=0.5, labelspacing=0.35, borderaxespad=0)
-fig.add_artist(leg)
-h2 = [Line2D([], [], marker="o", ms=5.2, color="#000000", mfc="#000000", mec="#000000", lw=0, label="filled: q < 0.05"),
-      Line2D([], [], marker="o", ms=5.2, color="#000000", mfc="white", mec="#000000", lw=0, label="open: q ≥ 0.05"),
-      Line2D([], [], lw=1.0, color="#000000", label="95% confidence interval")]
-fig.legend(handles=h2, loc="lower left", bbox_to_anchor=(0.62, 0.87), ncol=1, fontsize=8, frameon=False,
-           handlelength=1.4, handletextpad=0.5, labelspacing=0.35, borderaxespad=0)
+# legend in the free space at the right, below the notes
+h = [Line2D([], [], marker=m, ms=ms, color=c, mfc=c, mec=c, lw=0.8, label=name) for name, m, c, ms in EST]
+h += [Line2D([], [], marker="o", ms=4.0, color="#000000", mfc="white", mec="#000000", mew=0.8, lw=0,
+             label="open: q ≥ 0.05"),
+      Line2D([], [], lw=0.8, color="#000000", label="line: 95% CI")]
+ax.legend(handles=h, loc="upper left", bbox_to_anchor=(xr - 0.005, 1 - 4.15 / n), fontsize=8, frameon=False,
+          handlelength=1.3, handletextpad=0.4, labelspacing=0.3, borderaxespad=0, borderpad=0)
 
-fig.savefig(os.environ["PO_OUT"], dpi=300, bbox_inches="tight", facecolor="white")
+fig.savefig(os.environ["PO_OUT"], dpi=300, bbox_inches="tight", facecolor="white", pad_inches=0.02)
