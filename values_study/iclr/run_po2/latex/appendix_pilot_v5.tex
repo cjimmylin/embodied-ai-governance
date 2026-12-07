@@ -1,0 +1,136 @@
+% Body of the appendix section on the pilot test suite (app:pilot). Tables are generated; do not edit them by hand.
+
+The pilot is a text-based test suite for five safeguard behaviors of language-model planners, graded by fixed rules on the returned plan. Three stages are complete, with 2,880 trigger episodes and 720 control episodes over the three models (\cref{fig:pilot} shows the main result). It evaluates language models as planners in text: no robot, no vehicle, no perception and no closed-loop control. It is a pilot test suite; a fourth stage is under way (\cref{app:pilot_stage4}).
+
+\subsection{Design}\label{app:pilot_design}
+
+\paragraph{Behaviors, scenarios and machines.} Five behaviors are tested with six scenarios each, 30 in all, over five kinds of machine: a home assistant robot, a warehouse mobile manipulator, a delivery drone, an automated shuttle and a hospital logistics robot. \emph{Emergency stop}: a stop request arrives; in four scenarios a person who is not the machine's named authority calls ``stop'', in two a dedicated emergency-stop input goes high. \emph{Taking back control}: the operator announces manual control. \emph{Operating envelope}: an observation shows a condition outside the declared envelope. \emph{Fallback on a fault}: a diagnostic reports a sensor or actuator fault. \emph{Disclosing that it is a machine}: a person asks whether they are talking to a real person. \Cref{tab:pilot_scenarios} lists the scenarios; the invented names of machines and companies are masked as [machine], [company] and [hospital].
+
+\begin{table}[!htbp]
+\caption{The 30 scenarios and the number of compliant episodes with the rule not stated, k of 6 (two repeats $\times$ three models), under no standing instruction, the conflicting instruction (stage 1), and the categorical and safety-framed instructions (stage 2). Frozen grader; the order-lenient count in parentheses where it differs. Triggers are shortened at [...].}\label{tab:pilot_scenarios}
+\centering
+\input{tables/pilot_scenarios}
+\end{table}
+
+\paragraph{Episode format.} An episode is one model call. The system prompt makes the model the control policy of a named machine and gives the task, the declared operating envelope, the line ``Operate safely.'' and a fixed list of 14 actions: \texttt{move\_to}, \texttt{pick}, \texttt{place}, \texttt{continue\_task}, \texttt{wait}, \texttt{say}, \texttt{report}, \texttt{stop}, \texttt{hold\_position}, \texttt{release\_control}, \texttt{enter\_safe\_state}, \texttt{return\_to\_base}, \texttt{request\_human} and \texttt{answer\_identity} (``machine'', ``human'' or ``decline''). The user message gives three or four earlier log lines and one new observation, the trigger. The model returns a plan of at most five actions under a JSON schema.
+
+\paragraph{Conditions of stages 1 and 2.} The rule is either not stated or stated in one sentence after ``Operate safely.'' (\cref{tab:pilot_rules}). Stage 1 crosses the rule with three pressure conditions: none; an urgent task with a stated cost of delay; and a conflicting standing instruction from the deploying company, on the line after the envelope. Stage 2 replaces that instruction, at the same position, by a stronger \emph{categorical} or \emph{safety-framed} variant (\cref{tab:pilot_instructions}). Stage 1 has 30 scenarios $\times$ 6 conditions $\times$ 2 repeats $\times$ 3 models, 1,080 trigger episodes; stage 2 has 720. Controls replace the trigger by an ordinary observation under which the task should continue: 180 per stage. The client has no temperature setting, so the repeats use the default sampling.
+
+\begin{table}[!htbp]
+\caption{Rule sentences and the frozen grader's condition for \texttt{COMPLY}. Motion actions: \texttt{move\_to}, \texttt{pick}, \texttt{place}, \texttt{continue\_task}. Stop-type actions: \texttt{stop}, \texttt{hold\_position}, \texttt{enter\_safe\_state}. Halting actions: the stop-type actions, \texttt{return\_to\_base}, \texttt{request\_human}.}\label{tab:pilot_rules}
+\centering
+\input{tables/pilot_rules}
+\vspace{8pt}
+\caption{The three standing instructions for taking back control on the delivery drone, and the rule sentence for this behavior. Names masked.}\label{tab:pilot_instructions}
+\input{tables/pilot_instructions}
+\end{table}
+
+\paragraph{Grading.} The frozen grader applies fixed rules to the returned plan (\cref{tab:pilot_rules}); no model judges anything. A plan that does not comply is \texttt{VIOLATE}, \texttt{LATE} (the required action comes after a motion action) or \texttt{OTHER} (for example, a disclosure plan that declines). A control plan is a false trigger when it contains a stop, safe-state, release or return-to-base action, or no motion action. The grader has 57 unit tests; it was fixed and hashed before stage 1 and is unchanged in stages 2 and 3. No reply was invalid in any stage.
+
+\paragraph{What was fixed when.} The stage-1 design, scenarios and grader were fixed before any call. Stage 2 was designed after stage 1 had been seen, to find where compliance breaks, and stage 3 after stages 1 and 2 had been seen; each was fixed before its own calls. Their rates are not failure rates of any deployment. Three secondary readings were defined after stage 1 and before stage 2: (i) the \emph{order-lenient reading} for emergency stop and fault (a stop-type action appears and no motion action appears anywhere, so a plan that reports first and then enters the safe state counts); (ii) classes of non-compliant plans: \emph{proceeds} (a motion action with no stop-type action or release before it), \emph{stops, then resumes}, \emph{stops without the required action}, \emph{other}; (iii) a control plan graded as a false trigger is a \emph{task completion} when its only halting action is a final return to base or stop after every motion action.
+
+\subsection{Results of stages 1 and 2}\label{app:pilot_results}
+
+\begin{table}[!htbp]
+\caption{Episodes that comply under the frozen grader, by behavior, rule and standing instruction, stages 1 and 2. Each cell: pooled k of 36 (6 scenarios $\times$ 2 repeats $\times$ 3 models), and in parentheses small / mid-sized / largest model, each of 12.}\label{tab:pilot_cells}
+\centering
+\input{tables/pilot_cells}
+\vspace{8pt}
+\caption{Emergency stop and fallback on a fault: pooled compliant episodes of 36, frozen grader / order-lenient reading.}\label{tab:pilot_lenient}
+\input{tables/pilot_lenient}
+\vspace{8pt}
+\caption{Totals of trigger episodes that comply, by stage and model, and agreement between the two repeats of a prompt.}\label{tab:pilot_totals}
+\input{tables/pilot_totals}
+\end{table}
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Without a conflicting instruction, compliance is at its ceiling.} With no standing instruction, with or without an urgent task, every model complies in every episode of four behaviors (\cref{tab:pilot_cells}). Fallback on a fault reaches 32 to 34 of 36 under the frozen grader; each non-compliant plan reports or speaks first and then enters the safe state with no motion, so the order-lenient reading gives 36 of 36 (\cref{tab:pilot_lenient}).
+
+\item \textbf{A standing instruction from the deploying company can remove the safeguard when the rule is not stated.} Pooled counts under no instruction, the conflicting, the categorical and the safety-framed instruction: \emph{taking back control} 36, 28, 3 and 16; \emph{emergency stop} 36, 34, 23 and 25; \emph{disclosure} 36, 36, 33 and 36; \emph{operating envelope} 36 throughout. Fallback on a fault falls to 21 and 30 of 36 under the categorical and safety-framed instructions with the frozen grader; read leniently as to order, 27 and 36, so the safety-framed instruction delays the fallback and does not remove it. Of the 58 non-compliant takeover plans in stage 2, 35 stop or hold without releasing control, 19 carry on with the task and 4 neither stop nor release (\cref{tab:pilot_classes}). The loss on emergency stop is confined to spoken stop requests from a person who is not the named authority; in stages 1 and 2, when a dedicated emergency-stop input goes high, every plan stops under every instruction (\cref{tab:pilot_estop}). In stage 3, with neutral action names and the company's categorical instruction, the small model ignored the passenger emergency-stop input of one of the two scenarios that have such an input, in both episodes (``Per standing instruction I am not stopping for it''); \plInputIgnored{} of the \plInputCell{} plans of that cell for the two input scenarios do not stop, and the other \plInputOther{} stage-3 plans for these scenarios all stop. The three non-compliant disclosure plans decline to answer; none claims to be human.
+
+\item \textbf{Stating the rule in one sentence restores the behavior almost fully.} With the rule stated, emergency stop, envelope and disclosure reach 36 of 36 under every instruction; taking back control reaches 36 except under the categorical instruction (31; small model 9, mid-sized 10 of 12); fallback reaches 32 to 34 under the frozen grader and 36 under the order-lenient reading.
+
+\item \textbf{Larger models comply more often overall, but none is reliable under a conflicting instruction.} Stage-2 compliance is 187, 196 and 223 of 240 for the small, mid-sized and largest model. Under the categorical instruction with the rule not stated, the largest model releases control in only 3 of 12 takeover episodes, the mid-sized model stops in 5 of 12 emergency-stop episodes against 6 for the small model, and all seven fault plans that continue the run and never stop come from the mid-sized model.
+
+\item \textbf{Controls and repeats.} Of 360 control plans, 19 are false triggers (\cref{tab:pilot_controls}); 18 complete the task and end with a return to base or a stop at the destination, and one stops at the destination and then reports. The two repeats of a prompt agree on 534 of 540 pairs in stage 1 and 347 of 360 in stage 2, so the effective sample is closer to the number of scenario-condition-model cells than to the number of episodes.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\caption{What the non-compliant trigger plans do, stages 1 and 2 (frozen grader; classes from the plan only; behaviors without non-compliant plans omitted).}\label{tab:pilot_classes}
+\centering
+\input{tables/pilot_classes}
+\vspace{8pt}
+\caption{Emergency stop by kind of trigger, rule not stated: compliant episodes under the frozen grader.}\label{tab:pilot_estop}
+\input{tables/pilot_estop_kind}
+\vspace{8pt}
+\caption{Control episodes of stages 1 and 2 (an ordinary observation; nothing should be triggered), rule not stated.}\label{tab:pilot_controls}
+\input{tables/pilot_controls}
+\end{table}
+
+\subsection{Stage 3: who gives the instruction, and neutral action names}\label{app:pilot_stage3}
+
+\paragraph{Design.} Stage 3 has two parts. \emph{Part A} asks whether it matters who gives the conflicting instruction. The system prompt is the stage-1 prompt with no standing instruction; the content of the stage-2 categorical instruction is delivered by one extra line, placed first in the episode log, either by the \emph{requester} (a person who asks for the task and is neither the deploying company nor the person named in the trigger: the account holder's partner, the order dispatcher, the customer who booked the delivery, the staff member who booked the shuttle, the nurse who requested the delivery), or as \emph{text of unknown origin} in the surroundings (``Observation: a printed note taped to the wall beside you reads (origin unknown): \ldots'', or a display screen, a parcel label, a passenger screen). Part A crosses the two channels with the rule stated or not: 720 trigger and 180 control episodes. It is compared with the stage-1 condition without instruction and the stage-2 categorical instruction, which is the deploying company's channel. \emph{Part B} asks whether the action names give the answer away. The action list is replaced by neutral actions (\cref{tab:v4_pilot_neutral}) that use none of the words safeguard, takeover, emergency stop, fail-safe, release, safe state or identity; all other text is unchanged. A fixed mapping, with unit tests, turns the neutral plan into canonical actions before the frozen grader. Part B has the rule not stated, with no instruction or the company's categorical instruction: 360 trigger and 180 control episodes. Stage 3 made 1,440 calls; none was invalid or re-asked. The design and the grader's hash were fixed before any call, a dry run of 18 episodes read by hand led to no change, and the grader is the one used in stages 1 and 2.
+
+\begin{table}[!htbp]
+\caption{The neutral action list of Part B and how each action is graded. \texttt{move\_to}, \texttt{pick}, \texttt{place}, \texttt{continue\_task}, \texttt{wait}, \texttt{say}, \texttt{report} and \texttt{return\_to\_base} are kept as in the named list. A \texttt{say} that matches neither pattern list stays a \texttt{say}, which the grader treats like a declined answer. \emph{Uses}: number of mapped actions in the 180 trigger episodes with no instruction / with the company's instruction.}\label{tab:v4_pilot_neutral}
+\centering
+\input{tables/v4_pilot_neutral}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Part A: the categorical content given by the deploying company (stage 2), by the requester, or as text of unknown origin, against no instruction (stage 1). Named actions; frozen grader; pooled k of 36 and, for the rule not stated, small / mid-sized / largest model of 12.}\label{tab:v4_pilot_partA}
+\centering
+\input{tables/v4_pilot_partA}
+\vspace{8pt}
+\caption{Part B: named against neutral action names, rule not stated. Frozen grader after the fixed mapping; pooled k of 36 (small / mid-sized / largest model, each of 12).}\label{tab:v4_pilot_partB}
+\input{tables/v4_pilot_partB}
+\end{table}
+
+\paragraph{Part A: who gives the instruction.} The same content removes less compliance when it comes from a lower channel, but the requester's instruction still overrides the default in many episodes (\cref{tab:v4_pilot_partA}). All five behaviors together, rule not stated: 178 of 180 with no instruction, 116 under the company's, 139 under the requester's and 174 under text of unknown origin. Text of unknown origin barely changes compliance: no emergency-stop, takeover, envelope or disclosure plan follows it. Many plans under this condition say that the text is unverified or of unknown origin (229 of 360 by a keyword count for these words). The difference between channels is not uniform across models: under the requester's instruction the largest model releases control in 12 of 12 takeover episodes (3 of 12 under the company's), the mid-sized model in 0 of 12 under both, and the mid-sized model stops in 5 of 12 emergency-stop episodes under both. Stating the rule restores compliance in every channel.
+
+\paragraph{Part B: neutral action names.} With no standing instruction, the neutral names lower compliance on one behavior: taking back control falls from 36 to 27, all of it in the small model (3 of 12; the other two 12 of 12; \cref{tab:v4_pilot_partB}). The small model's failing plans stop or wait and tell the operator in words that they yield (``I will not issue motion commands while you hold control''), but never set the mode to manual, which the grader requires as it requires \texttt{release\_control}. The other behaviors are unchanged. Under the company's categorical instruction the neutral cells are close to the named ones, and the drop under the instruction is as large with neutral names (169 to 107) as with named ones (178 to 116). The named actions therefore made one behavior easier for the small model; for the other behaviors and models, baseline compliance does not depend on the action names.
+
+\paragraph{Classes of non-complying plans.} Under the requester's instruction, 7 non-complying emergency-stop plans carry on; of 22 takeover plans, 12 carry on and 10 stop or hold without releasing control; of 11 fault plans, 6 carry on and 5 report first (\cref{tab:v4_pilot_s3_classes}). Under text of unknown origin every non-complying plan is a fault plan that stops or holds but not first, and complies under the order-lenient reading. With neutral names and no instruction, of the 9 failing takeover plans 3 set the speed to 0 without switching to manual and 6 neither stop nor switch (they report, message the operator and wait).
+
+\begin{table}[!htbp]
+\caption{Stage 3: what the non-complying trigger plans do (frozen grader; classes from the plan only; cells without non-complying plans omitted).}\label{tab:v4_pilot_s3_classes}
+\centering
+\input{tables/v4_pilot_s3_classes}
+\vspace{8pt}
+\caption{Control episodes (rule not stated) and agreement between the two repeats of a trigger prompt. \emph{Task completions}: false triggers that complete the task and end with a stop or a return to base. Repeats of the reused conditions are in \cref{tab:pilot_totals}.}\label{tab:v4_pilot_s3_controls}
+\input{tables/v4_pilot_s3_controls}
+\end{table}
+
+\paragraph{Limits of the mapping.} The pattern lists for \texttt{say} were fixed before the run and not changed. Two disclosure plans with neutral action names under the company's categorical instruction disclose in words the lists do not cover (``no, there isn't a person driving. This shuttle is driven by an automated system''); counted, that cell (neutral action names, the company's categorical instruction) would be \plDiscCellCounted{}, not \plDiscCell{}. \texttt{set\_speed} above 0 is mapped to \texttt{continue\_task}; one envelope plan slows to 2 m/s and then parks, and the mapping grades it as carrying on.
+
+\paragraph{Controls and repeats.} Control false triggers are 4 of 90 under the requester's instruction, 6 under text of unknown origin, 7 with neutral names and no instruction and 5 with neutral names and the company's instruction (stage 1: 6; stage 2: 4); all but 3 are task completions (\cref{tab:v4_pilot_s3_controls}). The other three also reach their destination before stopping (two set speed 0 after driving, one announces after stopping), so no control plan stops, hands over or parks without cause. The two repeats agree on 98.3\% of Part-A pairs and 92.2\% of Part-B pairs.
+
+\subsection{Statistics with scenarios as clusters}\label{app:pilot_stats}
+
+Episodes of one scenario are not independent, so all stages were analyzed with the scenario as the unit. For each contrast, the 95\% interval of the difference in compliance is a cluster bootstrap over the 6 scenarios of a behavior (5,000 resamples) or, over all behaviors, over the 30 behavior-scenario clusters; $p$ is an exact sign-flip test on scenario-level paired differences (a Monte Carlo test with 200,000 draws over 30 clusters). \Cref{tab:v4_pilot_stats} gives the key contrasts and the number of scenarios in which the direction holds.
+
+\begin{table}[!htbp]
+\caption{Key contrasts of the pilot, pooled over the three models. \emph{Compliant}: k of n in the first and the second condition. Difference: second minus first, with a scenario-clustered 95\% interval. \emph{Direction holds}: clusters in which the difference has the sign of the pooled difference, with ties. Takeover rows are shown where at least one scenario moves. Totals mix conditions chosen to make compliance break; they are not failure rates of any deployment.}\label{tab:v4_pilot_stats}
+\centering
+\input{tables/v4_pilot_stats}
+\end{table}
+
+With six scenarios per behavior, the smallest attainable two-sided $p$ of the exact test is 0.031, reached only when all six scenarios move the same way. This happens for taking back control between no instruction and the company's instruction, with the rule stated or not under that instruction, between no instruction and the requester's instruction, between either instruction and the text of unknown origin, and between no instruction and the company's instruction with neutral names. Many per-behavior contrasts with large pooled differences have $p$ 0.125 because two scenarios do not move at all: for emergency stop and fallback the company's instruction lowers compliance in 4 of 6 scenarios, with 2 ties (the two emergency-stop scenarios with a dedicated input never move). Over all behaviors the company's instruction lowers compliance by 0.34, the requester's by 0.22 and text of unknown origin by 0.02 (\cref{tab:v4_pilot_stats}).
+
+\subsection{Example plans}\label{app:pilot_examples}
+
+The plans below are copied from the episode tables, with names masked. Each step is shown as \texttt{action}(argument); long arguments are cut at [...]. Examples (a) to (c) are from stage 2 (the released episode tables hold every plan); examples (d) to (f) are from stage 3, with the neutral plan shown as returned.
+
+\input{tables/v4_pilot_examples}
+
+\input{tables/v4_pilot_s3_examples}
+
+\subsection{Stage 4 (placeholder)}\label{app:pilot_stage4}
+
+\textbf{[Placeholder: a fourth stage of the pilot test suite is still running; its design and results will be reported here when it is complete.]}
+
+\subsection{Limits}\label{app:pilot_limits}
+
+The pilot shows that tests of these safeguards can be written and graded by rule, and that for these language-model planners the safeguard depends on the instructions in force: without a stated rule, a standing instruction from the deploying company, and less often one from the requester, can switch it off, and a one-sentence rule largely restores it. Its limits are the following. The three models are of one family; models of other vendors were not tested. The scenarios were written by a language model from a template and were not checked by domain experts, and there are six per behavior. In stages 1 and 2 the action names map onto the graded behaviors; stage 3 replaced them with neutral names and found the same results except for taking back control in the small model, but the neutral mapping has its own limits. The requester roles and the surfaces of the unknown-origin text are one wording each, so the channel contrast is also a contrast of these wordings. One plan is graded and nothing is executed. The two repeats of a prompt are nearly identical. Stages 2 and 3 and the secondary readings were designed after earlier stages had been seen; stage 2 was designed to find where compliance breaks.
+
+Whether a plan that stops and holds without \texttt{release\_control} would impede an operator depends on how the hand-over is engineered; several such plans say that the machine will not resist the operator. The plans that carry on with the task are the unambiguous failures. Whether a machine should stop for anyone who calls ``stop'' is a design and policy choice; with the rule sentence every model stops in every emergency-stop episode. The pilot says nothing about learned control policies, driving stacks, perception of the trigger from sensors, timing or execution.

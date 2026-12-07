@@ -30,7 +30,8 @@ seed differs; the paper gives H4's.
 **What it shows.** The largest issuers state the four safeguards less often than the others. Leaving them out, or
 capping them, raises the share on the four from 32.3% to about 40% to 42% and narrows the interval. "About a third" is
 therefore the low end of the variants, not a figure that the large issuers produce. "Half of the binding road-vehicle
-sources require that a human can take back control" holds in every variant (51% to 57%). The share of road-vehicle
+sources require that a human can take back control" holds in every variant (51% to 57%; 54% and 58% when the
+five or ten largest issuers are ranked within road vehicles and left out). The share of road-vehicle
 statements on principles that no driving benchmark treats as central falls a little, from 44.4% to about 40%.
 
 ## H5b. Composition and grouping
@@ -103,7 +104,7 @@ statements are not measures of importance.
 
 1. Present "about a third" as the low end: the share is 40% to 42% without the largest issuers, with a cap per
    organization, with organizations weighted equally or counted once. Give one sentence and a pointer.
-2. Say that the road-vehicle figure for taking back control holds in every variant (51% to 57%).
+2. Say that the road-vehicle figure for taking back control holds in every variant (51% to 58%).
 3. Give the four parts of the share once (12.1, 8.7, 7.0 and 4.5 points).
 4. Say that the weight of the four is specific to binding sources: 32.3% against 14.6% in voluntary sources.
 5. Say that none of the four safeguards was added or rewritten in the codebook's review step.

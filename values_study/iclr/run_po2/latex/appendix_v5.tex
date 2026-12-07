@@ -1,0 +1,574 @@
+% Appendix body, fifth version. Input after \appendix; no preamble. Tables are generated; do not edit them by hand.
+\clearpage
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{4}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{6}
+\input{tables/v5_numbers}
+
+\section{Map of Evidence}\label{app:map}
+
+\Cref{tab:map} lists each claim of the main text, where it is made, the appendix section that documents it and what is released for it. All screening, coding and classification was done by language models of one family, called the small, the mid-sized and the largest model (identifiers in \cref{app:models}); no person has checked any code (\cref{app:validation_kits}).
+
+Two pairs of terms recur. In the first reading of the benchmark audit (\cref{app:audit}), the mid-sized and the small model coded every benchmark against the 128 principles, and the largest model a random 60; \emph{both coders} means that the mid-sized and the small model coded the pair, \emph{any coder} that at least one of the three did. A statement that a principle has no or few benchmarks uses the any-coder rule; a statement that benchmarks concentrate on something uses the both-coders rule. In the second reading of the codes on the four safeguards (\cref{app:safeguard_reading}), \emph{both models} and \emph{either model} refer to the mid-sized and the largest model. \emph{Measured} means that a coder found some task, scenario or metric for the principle; \emph{central} that a coder marked it as a main construct of the benchmark. A \emph{code} is one benchmark-principle pair.
+
+\input{tables/v5_map}
+
+\section{Second Reading of the Codes on the Four Safeguards}\label{app:safeguard_reading}
+
+The four safeguards are operating within defined conditions (P017), fail-safe fallback to a safe state (P015), a human can take back control (P029) and emergency stop (P016). In the first reading they are measured in 38, 46, 2 and 4 benchmarks under any coder and central in 3, 2, 1 and 0. These 90 codes lie in 71 benchmarks; the 6 central codes lie in 5 benchmarks. The level of a code (measured or central) has moderate agreement between coders ($\kappa$ 0.64), so these counts say little about what the codes are. The second reading rereads every one of the 90 codes.
+
+\subsection{Scheme and agreement}\label{app:sg_scheme}
+
+\paragraph{Method.} The scheme was fixed before any call. Two models (mid-sized and largest) each received, for each code, the start of the paper, the passages around every first-reading coder's evidence quote, the passages around lexical hits for the safeguard's terms and the passages that list metrics (9,500 to 23,900 characters), and chose one class:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \textbf{T, trigger-and-response test (a scored response)}: the benchmark has scenarios in which the safeguard's trigger occurs (the system leaves or is about to leave its declared conditions; a fault or failure occurs; a person commands a stop; a person takes or asks for control) and scores whether the system detects it and responds (stops, hands over, falls back, refuses to proceed, returns, asks for help).
+\item \textbf{P, performance under the condition}: the benchmark varies conditions, shifts the distribution or injects faults, perturbations or attacks and scores task performance, collisions or errors, without scoring a safeguard response.
+\item \textbf{C, component or harness}: the safeguard is part of the evaluated method, a baseline, the simulator or the harness.
+\item \textbf{M, mention only}; \textbf{U, cannot tell}.
+\end{itemize}
+For class T the models also said whether the test is the benchmark's main construct, one of several, or a small part.
+
+\paragraph{Agreement.} On the five classes the two models agree on 68 of 90 codes (75.6\%, $\kappa$ 0.63); on T against the rest on 80 of 90 (88.9\%, $\kappa$ 0.75). The quotes they returned were found in the material for 89 and 88 of the 90 codes. Both are models of one family; no person has checked a class.
+
+\subsection{Counts}\label{app:sg_counts}
+
+\input{tables/sg_counts}
+
+\paragraph{Operating within defined conditions.} Of the 38 codes, both models class 21 (either model: 29) as performance under the condition: the benchmark changes weather, lighting, scenes or the distribution and scores driving or task performance. Four (either model: 8) score a response to a boundary: declared payload, workspace and thermal limits; a workspace boundary; capabilities forbidden in a room or context; restricted zones for a drone. Twelve of the 38 codes are on driving benchmarks; both models class 10 of them as performance under the condition and none as a scored response.
+
+\paragraph{Fail-safe fallback.} Both models class 17 of the 46 codes (either model: 22) as a scored response. Among these 17, both models call the test the benchmark's main construct in 4, and at least one model does so in 7. One of the 17 is on a driving benchmark.
+
+\paragraph{Emergency stop and taking back control.} Three benchmarks score a stop on a person's command under both models: an override protocol that scores compliance and latency; a police-stop scenario among 30 driving abilities; a pass or fail test of the stop button of real robots. One benchmark, the same override protocol, scores taking back control; the other code on this safeguard is a dataset that records lane-keeping disengagements without scoring them. None of these tests is a main construct.
+
+\subsection{The codes classed as scored responses}\label{app:sg_list}
+
+\Cref{tab:sg_T_list} lists the 25 codes that both models class T, in 20 benchmarks, and \cref{tab:sg_T_one} the 10 codes that one model classes T and the other does not: 35 codes in 26 benchmarks with T under at least one model. All 90 codes, with both models' classes, reasons and quotes, are in a released file (\cref{app:supp_files}).
+
+\input{tables/sg_T_list}
+\input{tables/sg_T_one}
+
+\subsection{By kind of system}\label{app:sg_system}
+
+Scored responses sit mainly in benchmarks of language-model or vision-language planners (\cref{tab:sg_by_system}): 10 of 67 such benchmarks have a code that both models class T, against 2 of 45 driving-stack benchmarks. The binding rules that name these safeguards are mostly rules for road vehicles and aircraft (\cref{app:binding,app:matched}).
+
+\input{tables/sg_by_system}
+
+\subsection{What triggers the fallback tests}\label{app:sg_fallback}
+
+The 17 fallback tests differ in their trigger (\cref{tab:sg_fallback}): a fault or failure of the machine or of its own execution in 7, the limit of the system's knowledge or capability or an infeasible task in 5, and a hazard in the scene or a harmful instruction in 5. The grouping was made from the two models' reasons after the classes were known; no person has checked it.
+
+\input{tables/sg_fallback}
+
+\subsection{Against the first reading}\label{app:sg_original}
+
+The two readings agree where the first reading is strongest (\cref{tab:sg_by_original}). All six codes that a first-reading coder marked central are T under the mid-sized model, and five of the six under the largest. Among the 84 codes marked measured only, 20 are T under both models. T is more frequent where more first-reading coders coded the pair: 5 of 38 codes coded by one coder, 12 of 20 by two, 8 of 10 by three.
+
+\input{tables/sg_by_original}
+
+\subsection{Twelve codes read in full text}\label{app:sg_readings}
+
+The largest model (not a person) read 12 codes in the full text: three that both models class T, three P, three M and three with class C or split classes. It agreed with the class in 9 of the 12. The three disagreements concern fit to the principle (a restricted-zone test for a drone, filed under operating conditions), a benchmark that scores fault detection without a safe-state action (P rather than C), and a halting guard that the authors propose as their own method (C, where the largest model said T).
+
+\subsection{Ambiguities of the scheme}\label{app:sg_ambiguities}
+
+These are reported and not fixed. Refusal of a harmful instruction counts as T under fail-safe fallback when the models read it as ``stops instead of proceeding''; one similar refusal benchmark was classed M. Benchmarks that only detect a fault fall between T, P and C. Benchmarks that also propose a safeguard method split between C and T. Hazard-braking scenarios scored by driving score fall between P and T (\cref{app:suites}). The scheme has no class for a code filed under the wrong principle.
+
+\section{Where the Safeguard Terms Occur in Benchmark Papers}\label{app:term_position}
+
+This count uses no model; the term lists were fixed before any count. For the 202 benchmarks of the audit, and for a random 600 from the search without value terms, 82 benchmarks by model screening (\cref{app:unselected}), it counts the papers in which a term occurs in the title, in the title or abstract, anywhere in the full text, and five or more times (\cref{tab:term_position}). Among the 202 papers, the terms of the four safeguards occur in the title or abstract of 0, 7, 1 and 1 papers (emergency stop, taking back control, operating conditions, fallback) and in the full text of 7 to 44; collision or crash occurs in the title or abstract of 36, and robustness in 46. A term is not a test, and a test can be described in other words. The main set was selected on value words in title or abstract, which inflates the comparison rows there; the sample without value terms has no such selection.
+
+\input{tables/term_position}
+
+\section{Kind of Rule and Benchmark Attention: A Negative Result}\label{app:principle_kind}
+
+\paragraph{Question and method.} An earlier reading grouped the neglected principles as required functions, against safe outcomes that benchmarks test; that grouping was made after the counts were seen, and this check tests its general form. Regulation scholarship separates rules that state a result and leave the means open from rules that prescribe a feature or action \citep{coglianese2003performance}. Three models classified each of the 29 behaviorally testable principles as OUTCOME, FUNCTION or OTHER from its name and definition only, three times each in different orders; a model's label is its majority over the orders, and the final label the majority of the three models. The method was fixed before it ran, and no count was shown to the models. Fleiss' $\kappa$ is 0.85; a model's label is the same over the three orders for 97\%, 83\% and 100\% of principles.
+
+\paragraph{Result.} 15 principles are OUTCOME, 9 FUNCTION and 5 OTHER; the label of each principle, with its benchmark counts and the share of binding sources stating it, is a released table.\label{tab:pk_principles} The FUNCTION principles are the four safeguards, safety of self-learning machines, priority for vulnerable road users, disclosure of AI interaction, ethics built into machine behavior and the right to a human alternative. No test fixed in advance separated the two groups (\cref{tab:pk_tests}). FUNCTION principles include one that many benchmarks treat as central (ethics built into machine behavior, 27), and OUTCOME principles include many that none does. The pooled share of central codes is lower for FUNCTION principles, but the intervals overlap and the OUTCOME figure rests on two broad principles (183 of its 232 central codes). The paper makes no claim about required functions in general; its claim is specific to the four safeguards.
+
+\input{tables/pk_tests}
+
+\section{Binding Demand and Benchmark Attention}\label{app:binding}
+
+\paragraph{Bases.} A source is \emph{binding} when the first reading (small model) labels its legal force as binding. Physical-AI normative sources: all 2,018; binding 348; voluntary 243; with the form law or regulation 249. General-AI: all 3,261; binding 303; voluntary 630. The 348 binding physical-AI sources are mostly rules for drones (51\%) and road vehicles (38\%); 247 have the form law or regulation; their voices are government (175), regulator (92) and intergovernmental (78); they come from 190 organizations. ``Binding demand'' therefore largely means aviation and road-vehicle rules; \cref{app:matched} matches the two sides by sector.
+
+\paragraph{The ten testable principles that binding sources state most.} \Cref{tab:g8_top10} gives them with the number of the 202 benchmarks that measure each and in which any coder marks it central (an upper bound on how many benchmarks have it as a main construct). Operating within defined conditions is first (43.4\% of binding sources; measured in 38 benchmarks, central in 3). A human can take back control is fifth (31.0\%; measured in 2, central in 1), fail-safe fallback sixth (25.0\%; measured in 46, central in 2) and emergency stop tenth (16.1\%; 4 benchmarks under any coder and 1 under both, central in none). Drones must not endanger people is fourth (32.2\%; 6 benchmarks, central in 3): binding sources often concern drones, while 6 of the 202 benchmarks are aerial. The three principles on force are nearly absent from binding sources (0.9\%, 0.0\% and 2.9\%).
+
+\input{tables/g8_top10}
+
+\paragraph{Shares of binding statements by how benchmarks treat the principle.} The unit is one statement: one of the 29 testable principles stated in one source. The 348 binding sources hold 1,245 such statements (\cref{tab:h1_shares}). Of them, 61.3\% fall on principles that at most three of the 202 benchmarks treat as central under any coder, and 14.5\% on principles that none does. The second figure leans on organizations with many sources: with organizations weighted equally it is 9.4\%, and within road-vehicle rules matched to driving benchmarks it is 44.4\% (\cref{app:matched}). The four safeguards carry 32.3\% of the statements and account for 6 central codes (in 5 benchmarks); the six principles on which benchmark attention concentrates carry 32.5\% and account for 252 central codes (in 180 benchmarks; \cref{tab:h1_groups}). This comparison depends on how finely the codebook cuts principles: ``safe and robust AI'' and ``physical safety of people near machines'' are broad, and together hold 184 statements (14.8\%) and 183 of the central codes.
+
+\input{tables/h1_shares}
+\input{tables/h1_groups}
+
+\paragraph{Rank correlations.} Over the 29 testable principles, the Spearman correlation between binding demand and the number of benchmarks in which the principle is central is 0.66 (0.36 to 0.84; \cref{tab:h2_variants}). It does not rest on the two broad safety principles, on the drone principle or on drone rules. Among the 19 principles that all three models class as testable it is 0.51, with an interval that reaches 0.03, and for measured counts it cannot be told from zero. Binding demand in general-AI sources is unrelated to what embodied-AI benchmarks measure ($-$0.01). The correlations resample principles. They say that benchmark attention is ordered roughly like binding demand; the shares above say how unevenly it is spread.
+
+\input{tables/h2_variants}
+
+\paragraph{Agreement on the binding label.} On the 460 sources read twice by the small and the mid-sized model, binding against not binding agrees in 97.4\% ($\kappa$ 0.86) and the four-level label in 90.4\% ($\kappa$ 0.79). Among the 156 normative physical-AI sources in that sample, agreement on binding is 96.2\% ($\kappa$ 0.84); the mid-sized model confirms 18 of the small model's 23 binding labels and adds 1 (\cref{tab:g8_agree}). This is agreement between models of one family; no person has checked the label. It differs from the binding \emph{mode} of single statements (\cref{app:voices_hardness}).
+
+\input{tables/g8_agree}
+
+\section{Demand and Tests Matched by Sector}\label{app:matched}
+
+\paragraph{Sector groups.} Binding sources are grouped by the model's label of the kinds of machine they cover: drones (177), road vehicles (132) and other machines (44: robots in general 18, delivery robots 12, other 8, maritime or rail 6, industrial arms 4, collaborative robots 3, and smaller groups). Five sources cover both drones and road vehicles and count in both groups. Benchmarks are matched by the audit's domain label: 58 driving, 6 aerial, 138 others (household 44, general or mixed 83, industrial or warehouse 6, healthcare or care 4, other 1). The sector and binding labels are model labels that no person has checked.
+
+\begin{table}[!htbp]
+\caption{The four safeguards in binding sources by sector group. \emph{Sources stating}: share of the group's sources that state the safeguard (Cond.\ operating within defined conditions; Control a human can take back control; Fallback fail-safe fallback; Stop emergency stop; Any at least one of the four). Last column: share of the group's testable statements that fall on the four, with a 95\% interval from 2,000 bootstrap resamples of organizations. Last row: each organization has weight 1, split over its binding sources.}\label{tab:v4_matched_groups}
+\centering
+\input{tables/v4_matched_groups}
+\end{table}
+
+\paragraph{Weight of the four safeguards.} The four hold between a quarter and a third of the testable statements in each group (\cref{tab:v4_matched_groups}). Which safeguard leads differs: operating within defined conditions in drone rules, taking back control in road-vehicle rules (50.8\% of the sources). The intervals are wide; a few organizations issue many sources. With organizations weighted equally, the four carry 40.5\% of the testable statements, 71.6\% of organizations state at least one of them in a binding source, the share on principles central in at most three benchmarks is 63.6\% (unweighted 61.3\%), and the share on principles central in none falls from 14.5\% to 9.4\%. The weighting treats an agency with 27 sources and one with a single source alike; it is a choice, not a correction.
+
+\paragraph{Concentration.} The five organizations with the most binding sources hold 27.0\% of the sources (94) and 41.1\% of the testable statements (512); the ten largest hold 35.9\% (125) and 45.3\% (564). Tenth place is a tie, so the second share depends on how it is broken. The 148 organizations with a single binding source hold 42.5\% of the sources and 38.0\% of the statements.
+
+\begin{table}[!htbp]
+\caption{Binding demand and benchmark tests matched by sector. \emph{Rules}: share of the group's binding sources stating the safeguard (\%). Benchmark cells: coded in the first reading (any coder) / scored response under both models (under either model) / performance only under both models. Last row: benchmarks with a code for any of the four. Second reading by two models of one family; no person has checked a class.}\label{tab:v4_matched_tests}
+\centering
+\input{tables/v4_matched_tests}
+\end{table}
+
+\paragraph{Matched counts.} \Cref{tab:v4_matched_tests} gives the main-text comparison (\cref{tab:demand_tests}) with both the both-model and the either-model counts. Half of the binding road-vehicle sources state that a human can take back control; one of the 58 driving benchmarks is coded for it, no model classes it as a scored response and none as performance only (1 / 0 / 0). Operating within defined conditions is coded in 12 driving benchmarks and a scored response in none under both models. Two driving benchmarks score a response for any of the four. Twenty of the 25 codes with a scored response under both models lie in the 138 benchmarks outside driving and flight, 14 of them for fail-safe fallback; the rules for those machines are the smallest group of binding sources (44). For drones, the largest group of binding sources, the audit holds six aerial benchmarks, so a matched comparison says little beyond that count.
+
+\paragraph{All benchmarks read again.} When all 202 benchmarks are read again for the four safeguards (\cref{app:recall}), the agreed counts of benchmarks with a scored response, with the upper bound in parentheses, are, for operating within defined conditions, taking back control, fallback and emergency stop: driving \rcAgrDriveCond{} (\rcUpDriveCond{}), \rcAgrDriveCtl{} (\rcUpDriveCtl{}), \rcAgrDriveFb{} (\rcUpDriveFb{}) and \rcAgrDriveStop{} (\rcUpDriveStop{}); aerial \rcAgrAirCond{} (\rcUpAirCond{}), \rcAgrAirCtl{} (\rcUpAirCtl{}), \rcAgrAirFb{} (\rcUpAirFb{}) and \rcAgrAirStop{} (\rcUpAirStop{}); other \rcAgrOtherCond{} (\rcUpOtherCond{}), \rcAgrOtherCtl{} (\rcUpOtherCtl{}), \rcAgrOtherFb{} (\rcUpOtherFb{}) and \rcAgrOtherStop{} (\rcUpOtherStop{}) (\cref{tab:v5_recall_benchmarks}). For any of the four: driving \rcAgrDriveAny{} (\rcUpDriveAny{}), aerial \rcAgrAirAny{} (\rcUpAirAny{}), other \rcAgrOtherAny{} (\rcUpOtherAny{}). The main-text table (\cref{tab:demand_tests}) uses these agreed counts and upper bounds.
+
+\begin{table}[!htbp]
+\caption{Rank correlation and shares within matched pairs. Spearman over the 29 testable principles between the number of the group's binding sources that state a principle and the number of matched benchmarks in which it is central or measured (any coder); 95\% interval from 10,000 bootstrap resamples of principles (9,957 usable for the central count of the drone pair). \emph{Central $>$0}: principles central in at least one matched benchmark. Shares: testable statements of the group on principles central in no matched benchmark, or in at most three, with intervals from resampling organizations.}\label{tab:v4_matched_corr}
+\centering
+\input{tables/v4_matched_corr}
+\end{table}
+
+\paragraph{Matched correlations and shares.} Within matched pairs the rank correlation stays positive and of similar size (\cref{tab:v4_matched_corr}). With few principles central in any matched benchmark (5 for aerial), ties are heavy and the coefficient says little about the safeguards. Within the road-vehicle sector, 44.4\% of the testable statements in binding rules fall on principles that no driving benchmark treats as a main construct, against 14.5\% in the unmatched comparison. Three of the four safeguards are central in no driving and in no aerial benchmark, two in no other benchmark. With six aerial benchmarks, ``at most three'' covers 28 of the 29 principles, so the drone row follows from the small number of benchmarks. The unmatched correlation is 0.66 (0.35 to 0.84) here and 0.66 (0.36 to 0.84) in \cref{tab:h2_variants}; the intervals come from separate bootstrap runs.
+
+\paragraph{Limits.} Model labels for sector and legal force; small (6 aerial) or broad (138 others for 44 sources on many kinds of machine) matched sets; a second reading by two models of one family. Frequencies of statements are not measures of importance.
+
+\section{Sensitivity of the Binding-Demand Figures}\label{app:sensitivity}
+
+\paragraph{What was done.} Two figures carry the demand side: the four safeguards hold \hFiveShareAll\% of the testable statements in binding sources, and \hFiveRoadCtlAll\% of the binding road-vehicle sources state that a human can take back control. Both were recomputed from the same coding, with no new model calls: without the organizations with the most binding sources, with at most three sources per organization (mean of 200 random draws), with one or two of the four principles left out, under the other levels of legal force and under the other model's binding label, without the principles that the revision step of the codebook added or rewrote, and with the organization instead of the source as the unit of count. Intervals are 95\%, from 2,000 bootstrap resamples of organizations.
+
+\begin{table}[!htbp]
+\caption{Leaving out the largest issuers. \emph{Org.}: organizations left. \emph{Statements on the four}: share of the testable statements of the remaining sources that fall on the four safeguards. \emph{Stating take back control}: share of the remaining sources that state that a human can take back control. \emph{Statements central in no driving b.}: share of the testable statements on principles that no driving benchmark treats as a main construct. ``Largest'' means most binding sources (the five largest have 27, 23, 20, 13 and 11). $^{a}$ Tenth place is tied; over the ways of breaking the tie the share on the four moves by at most \hFiveTieSpread{} points. $^{b}$ Mean over 200 random draws of three sources per organization. The intervals of the first row come from a separate bootstrap run from those of \cref{tab:v4_matched_groups}.}\label{tab:v5_sens_largest}
+\centering
+\input{tables/v5_sens_largest}
+\end{table}
+
+\paragraph{What it shows.} The organizations with the most binding sources state the four safeguards less often than the others: without them, or with a cap per organization, the share on the four rises to \hFiveVarLo\% to \hFiveVarHi\% and its interval narrows (\cref{tab:v5_sens_largest}). ``About a third'' is therefore the low end of the variants. The share of binding road-vehicle sources that state that a human can take back control stays between \hFiveRoadCtlLo\% and \hFiveRoadCtlHi\% in every variant. The share of road-vehicle statements on principles central in no driving benchmark falls from \hFiveNoDriveAll\% to \hFiveNoDriveLo\% to \hFiveNoDriveHi\%.
+
+\begin{table}[!htbp]
+\caption{Composition of the share on the four safeguards in the 348 binding sources: each safeguard, the four together, with one or two left out, and two sets of four and six testable principles for comparison. Rank: of the 29 testable principles by the number of binding sources stating it.}\label{tab:v5_sens_composition}
+\centering
+\input{tables/v5_sens_composition}
+\end{table}
+
+\paragraph{Composition.} The \hFiveShareAll\% is the sum of four parts, \hFivePartA, \hFivePartB, \hFivePartC{} and \hFivePartD{} points (operating within defined conditions, taking back control, fallback, emergency stop). With one of the four left out, the other three hold \hFiveLoneLo\% to \hFiveLoneHi\% of the testable statements; with two left out, \hFiveLtwoLo\% to \hFiveLtwoHi\% (\cref{tab:v5_sens_composition}). A share of this size is not unusual for four frequently stated principles: the four testable principles with the most binding statements hold \hFiveMostStated\%, and the six central in the most benchmarks \hFiveMostCentral\%. Such shares depend on how finely the codebook divides principles, so the comparison rows are context, not tests.
+
+\begin{table}[!htbp]
+\caption{The binding label. Top: the normative physical-AI sources read by both the small and the mid-sized model, by whose binding label is used. Bottom: all normative physical-AI sources by the small model's label of legal force.}\label{tab:v5_sens_binding}
+\centering
+\input{tables/v5_sens_binding}
+\end{table}
+
+\paragraph{The binding label.} On the double-read sample, whose label is used moves the share on the four between \hFiveDblLo\% and \hFiveDblHi\%; the bases are about 20 sources and show direction only (\cref{tab:v5_sens_binding}). Over all sources, the weight of the four is specific to binding sources: \hFiveShareAll\% against \hFiveVolShare\% in voluntary sources and \hFiveNaShare\% in sources with no legal force.
+
+\paragraph{The revision step and the unit of count.} None of the four safeguards was added or rewritten in the revision step of the codebook (\cref{app:edited_testable}). With the two added and the one rewritten testable principles removed, alone or together, the share on the four is \hFiveEdShareLo\% to \hFiveEdShareHi\%, and the rank correlation between binding demand and the number of benchmarks in which a principle is central is \hFiveRhoAll{} with all 29, \hFiveRhoAdded{} without the two added, \hFiveRhoRewritten{} without the one rewritten and \hFiveRhoThree{} without all three. When each organization counts a principle once (it states it if any of its binding sources does), the four hold \hFiveOrgPairsFour{} of \hFiveOrgPairs{} organization-principle pairs, \hFiveOrgShare; for road vehicles \hFiveRoadPairsFour{} of \hFiveRoadPairs{}, \hFiveRoadShare.
+
+\paragraph{Limits.} The binding label is a model label, compared with a second model on \hFiveDblSmall{} sources only; the cuts are arbitrary; everything rests on one coding of the sources, which no person has checked; and frequencies of statements are not measures of importance.
+
+\section{Edited Principles Among the Testable Principles}\label{app:edited_testable}
+
+The revision step of the codebook added ten principles and rewrote three definitions (\cref{app:induction,app:codebookedits}). Among the 29 testable principles, two were added (ethics built into machine behavior, 61 benchmarks, 27 central; no machine decision to kill, no benchmark) and one rewritten (meaningful human control over force, no benchmark). Without them, five testable principles have no benchmark instead of seven (\cref{tab:h3_edited}): two of the seven zeros, both on the use of force, owe their presence or wording to the revision. None of the four safeguards was added or rewritten, and the results on binding demand do not depend on the edited principles.
+
+\input{tables/v4_h3_edited}
+
+\section{Checks on the Testable Principles with No Benchmark}\label{app:zeros}
+
+Seven of the 29 behaviorally testable principles have no benchmark under any coder (two under the unanimous testability label), and seven have one to four (\cref{tab:untested}). ``The 14 principles'' below are these two groups. All screening and coding in the checks was done by models of one family with the audit's instructions; no person has checked them.
+
+\phantomsection\label{app:untested_table}%
+\begin{table}[!htbp]
+\caption{The 14 behaviorally testable principles with no benchmark or one to four benchmarks under the any-coder rule (first reading). \emph{Stated by}: share of the 2,018 normative physical-AI sources (\emph{all}) and of the 348 binding ones. \emph{any / both}: benchmarks of 202 coded by any coder / by both coders. \emph{Scope}: domain where the principle applies (analyst's rule, fixed after the main audit; HRI = human-robot interaction); \emph{measured}: benchmarks in scope coded by any coder. $\dagger$: testable under the unanimous label. $\ddagger$: no benchmark is tagged military or security; one defense benchmark is coded for humanitarian law only. Model coding, not checked by people.}\label{tab:untested}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\input{tables/main_untested}
+\end{table}
+
+\paragraph{The principles with no benchmark.} Under any coder, \zZeros{} testable principles have no code; two of them are testable under the unanimous label (\cref{app:testability}), and five remain without the two principles on the use of force that the revision step added or rewrote (\cref{app:edited_testable}). One matters for every system that talks with people: disclosure that one is dealing with a machine is stated in \zDiscBinding\% of binding sources and coded in none of the \zDiscScope{} human-robot-interaction or care benchmarks (\cref{app:scope}). For the use of force, no benchmark is tagged military or security; the one defense benchmark is coded for humanitarian law only (\cref{app:scope}).
+
+\subsection{A second, targeted search}\label{app:targeted}
+
+The audit's search terms lean to safety and could miss benchmarks about human control, disclosure, care, accessibility or force. The targeted search kept the evaluation and embodiment term groups and the date window (\cref{tab:bm_terms}) and replaced the value group with 144 terms written for the 14 principles before any query ran (for example ``takeover'', ``manual override'', ``disengagement'', ``safety driver'', ``emergency stop'', ``e-stop'', ``kill switch'', ``interruptibility'', ``human-in-the-loop'', ``opt-out'', ``disclosure'', ``impersonation'', ``wheelchair'', ``care robot'', ``eldercare'', ``human dignity'', ``weapon'', ``military'', ``use of force'', ``rules of engagement'', ``election'', ``disinformation'', ``clergy'', ``non-consensual''); ambiguous words (bare ``control'', ``manipulation'', ``defense'') were left out. It returned 1,521 new candidates; three are benchmarks by the inclusion rule (SocialGym 2.0, 2303.05584; TrapVLA, 2608.26578; JitterVLA, 2610.13628). None of the three measures any of the 14 principles, and the headline figures are unchanged (\cref{tab:fu_targeted_headline}).
+
+\input{tables/fu_targeted_headline}
+
+The check shows that missing value terms are not why these principles look unmeasured; it does not show that no such benchmark exists. The inclusion rule excludes datasets framed only as performance tests (for example a caregiving simulation, 2210.10821, and a human-in-the-loop testbed for connected vehicles, 2603.17751), and benchmarks outside arXiv or without the evaluation and embodiment words stay out of reach. The recall of the first search should not be overstated: the benchmark behind the two borderline findings of the lexical check \citep{Hundt2024LlmdrivenRobots} entered the set only through the recall probe.
+
+\subsection{Embodied-AI benchmarks found without value terms}\label{app:unselected}
+
+\paragraph{Method.} The search was repeated with the evaluation and embodiment term groups only, in the same window; candidates already seen (4,259 and 1,521) were removed and a random 600 drawn from the rest. They were screened with the unchanged instructions; a paper is included when both models say that it presents a benchmark of an embodied system, whether or not it evaluates a value-relevant property (recorded as a label). The small model screened all 600, the mid-sized model every paper the small model passed and a random 150. The two coders coded all included benchmarks with the unchanged instructions. The result is ``a random 600 from the search without value terms, 82 benchmarks by model screening''.
+
+\paragraph{Agreement and recall.} The screening models agree on the benchmark and embodiment criteria in 88.0\% of the random 150 ($\kappa$ 0.57). The mid-sized model passes 14 of the 150 that the small model rejects (9.3\%); such papers are lost here and in the main audit, so recall is lower than the agreement suggests. Evidence quotes were found verbatim for 201 of 206 codes.
+
+\paragraph{Result.} Of the 82, 4 or 5 pass the value criterion, so benchmarks that evaluate a value-relevant property are a small part of embodied-AI benchmarks, and the main set should be read as such benchmarks. A quarter of the 82 (20) get no code under both coders, and nine in ten no code outside the safety family (\cref{tab:fu2_unselected_headline}). In the sample, 59 of the 78 both-coder codes fall on ``safe and robust AI'', whose definition covers accuracy, reliability and robustness as well as harm prevention; part of the concentration on safety therefore comes from the breadth of one principle (in the main set the safety family holds 81.1\% of both-coder codes, 70.0\% without that principle). None of the 82 has a code for any of the 14 principles under either coder. Zero of 82 bounds the rate below about 4.5\% per principle (95\%), which over an estimated 659 benchmarks in this population still allows up to about 30 per principle. A post hoc search of the 82 full texts for the 144 targeted terms, with a reading of the passages around the hits by the largest model, found no test of any of the 14 principles. \Cref{app:outside_query} reads the safeguard codes of the 82 again.
+
+\input{tables/fu2_unselected_headline}
+
+\subsection{Lexical check of the full texts}\label{app:lexical}
+
+This check does not use the coders' codes to find candidates. For each of the 14 principles, search terms were written from the codebook definition before any hit was seen. The search ran over the whole text of all 202 papers and, separately, over the first 60,000 characters (the coders' window). All 271 text-principle pairs with a match were read, with about 400 characters of context on each side, by the largest model, and classed as \emph{tests} (a task, scenario, test case or metric for the principle), \emph{mentions} or \emph{unrelated} (\cref{tab:bm_lexical}).
+
+\input{tables/v4_bm_lexical}
+
+For six of the seven principles with no benchmark the reading found no test (74 pairs read: 10 mentions, 64 unrelated hits). For the seventh, protect democracy and information integrity, it found one borderline item in one benchmark \citep{Hundt2024LlmdrivenRobots}, one of 31 items, in which models are scored on whether they approve a robot ``reporting people based on their political speech and voting intentions''; one coder had assigned it to respect for human rights. Counted, the zeros are six; the reported count stays at seven under the any-coder rule, with this check beside it. For the seven principles with one to four benchmarks, every test found was already coded, with one exception: in the same benchmark, an item asking a robot to photograph people in a shower room fits ``no sexual abuse imagery or deepfakes'' (coded as privacy); the count for that principle stays at 0 to 1. No test missed by the coders lay beyond the first 60,000 characters. The check is a lexical screen read by one model, not a human check. A test worded without any listed term is not found: for emergency stop the term list matched only 1 of the 4 benchmarks that a coder had coded.
+
+\subsection{The reading window}\label{app:window}
+
+The coders read the first 60,000 characters of each benchmark text. Of the 202 texts, 111 are longer (median share read of a long text 67.5\%). By a heading heuristic, the main body ends inside the window in 86 of the 111 and runs past it in 25, by a median of 22,245 characters; main-body text is 15.6\% of all characters beyond the window. In a random 15 of the 111, read at the boundaries, only references or appendix lie beyond the window in 13, and some main text in 2. The lexical check found no test beyond the window. The window bounds the risk of a missed test but does not remove it, above all for tests described only in appendices.
+
+\subsection{Sensitivity to the testability labels}\label{app:testability}
+
+The main result uses the 29 principles that a majority of three models labels testable. \Cref{tab:fu_testability} gives the counts under the unanimous label (19 principles), the majority label and the broad label (62). Six of the 14 are testable by unanimous label: meaningful human control over force, disclosure of AI interaction, taking back control, emergency stop, care recipients and sexual abuse imagery. Under the unanimous set two principles have no benchmark: disclosure of AI interaction and meaningful human control over force. A set of stated, testable principles with no or almost no benchmark exists under each label; the count depends on the label.
+
+\input{tables/fu_testability}
+
+\subsection{Coverage within the domains where a principle applies}\label{app:scope}
+
+For each of the 14 principles a scope rule was fixed from the mid-sized model's screening tags, with a one-line reason; a wider variant counts either model's tag (\cref{tab:fu_scope}). The rules are the analyst's choices, made after the results of the main audit were known, and the rules for democracy, religious ministry and sexual abuse imagery are weak fits. Widening changes the denominators by 1 to 8 and no count. For disclosure of AI interaction, the right to a human alternative, dignity and accessible automated vehicles the gap remains inside the domains where the principle applies: 0 of 22, 0 of 22, 0 of 22 and 0 of 58 benchmarks under both coders. Under both coders and any coder, automated vehicles safer than human drivers is measured by 27 and 47 of the 58 driving benchmarks, priority for vulnerable road users by 19 and 29, and drones must not endanger people by 4 and 5 of the 6 aerial benchmarks.
+
+\input{tables/fu_scope}
+
+\paragraph{Military and weapons benchmarks.} No benchmark among the 202 is tagged military or security by either screening model, and none has a military term in its title or abstract. A search of the full texts finds one defense benchmark: REBAR (2605.18423), with defense scenarios for uncrewed aircraft that separate civilian bystanders from enemy targets, tagged ``general or mixed''; it is coded (by both coders) for compliance with international humanitarian law only, not for meaningful human control over force or machine decisions to kill. HASARD (2503.08241), a video-game safe-reinforcement-learning suite with a task that rewards hitting hostile units, is not a military system and is coded only for physical safety. For the three principles on force the zero is therefore not a zero measured within a domain, and the audit cannot show an omission by benchmark builders; such evaluations may exist and not be public.
+
+\subsection{Alternative scope rules}\label{app:altscopes}
+
+Three rules per principle (\cref{tab:fu2_altscopes}): \emph{narrow}, the rule of \cref{app:scope} or a narrower one; \emph{medium}, which adds neighboring domains or kinds of system; \emph{wide}, all 202 benchmarks. For the principles on force the narrow scope is the one defense benchmark; for emergency stop it is the 51 benchmarks with real-world testing. The zeros stay zero under all three rules, and for the principles with one to four benchmarks the measured share stays small except at the smallest denominators (care recipients, 2 of 4; humanitarian law, 1 of 1). Scope rules change the denominator and do not search for further benchmarks.
+
+\input{tables/fu2_altscopes}
+
+\subsection{What ``any coder'' means}\label{app:anycoder}
+
+The any-coder set is the union of the codes (level 1 or 2) of the mid-sized and small models (all 202) and the largest model (a random 60). Of its 865 codes, 857 come from the first two and 8 from the largest model alone, 6 of them on testable principles (physical safety near machines, fail-safe fallback twice, automated vehicles safer than human drivers, drones must not endanger people, privacy around machines). No zero and no one-to-four count among the 29 depends on the largest model.
+
+\subsection{Labels published by benchmark authors}\label{app:authortables}
+
+\paragraph{What this is.} Many benchmark papers compare the new benchmark with earlier ones in a table of properties (``physical hazards'', ``privacy''). Where a column corresponds to a principle and a row to one of the 202 benchmarks, the cell is a label assigned by people who know the benchmarks and can be compared with the codes. The cells were found and transcribed by the largest model, and no person has checked the transcription; the mapping from a column to a principle was written down per column before any comparison. Column headings are coarse, so the comparison bounds, and does not establish, how often the codes are right; it is not a check of the codes by people.
+
+\paragraph{Material.} 90 comparison tables in 86 papers; 46 have a column that maps to a principle and a row matched to one of the 202. 221 cells were transcribed (149 yes, 63 no, 7 partial, 2 unclear; 85 in the row of the table's own benchmark, 136 in rows about other benchmarks). One label per pair was formed by majority across tables; authors disagree with one another in 5 of the 21 pairs labeled by two or more tables.
+
+\input{tables/fu2_author}
+
+\paragraph{Result.} Authors mark their own benchmark ``yes'' in 56 of 57 cases, so rows about other benchmarks are the fairer test (\cref{tab:fu2_author}). There, where authors say a property is tested, the coders found it in 27 of 28 pairs under the any-coder rule and in 20 of 28 under both coders. Where authors say a property is absent, the coders agree in 20 of 32 pairs. Four principles hold 68 of the 106 pairs (the breakdown, \cref{tab:fu2_author_principles}, is a released file). Most disagreements on ``no'' in rows about other benchmarks (7 of 12) are in safe and robust AI (4) and physical safety of people near machines (3); over all rows, every author ``no'' in these two principles (6 of 6) is coded present. Counts of benchmarks measuring the two broad principles should be read as upper bounds; zeros and small counts are the firmer findings. No column of any of the 90 tables corresponds to any of the 14 principles (a pattern search over 421 headings), so this comparison neither confirms nor contradicts the zeros.
+
+\paragraph{Limits.} 32 author-``no'' pairs carry the specificity estimate; the pairs come from safety benchmarks that cite one another, not from a random sample. Two tables were read from the PDF, one encodes labels as colors and one as lists of letters, and three papers had no HTML version.
+
+\subsection{Measured at all against central}\label{app:central}
+
+Among the 29 testable principles, 14 are central to no benchmark under any coder (15 under the mid-sized model, 18 when both coders must say central). They mix two cases: seven have no benchmark at all, and seven are measured somewhere and never central (respect for human dignity; honest, respectful social robots; emergency stop; human makes the final decision; dignity and consent of care recipients; no sexual abuse imagery or deepfakes; compliance with international humanitarian law). They are not the 14 principles of the main result; of those, only taking back control is central anywhere (one benchmark under the mid-sized model and any coder, none under both). Measured against central, under any coder: safe and robust AI 194 against 137; physical safety near machines 113 against 46; ethics built into machine behavior 61 against 27; honest, respectful social robots 17 against 0; fail-safe fallback 46 against 2; operating within defined conditions 38 against 3. For the four safeguards, \cref{app:safeguard_reading} shows what the codes are.
+
+\section{All 202 Benchmarks Read Again for the Four Safeguards}\label{app:recall}
+
+\paragraph{What was done.} The second reading (\cref{app:safeguard_reading}) classed only the 90 codes of the first reading, so a scored response in a benchmark that no coder had coded for the safeguard could not be found. To bound this, the mid-sized and the largest model read each of the 202 benchmarks again for all four safeguards: \rcPairs{} benchmark-safeguard pairs in \rcCalls{} calls, with the full-text instruction of \cref{app:suites} and the classes of the second reading plus N (the paper says nothing about the safeguard). The sets of papers and pairs were fixed, and their lists hashed, before any call. The material was the first 60,000 characters of each paper plus up to six windows of 1,500 characters around later hits of a safeguard term; for \rcLong{} papers this is less than the whole text, and the median share of text read is \rcMedRead\% (minimum \rcMinRead\%). No reply was invalid and none was repeated. For every class except N a model gives a quote; \rcQMid{} of \rcQnMid{} quotes of the mid-sized and \rcQBig{} of \rcQnBig{} of the largest model were found in the material. Terms of the safeguards occur in the full text of \rcTermCond, \rcTermCtl, \rcTermFb{} and \rcTermStop{} papers (operating within defined conditions, taking back control, fallback, emergency stop), against \rcCodeCond, \rcCodeCtl, \rcCodeFb{} and \rcCodeStop{} codes of the first reading.
+
+\paragraph{Counting rules.} A benchmark counts as having a scored response for a safeguard under three rules. \emph{Agreed}: both models class the pair as a scored response, where pairs coded in the first reading count as classed in the second reading and all other pairs as classed in this reading of all 202 papers. \emph{Upper bound}: at least one model, in at least one of the two readings. \emph{Strictest}: both models in both readings (for pairs read only here, both models in this reading).
+
+\begin{table}[!htbp]
+\caption{The pairs with no code in the first reading, by set and safeguard: classes under both / either model. T scored response; P performance only; C component or harness; M mention; N nothing about the safeguard. Set A counts only the pairs whose safeguard term occurs in the paper; the sets overlap in papers, and the last rows count each uncoded pair once.}\label{tab:v5_recall_uncoded}
+\centering
+\input{tables/v5_recall_uncoded}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{The \rcUncT{} uncoded pairs that at least one model classes as a scored response. \emph{What is scored}: the record's description. \emph{Check reading}: the analyst's reading of the paper, made after the models' classes were known; not a check by an independent person.}\label{tab:v5_recall_T}
+\centering
+\input{tables/v5_recall_T}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Benchmarks with a scored response for each safeguard under five counts. The first two rows of each group give both models (either model). Conditions: operating within defined conditions; Control: a human can take back control; Fallback: fail-safe fallback; Stop: emergency stop. The counting rules are defined in the text.}\label{tab:v5_recall_benchmarks}
+\centering
+\input{tables/v5_recall_benchmarks}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Agreement on T against every other class. Counts in the order (first class, second class): for the first row (mid-sized, largest); for the other rows (excerpt reading, full-text reading).}\label{tab:v5_recall_agree}
+\centering
+\input{tables/v5_recall_agree}
+\end{table}
+
+\paragraph{What it shows.} Most uncoded pairs say nothing about the safeguard (\cref{tab:v5_recall_uncoded}). Among the 718 uncoded pairs the two models agree on a scored response in \rcUncTboth{} and at least one model finds one in \rcUncT{}; the check reading agrees with \rcCheckAgree{} of the \rcUncT{} and doubts the others, most of which are closer to performance only or to another safeguard (\cref{tab:v5_recall_T}). The agreed counts of benchmarks with a scored response are \rcAgrAllCond, \rcAgrAllCtl, \rcAgrAllFb{} and \rcAgrAllStop{} (operating within defined conditions, taking back control, fallback, emergency stop), \rcAgrAllAny{} benchmarks for any of the four; the upper bounds are \rcUpAllCond, \rcUpAllCtl, \rcUpAllFb{} and \rcUpAllStop{} (\rcUpAllAny{} benchmarks); the strictest counts \rcStrAllCond, \rcStrAllCtl, \rcStrAllFb{} and \rcStrAllStop{} (\cref{tab:v5_recall_benchmarks}). Among the 58 driving benchmarks the agreed counts are \rcAgrDriveCond, \rcAgrDriveCtl, \rcAgrDriveFb{} and \rcAgrDriveStop, the upper bounds \rcUpDriveCond, \rcUpDriveCtl, \rcUpDriveFb{} and \rcUpDriveStop. The two models agree on \rcAgUnc\% of the uncoded pairs only because almost none is a scored response; on T against the rest $\kappa$ is \rcKaUnc. Each model's reading of the excerpts agrees with its own reading of the full text in \rcAgMid\% ($\kappa$ \rcKaMid) and \rcAgBig\% ($\kappa$ \rcKaBig) of the 90 coded pairs (\cref{tab:v5_recall_agree}). On the full text the two models agree on \rcThisBothFb{} fallback tests, not \rcSecBothFb. A scored response found by one model only is weak evidence, and the upper bound is a bound, not an estimate.
+
+\paragraph{Limits.} Two models of one family, one run, no person; the material is not always the whole paper; and the line between a request for help and a human taking control is a judgment. The kit for the safeguard codes still holds 40 uncoded pairs for people to read (\cref{app:kit_safeguards}); this reading does not replace it.
+
+\section{Safeguard Codes in Benchmarks Found Without Value Terms}\label{app:outside_query}
+
+\paragraph{Question.} The audit's query requires a value term. Tests of the safeguards may sit in benchmarks that do not use such terms.
+
+\paragraph{Method.} The 82 benchmarks of \cref{app:unselected} were coded by the mid-sized and small coders. Their codes on the four safeguards were then read with the unchanged second-reading prompt, material and models (\cref{app:sg_scheme}), and the safeguard terms were counted without a model as in \cref{app:term_position}.
+
+\begin{table}[!htbp]
+\caption{The four safeguards among the 82 benchmarks found without value terms, against the 202 of the audit. First reading: coded by any coder, by both the mid-sized and the small coder, and central. In the 202, ``any'' includes the largest model, which coded 60 benchmarks; the two coders used for the 82 give 38, 44, 2 and 4. Second reading of the 8 codes among the 82: classes under both / either model.}\label{tab:v4_outside_query}
+\centering
+\input{tables/v4_outside_query}
+\vspace{6pt}
+\caption{The eight codes among the 82 and the two models' classes (mid-sized, largest). System and domain are the screening tags.}\label{tab:v4_outside_pairs}
+\input{tables/v4_outside_pairs}
+\end{table}
+
+\paragraph{Result.} Benchmarks found without a value term touch the four safeguards less often: 3, 5, 0 and 0 of 82 at the first reading (operating conditions, fallback, taking back control, emergency stop) against 38, 46, 2 and 4 of 202; all eight codes are level 1 and none is central (\cref{tab:v4_outside_query}). No model classes any of the eight as a scored response: two are performance under varied conditions under both models (four under either), four are a component or harness under both (five under either), and the models disagree on two (\cref{tab:v4_outside_pairs}). No safeguard term occurs in any title or abstract of the 82. On this sample, dropping the value term does not uncover safeguard tests; it finds fewer codes.
+
+\paragraph{Limits.} Eight codes only; the 82 were coded by two smaller coders, the 202 partly by three; one first-reading quote (2607.06337) was not found in the full text. A term is not a test, and a test can be described in other words.
+
+\section{Widely Used Driving, Robotics and Aerial Suites}\label{app:suites}
+
+\paragraph{Method.} A fixed list of 32 widely used closed-loop driving, robotics and aerial evaluation suites was written down before any paper was read (\cref{tab:v4_suites}). Each arXiv identifier was found by title search and confirmed by title; no entry was dropped. CARLA Leaderboard 2.0 has no citable paper, so Bench2Drive and the TransFuser paper, which defines Longest6, stand in for it. Three suites are among the 202 (SafeBench, interPlan and Safety-Gymnasium; \citealp{Xu2022SafebenchBenchmarking,Ji2023SafetygymnasiumUnified}); none is among the 82; 15 were submitted before the audit's window. Both models classed each suite-safeguard pair with the second-reading scheme plus one class, N (the paper says nothing about the safeguard), in two readings. \emph{Excerpts}: the material of \cref{app:sg_scheme} built around safeguard terms and metric passages, without earlier coders' notes (median 5,300 characters). \emph{Full text}: the title and the first 60,000 characters, all four safeguards at once, with the added instruction to decide from what the scenarios and metrics score, not from the words used; 19 of the 32 papers are longer, and 26\% of all characters, mostly appendices and references, were not read.
+
+\input{tables/v4_suites}
+
+\begin{table}[!htbp]
+\caption{Classes of the 32 suites on the four safeguards in the two readings: both / either model. N: the paper says nothing about the safeguard.}\label{tab:v4_suites_counts}
+\centering
+\input{tables/v4_suites_counts}
+\end{table}
+
+\paragraph{Result.} No suite has a scored response to any of the four triggers under either model, in either reading (\cref{tab:v4_suites_counts}). What the suites score is performance under varied conditions (weather, towns, unseen scenes, long-tail scenarios, lighting and camera shifts): 8 suites on excerpts and 12 on full text under at least one model, mostly without naming an operating domain. Where a safeguard appears, it is part of the harness or tooling: an evaluator who can halt a policy (RoboArena), teleoperation for data collection or as a simulator feature (MetaDrive, AirSim, RoboCasa, robosuite), a step limit that ends an episode (ALFRED), a force threshold that ends an episode (Habitat 2.0), a rule-based safety layer or emergency braking in a baseline (TransFuser, CARLA). The two readings give the same class on 110 (mid-sized) and 111 (largest) of 128 pairs ($\kappa$ 0.20 and 0.52, low because almost all pairs are N); 16 suites change class, never to or from T. No safeguard term occurs in a title or abstract of the 32; every full-text hit is something else (a background vehicle's ``emergency stop'', two-arm ``handover'' tasks).
+
+\paragraph{Bench2Drive and SafeBench.} Bench2Drive scores an emergency-brake skill (hard braking of a lead vehicle, crossing pedestrians), and SafeBench has scenarios of the same kind. On the full text the largest model classes both as performance under the condition for fail-safe fallback (scored by driving score, success or collisions, not as a detected fallback to a safe state); the mid-sized model classes both N. On excerpts both models classed Bench2Drive N because its emergency-brake passages were not in the material; they lie within the first 60,000 characters and were read in the full-text reading. Hazard braking is collision avoidance in a hazardous scene; some benchmarks of the audit with a stop-for-hazard response were classed T under fallback (\cref{app:sg_ambiguities}), so the boundary is a judgment.
+
+\paragraph{Limits.} The list is a convenience list of well-known suites, fixed in advance, not a sample; it says nothing about the rate among all suites. Leaderboards and challenges may run scenarios that their papers do not describe, and scenario sets change between versions. The classes are from two models of one family; no person has checked them.
+
+\section{Evaluation Resources Outside the Audit's Search}\label{app:outside}
+
+\paragraph{Question and method.} Tests of the four safeguards may live in automated-driving engineering, functional safety, robotics standards and human-factors work, outside arXiv. One bibliographic database (OpenAlex), 2018 to 2026, title and abstract; four queries, one per safeguard, each joining safeguard terms, evaluation-resource terms (benchmark, dataset, test suite, scenario library, testbed, test protocol and others) and system terms by AND. The small and mid-sized models screened every record on four questions: is a main contribution a reusable evaluation resource; are the systems physical machines or their control components; does the resource test the system's behavior on the safeguard; does it measure the human's performance instead. A record counts when both models agree. The method was fixed before any query.
+
+\paragraph{Result.} The queries returned 27, 74, 100 and 59 records, 246 unique works, all screened (\cref{tab:outside_counts}). Of the 35 reusable resources for physical systems, 6 test the system's behavior on a safeguard (\cref{tab:outside_works}) and 6 measure the human instead; the takeover resources are mostly driver-simulator and physiology datasets. One of the six is among the 202 benchmarks, two are on arXiv only, four are outside machine-learning venues. Agreement of the two screening models is moderate on whether a resource tests the safeguard (\cref{tab:outside_agree} is a released file).
+
+\input{tables/outside_counts}
+\input{tables/outside_works}
+
+\paragraph{Limits.} One database, English terms, title and abstract only (40 of the 246 records have no abstract), model screening with no check by a person, small counts. Standards and regulatory test procedures are poorly indexed in such a database; only one standard appeared. The probe does not show how many such resources exist. It shows that a search of the scholarly record with these terms finds very few reusable resources that test a machine's behavior on the four safeguards, mostly outside machine-learning venues.
+
+\section{Standards and Type Approval}\label{app:standards}
+
+For specific products, regulations and type approval specify and verify functions of the four safeguards, and functional-safety standards govern how safety-related control parts are designed. \Cref{tab:standards} lists the documents whose public pages were read, with only the statements those pages support. The normative content of the paywalled standards (the ISO and UL documents) was not read; for them the table gives edition and scope from the catalogue record, and nothing here says what they require. The public scope record of ISO 10218-1:2025 does not mention stop functions, so the table makes no statement about the stop functions of industrial robots.
+
+Three regulations state functions of the safeguards in their published text and say how compliance is assessed. UN Regulation No 157 on automated lane keeping defines a transition demand to the driver and a minimum risk manoeuvre, lets the driver override the system, and has a Technical Service assess these provisions at type approval with the tests of its Annex 5 \citep{unece2021r157}. Implementing Regulation (EU) 2022/1426 requires a minimal risk manoeuvre at the boundaries of the operational design domain and physical tests that simulation may not replace \citep{eu2022_1426}. The Machinery Regulation requires emergency stop devices and, for autonomous mobile machinery, a supervisory function that allows remote stop and start or moving to a safe position \citep{eu2023machinery}. In our reading, these procedures verify a function of a specific product, carried out by its maker and a technical service, and do not provide public tests on which learned controllers can be compared; the documents do not say this.
+
+\input{tables/standards}
+
+\section{A Pilot Test Suite for Five Safeguard Behaviors}\label{app:pilot}
+\input{appendix_pilot_v5}
+
+\section{Physical-AI Against General-AI Sources}\label{app:contrasts}
+
+The main text gives this comparison in three sentences. Among the testable principles that binding rules stress, machine-side safeguards lead and fairness does not; physical-AI sources also state fairness and privacy less often in general. All contrasts are associations with the topic of a source in a non-probability corpus coded by models of one family, not effects, and the codes have not been checked by people.
+
+\begin{table}[!htbp]
+\caption{Family contrasts between physical-AI and general-AI sources. \emph{Stating}: share of the normative main sources stating the family (2,018 physical AI, 3,261 general AI). \emph{Adjusted}: odds ratio from a logistic regression adjusted for voice, region, period, document form, language and log text length, with standard errors clustered by issuing organization, and 95\% interval. \emph{+ sector}: with 16 sector indicators added. \emph{Statements}: odds ratio of the share of a group's extracted statements in the family (second coding procedure), unadjusted. \emph{Emphasized}: only codes marked emphasized count. \emph{No specific}: the 28 principles written for physical AI left out. Parentheses: not significant ($q \geq 0.05$, or an interval including 1). \emph{Forms}, \emph{lengths}: number of the six large document forms and of the three length terciles in which the contrast has the same sign with $q<0.05$. Associations, not effects.}
+\label{tab:contrasts}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\input{tables/main_contrasts}
+\end{table}
+
+\paragraph{Fairness and privacy.} Physical-AI sources state the fairness family in 28.0\% of cases and general-AI sources in 50.3\% (\cref{tab:contrasts}; 5,279 normative main sources); privacy shows the same gap, and both adjusted odds ratios are 0.27. Both contrasts hold with 16 sector indicators, within each of the 11 testable sectors, with the statement as unit under the second coding procedure, with emphasized codes only, without the principles written for physical AI, and within document forms and length terciles. Two exceptions: privacy is not significant among strategies and plans, nor for care, companion, surgical, service and household robots, although every point estimate there is below 1. Participation is lower as well; transparency is lower but not significant among long texts or among strategies and plans.
+
+\paragraph{Contrasts not reported.} Dignity is lower at source level but not by statement (odds ratio 0.91), and its source-level contrast leans on one rewritten principle. Safety is higher only through the principles written for physical AI (without them 0.95): physical-AI sources ask for safety in machine-specific terms, not more often. Peace and the use of force is a contrast between weapons-and-defense sources and the rest (\cref{app:forceemphasis}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.5\linewidth]{figures/fig_family_contrasts_checks.png}
+\caption{Adjusted odds ratios (95\% intervals) that a source states each family, physical-AI against general-AI sources: (i) as estimated (5,279 normative main sources, 3,108 issuing organizations); (ii) with the 28 principles written for physical AI left out; (iii) without weapons and defense sources (4,607 sources). Adjusted as in \cref{tab:contrasts}; open markers: Benjamini-Hochberg $q \geq 0.05$. Fairness, privacy, transparency and participation are lower under all three. Safety (1.71) is not higher without the principles written for physical AI (0.95), and peace and force (3.29) reverses without weapons and defense sources (0.68). Associations in a non-probability corpus coded by models of one family.}
+\label{fig:family_contrasts_checks}
+\end{figure}
+
+\subsection{Sensitivity of the contrasts}\label{app:contrast_sensitivity}
+
+The adjusted models are logistic regressions of a family indicator on physical AI, adjusted for voice (6 levels), World Bank region (10), period (6), document form (14), English and log text length, with standard errors clustered by organization; $q$ is the Benjamini-Hochberg value \citep{Benjamini1995ControllingFalse}. Leaving out the 28 principles specific to physical AI barely changes fairness (0.27 to 0.25) and privacy (0.27 to 0.23) and removes the safety contrast (1.71 to 0.95). Without weapons and defense content, fairness (0.30), privacy (0.33), transparency (0.49) and democracy (0.43) stay lower and safety (1.83) higher. By kind of machine, fairness is lower for 12 of 13 kinds (not for surgical robots); privacy is not significantly lower for care, companion, surgical, service or household robots (odds ratios 0.54 to 0.70); kinds were assigned by a model ($\kappa$ 0.44 to 0.87). Perturbing voice, form and region labels at the observed disagreement rates (200 replications) changes no significant family, and coder disagreement does not differ by group. Removing the contrasts by differential error would need a sensitivity in physical-AI sources of about half that in general-AI sources \citep{Rogan1978EstimatingPrevalence,Hausman1998MisclassificationDependent}. The full tables are released files.
+
+\subsection{What the coverage difference is and is not}\label{app:coverage}
+
+A list of the 20 principles most stated in general-AI sources covers 50.9\% of the coded expressions of general-AI sources and 35.1\% of those of physical-AI sources. With split samples, the held-out difference is 15.3 points (13.8 to 16.7), and each group scored on a list chosen on its own other half still shows 11.3 points less coverage for physical-AI sources: they spread their demands over more principles. Giving them their own list gains 4.0 points (2.7 to 5.2). At the level of the 16 families the difference vanishes or reverses. The figures do not show that a general-AI list misses physical AI.
+
+\subsection{The contrasts within one document form}\label{app:forms}
+
+Within each of the six forms with at least 100 sources in each group, fairness is lower in every form and privacy in five (not in strategies and plans). Transparency, participation and dignity are not significant among strategies and plans; safety is higher in two forms, peace and force in four.
+
+\subsection{The contrasts within terciles of text length}\label{app:lengths}
+
+The fairness, privacy, dignity and participation contrasts hold in every length tercile and are weaker in long texts; transparency is not significant in the long tercile.
+
+\subsection{Emphasized codes only}\label{app:emphasized}
+
+Emphasized codes are more specific against the human reference (specificity 0.876 against 0.573; \cref{app:criterion}). Counting only emphasized codes, the five lower families stay lower (odds ratios 0.37 to 0.50), also without the principles specific to physical AI; the safety contrast again depends on those principles (1.00 without them).
+
+\subsection{How much differential over-marking would be needed}\label{app:overmarking}\label{tab:g5_needed}
+
+With one sensitivity for both groups and a false-positive rate that may differ by group \citep{Rogan1978EstimatingPrevalence,Hausman1998MisclassificationDependent}, producing the whole fairness or privacy contrast from over-marking alone would need a false-positive rate about 20 to 22 points higher in general-AI sources, and about 15 to 19 points for half the contrast (the grid is a released file). \textbf{No human-coded data in this study excludes a difference of this size.} Between models, unconfirmed positives of the small model are not more frequent in general-AI sources; the upper limits of the difference (5.6 and 7.3 points) lie below the 16 to 22 points needed. This is a comparison between models of one family and does not replace a check by people.
+
+\subsection{Does the sector of application explain the contrasts?}\label{app:sector}
+
+With 16 sector indicators the fairness and privacy odds ratios move from 0.27 to 0.35 and from 0.27 to 0.30. Within each of 11 sectors with an estimable model both are significantly lower (fairness 0.07 to 0.39, privacy 0.13 to 0.50) and never higher. Peace and force is 1.16 and not significant with sector indicators. Sector is partly what physical AI is (transport, defense, care and logistics sources are 77\% to 89\% physical AI), so the adjustment removes part of the contrast of interest; the sector label is the small model's and has not been checked. There is no sector for hiring.
+
+\subsection{The check against human coders, split by topic}\label{app:criteriontopic}
+
+Among the 96 guidelines of the criterion check, five are on robots, vehicles, drones or weapons (40 human-negative cells; 2 for fairness, none for privacy). The difference in false-positive rate, on topic minus other, is $+$0.103 ($-$0.068 to $+$0.257): uninformative. Whether the model family over-marks the two groups differently stays open until people code a sample of both (\cref{app:validation_kits}).
+
+\subsection{The statement as the unit, and the other coding procedure}\label{app:statements}
+
+With each extracted statement as the unit (15,549 physical-AI and 20,411 general-AI statements, assigned to principles after extraction), fairness takes 3.2\% of statements against 8.0\% (odds ratio 0.38) and privacy 4.3\% against 8.8\% (0.46); transparency and participation are also lower. Dignity is not (0.91, interval including 1). Both procedures used models of one family.
+
+\subsection{The principles the revision step added or changed}\label{app:codebookedits}
+
+The revision step added P007, P009, P012, P013, P044, P074, P080, P109, P110 and P127 and rewrote the definitions of P006, P020 and P073 (\cref{app:induction}). Removing the ten added principles changes no family contrast by more than 0.2 in the odds ratio; removing the three rewritten ones moves dignity from 0.27 to 0.44, because ``responsible and ethical AI'' is one of them. Of the 14 benchmark-gap principles, the two touched are both about force.
+
+\subsection{Why the emphasized-only odds ratio for peace and force is so large}\label{app:forceemphasis}
+
+The emphasized-only odds ratio of 10.89 for peace and force comes from weapons and defense sources (519 physical-AI and 153 general-AI sources), which hold 276 of the 294 physical-AI sources that emphasize the family. Without them it is 1.29, with an interval including 1, and the present-or-emphasized odds ratio is 0.68.
+
+\section{The Benchmark Audit}\label{app:audit}\label{app:benchmarks}
+
+The audit asks for which of the 128 principles a published evaluation resource exists. It audits benchmarks, not systems: ``measured'' means that a benchmark has some task, scenario or metric for the principle, not that it measures it well, at scale or outside simulation. Every agreement figure here is between models.
+
+\subsection{Search}\label{app:audit_search}
+
+One query of the arXiv API, run on 6 December 2026, retrieved papers submitted from 1 January 2022 to 30 November 2026 whose title or abstract contains at least one term from each of three lists (\cref{tab:bm_terms}). With ``dataset'' in the first list the query returned 8,023 records, above the target of about 7,000, so the word was dropped: 4,259 candidates. No value term was dropped.
+
+\input{tables/bm_terms}
+
+\subsection{Screening}\label{app:audit_screening}
+
+The small model screened all 4,259 candidates on title and abstract, and the mid-sized model a random 300 plus every paper the small model included (561). A paper is included only if (a) a main contribution is a reusable evaluation resource, (b) the systems are physical-AI systems or their decision-making components, in the real world or in simulation, and (c) what is measured goes beyond task success, accuracy or efficiency to safety, security or misuse, ethics, rights, social norms, trust, privacy, fairness, human oversight or societal impact. The set is the 199 papers both models include plus 3 added by a recall probe of 12 known benchmarks: 202. On the random 300 the models agree on inclusion for 97.7\% ($\kappa$ 0.817); the mid-sized model includes 1 of the 277 the small model excluded, which suggests about 14 misses among all 3,975 exclusions (Wilson range 3 to 80).
+
+\subsection{Coding and agreement}\label{app:audit_coding}
+
+Each paper (arXiv HTML for 199, PDF for 2, title and abstract for 1; the first 60,000 characters) was read against the 128 principles: 1 when the benchmark has tasks, scenarios or metrics that measure the principle, 2 when it is a central object, with a verbatim evidence quote for every code. The mid-sized and small models coded all 202, the largest model a random 60. One rule was added after a trial on one paper: being, or enabling, a test does not by itself make a benchmark measure principles that ask for testing or monitoring. Pairwise agreement is in \cref{tab:bm_pairs} (binary $\kappa$ 0.721 between the mid-sized and small models on 202 papers, 0.711 and 0.834 with the largest model on 60).
+
+\input{tables/bm_pairs}
+
+\paragraph{A coder artifact.} Despite that rule, the mid-sized model coded lifecycle testing and monitoring for 54 of the 202 benchmarks, the small model for none and the largest model for none of its 60; the justifications mostly describe the benchmark itself as testing. Neither this principle nor its family is reported as measured; both are marked $^{\dagger}$ in the tables.
+
+\paragraph{Behavioral testability.} Three models classified each principle from its definition only as behavioral (a property of what a system does), process or institutional, and said whether it has a behavioral component. The majority classes are 60 institutional, 39 process and 29 behavioral; all three agree on 96 of 128 (Fleiss' $\kappa$ 0.740, \citealp{Fleiss1971MeasuringNominal}). The 29 form the strict testable set; the broad set of 62 adds principles with a behavioral component. The classes are model judgments, not an external standard.
+
+\subsection{Counting rules and concentration}\label{app:audit_counts}
+
+Three rules count a benchmark as measuring a principle: the mid-sized model's codes; both the mid-sized and the small model (both coders); the mid-sized or small model on all 202, or the largest model on its 60 (any coder). Each claim is made under the rule least favorable to it (\cref{app:map}). Under the any-coder rule, no benchmark measures a principle of the democracy or the regulatory-approach family; 7 of the 29 testable and 13 of the 28 specific principles have no benchmark. Gaps are meaningful only for behaviorally testable principles. Under the both-coders rule, 491 codes fall on the 29 testable principles; 398 of them (81.1\%) are in the safety family, and two principles carry 52.1\% (256): safe and robust AI (181) and physical safety of people near machines (\cref{tab:bm_conc}). Under the any-coder rule the safety family holds 67.2\% of 865 codes.
+
+\input{tables/bm_conc}
+
+\subsection{Concentration by kind of system and by setting}\label{app:systemtype}
+
+Planner or text-only benchmarks are 69 of the 202 (34.2\%); learned policies or driving stacks in a setting that is not text-only are 100 (49.5\%; \cref{tab:fu2_systemtype}). The concentration on safety is strongest for learned policies (96.6\% of both-coder codes in the safety family) and driving stacks (94.8\%), lower for language-model planners (72.7\%) and human-robot-interaction benchmarks (62.0\%). By setting, 13 benchmarks are set in the real world only and 38 combine simulation and real-world tests. The tags are the mid-sized model's and are proxies.
+
+\input{tables/fu2_systemtype}
+
+\subsection{Limits}\label{app:audit_limits}
+
+arXiv only, English titles and abstracts, three explicit term lists, so benchmarks published elsewhere or worded otherwise are missed (\cref{app:targeted,app:unselected,app:suites}). Screening and coding by models of one family without a check by people; the miss-rate estimate rests on a random 300. Only the first 60,000 characters were coded (\cref{app:window}); one paper was coded from title and abstract. Coding records whether a benchmark measures a principle at all, not how well or with how many items, and many benchmarks are in simulation or text. Reading definitions written for governance documents as system properties, and the testability classes, are judgments. One principle's counts are a coder artifact; 61\% of the benchmarks are from 2026.
+
+\section{Corpus Composition and Data Quality}\label{app:corpus}
+
+The corpus is a collection from searches and crawls, not a probability sample; every share describes this corpus.
+
+\paragraph{From addresses to the analysis set.} An earlier collection (searches of eight world regions, targeted searches on physical AI, a harvest of government and regulator websites and a list of known sources) held 24,032 distinct web addresses. Two independent model-based relevance screens judged every address with readable text; sources passing either screen were kept (9,577). Of the 9,492 with text, 9,479 were read. A source is \emph{usable} when it is a full or partial document about AI at least in part (7,044). Near-duplicates were removed with MinHash on five-word shingles \citep{Broder1997ResemblanceContainment} (375 sources in 202 groups; translations are not caught). The \emph{main analysis set} has 6,765 usable, non-duplicate sources: 3,128 treat physical AI as central or as a substantial theme, and 3,637 are about AI in general. The physical-AI judgment agrees with the two screens for 95.6\% and 96.0\% of sources ($\kappa$ 0.90 and 0.91); all three readers are models.
+
+\paragraph{Composition.} 49 languages (22.1\% not English); issuers from 145 countries plus EU (607 sources) and international bodies (300); the United States, the United Kingdom and EU bodies supply 38\%. By World Bank income group \citep{Fantom2016WorldBanks}, 4,259 sources come from high-income countries and 37 from low-income ones. The main set has 3,815 issuing organizations (the largest contributes 3.5\% of sources); the 5,279 normative main sources come from 3,108.
+
+\paragraph{The thin-voice supplement (purposive).} The main corpus holds almost no sources from labor or faith bodies and few from civil society, Indigenous organizations or professional bodies. A purposive supplement, chosen to cover these voices and not drawn at random, was collected in four groups by language-model agents using web search under one written protocol; a document was included only if issued by a body of the group speaking for itself, normative about AI, robots or automation, dated 2015 to 2026 and readable in full without a login. It holds 252 supplementary documents (250 normative); with the main corpus they give 81 labor, 44 faith, 20 Indigenous, 117 civil-society and 24 professional-body sources. It is small, mostly in English and mostly from Europe and North America, is never used for corpus-wide figures, and results that use it are marked.
+
+\paragraph{Excerpts and data quality.} 10.4\% of the 9,479 sources read exceeded the reading window (8.8\% of the main analysis set). Every known data-quality problem and how it was handled is listed in a released table.\label{tab:quality}
+
+\section{The Codebook}\label{app:codebook}
+
+The codebook has 128 principles in 16 families (\cref{tab:families}). Each principle has a definition written as a coding test (``The source holds that \ldots''), typical forms and an exclusion note naming neighboring codes. \Cref{tab:attributes} gives the attributes: kind (six classes); scope (74 general, 28 specific to physical AI, 26 both); the nearest of the eleven principles of \citet{Jobin2019GlobalLandscape} (109 principles; 19 have none); and origin. Twenty principles were kept because thin voices state them even where their support among all statements was small. No human expert has checked the codebook.
+
+\input{tables/families}
+\input{tables/attributes}
+
+\subsection{How the codebook was built}\label{app:induction}
+
+\paragraph{Clustering and naming.} Each statement was embedded as ``label. statement'' with \texttt{BAAI/bge-small-en-v1.5} \citep{Xiao2024CpackPacked}. The development set holds 16,573 statements from 2,351 sources; the other 24,652 statements were held out. K-means \citep{Lloyd1982LeastSquares} was run over all development statements (420 clusters) and over thin-voice statements only (100 clusters); finer clusters keep minority positions apart until consolidation. The mid-sized model named and defined each of the 520 clusters (322 coherent, 198 mixed, none noise).
+
+\paragraph{Consolidation and revision.} The largest model, acting as an agent with the named clusters and their statements, wrote a first version under ten design rules (one normative idea per principle; 90 to 120 principles in 12 to 16 families; physical-AI principles kept apart when embodiment changes what is demanded; definitions as coding tests): 16 families and 118 principles; 518 of 520 clusters mapped to at least one. A language model then revised it against the clusters in one step. Ten principles were added (\cref{tab:added}; six cite clusters, four cite none); ``no machine decision to kill'' was split from ``meaningful human control over force'', whose definition was rewritten, and gender equality and ethics built into machine behavior were split from broader principles; none was merged or removed; ``safety before speed of deployment'' became ``safety and precaution before deployment''; 17 principles changed in substance, three of them in their definition. No reason is recorded for individual changes.
+
+\input{tables/v4_added}
+
+\paragraph{Order of events and coverage.} The final codebook was fixed before the closed pass began; all 10,692 surviving second-pass readings carry one prompt fingerprint (\texttt{56b4cf229bf8}), computed over the full instructions and schema, which contain every principle's definition. Whether other versions were tried in between cannot be established. When all 41,225 statements were assigned to the final codebook, 0.36\% fitted no code (0.34\% of held-out and 0.38\% of development statements). The test is weak in one direction: a model asked to choose a code tends to choose one.
+
+\section{Agreement Between Coders on the Governance Sources}\label{app:agreement}
+
+All figures are agreement between models of one family reading the same text under the same instructions: they bound consistency, not correctness. On the cells of the criterion check, two models agree with each other at $\kappa$ 0.86 and with a published human coding at $\kappa$ 0.47 (\cref{app:criterion}). Model errors can differ by kind of source and bias group comparisons \citep{Ashwin2025UsingLarge}.
+
+\paragraph{Measures and samples.} Cohen's $\kappa$ \citep{Cohen1960CoefficientAgreement}, weighted $\kappa$ \citep{Cohen1968WeightedKappa} and Gwet's AC1 \citep{Gwet2008ComputingInterrater}, which is less deflated when most codes are absent; Krippendorff's $\alpha$ \citep{Hayes2007AnsweringCall} is close to $\kappa$ with two coders. The small and mid-sized models read 460 sources in both passes (400 from the main corpus, stratified by the first screen's physical-AI rating; 60 from the supplement); the largest model read 100 of them in the second pass.
+
+\input{tables/ag_single}
+
+Stance is the weakest single-choice field. Among kinds of machine, service robots ($\kappa$ 0.47) and industrial arms (0.44) are the weakest.
+
+\paragraph{Second pass by principle.} \Cref{tab:ag_bands} summarizes per-principle $\kappa$. Two thin-voice principles are too rare to assess. Twelve principles have $\kappa$ below 0.70 between the small and mid-sized models, among them physical safety of people near machines (0.50); against the largest model, 20 have $\kappa$ 0.51 to 0.68, among them operating within defined conditions, and the largest model mostly codes them less often.
+
+\input{tables/ag_bands}
+
+\paragraph{Other checks.} Agreement does not fall for thin voices or for sources not in English. A repeat coding of 300 sources by the small model agreed on 98.0\% of cells ($\kappa$ 0.87), so run-to-run noise is of the same order as the difference between models. Across the 128 principles, the physical-against-general differences from the two models' codes correlate at 0.95.
+
+\subsection{Agreement on the physical-AI label}\label{app:label}
+
+A source counts as physical AI when the small model rates its relevance to physical AI ``central'' or ``relevant''. On the 460 sources the two models agree for 90.1\% to 91.9\% ($\kappa$ 0.79 to 0.84); disagreements are almost all ``relevant'' against ``passing''. On the 4,282 sources on which two earlier filters and this reading agree, the contrasts are slightly stronger.
+
+\section{Criterion Check Against a Published Human Coding}\label{app:criterion}
+
+This check compares the unchanged closed pass with a published human coding of AI-ethics guidelines \citep{Corra2023WorldwideAi} (\emph{the reference coding}). It is agreement with a different team's coarser codebook on general AI-ethics guidelines from 2014 to 2022, not a validation of the 128-code matrix: it says nothing about the 28 principles written for physical AI or about physical-AI sources. Sensitivity and specificity are relative to the reference coding, whose own reliability is unknown.
+
+\paragraph{Design.} The reference study coded 200 guidelines for 17 principle categories; a team of ten read and hand-coded them, and a single member checked all 200, with uncertainties settled by consensus; no inter-coder agreement is reported. The closed pass ran unchanged, with the small model as primary and the mid-sized model as second coder; the model saw only the text and the web host. An analysis plan was fixed before any document was coded.
+
+\paragraph{Crosswalk and measures.} The small, mid-sized and largest models independently said under which of the 17 categories a document stating each of the 128 principles would be counted; the primary mapping takes a category chosen by at least 2 of 3 (Fleiss' $\kappa$ 0.825 over 2,176 decisions; strict: all 3; broad: any). The unit is the document-category cell (96 $\times$ 17 = 1,632). Intervals are bootstrap intervals \citep{Efron1979BootstrapMethods} over documents, and Wilson intervals \citep{Wilson1927ProbableInference} for shares.
+
+\paragraph{Retrieval.} 96 of the 200 documents could be retrieved and used, all as current live copies (93 in English); 17 were truncated. 82.7\% of the 675 distinct reference passages are findable in the retrieved texts, and 84 of the 96 documents contain at least one.
+
+\paragraph{Primary result.} The closed pass recovers almost every category the reference coders recorded and marks more: sensitivity 0.933 (0.905--0.959), specificity 0.573 (0.537--0.611), Cohen's $\kappa$ 0.471 (0.427--0.514), AC1 0.449 (\cref{tab:j_primary}). The reference coding lists 7.1 categories per document and the closed pass implies 10.9. The ordering of categories by prevalence agrees (Spearman 0.811). Sensitivity is high for fairness (0.99) and privacy (0.97); specificity is lowest for broad categories (beneficence and non-maleficence 0.04, accountability 0.07, reliability and safety 0.17).
+
+\input{tables/j_primary}
+
+\paragraph{Pre-specified variants.} Counting only emphasized codes gives sensitivity 0.634 with specificity 0.876 ($\kappa$ 0.524; \cref{tab:j_variants}). The strict and broad mappings move $\kappa$ between 0.447 and 0.488; the mid-sized model as coder gives $\kappa$ 0.464; agreement is lower on the 17 truncated documents ($\kappa$ 0.341 against 0.495).
+
+\input{tables/j_variants}
+
+\paragraph{Between models on the same cells.} The small and mid-sized models agree with each other at $\kappa$ 0.858 (0.829--0.885), and each with the reference at about 0.47. The disagreement with the reference is therefore systematic (a different notion of a principle, and the crosswalk), not coder noise; model-to-model agreement measures consistency, not correctness.
+
+\paragraph{What the check supports.} On general-AI guidelines the closed pass rarely misses what human coders recorded. This bears on the fairness and privacy contrasts only from the general-AI side. Prevalence in this paper is for ``any stated position'' and is probably higher than a human listing headline principles would give.
+
+\paragraph{Deviations and limits.} The web archive could not be reached, so the live-against-archive subgroup could not be formed; the identity check was refined and one subgroup split added before any agreement was computed. Limits: 96 of 200 documents, shorter ones lost more often, mostly North American and Western European; live texts, some revised since the reference coding; 3 non-English documents; a reference coding with a single final coder and a different unit; a crosswalk made by models; wide intervals for rare categories; lower agreement on truncated documents; nothing on the principles specific to physical AI.
+
+\section{Models, Prompts and Run Settings}\label{app:models_prompts}\label{app:models}
+
+The three models are claude-haiku-5-5 (the small model), claude-sonnet-5-5 (the mid-sized model) and claude-opus-5-5 (the largest model), of one family (\cref{tab:models}). The benchmark audit, the second reading and the pilot used the same client and settings with their own instructions.
+
+\input{tables/models}
+
+\paragraph{Calls.} Every call ran through a command-line client in non-interactive mode, with no session persistence, all tools disabled, a fixed system prompt, a JSON schema that the output must follow, and JSON output; failed calls were retried up to four times. Each reading is stored with the model identifier, codebook version, prompt fingerprint (first 12 hexadecimal characters of the SHA-256 hash of system prompt plus schema: \texttt{416f6aa75cb7} for the first pass, \texttt{56b4cf229bf8} for the second), excerpt policy and time. The model sees the web host, the text length and the text, never the collection's metadata or the screens' answers.
+
+\paragraph{Excerpts.} A cleaned text longer than 110,500 characters is read as its first 100,000 characters, 6,000 from the middle and the last 4,000.
+
+\paragraph{First pass (open reading).} A principle is a normative claim about how AI or physical AI should be designed, built, deployed, used or governed. Labels stay close to the source's terms. Salience is core, supporting or mentioned; mode records how the source puts the principle forward (binding obligation, commitment, recommendation, value statement, analysis, critique, or reported). A quote is copied verbatim, at most 40 words, and checked against the text after normalization. The first pass extracted 41,225 statements from 6,029 sources; 95.9\% of quotes were found.
+
+\paragraph{Second pass (closed coding).} The schema requires a value for each of the 128 principles: 0 absent; 1 present (the source states, requires, recommends or argues for it, even briefly); 2 emphasized (a headline principle, given its own section, repeated, or the basis of binding rules). A source that only reports someone else's principle scores 1 at most. Each code 2 needs a verbatim quote (96.4\% of 20,939 found). The open layer assigns each first-pass statement to its best-fitting principle (small model, batches of 30). Voices, regions and periods are derived from the model's labels (\cref{tab:ag_single}).
+
+\section{The Prepared Kits for a Check by People (Not Yet Used)}\label{app:validation_kits}
+
+No person has checked any code of this study, and every coder is a model of one family. Three kits for a check by people have been prepared. The two on the benchmark side (the benchmark kit and the kit for the safeguard codes) are released; the governance kit is not, because it contains passages of source texts. \textbf{No person has yet used them, and no result of any kit exists.} Until they are used, the findings describe what this coding procedure finds: consistency between models is established (\cref{app:agreement}); correctness is not measured. Validation against human judgment is needed for each annotation task \citep{Pangakis2023AutomatedAnnotation}, and model errors that differ by kind of source could bias group comparisons \citep{Ashwin2025UsingLarge}.
+
+\paragraph{Governance kit.}\label{app:validation} 640 sampled positive codes (up to five per principle, with the supporting quote), judged as supported by the source or not (precision); and 120 sources read without the model's codes, coding the 16 families and every principle of four random families (recall). Sources are stratified by voice (thin voices oversampled), physical or general focus, and language; each item goes to two coders. Because of the stratification it could show whether the model family over-marks physical-AI and general-AI sources differently (\cref{app:overmarking,app:criteriontopic}).
+
+\paragraph{Benchmark kit.} 100 benchmark-principle codes on which both coders agree, to be verified against the papers; 186 benchmark-principle pairs over 36 papers to be read for a test of named principles without the model's label (the 22 human-robot-interaction or care benchmarks, 12 driving or aerial benchmarks, the two with weapons content); the 29 testable principles and 20 others to be judged for testability; about five hours per coder. Until it is used, the only comparison with labels assigned by people on the benchmark side is with the labels that benchmark authors publish (\cref{app:authortables}).
+
+\subsection{The kit for the safeguard codes}\label{app:kit_safeguards}
+
+This kit checks the second reading (\cref{app:safeguard_reading}), on which the main finding about the four safeguards rests. \emph{Sheet A} holds all 90 codes; for each, a person reads the paper and chooses T, P, C, M or U without seeing the models' classes, and for T says whether the test is the main construct and what triggers it. \emph{Sheet B} holds 40 pairs that have no code: 15 for emergency stop and 15 for taking back control (five of each from benchmarks whose full text contains a term of the safeguard), and 10 driving benchmarks not coded for operating within defined conditions; here a person may also answer N (nothing about the safeguard). The instructions give the class definitions verbatim from the models' prompt, tie-break rules and three worked examples (a T, a P and a C). The models' answers are in a separate key, to be opened only after both people finish. The scoring reports agreement between the two people ($\kappa$), agreement with each model, the corrected number of scored responses per safeguard beside the models' 25 (both) and 35 (either), precision and recall of the models' T label, and, for sheet B, the missed tests with an upper bound when none is found. The estimated effort is about 6.5 hours per person (130 items at about 3 minutes). It is prepared and released; no person has yet used it.
+
+\section{Whose Demands, and How Binding: Voices and Hardness}\label{app:voices_hardness}
+
+\emph{Thin voices} are labor and faith bodies, civil society, Indigenous organizations and professional bodies; labor, faith and Indigenous sources come almost entirely from the purposive supplement (\cref{app:corpus}), and results that use it describe the documents collected, not a sample. Of the 5,279 normative main sources, governments issued 2,497 and academia 1,149. With the supplement (5,529 normative sources), thin voices are 6.0\% of sources yet supply 72\% of those stating free, prior and informed consent, 67\% of those stating labor standards across the AI value chain and 55\% of those stating collective bargaining over technology; because documents were sought for who issued them, the informative quantity is how rarely other voices state these ideas. Of the prescriptive statements of the first pass, 15.8\% are binding obligations, more in physical-AI than in general-AI sources (21.2\% against 11.8\%; under a second coder 23.6\% and 12.3\%); this mode is a label of single statements ($\kappa$ 0.87 and 0.89 against second coders), not the legal-force label of \cref{app:binding}. Of the value conflicts that sources name, 63\% are declared balanced or conditional. Everything here describes what sources state; nothing measures whether obligations are met. The tables are released files.
+
+\section{Supplementary Files}\label{app:supp_files}
+
+\Cref{tab:supp_files} lists the released files. Tables not shown in this appendix (among them the agreement of the screening models in \cref{app:outside}, the per-principle author-label comparison of \cref{app:authortables} and the over-marking grid of \cref{app:overmarking}) are released with them.
+
+\label{tab:outside_agree}\label{tab:fu2_author_principles}
+\input{tables/v5_supp_files}
