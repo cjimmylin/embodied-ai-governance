@@ -129,7 +129,8 @@ if os.path.exists(extra):
            "the screening labels of all 4,259 candidates, the benchmark-by-principle codes of each coder with an evidence quote of at "
            "most 300 characters per code, the behavioral-testability class of each of the 128 principles from each of the three "
            "models, and every script and aggregate table. The benchmark papers are public, so this matrix can be audited and reused "
-           "item by item.\n"
+           "item by item. Also public: the term lists of the lexical check of the untested principles, its count table and its "
+           "readings, with a quote of at most 300 characters for each test found.\n"
            "- Public from Parts K and L: scripts and aggregate tables. Not public: their per-item files (samples, model inputs and "
            "outputs), which contain per-source material.\n")
     crit = os.path.join(STUDY, "criterion_check", "RELEASE.md")

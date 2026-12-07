@@ -125,6 +125,14 @@ The first draft covered only the governance record (Parts A to H of the log). Th
     reliability results (with the pair of numbers and the 0.86 against 0.47 comparison), one clause in the abstract,
     and the appendix section `app:criterion`.
 
+- **Lexical check of the untested principles (Part I, last section; binding).** The seven "no benchmark under any
+  coder" principles stay the reported count, with the check stated beside it in one sentence: a keyword search of the
+  full texts, with all 271 matching text-principle pairs read by a model that was not one of the two coders, found no
+  task, scenario or metric for six of the seven, and one borderline single item in one benchmark for the seventh
+  (protect democracy and information integrity). Say that this is a lexical screen plus a model reading, not a human
+  check, and that it misses tests worded without the listed terms (for emergency stop the terms matched 1 of the 4
+  coded benchmarks). Do not write that the check "confirms" the gaps.
+
 ## Claims that must not be made (binding)
 
 1. **No claim that the coding is correct.** The coders were language models of one family. Agreement between models,

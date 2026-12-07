@@ -125,6 +125,8 @@ The audit's own summary follows unchanged except for heading levels and spelling
     s = cut(s, "4. Coverage of behaviourally testable principles, strict intersection", "9. Reliability",
             "Part I: sections 4 to 8 of the benchmark audit under the both-coders rule (the table 'Coverage under three rules' in the log has the main figures)")
     parts.append(intro + "\n" + us(demote(s)) + "\n\n" + us(demote(c.replace("# Coverage under three rules", "# Coverage under three rules (families, sets of principles, demand, concentration)"))))
+    KW = os.path.join(A, "KEYWORD_CHECK.md")
+    if os.path.exists(KW): parts[-1] += "\n\n" + us(demote(open(KW).read()))
 
 C = os.path.join(VS, "criterion_check", "results", "SUMMARY.md")
 if os.path.exists(C):
