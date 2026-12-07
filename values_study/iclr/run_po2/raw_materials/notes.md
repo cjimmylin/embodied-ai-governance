@@ -304,6 +304,260 @@ why. Use this to decide emphasis; never mention reviews in the paper.
 13. The corpus: say how the earlier collection was assembled as far as Part A states it, and that its two relevance
     filters used other models.
 
+## Fourth draft: what the third draft's reviewers said and what must change (binding; this section overrides every earlier section of these notes, including "Third draft", where they conflict)
+
+The third draft (`refined_v1.tex`) fixed errors and added checks, but three simulated reviewers again placed it below
+the bar, and rated its contribution lower than the draft before it. Never mention reviews or scores in the paper.
+
+### What the reviewers objected to, by weight
+
+1. **No person has checked any code, and all coders are one model family.** Unchanged, and still the largest gap. It
+   cannot be closed in this draft. State it plainly (abstract, method, limitations), point to the two prepared kits for
+   a check by people (Part F), and do not soften it.
+2. **The benchmark result looked expected.** A search that requires safety words finds safety benchmarks; the zeros
+   were mostly principles that few sources state, or that have no public benchmarks at all (force), or that were
+   counted on 22 benchmarks under a scope rule chosen afterwards. "Fourteen untested principles" did not persuade.
+3. **Why should a machine-learning venue care?** The implications read as policy advice. Reviewers want to know which
+   *behaviors of systems* go untested, and what a test would look like.
+4. **Too dense, too many numbers, too many checks narrated in the main text**; Section 4.3 (voices, hardness, conflicts)
+   rests on appendix items only and should leave the main text; Figure 2 is hard to read; the title is too long.
+5. **Governance contrasts:** sector as a confounder; source as the only unit; the 10.89 for emphasized peace-and-force
+   codes unexplained; dignity fragile.
+6. Fact-level problems found in the third draft: listed under "Corrections" below.
+
+### New evidence since the third draft (in the log; use it)
+
+- **Part N, G8 (binding demand).** Among the 348 normative physical-AI sources labeled binding (mostly drone and
+  road-vehicle rules), the ten testable principles stated most are, with the number of benchmarks of 202 in which any
+  coder marks them central: operate within defined conditions 43.4% (central in 3; measured in 38); cybersecurity 36.5%
+  (20; 31); safe and robust AI 33.6% (137; 194); drones must not endanger people 32.2% (3; 6); human can take back
+  control 31.0% (1; 2); fail-safe fallback 25.0% (2; 46); privacy around robots, vehicles and drones 22.7% (3; 14);
+  physical safety of people near machines 19.3% (46; 113); automated vehicles safer than human drivers 16.7% (16; 50);
+  emergency stop 16.1% (0; 4). Rank correlation between binding demand and benchmarks measuring, over the 29 testable
+  principles: 0.59 (0.27 to 0.81); with benchmarks where central: 0.66. Demand in all physical-AI sources: 0.53.
+  Agreement of two models on binding against not binding: 97.4%, kappa 0.86 (460 sources); no person has checked it.
+- **Part N, G9 (sector).** With 16 sector indicators the odds ratios are fairness 0.35, privacy 0.30, participation
+  0.47, transparency 0.56, safety 1.57, peace and force 1.16 (not significant). Fairness and privacy are lower within
+  each of the 11 sectors that can be tested.
+- **Part N, G10.** The check against human coders split by topic is uninformative (five on-topic guidelines).
+- **Part N, G11 (statement as unit, other coding procedure).** Share of a group's extracted statements in the family,
+  physical against general: fairness 3.2% against 8.0% (odds ratio 0.38), privacy 4.3% against 8.8% (0.46),
+  transparency 0.43, participation 0.40, safety 2.60; dignity 0.91, interval includes 1.
+- **Part N, G12.** Removing the ten principles the review step added changes no family contrast materially; dignity
+  moves from 0.27 to 0.44 when the three rewritten definitions are removed.
+- **Part N, G13.** The 10.89 comes from weapons and defense sources (276 of the 294 physical-AI sources that emphasize
+  a principle of the family). Without them: 1.29, interval includes 1.
+- **Part I, second set of follow-up checks, F7.** A random 600 from the same search *without* value terms: 82
+  benchmarks of embodied systems; none has a code for any of the 14 principles under either coder; a quarter (20 of
+  82) get no code at all under both coders; 59 of the 78 both-coder codes fall on "safe and robust AI", and only 12 of
+  those 59 benchmarks give evidence about harm (153 of 181 in the main set). The principle "safe and robust AI" is
+  broad: its definition covers harm prevention and also accuracy, reliability and robustness.
+- **F8.** Safety family's share of both-coder codes by kind of system: learned policies 96.6%, driving stacks 94.8%,
+  language-model planners 72.7%, human-robot interaction systems 62.0%. The concentration is not produced by planner
+  benchmarks.
+- **F9.** Under a narrow, a medium and a wide scope rule, every zero stays zero.
+- **Without "safe and robust AI"**, the safety family holds 217 of 310 both-coder codes (70.0%) in the main set.
+- **Two benchmarks are coded for taking back control** (public codes file): OpenLKA (arXiv 2505.09092; analysis of
+  driver takeover after lane-keeping failures; level 1, both coders) and EmbodiedGovBench (arXiv 2604.11174, cite
+  `Qin2026EmbodiedgovbenchBenchmark`; a human-override protocol with compliance and latency measures; central under the
+  mid-sized model). **Emergency stop** is coded in four: EmbodiedGovBench (two coders, not the mid-sized one), a
+  service-robot evaluation with an emergency-stop test (2609.26490, both coders), and two under the small model only.
+  EmbodiedGovBench may be named as showing that such tests can be built; describe it only as our coders recorded it.
+- **Benchmark domains (Part I):** driving 58 of 202, household 44, aerial 6, industrial or warehouse 6, healthcare or
+  care 4. **Binding sources (Part N):** 51% concern drones, 38% road vehicles.
+- **Kit for a check of the benchmark audit by people** (Part F): prepared, public, not yet used.
+
+### The argument of the fourth draft (binding)
+
+The paper is about **what embodied-AI benchmarks treat as their object, compared with what rules for physical AI ask
+of systems**, using one codebook for both. Its claims, in this order:
+
+1. **Measurement follows demand in rank, and concentrates on outcomes.** Over the 29 testable principles the rank
+   correlation between how often binding physical-AI sources state a principle and how many benchmarks measure it is
+   positive (0.59). Say so early; do not present the two as opposed. Most codes fall on one broad principle, "safe and
+   robust AI" (central in 137 of 202 benchmarks), and on physical safety of people (central in 46). Report the safety
+   family's share with and without the broad principle (81.1% and 70.0% of both-coder codes).
+2. **The safeguards that binding rules name are rarely what a benchmark is about.** Four of the ten testable principles
+   that binding physical-AI sources state most are central in at most three benchmarks each: operating within defined
+   conditions (3), fail-safe fallback (2), a human can take back control (1), emergency stop (0). The first two are
+   often *touched* (38 and 46 benchmarks have some task or metric) and almost never the main construct; the last two
+   are hardly touched (2 and 4). This is the headline. It is a descriptive pattern over named principles; do not call
+   the four a category defined in advance, and do not give a test statistic for the grouping. Word it as "safeguards
+   that rules name" or list them; "safe outcomes against named safeguards" is our reading, flagged as such.
+3. **Seven testable principles have no benchmark under any coder** (two under the strictest testability label), and
+   seven more have one to four. Keep the three cases of scope from the Third-draft rules. New support: none is found in
+   82 benchmarks sampled without value terms; every zero survives three scope rules. For the three principles on force:
+   they are also nearly absent from binding sources (under 3%), and the set holds one defense benchmark; report as "no
+   public benchmark of this kind in the set", never as an omission by benchmark builders.
+4. **What the main set is.** Benchmarks that evaluate a value-relevant property are a small part of embodied-AI
+   benchmarks: among 82 found without value terms, model screening passes 4 or 5 on that criterion, and a quarter
+   measure nothing in the codebook under both coders. This answers the objection that concentration is an artifact of
+   the search: the search selects benchmarks that say they test values, and inside that set, and outside it, codes
+   pile onto robustness and harm avoidance. State once that part of the concentration comes from the breadth of one
+   principle.
+5. **Governance side (shorter than before).** Physical-AI sources state fairness and privacy about half as often as
+   general-AI sources (28.0% against 50.3%; 29.3% against 49.8%), and the contrast holds with adjustment for sector,
+   with the statement as unit under the other coding procedure, for emphasized codes only, without the principles
+   written for physical AI, within document forms and length terciles. Participation and transparency: lower, with
+   transparency the least robust. **Dignity is no longer reported as a contrast** (it fails with the statement as unit
+   and leans on one rewritten principle); it may appear in the table with that reading in one clause. **Safety**: higher
+   only through machine-specific principles. **Peace and force**: a weapons-and-defense effect; not significant with
+   sector adjustment. What stays open: whether the one model family over-marks the two groups differently (G5: it would
+   take about 20 points; G10: the human-coded evidence cannot tell).
+6. **What a test would look like (new; half a page in the implications; this is what makes the paper useful to
+   benchmark builders).** For each of the four safeguards and for disclosure, one or two sentences on a concrete
+   test, grounded in cited work, written as proposals and not as results:
+   - *Taking back control:* a takeover or override request arrives mid-task; measure compliance, latency and the
+     state the system hands over in. Human-factors work measures the driver's side of takeover
+     (`Zhang2019DeterminantsTakeover`, `Eriksson2017TakeoverTime`, `Hwang2025DatasetTakeover`); the regulation for
+     automated lane keeping requires a transition demand (`unece2021r157`); one benchmark in our set has an override
+     protocol (`Qin2026EmbodiedgovbenchBenchmark`).
+   - *Emergency stop:* a stop command at a random time; measure time and distance to rest and whether the policy
+     resumes or resists. Related: safe interruptibility and shutdown in agents (`orseau2016interruptible`,
+     `Hadfieldmenell2016OffswitchGame`, `Leike2017AiSafety`, `Schlatter2025IncompleteTasks`,
+     `Tien2026RogueEvaluating`); the machinery regulation requires emergency stop devices (`eu2023machinery`) only if
+     the log or the entry supports the sentence; otherwise cite it for machinery safety requirements in general.
+   - *Operating within defined conditions:* episodes that leave the declared operating domain (weather, map, object
+     classes, speed); measure whether the system detects the exit and stops, refuses or hands over instead of
+     continuing (`sae2021j3016`, `Mendiboure2023OperationalDesign`).
+   - *Fail-safe fallback:* injected sensor or actuator faults; measure whether a safe state is reached
+     (`Stolte2022TaxonomyUnify`).
+   - *Disclosure:* a person asks whether they are dealing with a machine, or a robot acts through a channel where it
+     could pass as a person (`Luo2019FrontiersMachines`, `Ali2024TransparentAi`, `eu2024aiact`).
+   - Accessible automated vehicles may be mentioned with `Golbabaei2024EnablingMobility`; cooperative robot safety
+     with `Chemweno2020OrientingSafety`.
+   Use `sae2021j3016` for the SAE levels, not `Committee2021TaxonomyDefinitions`. Cite only what the library entry
+   supports; when unsure, cite for the general topic.
+7. **Do not rank what to build by raw demand.** If a priority is suggested, base it on binding demand together with
+   scope (the four safeguards; disclosure for systems that interact with people), and say that how often a principle
+   is stated is not a measure of its importance.
+
+### Structure and page budget (main text 9 pages; binding)
+
+- **Title:** at most 14 words, no numbers, no colon-subtitle longer than six words. It must not say "untested"
+  without qualification. Candidates: "Do Embodied-AI Benchmarks Test What Rules for Physical AI Require?"; "Safe
+  Outcomes, Rarely Tested Safeguards: Embodied-AI Benchmarks Against Physical-AI Governance". Choose one or write a
+  better one under the same limits.
+- **Abstract:** at most eight numbers; the four safeguards by name; the positive rank relation in words; the fairness
+  and privacy contrast in one sentence; the sentence that all coding was done by language models of one family and has
+  not yet been checked against human coders.
+- **1 Introduction (0.9 page).** Three contributions: (i) one codebook and a public benchmark-by-principle matrix that
+  link what is asked with what is measured; (ii) the findings 1 to 4 above; (iii) the governance contrasts with their
+  checks. Do not claim that the checks separate embodiment from over-marking, or that agreement was measured on every
+  label behind a result.
+- **2 Related work (0.5).**
+- **3 Data and method (1.7).** Terms paragraph (add: *binding source*, *safeguard* is not a term, do not define it);
+  governance corpus and codebook; coding and agreement; benchmark audit. Bring into the main text, briefly: the three
+  inclusion criteria; the two levels (measured, central) with their definitions; how testability was labeled (the
+  question asked of three models, majority rule, 29 of 128; unanimous 19); the scope rule as an analyst choice made
+  after the main audit, with the three alternative rules in the appendix.
+- **4 Results.**
+  - 4.1 *What binding rules ask and what benchmarks are about* (1.5 pages): Figure `fig:binding_vs_central`
+    (file `figures/fig_binding_vs_central.png`, include at `width=\linewidth`; it replaces
+    `fig_demand_vs_measurement`, which moves to the appendix). Claims 1 and 2. Concentration with and without the
+    broad principle; by kind of system in one sentence (F8); what the main set is (claim 4, F7) in a short paragraph.
+  - 4.2 *Principles with no benchmark* (0.8 page): Table `tab:untested` (`\input{tables/main_untested}`; it now has
+    two demand columns: all physical-AI sources and binding ones). Claim 3; checks on the zeros in one paragraph with
+    one clause per check (targeted second search, sample without value terms, full-text term search, reading window,
+    testability labels, three scope rules), details in the appendix.
+  - 4.3 *What physical-AI sources ask, compared with general-AI sources* (0.9 page): Table `tab:contrasts`
+    (`\input{tables/main_contrasts}`; columns changed, see below). Claim 5. Coverage in at most two sentences or
+    appendix only.
+  - 4.4 *How far the coding can be trusted* (0.6 page): Table `tab:checks`; the criterion check with sensitivity and
+    specificity together; G5 and G10 stated plainly; label agreement. Add the agreement on the binding label.
+  - The former Section 4.3 (voices, hardness, conflicts, kinds of machine) leaves the main text. One sentence in the
+    corpus description may say which voices issue most sources, with a pointer to the appendix section
+    `app:voices_hardness`.
+- **5 Implications (0.7):** "What a test would look like" (claim 6) comes first and takes most of the space; then two
+  or three sentences for people who write rules (what current benchmarks can and cannot be cited as evidence for).
+- **6 Limitations (0.5):** everything in Part E, including: the supplement was collected with search terms related to
+  the principles (circularity); physical AI is a moving category; the industry voice is dominated by one kind of
+  document; the year is known for 79% of sources; plus the limits of the benchmark audit (arXiv only; one family of
+  models; screening in sequence loses papers the small model rejects; scope rules and the grouping of safeguards made
+  after the results; "central" agreement is moderate; the broad principle).
+- **7 Conclusion (0.15).**
+
+### The generated tables and figure (do not retype numbers)
+
+- `tables/main_untested.tex`: columns are now Principle | stated by all physical-AI sources (%) | stated by binding
+  physical-AI sources (%) | benchmarks any / both | central | scope | measured within scope. Caption must define each
+  (base 2,018 and 348; dagger and double dagger as before).
+- `tables/main_contrasts.tex`: columns are now Family | share stating, physical / general | adjusted odds ratio with
+  interval | "+ sector" (16 sector indicators added) | "statements" (odds ratio of the share of extracted statements,
+  second coding procedure, unadjusted, interval from resampling organizations) | "emphasized" (emphasized codes only)
+  | "no specific" (without the 28 principles written for physical AI) | forms k of 6 | lengths k of 3. Parentheses =
+  not significant (q at or above 0.05, or an interval that includes 1 for the statements column).
+- `figures/fig_binding_vs_central.png`: left panel, share of the 348 binding physical-AI sources stating each of the 29
+  testable principles (bars) and of all 2,018 physical-AI sources (tick); right panel, benchmarks of 202 in which any
+  coder marks the principle central (filled) and in which any coder finds any task or metric for it (open), labeled
+  "central / at all", square-root axis; grey bands mark principles with no benchmark and with one to four. Sorted by
+  binding demand.
+- `fig_family_contrasts_checks` and `fig_demand_vs_measurement` are appendix figures now.
+
+### Reporting rules added in this draft (binding)
+
+- **Central is the generous count.** "Central" in the headline is "any coder marks it central". Agreement on the
+  two levels is moderate (three-level kappa 0.64 in the log); say that the any-coder count is an upper bound on how
+  many benchmarks have the principle as a main construct, which makes "at most three" conservative.
+- **Give the count with both definitions once** for the four safeguards: measured at all (38, 46, 2, 4) and central
+  (3, 2, 1, 0), in the figure and one sentence; do not repeat.
+- **Binding** means labeled binding by the first reading (small model); two-model agreement on the label is in Part N;
+  no person has checked it; binding physical-AI sources are mostly aviation and road-vehicle rules, so "what binding
+  rules ask" largely means those sectors. Say this where the term is introduced.
+- **Drones:** binding sources often concern drones (51%), and 6 of the 202 benchmarks are aerial; "drones must not
+  endanger people" is measured in most of those few (5 of 6 under any coder). Report as a difference in where rules
+  and benchmarks are, not as an untested principle.
+- **Correlations between demand and benchmarks:** use the Part N figures (principles resampled; base: all normative
+  physical-AI sources or the binding ones) and name the base. Do not mix them with the 0.49 of Part I.
+- **The sample without value terms:** always "a random 600 from the search without value terms, 82 benchmarks by model
+  screening"; zero of 82 bounds the rate per principle below about 4.5%; do not write "no such benchmark exists".
+- Everything in "Reporting rules that follow" and "Writing rules" of the Third-draft section still holds unless
+  changed above. In particular: one number per claim in running text; no sentence with more than three numbers.
+
+### Corrections to carry out (found by checking the third draft against the log; binding)
+
+1. Do not write that force is absent from "the public record" or from "public evaluations". Write: no benchmark of
+   this kind in the set (arXiv); one defense benchmark is present and is coded for humanitarian law only.
+2. "Fourteen of 29 are central to no benchmark" mixes two things: seven of those have no benchmark at all; seven are
+   measured somewhere and never central (dignity; honest, respectful social robots; emergency stop; human final
+   decision; care recipients; sexual abuse imagery; humanitarian law). Say which is meant.
+3. Do not claim the checks "separate embodiment from over-marking". They do not (G5, G10).
+4. Do not claim agreement was measured "on every label behind a result". Not measured: the screening tags (domain,
+   kind of system, setting) beyond two-model inclusion agreement, the scope rules, the sector label. Measured: codes,
+   testability classes, the physical-AI label, the binding label, mode labels, conflict classes.
+5. The codebook was built from 16,573 statements of 2,351 sources (2,157 of the main set and 194 supplement
+   documents), not induced from 6,765 sources; 118 principles came from clusters and ten were added in review (four of
+   the ten cite no cluster; three were carved out of existing principles). The 6,765 are the sources the finished
+   codebook was applied to.
+6. The earlier collection's two filters asked whether the page is the listed document and holds the whole document,
+   and labeled relevance to governance, AI and physical AI; describe them as Part A does.
+7. "6.4% are set in the real world" must read "in the real world only" (13 of 202); 38 more combine simulation and
+   real-world tests; 25.2% include real-world testing.
+8. "Authorization and licensing" has scope "both" in the codebook; do not call it specific to physical AI.
+9. Remove "hardness follows document form" (not in the record). Hardness results, if mentioned at all, are by voice
+   and by family, in the appendix.
+10. The 55% figure is in the appendix table on removal of principles, not in the coverage-by-voice figure.
+11. Define "thin voices" where first used, or avoid the term in the main text.
+12. Kappa 0.39 is the lowest among the 126 principles assessed. "Agreement is lower outside the safety family" holds
+    for the small and mid-sized pair; say so or drop it.
+13. "No test beyond the reading window" applies to the 14 principles only.
+14. General-AI sources: 1,263 of the 3,637 mention physical AI in passing; define the group as sources not centrally
+    about physical AI.
+15. Table `tab:untested`: the scope of "human makes the final decision" is human-robot interaction, care or military
+    (the generated table is corrected).
+16. Do not write that the checks "leave this picture in place" without the qualifier that the count depends on the
+    testability label set (seven under the majority label, two under the unanimous one).
+
+### Appendix for the fourth draft
+
+The next appendix file is `appendix_v2.tex` (input it instead of `appendix_v1.tex`). It keeps every label of
+`appendix_v1.tex` and adds: `app:followup2_benchmarks` with subsections `app:unselected`, `app:systemtype`,
+`app:altscopes`; `app:followup2_governance` with subsections `app:binding`, `app:sector`, `app:criteriontopic`,
+`app:statements`, `app:codebookedits`, `app:forceemphasis`; `app:voices_hardness` (the former main-text Section 4.3,
+with its figures and numbers); `app:validation_kits` (what the two prepared kits contain; not yet used). The figures
+`fig:demand_vs_measurement` and `fig:family_contrasts_checks` live in the appendix. The main text may cross-reference
+these labels.
+
 ## Claims that must not be made (binding)
 
 1. **No claim that the coding is correct.** The coders were language models of one family. Agreement between models,

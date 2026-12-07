@@ -129,6 +129,9 @@ The audit's own summary follows unchanged except for heading levels and spelling
     if os.path.exists(KW): parts[-1] += "\n\n" + us(demote(open(KW).read()))
     FU = os.path.join(A, "FOLLOWUP.md")
     if os.path.exists(FU): parts[-1] += "\n\n" + us(demote(open(FU).read()))
+    for extra_md in ("FOLLOWUP2.md", "AUTHOR_TABLES.md"):
+        FX = os.path.join(A, extra_md)
+        if os.path.exists(FX): parts[-1] += "\n\n" + us(demote(open(FX).read()))
 
 C = os.path.join(VS, "criterion_check", "results", "SUMMARY.md")
 if os.path.exists(C):
@@ -214,6 +217,22 @@ M takes precedence. In particular G1 replaces the reading of the coverage figure
 The analyses' own summary follows unchanged except for heading levels.
 """
     parts.append(intro + "\n" + us(demote(open(M).read())))
+
+N = os.path.join(VS, "results", "followup2", "SUMMARY.md")
+if os.path.exists(N):
+    intro = """# Part N. Second set of follow-up analyses on the governance sources, asked for by reviewers of the third draft
+
+**Purpose.** Six checks on existing data: what binding sources ask for, against what benchmarks measure (G8); whether
+the sector of application explains the family contrasts (G9); the check against human coders split by topic (G10); the
+statement as the unit, under the other coding procedure (G11); the principles added or changed in the review step of
+the codebook (G12); and why the odds ratio for emphasized codes in the peace-and-force family is so large (G13). Where
+Part N qualifies a statement in Parts A to M, Part N takes precedence. In particular: the dignity family is no longer
+among the contrasts to report (G11, G12), and the peace-and-force contrast is a contrast between weapons-and-defense
+sources and the rest (G9, G13).
+
+The analyses' own summary follows unchanged except for heading levels.
+"""
+    parts.append(intro + "\n" + us(demote(open(N).read())))
 
 open(os.path.join(HERE, "log_extra.md"), "w").write("\n\n".join(parts) + "\n")
 os.makedirs(os.path.join(HERE, "raw_materials2"), exist_ok=True)

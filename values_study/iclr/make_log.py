@@ -112,7 +112,7 @@ if os.path.exists(extra):
     a = "status. Part G is the master table of all 128 principles."
     assert a in out
     out = out.replace(a, a + """
-- Parts I to M were added for the second version of the conference paper. Part I is the audit of embodied-AI evaluation
+- Parts I to N were added for later versions of the conference paper. Part I is the audit of embodied-AI evaluation
   benchmarks against the same 128 principles (Study B). Part J is the criterion check of the closed pass against
   published human coding (Study C), when present. Part K holds sensitivity analyses that reviewers of the first draft
   asked for (codebook granularity, kind of machine and military content, noise in covariate labels, differential coding
@@ -122,9 +122,14 @@ if os.path.exists(extra):
   length terciles and for emphasized codes only; the over-marking that would be needed to produce the contrasts; the
   physical-AI label; counts by voice). The last section of Part I ("Follow-up checks on the benchmark audit") holds the
   targeted second search, coverage within domains, central coverage, sensitivity to the testability labels, the
-  reading window and the any-coder rule. Where a later part qualifies a statement in an earlier part, the later part
-  takes precedence.
-- The log is long. Read Parts A, D, E, F, I, J, K, L and M in full; Part C is the long report's results section (read its
+  reading window and the any-coder rule. Part N holds a second set of follow-up analyses asked for by reviewers of
+  the third draft (demand among binding sources against benchmarks; sector adjustment; the check against human coders
+  by topic; the statement as the unit; the principles edited in the codebook's review step; the peace-and-force
+  family). The section "Second set of follow-up checks on the benchmark audit" at the end of Part I holds a random
+  sample of embodied-AI benchmarks found without value terms, concentration by kind of system and setting, and
+  alternative scope rules. Where a later part qualifies a statement in an earlier part, the later part takes
+  precedence.
+- The log is long. Read Parts A, D, E, F, I, J, K, L, M and N in full; Part C is the long report's results section (read its
   headings and the paragraphs you need); Parts B and H are reference tables and Part G is the master table of
   principles: search them for what you need instead of reading them through. Bulky detail tables of Parts I, K and L
   are in `experimental_log_annex.md` in the same folder; they are part of the record.""", 1)
@@ -139,6 +144,18 @@ if os.path.exists(extra):
            "list of the targeted second search, the screening labels of its 1,521 new candidates, the three added benchmarks with "
            "their codes, and the tables of coverage by domain, central coverage, testability sensitivity and the reading window.\n"
            "- Public from Part M: the script and its aggregate tables.\n"
+           "- Public from Part N: the scripts and their aggregate tables (no per-source material).\n"
+           "- Public from the second set of follow-up checks on the benchmark audit: the query without value terms and its "
+           "monthly counts, the 600 sampled candidates with screening labels, the 82 included benchmarks with the codes of "
+           "both coders (evidence quotes of at most 300 characters), and the tables by kind of system, by setting and under "
+           "alternative scope rules.\n"
+           "- Kit for a check of the benchmark audit by people: prepared and public (`benchmark_audit/validation_kit/`), not yet "
+           "used by any person. It holds 100 benchmark-principle codes on which both coders agree, to be verified against the "
+           "papers (30 on the two most-coded principles, 30 on other safety principles, 40 on other families); 186 "
+           "benchmark-principle pairs over 36 papers to be read for a test of named principles without seeing the model's label "
+           "(the 22 human-robot-interaction or care benchmarks, a random 12 driving or aerial benchmarks, and the two with "
+           "weapons content); the 29 testable principles and a random 20 others to be judged for behavioral testability; "
+           "instructions and a scoring script. Estimated effort: about five hours per coder, two coders.\n"
            "- Public from Parts K and L: scripts and aggregate tables. Not public: their per-item files (samples, model inputs and "
            "outputs), which contain per-source material.\n")
     crit = os.path.join(STUDY, "criterion_check", "RELEASE.md")

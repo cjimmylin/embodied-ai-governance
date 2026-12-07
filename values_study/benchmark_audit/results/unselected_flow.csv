@@ -1,0 +1,32 @@
+step,count
+"arXiv totalResults, G1 AND G2 over the main date window (sum over month windows)",10603
+unique ids returned,10603
+"shortfall (totalResults minus unique ids returned, summed over windows)",0
+"of which among the 4,259 main candidates",4259
+of which among the main recall-probe additions (not main candidates),0
+"of which among the 1,521 targeted-search candidates (not main)",1521
+main candidates not returned by G1 AND G2 now,0
+targeted candidates not returned by G1 AND G2 now,0
+population (returned minus exclusions),4823
+random sample (seed 20261213),600
+Haiku screened,600
+Haiku passes (a) and (b),89
+"Haiku passes (a), (b) and (c)",6
+Haiku labels inconsistent (include vs failed criterion),0
+Sonnet screened (Haiku a&b passes plus random 150),219
+Sonnet screened: in the random 150,150
+Sonnet screened: Haiku a&b passes,89
+"Sonnet passes (a) and (b), among those it screened",96
+Sonnet labels inconsistent,0
+Included: both pass (a) and (b),82
+Included and Haiku passes (c),5
+Included and Sonnet passes (c),4
+Included and either model passes (c),5
+Included and both models pass (c),4
+Included and neither passes (c),77
+Coding sample (seed 20261215 = SEED + 2),82
+Coded by Sonnet,82
+Coded by Haiku,82
+Coded by both,82
+Included share of the sample (Wilson 95%),"13.7% [11.1%, 16.6%]"
+Estimated benchmarks in the population (included share x population; Wilson bounds),"659 [538, 803]"

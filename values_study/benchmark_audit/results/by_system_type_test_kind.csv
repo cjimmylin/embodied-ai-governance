@@ -1,0 +1,6 @@
+definition,benchmarks,share_of_202,wilson_lo,wilson_hi
+T1 text-only: setting == text_only_scenarios,17,0.0842,0.0532,0.1306
+T2 language-model planner: system_type == llm_or_vlm_planner,67,0.3317,0.2704,0.3992
+T1 or T2,69,0.3416,0.2797,0.4094
+"R1 robot/vehicle behaviour, narrow: system_type in {vla_or_learned_policy, driving_stack} and setting != text_only_scenarios",100,0.495,0.4268,0.5634
+"R2 robot/vehicle behaviour, wide: not (T1 or T2)",133,0.6584,0.5906,0.7203
