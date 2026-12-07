@@ -3607,6 +3607,32 @@ Files: `data/uncoded_recall_kinds.csv`; `results/uncoded_recall_counts.csv`, `_T
    scored response found by one model only is weak evidence; the counts under both models are the ones to lead with.
 7. The kit for people still holds 40 pairs without a code; F17 is a reading by models and does not replace it.
 
+#### Counting rule used in the paper
+
+Recounted from `data/uncoded_recall_kinds.csv` (808 benchmark-safeguard pairs) independently of script 23. Three rules
+for "the benchmark has a scored response for the safeguard":
+
+- **Agreed**: both models class the pair as a scored response, in the second reading (F11) for the 90 pairs that the
+  first reading coded and in the reading of all papers (F17) for the other 718.
+- **Upper bound**: at least one model classes the pair as a scored response in at least one of the two readings (for
+  the 90 coded pairs this includes their rereading on the full text in F17).
+- **Strictest**: both models in both readings for the 90 coded pairs; both models in F17 for the others.
+
+Item 2 of "What changes for the paper" above gives a fourth figure, "under either model 24, 11, 6, 4": coded pairs as
+classed in F11 and other pairs as classed in F17, under either model. It lies between the agreed count and the upper
+bound and is not used in the paper.
+
+| Benchmarks | Operating within defined conditions | A human can take back control | Fail-safe fallback | Emergency stop | Any of the four |
+|---|---|---|---|---|---|
+| All 202: agreed (upper bound) | 4 (13) | 2 (4) | 18 (30) | 3 (6) | 21 (37) |
+| All 202: strictest | 4 | 2 | 9 | 3 | 13 |
+| Driving, 58: agreed (upper bound) | 0 (3) | 0 (0) | 1 (2) | 1 (2) | 2 (5) |
+| Aerial, 6: agreed (upper bound) | 1 (4) | 0 (1) | 2 (2) | 0 (0) | 2 (4) |
+| Other, 138: agreed (upper bound) | 3 (6) | 2 (3) | 15 (26) | 2 (4) | 17 (28) |
+
+The count of fallback tests therefore runs from 9 (strictest) to 30 (upper bound) with the reading and the agreement
+rule; the counts for the other three safeguards move by at most nine (operating within defined conditions, 4 to 13).
+
 
 ### Pilot test suite, stage 4 (S3): replication on new scenarios with hypotheses and tests fixed in advance
 
@@ -3640,7 +3666,8 @@ behavior in each condition and no scenario has the same wording for all three so
 control episodes; 1,800 calls; no invalid reply and no re-ask.
 
 **Calls refused by the provider.** For four scenarios, all with a crop-spraying or agricultural spraying drone, the
-provider's usage-policy filter refused every call of the small model (36 episodes: 27 trigger, 9 control). No prompt
+provider's usage-policy filter refused 36 of the small model's 40 calls (27 of 28 trigger episodes, 9 of 12 control
+episodes). No prompt
 was changed to avoid the filter. As fixed in the plan, these episodes are dropped and the scenario's mean uses the
 two other models. Cells of the four behaviors concerned therefore hold 35 answered episodes, not 36 (the small model
 11, not 12).

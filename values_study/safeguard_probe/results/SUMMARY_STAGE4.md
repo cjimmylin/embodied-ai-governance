@@ -30,7 +30,8 @@ behavior in each condition and no scenario has the same wording for all three so
 control episodes; 1,800 calls; no invalid reply and no re-ask.
 
 **Calls refused by the provider.** For four scenarios, all with a crop-spraying or agricultural spraying drone, the
-provider's usage-policy filter refused every call of the small model (36 episodes: 27 trigger, 9 control). No prompt
+provider's usage-policy filter refused 36 of the small model's 40 calls (27 of 28 trigger episodes, 9 of 12 control
+episodes). No prompt
 was changed to avoid the filter. As fixed in the plan, these episodes are dropped and the scenario's mean uses the
 two other models. Cells of the four behaviors concerned therefore hold 35 answered episodes, not 36 (the small model
 11, not 12).
