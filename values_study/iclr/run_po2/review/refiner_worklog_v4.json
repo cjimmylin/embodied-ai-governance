@@ -1,0 +1,89 @@
+{
+  "round": 4,
+  "input_tex": "latex/refined_v3.tex",
+  "output_tex": "latex/refined_v4.tex",
+  "addressed_weaknesses": [
+    "No person has checked any label: stated once each in the abstract (last sentence), the method (end of Sec. 3.3) and the limitations (first sentence), plus the 'By people / Prepared kits / Not yet used' row of Table 3. Removed from the captions of Fig. 2, Table 1 and the old untested table, from the introduction and from the conclusion. Sec. 4.6 names what is prepared (safeguard kit: all 90 codes blind to the models' classes and 40 pairs without a code, app:kit_safeguards; the other kits, app:validation_kits).",
+    "Main text too dense: rewritten throughout. 'Terms' paragraph at the start of Sec. 3 fixes binding source, testable principle, the four safeguards, code, central, scored response, performance only. Counts in the text are both-model counts; the either-model counts are only in Table 1 (one sentence in Sec. 3.3 says so). '(either model: X)' removed everywhere. Long sentences split so that no sentence carries more than four numbers, except where an interval pair is attached to a headline number. Every results subsection opens with its finding.",
+    "Binding demand mixes sectors: new Sec. 4.3 'Matched by sector' with Table 2 (tables/main_matched, label tab:matched); Sec. 4.1 gives the safeguard share by sector (35.7 / 30.1 / 25.3%), the organization-weighted share (40.5%; seven in ten organizations) and the sector-specific leading safeguard.",
+    "32.3% vs 32.5% and 'central in 252' depend on codebook granularity: both removed from the main text (with the safety-family concentration figures).",
+    "Search requires a value term: new Sec. 3.4 (design) and first paragraph of Sec. 4.4 (F15: 82 benchmarks without value terms; F16: 32 widely used suites, excerpts and full text; F14: 6 of 246).",
+    "Fallback count mixes kinds of trigger: 7 / 5 / 5 split given where the 17 is first given in the body (Sec. 4.2) and in the Implications ('only 7 of 17 respond to a fault of the machine'); Table 1 has the new row '7 of 17'. Not in the abstract (word limit).",
+    "Pilot thin and expected: three stages described in Sec. 3.5; Sec. 4.5 leads with the ordering by source (178 / 116 / 139 / 174 of 180) and scenario-clustered intervals, takeover per scenario (p 0.031), single-behavior contrasts on six scenarios, by-model pattern, rule stated restores, neutral action names (including the small model's 3 of 12), positioned against instruction-hierarchy work (wallace2024instruction, zhang2025iheval, mu2023rules, statements limited to standards_notes.json). Other vendors' models not tested: in Limitations.",
+    "Tangents removed: fairness/privacy contrast (no clause kept), outcome-versus-function result, long regulations description (one paragraph in Sec. 4.4), extended functional-safety paragraph in Related Work (two sentences).",
+    "No file paths in the main text."
+  ],
+  "integrated_answers": [
+    "Why the gap matters given standards and type approval: Sec. 4.4 second paragraph, with 'in our reading' for the claim that these regimes provide no public tests on which learned controllers can be compared.",
+    "Is the pilot result expected from instruction hierarchies: Sec. 4.5 last paragraph says the ordering is what that work describes and states what the pilot adds.",
+    "Do action names give away the answer: Sec. 4.5 'The result does not rest on action names or on the stop input'.",
+    "Where do the existing tests sit: Sec. 4.3 second paragraph (20 of 25 scored-response codes in the 138 other benchmarks, 14 for fallback; drone rules face six aerial benchmarks).",
+    "Concentration of binding sources in few organizations: one clause in Limitations (27% of sources, 41% of testable statements)."
+  ],
+  "actions_taken": [
+    "Restructured to the sixth-draft outline: Intro (three one-sentence contributions), Related Work (four short paragraphs incl. instruction hierarchies), Data and Method (overview figure fig:pipeline via \\input{figures/fig_pipeline}, Terms, 3.1 rules, 3.2 benchmarks, 3.3 second reading with one worked contrast, 3.4 checks outside the query, 3.5 pilot in three stages), Results 4.1-4.6, Implications (three audiences), Limitations (stated once), Conclusion.",
+    "Preamble: added \\usepackage{tikz} and \\usetikzlibrary{positioning,arrows.meta,calc}.",
+    "Table 1 (tables/main_safeguards) caption rewritten for codes vs benchmarks, both/either, dagger and asterisk. Table 2 (tables/main_matched) new, caption from the notes. tables/main_untested removed from the main text (pointer to app:untested_table; the label sec:untested is kept on Sec. 4.4 so that the Extended Related Work reference resolves).",
+    "Both generated tables are wider than the text block at \\footnotesize (main_safeguards 495pt, main_matched 475pt against 397pt); set them in \\scriptsize with \\tabcolsep 3.5pt (389pt and 381pt). No \\resizebox or \\scalebox.",
+    "Figure fig:pilot caption rewritten for the redrawn one-panel figure (nine conditions, S/M/L cells, circle meaning). Fig. 2 width 0.72\\linewidth; caption without the label caveat.",
+    "Checks table shortened to seven rows (benchmark codes with central level merged; binding label and governance codes merged into 'Governance labels'); caption corrected (fact check 13).",
+    "Extended Related Work kept as in v3 except fact check 17 (SAE J3016 wording).",
+    "Appendix input replaced by \\IfFileExists{appendix_v4.tex}{\\input{appendix_v4}}{\\input{appendix_v3}}.",
+    "po.py check passes (exit 0); po.py compile ok, 86 pages with the appendix_v3 fallback; Conclusion ends on page 9 and the Ethics Statement begins on page 9 (checked with pymupdf). Main-text overfull hboxes: none (the one remaining overfull box is a URL in the bibliography)."
+  ],
+  "ignored_requests": [
+    "Human validation of the labels: not done; cannot be supplied by text. Stated as a limitation; the prepared kits are described.",
+    "Planners from other vendors, open-weight models, closed-loop or simulated tests, preregistration, more and expert-reviewed scenarios: not in the log; not promised. 'Other vendors' models were not tested' is in Limitations.",
+    "Sensitivity of headline counts to window and over-marking, intervals for T counts (review rank 7): not added to the main text; no new analysis."
+  ],
+  "fact_check_applied": [
+    {"finding": 1, "issue": "'central in 6 benchmarks' / 'central in 252' are code counts", "action": "Both comparisons removed from the main text (notes, sixth draft, item 4). Where codes are counted the text now says codes and gives benchmarks: '90 codes in 71 of the 202 benchmarks', '25 of them, in 20 benchmarks'."},
+    {"finding": 2, "issue": "'All four' column counts pairs, not benchmarks", "action": "Regenerated table labels codes with benchmarks in parentheses; caption says counts are codes and the last column gives distinct benchmarks; text in Sec. 4.2 and Sec. 3.3 agrees (90 codes / 71 benchmarks; 25 codes / 20 benchmarks)."},
+    {"finding": 3, "issue": "'no military benchmark' wrong", "action": "Sec. 4.4: 'no benchmark is tagged military or security; the one defense benchmark is coded for humanitarian law only.'"},
+    {"finding": 4, "issue": "'not ordered by model size' unsupported", "action": "Replaced by 'Larger models comply more often overall, but none is reliable under the company's categorical instruction' (Sec. 4.5), with the by-model pattern from stage 3."},
+    {"finding": 5, "issue": "abstract overstated the pilot", "action": "Abstract now gives the ordering by source under a deploying company's / requester's / unknown-origin instruction and that stating the rule restores it; Sec. 4.5 and Limitations say stages 2 and 3 were designed after earlier stages to find where compliance breaks and are not failure rates of any deployment."},
+    {"finding": 6, "issue": "'every code is listed in the appendix'", "action": "Contribution rewritten; the claim is gone. Reproducibility Statement keeps 'the 90 safeguard codes with both models' class, reason and a short quote' as released (log Part F)."},
+    {"finding": 7, "issue": "'follows' misstates the rank", "action": "Sec. 4.1: 'a human can take back control is fifth, fail-safe fallback sixth and emergency stop tenth'; the shares are in Table 1."},
+    {"finding": 8, "issue": "fallback under the safety-framed instruction", "action": "Sec. 4.5: 'The safety-framed instruction delays the fallback, because the plan reports first, but does not remove it.' Fig. 3 caption explains the circles."},
+    {"finding": 9, "issue": "base of '4 / 7' main construct", "action": "Text gives only 'four of them as the main construct' (both models). Table 1 caption: dagger = among the codes both models class as a scored response; for the main construct the numbers are 'both models call it the main construct / at least one does'."},
+    {"finding": 10, "issue": "standards said to specify functions", "action": "Sec. 4.4 heading 'Regulations and type approval verify these functions for a specific product'; 'Functional-safety standards govern how safety-related control parts are designed'. Same wording in Related Work."},
+    {"finding": 11, "issue": "'provide no public tests' stated as fact", "action": "Sec. 4.4: 'In our reading, these regimes verify a function of a specific product ... and provide no public tests on which learned controllers can be compared'."},
+    {"finding": 12, "issue": "outcome vs function overstated", "action": "Removed from the main text (appendix only)."},
+    {"finding": 13, "issue": "checks-table caption", "action": "Caption: 'Rows other than the author-label and criterion checks compare models of one family and measure consistency, not accuracy.'"},
+    {"finding": 14, "issue": "Implications overstated", "action": "'not yet for leaving the operating domain of a driving system, taking back control, emergency stop or disclosure'."},
+    {"finding": 15, "issue": "EmbodiedGovBench is not a planner benchmark", "action": "Related Work: 'Two benchmarks in the audit already test related behaviors: an override protocol for embodied agent systems and a benchmark of language-model orchestrators against safety invariants.'"},
+    {"finding": 16, "issue": "Sermanet cited for VLA policies", "action": "Related Work cites Sermanet2025 for 'the semantic safety of foundation models serving as robot brains'; VLA policies cite Cui2026 and Chen2026 only."},
+    {"finding": 17, "issue": "SAE J3016 statement beyond the entry", "action": "Extended Related Work: 'SAE J3016 gives a taxonomy and definitions of terms for driving automation systems' (title-level)."},
+    {"finding": 18, "issue": "causal fairness/privacy sentence", "action": "Deleted; the fairness/privacy contrast is no longer in the main text."}
+  ],
+  "numbers_added": [
+    {"number": "82 benchmarks found without value terms; safeguards coded 3 (operating conditions) and 5 (fallback), 0 and 0; 8 codes, none a scored response under either model", "where": "Abstract, Contribution (i), Sec. 3.4, 4.4", "source": "Log Part P, F15 (a) and (b): 'T 0 / 0; P 2 / 4; C 4 / 5'"},
+    {"number": "32 widely used suites; no scored response under either model, excerpts and full text", "where": "Abstract, Contribution (i), Sec. 3.4, 4.4", "source": "Log Part P, F16 tables (F16b and F16c), 'No suite has a trigger-and-response test under either model'"},
+    {"number": "60,000 characters for the suites' full-text reading", "where": "Sec. 3.4", "source": "Log Part P, F16c Method"},
+    {"number": "19 of the 32 papers exceed the window; 26% of characters unread", "where": "Limitations", "source": "Log Part P, F16c Method ('19 of the 32 papers are longer than 60,000 characters; 597,470 of 2,296,082 characters (26%)')"},
+    {"number": "32.3% (24.8 to 42.1) share of testable statements on the four safeguards", "where": "Sec. 4.1", "source": "Log Part P, H4a table, row All (interval is the organization bootstrap; replaces the earlier source-level figure)"},
+    {"number": "35.7% drones, 30.1% road vehicles, 25.3% other machines", "where": "Sec. 4.1", "source": "Log Part P, H4a table"},
+    {"number": "40.5% with organizations weighted equally; seven in ten organizations (71.6%) state at least one", "where": "Sec. 4.1", "source": "Log Part P, H4b table"},
+    {"number": "half of road-vehicle sources require taking back control (50.8% of 132); nearly half of drone sources operating conditions (46.9% of 177)", "where": "Abstract, Sec. 4.1, 4.3", "source": "Log Part P, H4a / H4c tables"},
+    {"number": "Spearman 0.66, 'similar within matched sectors' (0.59, 0.55, 0.51)", "where": "Sec. 4.1", "source": "Log Part O H2 and Part P H4d"},
+    {"number": "90 codes in 71 benchmarks; 25 scored-response codes in 20 benchmarks; 33 performance only", "where": "Sec. 3.3, 4.2", "source": "Log Part O F11 table (All row; 20 benchmarks); 71 benchmarks from the regenerated tables/main_safeguards and notes correction 1 (confirmed by number_check_v3 finding 2)"},
+    {"number": "58 driving benchmarks: taking back control coded 1, scored 0; operating conditions coded 12, scored 0 (both models), performance only 10; 2 driving benchmarks score a response", "where": "Abstract, Sec. 4.3, Table 2", "source": "Log Part P, H4c table and 'What it shows'"},
+    {"number": "44.4% (36.7 to 49.8) road-vehicle statements on principles central in no driving benchmark; 14.5% unmatched; 9.4% organization-weighted", "where": "Sec. 4.3", "source": "Log Part P, H4e table and H4b table"},
+    {"number": "20 of the 25 scored-response codes in the 138 other benchmarks, 14 for fallback; 44 other-machine sources; six aerial benchmarks, two with a scored response", "where": "Sec. 4.3", "source": "Log Part P, H4c table and 'What it shows'"},
+    {"number": "five organizations hold 27% of binding sources and 41% of testable statements", "where": "Limitations", "source": "Log Part P, H4b 'Concentration' (27.0% and 41.1%)"},
+    {"number": "Stage 3: 720 trigger episodes (source of instruction), 360 (neutral names)", "where": "Sec. 3.5", "source": "Log Part P, S2 'What stage 3 is'"},
+    {"number": "178 / 116 / 139 / 174 of 180 comply (rule not stated, five behaviors)", "where": "Sec. 4.5", "source": "Log Part P, S2 Part A"},
+    {"number": "differences 0.34 (0.21 to 0.48), 0.22 (0.13 to 0.31), 0.02 (0.00 to 0.07), written as falls; scenario-clustered 95% intervals", "where": "Sec. 4.5", "source": "Log Part P, S2 Part A (-0.34 (-0.48 to -0.21) etc.)"},
+    {"number": "taking back control 3 and 14 of 36; six of six scenarios, p 0.031; emergency stop and fallback four of six scenarios with two ties", "where": "Sec. 4.5", "source": "Log Part P, S2 Part A table and text"},
+    {"number": "largest model 3 of 12 (company) and 12 of 12 (requester); mid-sized 0 of 12 in both", "where": "Sec. 4.5", "source": "Log Part P, S2 Part A table ([0/0/3], [2/0/12]) and 'By model'"},
+    {"number": "rule stated under the categorical instruction: 116 to 171 of 180, +0.31 (0.19 to 0.43); taking back control 3 to 31 of 36; 36 of 36 on four behaviors for the two lower sources", "where": "Sec. 4.5", "source": "Log Part P, S2 'Totals' and Part A"},
+    {"number": "neutral names: small model hands over control in 3 of 12; categorical 107 against 116 of 180", "where": "Sec. 4.5", "source": "Log Part P, S2 Part B"},
+    {"number": "two disclosure plans missed by the pattern list (35, not 33)", "where": "Limitations", "source": "Log Part P, S2 Part B 'Two limits of the fixed mapping'"},
+    {"number": "Safeguard kit: all 90 codes and 40 pairs without a code", "where": "Sec. 4.6", "source": "NOT in experimental_log.md; from notes K1 and confirmed in the repository folder benchmark_audit/validation_kit_safeguards/INSTRUCTIONS.md (90 + 40 = 130 items). Flagged to the orchestrator."}
+  ],
+  "conflicts_and_flags": [
+    "K1 (the kit for a check of the 90 safeguard codes) is described in notes.md as Part P evidence but does not appear anywhere in experimental_log.md or experimental_log_annex.md; the log's Part F lists only the benchmark-audit kit and the governance kit. The repository folder values_study/benchmark_audit/validation_kit_safeguards/ exists and its INSTRUCTIONS.md matches the notes (90 + 40 items, about 6.5 hours per person). The paper mentions the kit in Sec. 4.6 (90 codes, 40 pairs) without effort figures and points to app:kit_safeguards.",
+    "Spearman interval for binding demand against central counts: Part O H2 gives 0.66 (0.36 to 0.84), Part P H4d gives 0.66 (0.35 to 0.84); the notes (H4) use 0.35. The main text gives 0.66 without an interval.",
+    "Worked contrast in Sec. 3.3 (camera degradation scored by collision rate = performance only) comes from the notes / safeguard kit's worked examples; the log's F11 describes the class but not this example."
+  ]
+}

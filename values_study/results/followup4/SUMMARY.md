@@ -89,6 +89,9 @@ resamples of principles.
 | Drone rules, aerial benchmarks (6) | 0.55 (0.29 to 0.75) | 0.63 (0.27 to 0.82) | 5 |
 | Other machines' rules, other benchmarks (138) | 0.51 (0.11 to 0.79) | 0.59 (0.22 to 0.86) | 11 |
 
+The first row repeats H2 with a different bootstrap seed, which moves the interval in the second decimal (H2: 0.36 to
+0.84; here 0.35 to 0.84); the paper gives H2's interval.
+
 **What it shows.** Within matched sectors the rank correlation stays positive and of similar size. With few principles
 central in any matched benchmark (5 for aerial), ties are heavy and the coefficient says little about the safeguards.
 

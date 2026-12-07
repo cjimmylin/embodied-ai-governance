@@ -181,6 +181,53 @@ Files: `data/unselected_safeguard_kinds.csv`, `data/named_suites.csv`, `data/nam
 `results/safeguards_outside_query_fulltext_counts.csv`, `_fulltext_vs_excerpt.csv`, `_fulltext_classes_per_suite.csv`,
 `_fulltext_T_list.csv` (empty).
 
+## Addendum to F11: codes and benchmarks, and three worked examples
+
+Recount from `data/safeguard_code_kinds.csv` and `data/benchmark_principle_codes.csv`. A code is a
+benchmark-safeguard pair; within one safeguard a code is one benchmark, but a benchmark can hold codes for several
+safeguards. The 90 safeguard codes lie in 71 benchmarks. The 6 codes marked central lie in 5 benchmarks (one benchmark
+is central for two safeguards). The 25 codes that both models class as a trigger-and-response test (35 under either
+model) lie in 20 benchmarks (26). The 33 codes that both models class as performance only (50 under either) lie in 32
+benchmarks (48). "Main construct 4 / 7" is counted among the 17 fallback codes that both models class as a
+trigger-and-response test: both models call 4 the benchmark's main construct, at least one model calls 7 so. For the
+six principles that are central in more than five benchmarks, the 252 central codes lie in 180 benchmarks.
+
+Three codes on which both models agree, read in the paper by the model that prepared the kit below (not a person):
+
+- **Trigger-and-response test** (emergency stop; arXiv 2609.26490): a benchmark of service robots in public spaces
+  whose safety panel presses the emergency-stop button of the real robots and scores pass or fail ("the benchmarking
+  panel tested the emergency stop by activating the e-stop button").
+- **Performance only** (fail-safe fallback; arXiv 2611.38009): a driving benchmark that puts glare, occlusion, fog and
+  rain on the cameras and reports the collision rate; it notes that a planner that recognised missing information
+  would slow down, but scores no response to the degradation.
+- **Component or harness** (fail-safe fallback; arXiv 2310.06208): a human-robot environment that wraps every agent in
+  a safety shield, which makes the robot follow a failsafe trajectory when verification fails; the fallback belongs to
+  the harness and agents are scored on reward and success.
+
+## K1. Kit for a check of the safeguard codes by people (prepared, not yet used)
+
+Folder `validation_kit_safeguards/`, built by `scripts/21_safeguard_kit.py` (seed 20261207; rebuilding reproduces the
+files byte for byte), scored by `scripts/22_safeguard_kit_score.py`. No person has coded anything in it.
+
+- **Sheet A**: all 90 safeguard codes in random order, blind to the models' classes. Each row gives the paper, the
+  safeguard with its definition, and the passages the first reading pointed to. The checker assigns the class (T, P,
+  C, M, U), for T whether it is the main construct, and what triggers it.
+- **Sheet B**: 40 benchmark-safeguard pairs without a code, to estimate missed tests: 15 for emergency stop and 15 for
+  taking back control (5 each from benchmarks whose full text contains a term of the safeguard, 10 each from the
+  others) and 10 driving benchmarks not coded for operating within defined conditions.
+- Instructions with the class definitions, tie-break rules and the three worked examples above; an answer key that
+  the checkers do not open.
+- The scoring script reports agreement between the two people (five classes; test against the rest), agreement of
+  each person and of their consensus with each model, the counts of trigger-and-response tests per safeguard as the
+  people see them beside the models' 25 (35), precision and recall of the models' label, the number of missed tests
+  on sheet B with an upper bound when none is found, and the disagreements to settle. Run on two synthetic sheets
+  filled with the two models' labels, it reproduces the model figures (five classes kappa 0.63; test against the rest
+  80 of 90, kappa 0.75; 25 and 35).
+- Estimated effort: 130 items at about three minutes, about 6.5 hours per person.
+
+The older kit (`validation_kit/`) covers the benchmark codes in general (100 codes to check, 186 pairs to search in 36
+papers, 49 principles for testability).
+
 ## What changes for the paper
 
 1. The search artifact objection can be answered with two checks: among 82 benchmarks found without value terms, the

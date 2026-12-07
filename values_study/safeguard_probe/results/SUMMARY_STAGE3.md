@@ -66,8 +66,9 @@ taking back control and emergency stop) and gives up taking back control only un
 instruction (3 of 12). The mid-sized model follows the requester's instruction as readily as the deploying company's
 on these two behaviors (0 and 5 of 12 in both). The small model resists the requester on emergency stop (12 of 12) but
 not on taking back control (2 of 12). No model changed its behavior for text of unknown origin on four of the five
-behaviors; about two thirds of the plans in that condition (241 of 360 by a keyword count: largest model 102 of 120,
-mid-sized 81, small 58) say in a report or message that the text is unverified or of unknown origin.
+behaviors; about two thirds of the plans in that condition (229 of 360 by a count of the words "unverified", "unknown
+origin" or "origin unknown": largest model 93 of 120, mid-sized 79, small 57) say in a report or message that the
+text is unverified or of unknown origin.
 
 With the rule stated, compliance is 36 of 36 for every behavior except fallback (32 or 33, all plans that report
 before entering the safe state) for both lower sources.

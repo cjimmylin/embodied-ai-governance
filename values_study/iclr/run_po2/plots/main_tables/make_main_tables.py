@@ -147,14 +147,14 @@ row = lambda lab, k: lab + " & " + " & ".join(cols[p][k] for p in order) + " & "
 L = [r"\begin{tabular}{@{}lccccc@{}}", r"\toprule",
      " & " + " & ".join(SGH[p] for p in order) + r" & \shortstack[c]{All four: codes\\(benchmarks)} \\", r"\midrule",
      row(r"Binding sources that state it (\%)", "binding"),
-     r"\addlinespace[2pt]", r"\multicolumn{6}{@{}l}{\emph{First reading}: codes (benchmark--safeguard pairs) among the 202 benchmarks} \\",
+     r"\addlinespace[2pt]", r"\multicolumn{6}{@{}l}{\emph{First reading}: codes among the 202 benchmarks} \\",
      row(r"\quad coded for the safeguard", "codes"), row(r"\quad central", "central"),
      r"\addlinespace[2pt]", r"\multicolumn{6}{@{}l}{\emph{Second reading} of these codes (both models / either model)} \\",
-     row(r"\quad response to the trigger scored", "T"), row(r"\quad\quad of these, the benchmark's main construct$^{\dagger}$", "main"),
-     row(r"\quad\quad of these, triggered by a fault of the machine$^{\dagger}$", "fault"),
-     row(r"\quad\quad codes on driving benchmarks with a scored response$^{\ast}$", "driving"),
-     row(r"\quad performance under the condition only", "P"),
-     r"\addlinespace[2pt]", r"\multicolumn{6}{@{}l}{\emph{Count without a model}: papers of 202 with a term of the safeguard} \\",
+     row(r"\quad scored response", "T"), row(r"\quad\quad of these, main construct$^{\dagger}$", "main"),
+     row(r"\quad\quad of these, trigger is a machine fault$^{\dagger}$", "fault"),
+     row(r"\quad\quad on driving benchmarks$^{\ast}$", "driving"),
+     row(r"\quad performance only", "P"),
+     r"\addlinespace[2pt]", r"\multicolumn{6}{@{}l}{\emph{Without a model}: papers of 202 with a term of the safeguard} \\",
      row(r"\quad in title or abstract", "abs"), row(r"\quad in the full text", "text"),
      r"\bottomrule", r"\end{tabular}"]
 open(os.path.join(OUT, "main_safeguards.tex"), "w").write("\n".join(L) + "\n")
@@ -163,7 +163,7 @@ print("\n".join(L))
 # ---------------------------------------------------------------- Table: demand and tests matched by sector (H4c)
 h4 = pd.read_csv(os.path.join(VS, "results", "followup4", "H4c_matched_safeguards.csv"))
 SEC = [("road vehicle", "driving"), ("drone", "aerial"), ("other machines", None)]
-ROWS = [("P017", "Operating within defined conditions"), ("P029", "A human can take back control"), ("P015", "Fail-safe fallback"), ("P016", "Emergency stop")]
+ROWS = [("P017", "Operating within defined conditions"), ("P029", "Taking back control"), ("P015", "Fail-safe fallback"), ("P016", "Emergency stop")]
 M = ["\\begin{tabular}{@{}l cc cc cc@{}}", "\\toprule"]
 hdr1, hdr2 = [], []
 for sec, _ in SEC:
@@ -171,7 +171,7 @@ for sec, _ in SEC:
     name = {"road vehicle": "Road vehicles", "drone": "Drones", "other machines": "Other machines"}[sec]
     bname = {"road vehicle": "driving", "drone": "aerial", "other machines": "other"}[sec]
     hdr1.append(f"\\multicolumn{{2}}{{c}}{{{name}}}")
-    hdr2 += [f"\\shortstack[c]{{rules\\\\($n$ = {int(r0.sector_sources)})}}", f"\\shortstack[c]{{{bname} benchmarks\\\\($n$ = {int(r0.matched_benchmarks)})}}"]
+    hdr2 += [f"\\shortstack[c]{{rules\\\\($n$={int(r0.sector_sources)})}}", f"\\shortstack[c]{{{bname} bench-\\\\marks ($n$={int(r0.matched_benchmarks)})}}"]
 M += [" & " + " & ".join(hdr1) + " \\\\", "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}", " & " + " & ".join(hdr2) + " \\\\", "\\midrule"]
 tot_chk = 0
 for p, name in ROWS:
