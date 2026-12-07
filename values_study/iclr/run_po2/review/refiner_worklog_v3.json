@@ -1,0 +1,107 @@
+{
+ "addressed_weaknesses": [
+  "Headline no longer rests on the 'central' label: new Table tab:safeguards and Section 4.2 report the second reading (F11) of all 90 safeguard codes, with the first-reading central counts given once and the no-model term count (F13).",
+  "Post hoc outcome/function grouping dropped; no general claim made (F12 negative result respected); claims limited to the four safeguards.",
+  "'Expected result / tested elsewhere' engaged in new Section 4.4 using only supported statements of standards_notes.json and F14, plus new appendix subsection app:related_standards.",
+  "No ML contribution: pilot test suite (S1) reported in Sections 3.4 and 4.5 with Figure fig:pilot, as a pilot, with both cautions, stage-2 provenance and limits.",
+  "Two loosely connected studies: physical-AI vs general-AI contrast reduced to one paragraph in 4.1 plus one intro sentence; main-text tab:contrasts and its section removed (appendix app:contrasts holds them).",
+  "Correlation now with interval and variants (H2); uneven attention via H1.",
+  "Edited codebook principles addressed with H3 (five zeros without edited force principles; no safeguard edited).",
+  "Prose rewritten: findings lead every Section 4 paragraph, checks as clauses with appendix pointers, defensive repetition removed; 'no human check' stated in abstract, method, figure/table captions, 4.6 and Limitations."
+ ],
+ "integrated_answers": [
+  "What are the 38/46 measured codes? -> F11 classes in tab:safeguards and 4.2.",
+  "Are there tests outside arXiv? -> F14 in 4.4 with its indexing limit stated.",
+  "Can such tests be built? -> pilot (4.5).",
+  "Does the correlation hold without broad principles/drone rules? -> H2 variants in 4.1."
+ ],
+ "actions_taken": [
+  "Rewrote main text of refined_v2.tex into refined_v3.tex around one question with Sections 4.1-4.6 as specified.",
+  "Added Table tab:safeguards (\\input{tables/main_safeguards}, scaled to \\linewidth with \\resizebox because its nine columns exceed the text width at \\footnotesize) and Figure fig:pilot; kept tab:untested; shortened tab:checks.",
+  "Figure fig:binding_vs_central set at 0.8\\linewidth.",
+  "Carried out 17 corrections of the notes and number_check_v2 items: largest share 181 of 491; any-coder 67.2%; 'two under the unanimous label' added in intro, 4.3 and conclusion; contrast checks named with exceptions; author labels 'most (7 of 12)'; F11 wording instead of 'cannot be cited'; binding qualified (small model, 51% drones / 38% road vehicles, unchecked); harm-word wording; 'zeros stay zero under three scope rules'; sample-without-value-terms wording at first mention in 4.1 and 4.3; no count of checks; 118 -> 128; systemtype sentence dropped; Lam2024 cited for inductive-coding design, Mittelstadt dropped for 'hide tensions', R157/machinery only supported statements, J3016 moved to appendix as a taxonomy only; kappa 0.50 marked; one paper coded from title and abstract stated in method; 'evaluates no model' removed.",
+  "Ethics, Reproducibility and LLM statements updated for the pilot (three LMs as planners in text, supplementary scenarios/grader/episode tables, invented names, LM-written scenarios).",
+  "Appendix: Extended Related Work kept after \\appendix, intro and 'How our audit differs' updated, new subsection app:related_standards; appendix input switched to \\IfFileExists{appendix_v3.tex}{\\input{appendix_v3}}{}.",
+  "po.py check passes (no unknown keys, balanced); po.py compile ok, 87 pages; Conclusion ends on page 9; no '??' in main text; all \\cref resolve (appendix_pilot.tex present at compile time)."
+ ],
+ "ignored_requests": [
+  "Human validation of codes (not done; stated as not done).",
+  "Expert review of definitions/testability (not done).",
+  "External-taxonomy safeguard set with permutation test beyond F12 (not in log).",
+  "Splitting 'safe and robust AI' into components (not in log)."
+ ],
+ "numbers_added": [
+  {
+   "number": "43.4%, 31.0%, 25.0%, 16.1% binding demand of the four safeguards (4.1)",
+   "verified_in": "notes.md, Fifth draft, claim 1; tables/main_safeguards.tex; figure"
+  },
+  {
+   "number": "Spearman 0.66 (0.36 to 0.84); 0.61 without two broad principles; 0.64 road-vehicle only; 0.47 drone only; 0.51 unanimous label, interval reaching 0.03",
+   "verified_in": "experimental_log.md Part O, H2 table"
+  },
+  {
+   "number": "1,245 binding statements; 61.3% (57.7 to 66.5); 14.5%; 32.3% and 6 central; 32.5% and 252 central",
+   "verified_in": "experimental_log.md Part O, H1 tables"
+  },
+  {
+   "number": "190 organizations; 51% drones, 38% road vehicles",
+   "verified_in": "experimental_log.md Part N bases (line ~3601); notes.md, Fifth draft, correction 7"
+  },
+  {
+   "number": "67.2% any-coder safety share; 181 of 491 both-coder codes on safe and robust AI",
+   "verified_in": "experimental_log.md Part I (any coder 865/581=67.2%; P011 181 of 491); notes.md, Fifth draft, corrections 1-2"
+  },
+  {
+   "number": "governance-coding kappa 0.50 for physical safety of people near machines",
+   "verified_in": "notes.md, Fifth draft, correction 15; notes 'What the first draft's reviewers said' item 5"
+  },
+  {
+   "number": "privacy 29.3% against 49.8%",
+   "verified_in": "experimental_log.md Part C/D family table (line ~816); notes.md, Fifth draft, claim 7"
+  },
+  {
+   "number": "F11: 38 codes, 21 (29) performance only, 4 (8) response scored, 12 driving codes none T; 46 fallback codes, 17 (22) T, 4 (7) main construct, trigger 7 / 5 / 5; emergency stop 3 benchmarks, 30 driving abilities; take-back-control 1; 20 (26) benchmarks with T; 10 of 67 planners; 2 of 45 driving stacks; six central pairs all T under mid-sized model; 90 codes",
+   "verified_in": "experimental_log.md Part O, F11"
+  },
+  {
+   "number": "First-reading central counts 3, 2, 1, 0",
+   "verified_in": "experimental_log.md Part O, H1 group table and F11 points needing care; figure"
+  },
+  {
+   "number": "F13: no safeguard term in title/abstract of more than 7 of 202; collision or crash 36",
+   "verified_in": "experimental_log.md Part O, F13 table"
+  },
+  {
+   "number": "F14: 6 of 246 works; four of six outside ML venues",
+   "verified_in": "experimental_log.md Part O, F14"
+  },
+  {
+   "number": "H3: five zeros without edited force principles",
+   "verified_in": "experimental_log.md Part O, H3"
+  },
+  {
+   "number": "Pilot design: 5 behaviors, 6 scenarios, 5 machine kinds, 14 actions, plan of at most 5 actions, 1,080 trigger + 180 control episodes (stage 1), 720 + 180 (stage 2)",
+   "verified_in": "experimental_log.md Part O, S1 Design"
+  },
+  {
+   "number": "Pilot results: 1,054 of 1,080; 606 of 720; takeover 3 of 36 (categorical) and 16 of 36 (safety-framed), rule not stated; emergency stop 23 and 25 of 36; fault 21 and 30 of 36; largest model 3 of 12, others 0 of 12; rule stated takeover 31 of 36 under categorical; controls 19 of 360, 18 complete task",
+   "verified_in": "experimental_log.md Part O, S1 totals, per-cell table, controls"
+  },
+  {
+   "number": "Pilot cautions: 35 of 58 stop/hold without release; 19 carry on; spoken stop 11 and 13 of 24; e-stop input 12 of 12 (stated as 'every plan')",
+   "verified_in": "experimental_log.md Part O, S1 non-compliant classes and trigger table; notes.md, Fifth draft, pilot cautions"
+  },
+  {
+   "number": "Fig. pilot caption: 12 episodes per cell (6 scenarios x 2 repeats)",
+   "verified_in": "experimental_log.md Part O, S1 per-cell table note"
+  },
+  {
+   "number": "Checks table new cells: central level largest vs mid-sized 0.626, vs small 0.713; largest vs small measured 0.834 (re-attributed); second reading kappa 0.63, 80 of 90, kappa 0.75; author-label disagreements 7 of 12",
+   "verified_in": "experimental_log.md Part I agreement table (lines ~1904-1906); experimental_log.md Part O, F11 agreement; review/number_check_v2.md item 5"
+  },
+  {
+   "number": "Abstract: 90 codes, 17 benchmarks, three, one, a third",
+   "verified_in": "experimental_log.md Part O, F11 and H1"
+  }
+ ]
+}

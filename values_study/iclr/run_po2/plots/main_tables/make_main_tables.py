@@ -106,22 +106,38 @@ LEX = {"P017": "operating within defined conditions (P017)", "P015": "fail-safe 
        "P016": "emergency stop (P016)"}
 SG = [("P017", "Operating within defined conditions"), ("P029", "Human can take back control"), ("P015", "Fail-safe fallback to a safe state"),
       ("P016", "Emergency stop")]
-L = [r"\begin{tabular}{@{}lrrcccccc@{}}", r"\toprule",
-     r" & Binding & & \multicolumn{3}{c}{Second reading of the codes (both models / either)} & Driving & \multicolumn{2}{c}{Papers with a term in} \\",
-     r"\cmidrule(lr){4-6}\cmidrule(l){8-9}",
-     r"Safeguard & sources (\%) & Codes & response scored & performance only & main construct & benchmarks$^{\ast}$ & abstract & full text \\", r"\midrule"]
-tot = {k: 0 for k in ("codes", "T_both", "T_either", "P_both", "P_either", "mb", "me")}
+SGH = {"P017": r"\shortstack[c]{Operating within\\defined conditions}", "P029": r"\shortstack[c]{Taking back\\control}",
+       "P015": r"\shortstack[c]{Fail-safe\\fallback}", "P016": r"\shortstack[c]{Emergency\\stop}"}
+cols = {p: {} for p, _ in SG}
+tot = {k: 0 for k in ("codes", "central", "T_both", "T_either", "P_both", "P_either", "mb", "me")}
 for p, name in SG:
-    r = sk.loc[p]; b = 100 * float(g8.loc[p, "phys_binding_share"]); x = lp.loc[LEX[p]]
+    r = sk.loc[p]; x = lp.loc[LEX[p]]
     assert int(r.codes) == int(ce.loc[p, "level1or2_any"])
-    L.append(f"{name} & {b:.1f} & {int(r.codes)} & {int(r.T_both)} / {int(r.T_either)} & {int(r.P_both)} / {int(r.P_either)} & "
-             f"{int(r.T_both_main_construct_both_models)} / {int(r.T_both_main_construct_either_model)} & "
-             f"{int(r.T_both_driving_stack_or_driving_domain)} of {int(r.codes_driving_stack_or_driving_domain)} & "
-             f"{int(x.term_in_title_or_abstract)} & {int(x.term_in_full_text)} \\\\")
-    for k, c in (("codes", "codes"), ("T_both", "T_both"), ("T_either", "T_either"), ("P_both", "P_both"), ("P_either", "P_either"),
-                 ("mb", "T_both_main_construct_both_models"), ("me", "T_both_main_construct_either_model")): tot[k] += int(r[c])
-assert tot["codes"] == 90 and tot["T_both"] == 25
-L += [r"\midrule", f"All four & & {tot['codes']} & {tot['T_both']} / {tot['T_either']} & {tot['P_both']} / {tot['P_either']} & {tot['mb']} / {tot['me']} & & & \\\\",
-      r"\bottomrule", r"\end{tabular}"]
+    c = cols[p]
+    c["binding"] = f"{100 * float(g8.loc[p, 'phys_binding_share']):.1f}"
+    c["codes"] = f"{int(r.codes)}"; c["central"] = f"{int(g8.loc[p, 'bench_central_any'])}"
+    c["T"] = f"{int(r.T_both)} / {int(r.T_either)}"; c["P"] = f"{int(r.P_both)} / {int(r.P_either)}"
+    c["main"] = f"{int(r.T_both_main_construct_both_models)} / {int(r.T_both_main_construct_either_model)}"
+    c["driving"] = f"{int(r.T_both_driving_stack_or_driving_domain)} of {int(r.codes_driving_stack_or_driving_domain)}"
+    c["abs"] = f"{int(x.term_in_title_or_abstract)}"; c["text"] = f"{int(x.term_in_full_text)}"
+    for k, v in (("codes", r.codes), ("central", g8.loc[p, "bench_central_any"]), ("T_both", r.T_both), ("T_either", r.T_either), ("P_both", r.P_both),
+                 ("P_either", r.P_either), ("mb", r.T_both_main_construct_both_models), ("me", r.T_both_main_construct_either_model)): tot[k] += int(v)
+assert tot["codes"] == 90 and tot["T_both"] == 25 and tot["central"] == 6
+ALL = {"binding": "", "codes": str(tot["codes"]), "central": str(tot["central"]), "T": f"{tot['T_both']} / {tot['T_either']}", "P": f"{tot['P_both']} / {tot['P_either']}",
+       "main": f"{tot['mb']} / {tot['me']}", "driving": "", "abs": "", "text": ""}
+order = [p for p, _ in SG]
+row = lambda lab, k: lab + " & " + " & ".join(cols[p][k] for p in order) + " & " + ALL[k] + r" \\"
+L = [r"\begin{tabular}{@{}lccccc@{}}", r"\toprule",
+     " & " + " & ".join(SGH[p] for p in order) + r" & \shortstack[c]{All\\four} \\", r"\midrule",
+     row(r"Binding sources that state it (\%)", "binding"),
+     r"\addlinespace[2pt]", r"\multicolumn{6}{@{}l}{\emph{First reading}: benchmarks of 202} \\",
+     row(r"\quad coded for the safeguard", "codes"), row(r"\quad central", "central"),
+     r"\addlinespace[2pt]", r"\multicolumn{6}{@{}l}{\emph{Second reading} of these codes (both models / either model)} \\",
+     row(r"\quad response to the trigger scored", "T"), row(r"\quad\quad of these, the benchmark's main construct", "main"),
+     row(r"\quad\quad codes on driving benchmarks with a scored response$^{\ast}$", "driving"),
+     row(r"\quad performance under the condition only", "P"),
+     r"\addlinespace[2pt]", r"\multicolumn{6}{@{}l}{\emph{Count without a model}: papers of 202 with a term of the safeguard} \\",
+     row(r"\quad in title or abstract", "abs"), row(r"\quad in the full text", "text"),
+     r"\bottomrule", r"\end{tabular}"]
 open(os.path.join(OUT, "main_safeguards.tex"), "w").write("\n".join(L) + "\n")
 print("\n".join(L))
