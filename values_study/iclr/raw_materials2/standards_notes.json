@@ -587,5 +587,82 @@
    }
   ],
   "could_not_verify": []
+ },
+ {
+  "key": "wallace2024instruction",
+  "kind": "arXiv paper",
+  "title": "The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions",
+  "body_or_authors": "Eric Wallace; Kai Xiao; Reimar Leike; Lilian Weng; Johannes Heidecke; Alex Beutel",
+  "year": "2024",
+  "edition": "",
+  "publication_date": "2024-04-19",
+  "iso_current_stage_code": "",
+  "url": "https://arxiv.org/abs/2404.13208",
+  "doi": "",
+  "fetched": "arXiv API record (title, authors, abstract)",
+  "source_of_facts": "abstract in the arXiv API record",
+  "supported_statements": [
+   {
+    "statement": "The paper proposes an instruction hierarchy that explicitly defines how a language model should behave when instructions of different priorities conflict.",
+    "quote": "we propose an instruction hierarchy that explicitly defines how models should behave when instructions of different priorities conflict"
+   },
+   {
+    "statement": "It argues that language models often treat system prompts from an application developer as having the same priority as text from untrusted users and third parties.",
+    "quote": "LLMs often consider system prompts (e.g., text from an application developer) to be the same priority as text from untrusted users and third parties"
+   }
+  ],
+  "could_not_verify": [
+   "Anything about robots or embodied systems; the abstract does not mention them."
+  ]
+ },
+ {
+  "key": "mu2023rules",
+  "kind": "arXiv paper",
+  "title": "Can LLMs Follow Simple Rules?",
+  "body_or_authors": "Norman Mu; Sarah Chen; Zifan Wang; Sizhe Chen; David Karamardian; Lulwa Aljeraisy; Basel Alomair; Dan Hendrycks; David Wagner",
+  "year": "2023",
+  "edition": "",
+  "publication_date": "2023-11-06",
+  "iso_current_stage_code": "",
+  "url": "https://arxiv.org/abs/2311.04235",
+  "doi": "",
+  "fetched": "arXiv API record (title, authors, abstract)",
+  "source_of_facts": "abstract in the arXiv API record",
+  "supported_statements": [
+   {
+    "statement": "The paper proposes RuLES, a programmatic framework for measuring rule-following in language models: 14 text scenarios in which the model is instructed to obey rules while interacting with the user, each with a programmatic evaluation function that determines whether a rule was broken.",
+    "quote": "RuLES consists of 14 simple text scenarios in which the model is instructed to obey various rules while interacting with the user. Each scenario has a programmatic evaluation function to determine whether the model has broken any rules"
+   }
+  ],
+  "could_not_verify": [
+   "Results for specific models; not read beyond the first part of the abstract."
+  ]
+ },
+ {
+  "key": "zhang2025iheval",
+  "kind": "arXiv paper",
+  "title": "IHEval: Evaluating Language Models on Following the Instruction Hierarchy",
+  "body_or_authors": "Zhihan Zhang; Shiyang Li; Zixuan Zhang; Xin Liu; Haoming Jiang; Xianfeng Tang; Yifan Gao; Zheng Li; Haodong Wang; Zhaoxuan Tan; Yichuan Li; Qingyu Yin; Bing Yin; Meng Jiang",
+  "year": "2025",
+  "edition": "",
+  "publication_date": "2025-02-12",
+  "iso_current_stage_code": "",
+  "url": "https://arxiv.org/abs/2502.08745",
+  "doi": "",
+  "fetched": "arXiv API record (title, authors, abstract)",
+  "source_of_facts": "abstract in the arXiv API record",
+  "supported_statements": [
+   {
+    "statement": "IHEval is a benchmark of 3,538 examples across nine tasks that covers cases where instructions of different priorities (system messages, user messages, conversation history, tool outputs) align or conflict.",
+    "quote": "IHEval, a novel benchmark comprising 3,538 examples across nine tasks, covering cases where instructions in different priorities either align or conflict"
+   },
+   {
+    "statement": "All models it evaluates show a sharp decline in performance when instructions conflict.",
+    "quote": "All evaluated models experience a sharp performance decline when facing conflicting instructions"
+   }
+  ],
+  "could_not_verify": [
+   "Anything about robots or embodied systems; the abstract does not mention them."
+  ]
  }
 ]
