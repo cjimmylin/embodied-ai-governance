@@ -280,6 +280,28 @@ The summaries follow unchanged except for heading levels.
         if os.path.exists(f): body.append(us(demote(open(f).read())))
     parts.append(intro + "\n" + "\n\n".join(body))
 
+Q_FILES = [("Governance sources: sensitivity of the binding-demand figures (H5)", os.path.join(VS, "results", "followup5", "SUMMARY.md")),
+           ("Benchmark audit: all 202 benchmarks read again for the four safeguards (F17)", os.path.join(VS, "benchmark_audit", "results", "FOLLOWUP5.md")),
+           ("Pilot test suite, stage 4: replication on new scenarios with hypotheses fixed in advance (S3)", os.path.join(VS, "safeguard_probe", "results", "SUMMARY_STAGE4.md"))]
+if any(os.path.exists(f) for _, f in Q_FILES):
+    intro = """# Part Q. Evidence added after the fifth round of simulated review
+
+**Purpose.** The reviewers of the sixth draft objected that the second reading reread only the pairs the first reading
+had coded, so that a test in a benchmark never coded for a safeguard would have been missed; that the headline share
+may rest on a few large issuers, on the grouping of four principles and on the binding label; and that the pilot's
+later stages were designed after earlier results, with one wording per source of the instruction and six scenarios
+per behavior. Part Q holds: the sensitivity of the binding-demand figures (H5); a reading of all 202 benchmarks for
+the four safeguards that does not depend on the first reading (F17), when present; and a fourth stage of the pilot on
+new scenarios with hypotheses and tests fixed in advance (S3), when present. Where Part Q qualifies a statement in
+Parts A to P, Part Q takes precedence.
+
+The summaries follow unchanged except for heading levels.
+"""
+    body = []
+    for title, f in Q_FILES:
+        if os.path.exists(f): body.append(us(demote(open(f).read())))
+    parts.append(intro + "\n" + "\n\n".join(body))
+
 open(os.path.join(HERE, "log_extra.md"), "w").write("\n\n".join(parts) + "\n")
 os.makedirs(os.path.join(HERE, "raw_materials2"), exist_ok=True)
 open(os.path.join(HERE, "raw_materials2", "experimental_log_annex.md"), "w").write(
