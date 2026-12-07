@@ -1,0 +1,17 @@
+[
+ {
+  "round": 1,
+  "critic_suggestions": "Content: all 20 rank pairs and the annotation numbers match Part D section C. Presentation: image 6.67 in wide (labels overflowed the 5.5 in width, would print below 8 pt after scaling); interior rank tick numbers (75, 100) overlap slopes; composition note should say 'together' as in the log. Fix: wrap labels by measured text width, keep rank numbers only at axis ends, reword note to the log's wording.",
+  "changed": true
+ },
+ {
+  "round": 2,
+  "critic_suggestions": "Width 5.7 in because of tight-bbox padding; interior unlabelled gridlines now chart junk; annotation lines too long. Fix: shorter annotation lines, remove interior gridlines, set figure width 5.44 in with 0.03 in padding so the PNG is exactly 5.5 in and the top axis title is not cropped.",
+  "changed": true
+ },
+ {
+  "round": 3,
+  "critic_suggestions": "No changes needed. PNG 1650 px = 5.5 in at 300 dpi; all text 8-9 pt DejaVu Sans; no overlapping labels; leader lines in rank order; all 20 rank pairs re-checked against the log; no title or caption text in the image.",
+  "changed": false
+ }
+]

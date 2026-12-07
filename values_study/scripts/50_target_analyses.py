@@ -90,9 +90,9 @@ say(f"Sample: {len(d):,} normative main sources ({int(d.physical.sum()):,} physi
     f"p-value within families or within principles. Principles expressed by fewer than 30 sources are not modeled.")
 say()
 F = A[A.level == "family"]
-say("| Family | Physical | General | Odds ratio, unadjusted (95% CI) | Odds ratio, adjusted (95% CI) | q adjusted |"); say("|---|---|---|---|---|---|")
+say("| Family | Physical | General | Odds ratio, unadjusted (95% CI) | q unadjusted | Odds ratio, adjusted (95% CI) | q adjusted |"); say("|---|---|---|---|---|---|---|")
 for _, r in F.iterrows():
-    say(f"| {r['name']} | {r.share_physical:.1%} | {r.share_general:.1%} | {r.or_unadj:.2f} ({r.or_unadj_lo:.2f} to {r.or_unadj_hi:.2f}) | "
+    say(f"| {r['name']} | {r.share_physical:.1%} | {r.share_general:.1%} | {r.or_unadj:.2f} ({r.or_unadj_lo:.2f} to {r.or_unadj_hi:.2f}) | {r.q_unadj:.2g} | "
         f"{r.or_adj:.2f} ({r.or_adj_lo:.2f} to {r.or_adj_hi:.2f}) | {r.q_adj:.2g} |")
 say()
 same = (np.sign(F.lor_unadj) == np.sign(F.lor_adj))

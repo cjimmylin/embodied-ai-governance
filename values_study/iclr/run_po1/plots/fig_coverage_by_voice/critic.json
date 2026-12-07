@@ -1,0 +1,17 @@
+[
+ {
+  "round": 1,
+  "critic_suggestions": "Content: all 18 rows x 5 values match Part D section B; sort order correct; supplement rows (professional body, civil society, labor, faith, Indigenous) flagged in green with asterisk and band. Presentation: image renders 6.5 in wide (labels and footnote overflow the 5.5 in text block, so text would shrink below 8 pt); right-column headers overlap each other; key text runs into the column header. Fix: shorten aggregate labels (All normative main / Physical AI / General AI), lay out in figure inches, stack headers on more lines, split key into two short items, shorten footnote.",
+  "changed": true
+ },
+ {
+  "round": 2,
+  "critic_suggestions": "Headers and key no longer overlap; values re-checked. Image still 5.74 in wide: default 0.1 in tight-bbox padding plus the longest label starting left of the figure edge. Fix: pad_inches=0.03, shift panel and columns so content fits in 5.5 in exactly.",
+  "changed": true
+ },
+ {
+  "round": 3,
+  "critic_suggestions": "No changes needed. Rendered 5.5 x 3.14 in at 300 dpi, so all text is 8 pt at printed size; no clipping or overlap; every value re-checked against Part D section B; colours follow house style; no title, caption or forbidden wording in the image.",
+  "changed": false
+ }
+]

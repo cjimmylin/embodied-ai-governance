@@ -1,0 +1,5 @@
+[
+ {"round": 1, "critic_suggestions": "Values checked against Part G (all 48 rows match the parsed table; P119, P107, P051, P002, P074, P083 checked by eye). Presentation: tight-cropped PNG was 5.92 in wide because the longest labels overflowed the left margin, so at the 5.5 in text width the 8 pt text would print at about 7.4 pt; panel (b) x-label overhung the right edge. Widen the label column, pull in the right edge, shorten both x-axis labels.", "changed": true},
+ {"round": 2, "critic_suggestions": "Width now 5.49 in, text at nominal size. Green thin-voice dots now touch the value labels in panel (b) (axis narrower); 'general AI' label crosses the y-axis spine. Move dots further right; left-align the general-AI label inside the axis.", "changed": true},
+ {"round": 3, "critic_suggestions": "Direct labels 'general AI' and 'physical AI' now overlap each other at the top of panel (a). Left-align 'physical AI' at x = 19.5 so the two labels sit side by side above their dots. Re-rendered and checked at printed size: no overlaps, no clipping, nothing below 8 pt. Round limit reached.", "changed": true}
+]

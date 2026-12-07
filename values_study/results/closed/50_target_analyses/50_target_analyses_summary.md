@@ -4,24 +4,24 @@
 
 Sample: 5,279 normative main sources (2,018 physical AI, 3,261 general AI) from 3,108 issuing organisations. Logistic regression of each family and principle on physical AI. The adjusted model adds issuer voice (6 levels), world region (10 levels including unknown), period (6 levels including undated), document form (14 levels), English against other languages, and the logarithm of text length. Standard errors are clustered by issuing organisation. q is the Benjamini-Hochberg adjusted p-value within families or within principles. Principles expressed by fewer than 30 sources are not modeled.
 
-| Family | Physical | General | Odds ratio, unadjusted (95% CI) | Odds ratio, adjusted (95% CI) | q adjusted |
-|---|---|---|---|---|---|
-| Human dignity, ethics and the human-machine relationship | 50.3% | 63.8% | 0.57 (0.48 to 0.68) | 0.27 (0.23 to 0.33) | 1.6e-39 |
-| Safety of people and reliability of machines | 65.3% | 51.5% | 1.77 (1.51 to 2.08) | 1.71 (1.45 to 2.01) | 4e-10 |
-| Human control and oversight | 37.2% | 31.8% | 1.27 (1.08 to 1.50) | 1.02 (0.86 to 1.22) | 0.93 |
-| Accountability, liability and redress | 41.3% | 39.7% | 1.07 (0.90 to 1.27) | 0.74 (0.62 to 0.87) | 0.00048 |
-| Transparency and explainability | 38.5% | 47.6% | 0.69 (0.59 to 0.81) | 0.49 (0.41 to 0.59) | 1.1e-14 |
-| Fairness, inclusion and non-discrimination | 28.0% | 50.3% | 0.38 (0.32 to 0.46) | 0.27 (0.23 to 0.32) | 8.1e-45 |
-| Privacy, data and surveillance | 29.3% | 49.8% | 0.42 (0.34 to 0.51) | 0.27 (0.23 to 0.33) | 8.1e-45 |
-| Work and economic justice | 21.5% | 22.7% | 0.94 (0.79 to 1.11) | 0.80 (0.65 to 0.99) | 0.054 |
-| Care, education and protected groups | 12.3% | 14.9% | 0.81 (0.65 to 1.00) | 0.59 (0.48 to 0.73) | 1.1e-06 |
-| Peace, security and the use of force | 27.4% | 13.9% | 2.34 (1.96 to 2.79) | 3.29 (2.52 to 4.29) | 5e-18 |
-| Democracy, participation and who decides | 32.7% | 50.4% | 0.48 (0.41 to 0.56) | 0.38 (0.32 to 0.44) | 1.8e-29 |
-| Sovereignty, global justice and plural worldviews | 33.2% | 39.9% | 0.75 (0.64 to 0.88) | 0.78 (0.65 to 0.93) | 0.0071 |
-| Environment and sustainable development | 19.9% | 22.8% | 0.84 (0.65 to 1.08) | 1.01 (0.81 to 1.25) | 0.99 |
-| Innovation, knowledge, skills and public goals | 59.2% | 81.0% | 0.34 (0.29 to 0.40) | 0.38 (0.32 to 0.45) | 4e-27 |
-| Regulatory approach and legal frameworks | 46.8% | 40.9% | 1.27 (1.10 to 1.47) | 1.00 (0.83 to 1.21) | 0.99 |
-| Assurance and enforcement mechanisms | 62.6% | 55.2% | 1.36 (1.16 to 1.59) | 1.52 (1.27 to 1.82) | 1.1e-05 |
+| Family | Physical | General | Odds ratio, unadjusted (95% CI) | q unadjusted | Odds ratio, adjusted (95% CI) | q adjusted |
+|---|---|---|---|---|---|---|
+| Human dignity, ethics and the human-machine relationship | 50.3% | 63.8% | 0.57 (0.48 to 0.68) | 3.8e-10 | 0.27 (0.23 to 0.33) | 1.6e-39 |
+| Safety of people and reliability of machines | 65.3% | 51.5% | 1.77 (1.51 to 2.08) | 6.1e-12 | 1.71 (1.45 to 2.01) | 4e-10 |
+| Human control and oversight | 37.2% | 31.8% | 1.27 (1.08 to 1.50) | 0.0056 | 1.02 (0.86 to 1.22) | 0.93 |
+| Accountability, liability and redress | 41.3% | 39.7% | 1.07 (0.90 to 1.27) | 0.44 | 0.74 (0.62 to 0.87) | 0.00048 |
+| Transparency and explainability | 38.5% | 47.6% | 0.69 (0.59 to 0.81) | 8e-06 | 0.49 (0.41 to 0.59) | 1.1e-14 |
+| Fairness, inclusion and non-discrimination | 28.0% | 50.3% | 0.38 (0.32 to 0.46) | 1.1e-22 | 0.27 (0.23 to 0.32) | 8.1e-45 |
+| Privacy, data and surveillance | 29.3% | 49.8% | 0.42 (0.34 to 0.51) | 4.7e-16 | 0.27 (0.23 to 0.33) | 8.1e-45 |
+| Work and economic justice | 21.5% | 22.7% | 0.94 (0.79 to 1.11) | 0.44 | 0.80 (0.65 to 0.99) | 0.054 |
+| Care, education and protected groups | 12.3% | 14.9% | 0.81 (0.65 to 1.00) | 0.067 | 0.59 (0.48 to 0.73) | 1.1e-06 |
+| Peace, security and the use of force | 27.4% | 13.9% | 2.34 (1.96 to 2.79) | 6.8e-21 | 3.29 (2.52 to 4.29) | 5e-18 |
+| Democracy, participation and who decides | 32.7% | 50.4% | 0.48 (0.41 to 0.56) | 3.7e-21 | 0.38 (0.32 to 0.44) | 1.8e-29 |
+| Sovereignty, global justice and plural worldviews | 33.2% | 39.9% | 0.75 (0.64 to 0.88) | 0.00072 | 0.78 (0.65 to 0.93) | 0.0071 |
+| Environment and sustainable development | 19.9% | 22.8% | 0.84 (0.65 to 1.08) | 0.2 | 1.01 (0.81 to 1.25) | 0.99 |
+| Innovation, knowledge, skills and public goals | 59.2% | 81.0% | 0.34 (0.29 to 0.40) | 1.5e-42 | 0.38 (0.32 to 0.45) | 4e-27 |
+| Regulatory approach and legal frameworks | 46.8% | 40.9% | 1.27 (1.10 to 1.47) | 0.0019 | 1.00 (0.83 to 1.21) | 0.99 |
+| Assurance and enforcement mechanisms | 62.6% | 55.2% | 1.36 (1.16 to 1.59) | 0.00019 | 1.52 (1.27 to 1.82) | 1.1e-05 |
 
 - Families: 12 of 16 differ before adjustment (q < 0.05) and 12 after; 10 differ both before and after in the same direction; 2 change direction (Accountability, liability and redress; Environment and sustainable development). Families that differ before adjustment and not after: Human control and oversight; Regulatory approach and legal frameworks. Families that differ only after adjustment: Accountability, liability and redress; Care, education and protected groups.
 - Principles: 124 of 128 modeled. 99 differ before adjustment (q < 0.05), 101 after, 89 both before and after in the same direction. 8 change direction, of which 0 differ significantly in both models. Pearson correlation of adjusted with unadjusted log odds ratios 0.980 (Spearman 0.974). Median absolute log odds ratio 0.79 unadjusted, 0.85 adjusted.

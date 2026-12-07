@@ -1,0 +1,939 @@
+[
+ {
+  "task_id": "T003",
+  "section": "Introduction",
+  "candidates": [
+   {
+    "title": "Foundation Models in Robotics: Applications, Challenges, and the Future",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2312.07843",
+    "summary": "",
+    "reason": "Robot foundation model survey"
+   },
+   {
+    "title": "Real-World Robot Applications of Foundation Models: A Review",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2402.05741",
+    "summary": "",
+    "reason": "Robot foundation model survey"
+   },
+   {
+    "title": "Large Language Models for Robotics: A Survey",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2311.07226",
+    "summary": "",
+    "reason": "LLMs for robotics survey"
+   },
+   {
+    "title": "A Survey on Vision-Language-Action Models for Embodied AI",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2405.14093",
+    "summary": "",
+    "reason": "VLA survey"
+   },
+   {
+    "title": "Embodied AI: Emerging Risks and Opportunities for Policy Action",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "Generating Robot Constitutions & Benchmarks for Semantic Safety",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "Jailbreaking LLM-Controlled Robots",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2410.13691",
+    "summary": "",
+    "reason": "Robot jailbreak attack"
+   },
+   {
+    "title": "BadRobot: Jailbreaking Embodied LLM Agents in the Physical World",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2407.20242",
+    "summary": "",
+    "reason": "Jailbreaking embodied LLMs"
+   },
+   {
+    "title": "SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2412.13178",
+    "summary": "",
+    "reason": "Embodied safety benchmark"
+   },
+   {
+    "title": "AGENTSAFE: Benchmarking the Safety of Embodied Agents on Hazardous Instructions",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2506.14697",
+    "summary": "",
+    "reason": "Embodied safety benchmark"
+   },
+   {
+    "title": "Safety Guardrails for LLM-Enabled Robots",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2503.07885",
+    "summary": "",
+    "reason": "Guardrails for LLM robots"
+   },
+   {
+    "title": "Vision-Language-Action Safety: Threats, Challenges, Evaluations, and Mechanisms",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "2604.23775",
+    "summary": "",
+    "reason": "VLA safety survey"
+   },
+   {
+    "title": "SafeVLA: Towards Safety Alignment of Vision-Language-Action Model via Constrained Learning",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2503.03480",
+    "summary": "",
+    "reason": "VLA safety alignment"
+   }
+  ]
+ },
+ {
+  "task_id": "T007",
+  "section": "Related Work: 2.1 Syntheses of AI-ethics principles and their critiques",
+  "candidates": [
+   {
+    "title": "The global landscape of AI ethics guidelines",
+    "authors": [],
+    "year": 2019,
+    "doi": "10.1038/s42256-019-0088-2",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "Principled Artificial Intelligence: Mapping Consensus in Ethical and Rights-Based Approaches to Principles for AI",
+    "authors": [],
+    "year": 2020,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "The Ethics of AI Ethics: An Evaluation of Guidelines",
+    "authors": [],
+    "year": 2020,
+    "doi": "10.1007/s11023-020-09517-8",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+    "authors": [],
+    "year": 2023,
+    "doi": "10.1016/j.patter.2023.100857",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "Principles alone cannot guarantee ethical AI",
+    "authors": [],
+    "year": 2019,
+    "doi": "10.1038/s42256-019-0114-4",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "The uselessness of AI ethics",
+    "authors": [],
+    "year": 2022,
+    "doi": "10.1007/s43681-022-00209-w",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "AI ethics should not remain toothless! A call to bring back the teeth of ethics",
+    "authors": [],
+    "year": 2020,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "Emerging Consensus on ‘Ethical AI’: Human Rights Critique of Stakeholder Guidelines",
+    "authors": [],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "Mapping AI ethics: a meso-scale analysis of its charters and manifestos",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "Ethics and diversity in artificial intelligence policies, strategies and initiatives",
+    "authors": [],
+    "year": 2022,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "Diversity, Equity, and Inclusion in Artificial Intelligence: An Evaluation of Guidelines",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "Global AI Ethics: A Review of the Social Impacts and Ethical Implications of Artificial Intelligence",
+    "authors": [],
+    "year": 2019,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "The Role and Limits of Principles in AI Ethics",
+    "authors": [],
+    "year": 2019,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "From ethics washing to ethics bashing: a view on tech ethics from within moral philosophy",
+    "authors": [
+     "Elettra Bietti"
+    ],
+    "year": 2020,
+    "doi": "10.1145/3351095.3372860",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Ethics washing critique"
+   },
+   {
+    "title": "Artificial Intelligence Ethics: An Inclusive Global Discourse?",
+    "authors": [],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "2108.09959",
+    "summary": "",
+    "reason": "Global South and gender underrepresentation"
+   },
+   {
+    "title": "At the Tensions of South and North: Critical Roles of Global South Stakeholders in AI Governance",
+    "authors": [],
+    "year": 2022,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "Algorithmic Colonization of Africa",
+    "authors": [],
+    "year": 2020,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   }
+  ]
+ },
+ {
+  "task_id": "T016",
+  "section": "Related Work: 2.2 Governance and ethics of robots and physical AI, and embodied-AI safety evaluation",
+  "candidates": [
+   {
+    "title": "Jailbreaking LLM-Controlled Robots",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2410.13691",
+    "summary": "",
+    "reason": "Robot jailbreak attack"
+   },
+   {
+    "title": "BadRobot: Jailbreaking Embodied LLM Agents in the Physical World",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2407.20242",
+    "summary": "",
+    "reason": "Jailbreaking embodied LLMs"
+   },
+   {
+    "title": "SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2412.13178",
+    "summary": "",
+    "reason": "Embodied safety benchmark"
+   },
+   {
+    "title": "AGENTSAFE: Benchmarking the Safety of Embodied Agents on Hazardous Instructions",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2506.14697",
+    "summary": "",
+    "reason": "Embodied safety benchmark"
+   },
+   {
+    "title": "Safety Guardrails for LLM-Enabled Robots",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2503.07885",
+    "summary": "",
+    "reason": "Guardrails for LLM robots"
+   },
+   {
+    "title": "Towards Robust and Secure Embodied AI: A Survey on Vulnerabilities and Attacks",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2502.13175",
+    "summary": "",
+    "reason": "Embodied AI security survey"
+   },
+   {
+    "title": "Vision-Language-Action Safety: Threats, Challenges, Evaluations, and Mechanisms",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "2604.23775",
+    "summary": "",
+    "reason": "VLA safety survey"
+   },
+   {
+    "title": "Exploring the Adversarial Vulnerabilities of Vision-Language-Action Models in Robotics",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2411.13587",
+    "summary": "",
+    "reason": "VLA adversarial vulnerabilities"
+   },
+   {
+    "title": "SafeVLA: Towards Safety Alignment of Vision-Language-Action Model via Constrained Learning",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2503.03480",
+    "summary": "",
+    "reason": "VLA safety alignment"
+   },
+   {
+    "title": "Foundation Models in Robotics: Applications, Challenges, and the Future",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2312.07843",
+    "summary": "",
+    "reason": "Robot foundation model survey"
+   }
+  ]
+ },
+ {
+  "task_id": "T019",
+  "section": "Related Work: 2.2 Governance and ethics of robots and physical AI, and embodied-AI safety evaluation",
+  "candidates": [
+   {
+    "title": "Principles of robotics: regulating robots in the real world",
+    "authors": [],
+    "year": 2017,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "Robotics and the Lessons of Cyberlaw",
+    "authors": [],
+    "year": 2014,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "The EURON Roboethics Roadmap",
+    "authors": [],
+    "year": 2006,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "Ethical governance is essential to building trust in robotics and artificial intelligence systems",
+    "authors": [],
+    "year": 2018,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "On banning autonomous weapon systems: human rights, automation, and the dehumanization of lethal decision-making",
+    "authors": [],
+    "year": 2012,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "Moving Beyond Semantics on Autonomous Weapons: Meaningful Human Control in Operation",
+    "authors": [],
+    "year": 2019,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   },
+   {
+    "title": "Meaningful Human Control over Autonomous Systems: A Philosophical Account",
+    "authors": [
+     "Filippo Santoni de Sio",
+     "Jeroen van den Hoven"
+    ],
+    "year": 2018,
+    "doi": "10.3389/frobt.2018.00015",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Meaningful human control"
+   },
+   {
+    "title": "Killer Robots",
+    "authors": [
+     "Robert Sparrow"
+    ],
+    "year": 2007,
+    "doi": "10.1111/j.1467-9760.2007.00295.x",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Autonomous weapons ethics and responsibility"
+   },
+   {
+    "title": "The social dilemma of autonomous vehicles",
+    "authors": [],
+    "year": 2016,
+    "doi": "10.1126/science.aaf2654",
+    "arxiv_id": "1510.03346",
+    "summary": "",
+    "reason": "Automated vehicle ethics"
+   },
+   {
+    "title": "The responsibility gap: Ascribing responsibility for the actions of learning automata",
+    "authors": [
+     "Andreas Matthias"
+    ],
+    "year": 2004,
+    "doi": "10.1007/s10676-004-3422-1",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Liability for autonomous machines"
+   },
+   {
+    "title": "Granny and the robots: ethical issues in robot care for the elderly",
+    "authors": [
+     "Amanda Sharkey",
+     "Noel Sharkey"
+    ],
+    "year": 2012,
+    "doi": "10.1007/s10676-010-9234-6",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Care robots"
+   },
+   {
+    "title": "Of, for, and by the people: the legal lacuna of synthetic persons",
+    "authors": [
+     "Joanna J. Bryson",
+     "Mihailis E. Diamantis",
+     "Thomas D. Grant"
+    ],
+    "year": 2017,
+    "doi": "10.1007/s10506-017-9214-9",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Legal personhood debate"
+   },
+   {
+    "title": "Governing autonomous vehicles: emerging responses for safety, liability, privacy, cybersecurity, and industry risks",
+    "authors": [
+     "Araz Taeihagh",
+     "Hazel Si Min Lim"
+    ],
+    "year": 2019,
+    "doi": "10.1080/01441647.2018.1494640",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "AV governance review"
+   },
+   {
+    "title": "Generating Robot Constitutions & Benchmarks for Semantic Safety",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2503.08663",
+    "summary": "",
+    "reason": "Robot constitutions"
+   }
+  ]
+ },
+ {
+  "task_id": "T036",
+  "section": "Related Work: 2.4 Pluralistic and value alignment",
+  "candidates": [
+   {
+    "title": "The PRISM Alignment Dataset: What Participatory, Representative and Individualised Human Feedback Reveals About the Subjective and Multicultural Alignment of Large Language Models",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2404.16019",
+    "summary": "",
+    "reason": "Culturally diverse preference data"
+   },
+   {
+    "title": "Having Beer after Prayer? Measuring Cultural Bias in Large Language Models",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2305.14456",
+    "summary": "",
+    "reason": "Cultural bias in LLMs"
+   },
+   {
+    "title": "Whose Opinions Do Language Models Reflect?",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2303.17548",
+    "summary": "",
+    "reason": "Opinion representation"
+   },
+   {
+    "title": "Towards Measuring the Representation of Subjective Global Opinions in Language Models",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2306.16388",
+    "summary": "",
+    "reason": "Global opinion survey"
+   },
+   {
+    "title": "A Roadmap to Pluralistic Alignment",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2402.05070",
+    "summary": "",
+    "reason": "Pluralistic alignment"
+   },
+   {
+    "title": "Modular Pluralism: Pluralistic Alignment via Multi-LLM Collaboration",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2406.15951",
+    "summary": "",
+    "reason": "Pluralistic alignment method"
+   },
+   {
+    "title": "Value Kaleidoscope: Engaging AI with Pluralistic Human Values, Rights, and Duties",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2309.00779",
+    "summary": "",
+    "reason": "Pluralistic values dataset"
+   }
+  ]
+ },
+ {
+  "task_id": "T037",
+  "section": "Related Work: 2.4 Pluralistic and value alignment",
+  "candidates": [
+   {
+    "title": "Values in the Wild: Discovering and Analyzing Values in Real-World Language Model Interactions",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2504.15236",
+    "summary": "",
+    "reason": "Empirical value taxonomy"
+   },
+   {
+    "title": "Value Kaleidoscope: Engaging AI with Pluralistic Human Values, Rights, and Duties",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2309.00779",
+    "summary": "",
+    "reason": "Empirical value taxonomy"
+   },
+   {
+    "title": "ValueBench: Towards Comprehensively Evaluating Value Orientations and Understanding of Large Language Models",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2406.04214",
+    "summary": "",
+    "reason": "Value benchmark"
+   },
+   {
+    "title": "What are human values, and how do we align AI to them?",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2404.10636",
+    "summary": "",
+    "reason": "Value taxonomy"
+   },
+   {
+    "title": "Aligning AI With Shared Human Values",
+    "authors": [],
+    "year": 2020,
+    "doi": "",
+    "arxiv_id": "2008.02275",
+    "summary": "",
+    "reason": "ETHICS value dataset"
+   },
+   {
+    "title": "Can Machines Learn Morality? The Delphi Experiment",
+    "authors": [],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "2110.07574",
+    "summary": "",
+    "reason": "Moral norm model"
+   },
+   {
+    "title": "Evaluating the Moral Beliefs Encoded in LLMs",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2307.14324",
+    "summary": "",
+    "reason": "Moral beliefs measurement"
+   },
+   {
+    "title": "Towards Measuring the Representation of Subjective Global Opinions in Language Models",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2306.16388",
+    "summary": "",
+    "reason": "Global opinion representation"
+   },
+   {
+    "title": "Whose Opinions Do Language Models Reflect?",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2303.17548",
+    "summary": "",
+    "reason": "Opinion representation"
+   }
+  ]
+ },
+ {
+  "task_id": "T038",
+  "section": "Related Work: 2.4 Pluralistic and value alignment",
+  "candidates": [
+   {
+    "title": "MaxMin-RLHF: Alignment with Diverse Human Preferences",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2402.08925",
+    "summary": "",
+    "reason": "Diverse preference aggregation"
+   },
+   {
+    "title": "Personalizing Reinforcement Learning from Human Feedback with Variational Preference Learning",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2408.10075",
+    "summary": "",
+    "reason": "Diverse preferences in reward modeling"
+   },
+   {
+    "title": "Distributional Preference Learning: Understanding and Accounting for Hidden Context in RLHF",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2312.08358",
+    "summary": "",
+    "reason": "Hidden context in reward models"
+   },
+   {
+    "title": "Fine-tuning language models to find agreement among humans with diverse preferences",
+    "authors": [],
+    "year": 2022,
+    "doi": "",
+    "arxiv_id": "2211.15006",
+    "summary": "",
+    "reason": "Consensus aggregation"
+   },
+   {
+    "title": "Generative Social Choice",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2309.01291",
+    "summary": "",
+    "reason": "Social choice aggregation"
+   },
+   {
+    "title": "Provable Pluralistic Alignment: Multi-Party RLHF under Offline Human Feedback",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2403.05006",
+    "summary": "",
+    "reason": "Multi-party RLHF"
+   },
+   {
+    "title": "Personalized Soups: Personalized Large Language Model Alignment via Post-hoc Parameter Merging",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2310.11564",
+    "summary": "",
+    "reason": "Personalized alignment"
+   },
+   {
+    "title": "Social Choice Should Guide AI Alignment in Dealing with Diverse Human Feedback",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2404.10271",
+    "summary": "",
+    "reason": "Social choice for alignment"
+   },
+   {
+    "title": "Jury Learning: Integrating Dissenting Voices into Machine Learning Models",
+    "authors": [],
+    "year": 2022,
+    "doi": "",
+    "arxiv_id": "2202.02950",
+    "summary": "",
+    "reason": "Dissenting voices"
+   }
+  ]
+ },
+ {
+  "task_id": "T052",
+  "section": "2. Related Work - 2.1 Syntheses of AI-ethics principles and their critiques",
+  "candidates": [
+   {
+    "title": "The Ethics of AI Ethics: An Evaluation of Guidelines",
+    "authors": [],
+    "year": 2020,
+    "doi": "10.1007/s11023-020-09517-8",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   }
+  ]
+ },
+ {
+  "task_id": "T053",
+  "section": "2. Related Work - 2.1 Syntheses of AI-ethics principles and their critiques",
+  "candidates": [
+   {
+    "title": "Principles alone cannot guarantee ethical AI",
+    "authors": [],
+    "year": 2019,
+    "doi": "10.1038/s42256-019-0114-4",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Already verified in library"
+   }
+  ]
+ },
+ {
+  "task_id": "T055",
+  "section": "2. Related Work - 2.1 Syntheses of AI-ethics principles and their critiques",
+  "candidates": [
+   {
+    "title": "Artificial Intelligence Ethics: An Inclusive Global Discourse?",
+    "authors": [],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "2108.09959",
+    "summary": "",
+    "reason": "Study of Global South underrepresentation in AI ethics discourse"
+   }
+  ]
+ },
+ {
+  "task_id": "T062",
+  "section": "2. Related Work - 2.2 Governance and ethics of physical AI and embodied-AI safety evaluation",
+  "candidates": [
+   {
+    "title": "The social dilemma of autonomous vehicles",
+    "authors": [],
+    "year": 2016,
+    "doi": "10.1126/science.aaf2654",
+    "arxiv_id": "1510.03346",
+    "summary": "",
+    "reason": "Ethics of automated vehicles"
+   }
+  ]
+ },
+ {
+  "task_id": "T071",
+  "section": "2. Related Work - 2.4 Pluralistic and value alignment",
+  "candidates": [
+   {
+    "title": "Whose Opinions Do Language Models Reflect?",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2303.17548",
+    "summary": "",
+    "reason": "Named paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T100",
+  "section": "4. Results - 4.2 Voice and aggregation: whose values a pooled target encodes",
+  "candidates": [
+   {
+    "title": "Distance-based tests for homogeneity of multivariate dispersions",
+    "authors": [
+     "Marti J. Anderson"
+    ],
+    "year": 2006,
+    "doi": "10.1111/j.1541-0420.2005.00440.x",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "PERMDISP"
+   }
+  ]
+ },
+ {
+  "task_id": "T108",
+  "section": "4. Results - 4.4 Robustness and supporting results",
+  "candidates": [
+   {
+    "title": "Mathematical Methods of Statistics",
+    "authors": [
+     "Harald Cramér"
+    ],
+    "year": 1946,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Original source of Cramer's V"
+   }
+  ]
+ },
+ {
+  "task_id": "T132",
+  "section": "Appendix - J. Supporting results: voices, regions, machines, time, types, diversity, grounds",
+  "candidates": [
+   {
+    "title": "Partitioning diversity into independent alpha and beta components",
+    "authors": [
+     "Lou Jost"
+    ],
+    "year": 2007,
+    "doi": "10.1890/06-1736.1",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T133",
+  "section": "Appendix - J. Supporting results: voices, regions, machines, time, types, diversity, grounds",
+  "candidates": [
+   {
+    "title": "Estimating the population size for capture-recapture data with unequal catchability",
+    "authors": [
+     "Anne Chao"
+    ],
+    "year": 1987,
+    "doi": "10.2307/2531532",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Chao estimator"
+   }
+  ]
+ },
+ {
+  "task_id": "T138",
+  "section": "Appendix - J. Supporting results: voices, regions, machines, time, types, diversity, grounds",
+  "candidates": [
+   {
+    "title": "Distance-based tests for homogeneity of multivariate dispersions",
+    "authors": [
+     "Marti J. Anderson"
+    ],
+    "year": 2006,
+    "doi": "10.1111/j.1541-0420.2005.00440.x",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "PERMDISP"
+   }
+  ]
+ },
+ {
+  "task_id": "T150",
+  "section": "Appendix - J. Supporting results: voices, regions, machines, time, types, diversity, grounds",
+  "candidates": []
+ }
+]
