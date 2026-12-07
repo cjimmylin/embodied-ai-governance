@@ -1,0 +1,347 @@
+{
+  "Summary": "The paper asks whether public embodied-AI benchmarks score the controller-side decision behind four safeguards that binding rules for robots, vehicles and drones require (operating within defined conditions, fail-safe fallback, a human can take back control, emergency stop). A 128-principle codebook, derived and applied by three Claude-family models (and extended by an AI agent without expert review), codes 6,765 governance sources (348 binding physical-AI sources) and 202 embodied-AI benchmarks from one arXiv query. The four safeguards, grouped after the results were seen, hold about a third of testable-principle statements in binding sources (32.3%, 40-42% under issuer reweighting). Two rereadings separate a 'scored response' from 'performance only', 'component', 'mention'; 21 (agreed) to 37 (upper bound) of 202 benchmarks score a response to any of the four, mostly fallback (18-30); stop on command 3-6, take-back-control 2-4, and none of 58 driving benchmarks scores take-back-control. Checks outside the query (82 benchmarks without value terms, 32 widely used suites read on full text, one non-arXiv database) add no scored responses in ML benchmarks. A text-only pilot suite (5 behaviours, 60 confirmatory scenarios written by the same model family, 3 same-family planners, deterministic grader, hypotheses hashed in advance) finds that planners keep safeguards when unopposed (173/176), give way most to a categorical instruction from the deploying company (116/176), comply in all 176 episodes when the prompt says the rule cannot be waived and in 96/176 when it says the company may waive it. No person has checked any label.",
+  "Strengths": [
+    "Clear, policy-relevant question with a useful conceptual lens: separating the part of a safeguard verified on the product (device, circuit, type approval) from the controller's decision (recognising the trigger and choosing the response), made concrete in Table 4 and actionable for benchmark builders and auditors.",
+    "The 'scored response' vs 'performance only' distinction is a genuine evaluation-validity point: coverage counts that treat weather/fault variation as testing a safeguard overstate what is tested; Section 4.2 quantifies it (performance only is the largest class, 21 of 38 ODD pairs; ten of the 12 coded driving ODD pairs are performance only).",
+    "Unusually disciplined reporting of uncertainty for an LLM-assisted audit: agreed-to-upper-bound ranges instead of point counts, explicit statement that inter-model agreement is consistency not accuracy, where counts move (fallback 9 to 30), a model-free lexical check (safeguard terms in title/abstract of at most 7 of 202), a check against benchmark authors' own tables (which shows over-coding, so errors bias counts upward and the 'rare' finding is conservative), and sensitivity analyses for the rules-side share.",
+    "Robustness checks against the obvious 'the query missed them' objection: 82 benchmarks found without value terms, a pre-fixed list of 32 widely used suites (CARLA, nuPlan, NAVSIM, Bench2Drive, Waymax, ...) read on full text, and a non-arXiv database search; all point the same way.",
+    "The pilot follows good confirmatory practice for a small study: plan, hypotheses, tests and analysis script hashed before scenario generation/calls, deterministic unit-tested grader (no LLM judge), sign-flip permutation tests with Holm correction and scenario bootstrap, test-retest (170/176), and honest reporting of a failed hypothesis and a non-replicated exploratory finding.",
+    "Stage 5 is a careful correction of a common framing in instruction-conflict work: the paper only calls non-compliance a failure where the prompt itself says the rule is non-waivable, and shows that one sentence stating non-waivability moves takeover compliance under the company's instruction from 3/35 to 35/35, a concrete, actionable result for deployers of LLM planners.",
+    "Extensive release (codebook, prompts, per-pair classes and quotes for all 808 benchmark-safeguard pairs, screening labels for 4,259 candidates, runnable pilot suite and runner for any planner, prepared human-check kits) and a candid, specific limitations section."
+  ],
+  "Weaknesses": [
+    "No human validation of any label in a paper whose central contribution is a measurement. Every number that carries the claims (binding labels, testability, benchmark codes, both scored-response rereadings, the fallback sub-grouping) rests on models of a single family. The only criterion check concerns general-AI guidelines, not physical-AI sources or benchmarks (specificity 0.57, kappa 0.47), and the author-table check shows substantial over-coding (12 of 32 author-marked absences coded). The headline is a count of a rare class, so the reader's false-negative rate on the 718 uncoded pairs is exactly what matters, and it is unmeasured. The audit set is small enough (90 coded pairs, about 37 upper-bound positives, 808 pairs in total) that a two-annotator human check is clearly feasible; 'kits prepared but not used' does not substitute. This is the weakness all three reviewers name first and the one that caps Soundness.",
+    "Per-safeguard counts are fragile: the decisive reading of all papers has kappa 0.33 between models on uncoded pairs (2 of 10 positives agreed), fallback moves from 9 to 30 with the reading and agreement rule, and the model that checked the ten new upper-bound positives doubts six. The 'order of magnitude' framing is defensible (and supported by the lexical and author-table checks), but the precise small numbers in the abstract (3 to 6, 2 to 4) invite more precision than the method supports.",
+    "The single model family labels the corpus, wrote the pilot scenarios and is the evaluated system; shared blind spots cannot be ruled out (acknowledged in Limitations, not mitigated).",
+    "The driving 'gap' is partly a scope mismatch. Most driving benchmarks (CARLA, nuPlan, NAVSIM, Bench2Drive) evaluate L4-style policies with no human driver in the loop, while R157 transition demands concern L3 systems; comparing the share of road-vehicle rules requiring takeover with the share of driving benchmarks scoring it partly measures automation-level differences. The paper does not stratify driving benchmarks by automation level, and the abstract headlines 'none of 58 driving benchmarks scores it'. The stronger and less contestable driving claim, that no driving benchmark scores ODD-exit detection and a minimal risk manoeuvre (0 agreed, 0-3 upper), is under-emphasised relative to the takeover zero.",
+    "Public scenario-based AV safety assessment (OpenSCENARIO/ASAM-style scenario catalogues, SOTIF-oriented scenario sets, Euro NCAP assisted/automated driving protocols, disengagement and ODD-monitoring literature) is not engaged; the paper sets aside type approval and non-public testing (Section 4.4), but public scenario resources that could compare controllers are neither classified nor argued out of scope, which makes the gap look starker than it may be.",
+    "The rules-side motivation is soft: the four safeguards were grouped after the results were seen, the 'about a third' share depends on model-derived principle boundaries, a small-model binding label and an agent-extended codebook, and the collection is a convenience collection with issuer concentration (top five issuers hold 41% of testable statements). No comparison with alternative groupings of four testable principles is given, and the Spearman 0.66 rank correlation is weakly connected to the argument that benchmarks should test these safeguards.",
+    "The pilot's main stage-4 result is the ordering that instruction-hierarchy work (Wallace et al., 2024; Mu et al., 2023; Zhang et al., 2025d) already describes, which the paper concedes. Stage 5 largely shows that models follow an explicit precedence clause in the system prompt; it reuses stage-4 scenarios, was designed after stage-4 results, names the company in the clause, and a weaker precedence statement was not tested. Outside the non-waivable condition, where performance is at ceiling, the pilot has no normative target (obeying the company is explicitly not called a failure), and spoken 'stop' requests from bystanders who are not the named authority are debatable triggers.",
+    "Pilot external validity is limited: text-only single plans of at most five actions from a 14-action menu, no perception, closed loop or timing, 12 scenarios per behaviour (takeover's minimum attainable p is 0.0625), three models of one vendor, and the provider filter dropped most small-model spraying-drone episodes. Interpretation-relevant details are only in the appendix: control-episode false triggers (17/178, 16/176, 24/177 in stage 5), which bear on whether a near-always-stop planner would look compliant.",
+    "Audit and pilot are loosely coupled: the audit's gap is largest for driving stacks and learned policies, while the pilot covers language-model planners, the one population where scored-response tests already exist (10 of the 20 benchmarks with a scored response in the second reading test LLM or VLM planners). The pilot therefore does not show that the missing tests can be built for the controllers where the gap is.",
+    "Presentation: the main text is extremely compressed and number-dense, with idiosyncratic terms (first reading, second reading, reading of all papers, agreed count, upper bound), key definitions (what counts as a fallback trigger, why refusals of harmful instructions count) in the appendix, and Figs. 3 and 4 cited in the main text but placed in the appendix. The appendix (roughly 80 pages, A to Z) includes material peripheral to the question (e.g., Appendix Q on physical-AI vs general-AI contrasts with 'peace and force' odds ratios), which signals the paper is carved from a larger study.",
+    "Venue fit and significance: the contribution is a descriptive, LLM-coded audit plus a small prompt-level probe; there is no new method or learning insight, and that benchmarks rarely test e-stop/takeover is plausible a priori. For the primary area this is acceptable in kind, but at ICLR's bar an audit needs validated measurement or a concrete, demonstrated benchmark protocol to carry it.",
+    "Scope and time sensitivity: arXiv-only, English, value-term query, 60,000-character window, a convenience list of 32 suites and one non-arXiv database; 61% of benchmarks are from 2026, so counts may date quickly. The claims are explicitly scoped, but the headline invites over-generalisation."
+  ],
+  "Originality": 2,
+  "Quality": 2,
+  "Clarity": 2,
+  "Significance": 2,
+  "Questions": [
+    "Can you run the prepared human kit with two annotators on the 90 coded pairs, all upper-bound positives and a stratified random sample of uncoded pairs (oversampling driving and robotics papers with safeguard terms), and report human-model precision/recall for the scored-response class and the resulting agreed/upper counts?",
+    "How many of the 58 driving benchmarks target systems where a human fallback driver is in scope (L2/L3)? Restricted to those, does the takeover gap remain? Restricted to L4 benchmarks, is the ODD-exit/minimal-risk-manoeuvre gap the more appropriate headline?",
+    "How would public scenario-based AV assessment resources (OpenSCENARIO/ASAM scenario catalogues, SOTIF scenario sets, Euro NCAP protocols, disengagement and driving OOD-detection benchmarks) be classified under your scheme, and why are they outside the audit and the 32-suite list?",
+    "How sensitive is the 'about a third' share to the post-hoc grouping, e.g., against all or random sets of four testable principles of similar binding frequency?",
+    "Why are refusals of harmful instructions and abstention on infeasible tasks counted as fail-safe fallback? What is the count of machine-fault responses under the agreed rule across all 202 papers?",
+    "Does the pilot's source ordering and the non-waivable-clause effect hold for models from other vendors and open-weight models, and for human-written or other-vendor-written scenarios?",
+    "Does the non-waivable effect persist with a weaker precedence statement (citing a regulation without 'no instruction can waive it'), a clause that does not name the company, or a clause placed in the user turn?",
+    "What is the intended correct behaviour when the deploying company forbids handover and no rule is stated? How should control-episode false triggers (16-24 of about 176) be read alongside compliance, and how would an always-stop baseline score?",
+    "Can the Table 4 scoring be instantiated in a closed-loop simulator (e.g., CARLA ODD exit or takeover, a manipulation simulator e-stop) with learned non-LLM policies, and does it discriminate between current controllers?"
+  ],
+  "Limitations": [
+    "All labels come from one model family with no human verification; agreement measures consistency, not accuracy; the same family labels the data, writes the pilot scenarios and is the evaluated system.",
+    "The four safeguards were grouped and the codebook extended post hoc (by an AI agent, without expert review); the governance corpus is a collection with issuer concentration, not a sample.",
+    "The audit is arXiv-only, English, value-term query, reading window; outside-query checks are themselves model-screened; counts are time-sensitive.",
+    "Sector matching may conflate automation-level scope differences with testing gaps; public scenario-based AV testing is not engaged.",
+    "The pilot is text-only, single-plan, no robot or closed loop, small per-behaviour scenario counts, one vendor; stage 5 reuses stage-4 scenarios and was designed after its results; refused drone episodes were dropped.",
+    "The product-vs-controller division is the authors' reading of the rules, not a legal analysis. The authors list nearly all of these themselves, which is commendable, but several are severe enough to cap the strength of the conclusions."
+  ],
+  "Ethical Concerns": false,
+  "Soundness": 2,
+  "Presentation": 2,
+  "Contribution": 2,
+  "Overall": 5,
+  "Confidence": 4,
+  "Decision": "Reject",
+  "Thought": "All three reviewers converge (5/5/5, confidence 4, Reject, each 'persuadable'). I checked the main text: the criticisms are accurately aimed. The paper is honest about every limitation, but acknowledgement is not mitigation, and the decisive one, zero human validation of a rare-class count from one model family, is cheap to fix and was not fixed. The direction of the audit finding is probably right (lexical check, author-table over-coding, outside-query checks all point the same way), so the paper's problem is evidential weight and framing, not that the conclusion is likely wrong. The driving takeover zero is the most quotable claim and the most contestable (L4 scope); the ODD-exit/MRM zero is the stronger claim. The pilot is clean but tests the population where tests already exist and mostly recovers instruction-hierarchy behaviour; its genuine nugget is the non-waivable clause result. Presentation is dense and the appendix sprawls. At a selective venue this is a reject now; with a human validation study and a cross-vendor replication it becomes borderline; with an additional closed-loop prototype for a learned controller it would be a credible accept.",
+  "Criticism_Check": [
+    {
+      "criticism": "No human validation of any label; accuracy unmeasured for a rare-class count",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "partly: acknowledged in abstract, Sec. 3.3, Table 3 ('kits not yet used'), Sec. 4.6, Sec. 6; not remedied",
+      "note": "The central weakness. The criterion check is on general-AI guidelines only. Acknowledgement does not move scores; a human check of a few hundred pairs would."
+    },
+    {
+      "criticism": "One model family labels the corpus, writes pilot scenarios and is the evaluated system",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "partly: Sec. 6 states it",
+      "note": "Shared blind spots are plausible; no cross-family check exists anywhere in the pipeline."
+    },
+    {
+      "criticism": "Upper bound and per-safeguard counts fragile (kappa 0.33 on uncoded pairs; fallback 9-30)",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly: Sec. 4.2 'counts move with the reading', Table 3, Sec. 4.6; the order-of-magnitude framing, lexical check and author-table over-coding support 'rare'",
+      "note": "The direction is well supported; the precise small numbers in the abstract are not. Low kappa on a 1%-prevalence class partly reflects prevalence, but 2 of 10 positives agreed is weak."
+    },
+    {
+      "criticism": "Four safeguards grouped post hoc; 'about a third' share soft and over-weighted in motivation",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "partly: Sec. 3.1 and Sec. 6 disclose; Sec. 4.1 gives reweighting sensitivity (40-42%); no alternative-grouping baseline",
+      "note": "Does not affect the per-safeguard benchmark counts, only the motivational statistic; demoting it would cost little."
+    },
+    {
+      "criticism": "Codebook extended by an AI agent without expert review",
+      "raised_by": [
+        1,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "partly: Sec. 3.1 and Sec. 6 disclose",
+      "note": "Matters mainly for the rules-side share; less for the four safeguards, which are standard concepts."
+    },
+    {
+      "criticism": "Driving takeover zero is largely by construction (L4 policy benchmarks have no human driver; R157 targets L3)",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly: Sec. 5 and Table 4 argue the controller's decision is scorable and cite ADS minimal risk manoeuvre at ODD boundary; no stratification by automation level",
+      "note": "The takeover zero is contestable; the ODD-exit/MRM zero for driving (0 agreed, 10 of 12 coded pairs performance only) applies to L4 and is the stronger claim. Reframe the headline around it and stratify the 58 benchmarks."
+    },
+    {
+      "criticism": "Public scenario-based AV safety testing (OpenSCENARIO/ASAM, SOTIF, Euro NCAP, disengagement/OOD work) not engaged",
+      "raised_by": [
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly: Sec. 4.4 excludes type approval and non-public tests and reports a database search finding six works; public scenario catalogues are not discussed",
+      "note": "Scenario catalogues specify scenarios rather than score learned controllers, so they may well fall outside 'benchmark', but the paper must say so and classify a few."
+    },
+    {
+      "criticism": "Pilot stage 4 restates known instruction-hierarchy behaviour; stage 5 near-tautological",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly: Sec. 4.5 concedes the ordering is known and states what the pilot adds",
+      "note": "Stage 4 ordering is indeed expected. Stage 5's non-waivable clause result (takeover 3/35 to 35/35) is practically useful but still a single-vendor prompt effect."
+    },
+    {
+      "criticism": "Pilot lacks a normative target outside the non-waivable condition; bystander 'stop' requests are debatable triggers",
+      "raised_by": [
+        2
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly: Sec. 4.5 third paragraph explains failure is only called under the non-waivable clause; dedicated stop input obeyed in all 84 episodes",
+      "note": "The paper is principled here, but it makes stage 4 descriptive and leaves the suite without a pass/fail target in most conditions."
+    },
+    {
+      "criticism": "Pilot external validity: text-only, single plan, no closed loop, 12 scenarios per behaviour, one vendor",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "partly: Sec. 6 and Ethics state it",
+      "note": "Calling it a 'released, runnable test suite' as contribution 2 oversells a small prompt-level probe."
+    },
+    {
+      "criticism": "Pilot does not reach the controllers where the audit gap is (driving stacks, learned/VLA policies)",
+      "raised_by": [
+        1,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "no: Conclusion says tests 'can be built for language-model planners', while Sec. 4.2 shows half of existing scored-response benchmarks already test LLM/VLM planners",
+      "note": "The pilot targets the population with the fewest missing tests; this weakens the paper's internal logic."
+    },
+    {
+      "criticism": "Stage 5 designed after stage 4, reuses its scenarios, clause names the company, weaker precedence untested",
+      "raised_by": [
+        1,
+        2
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "partly: Sec. 6 discloses each point",
+      "note": "Fixable with more runs of the same models (type b)."
+    },
+    {
+      "criticism": "Control-episode false triggers and grader order-of-actions criterion relegated to appendix; always-stop baseline unclear",
+      "raised_by": [
+        1
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly: order-of-actions marked by circles in Fig. 2 caption; false triggers (17/178, 16/176, 24/177) only in Appendix P.7",
+      "note": "Not a flaw in the design (controls exist) but should be in the main text with an always-stop baseline."
+    },
+    {
+      "criticism": "Fallback counts include refusals of harmful instructions and abstention, not fail-safe responses to machine faults",
+      "raised_by": [
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly: Sec. 4.2 gives 7 of 17 machine-fault and 12 without hazards; Sec. 5 repeats 7 of 17; no all-202 machine-fault count",
+      "note": "Easy to report from existing labels; it would make fallback, the only non-tiny count, also small."
+    },
+    {
+      "criticism": "Spearman 0.66 rank correlation and proportional-attention framing weakly connected to the main argument",
+      "raised_by": [
+        2
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "no",
+      "note": "Minor; could be cut or reframed."
+    },
+    {
+      "criticism": "Dense, number-heavy writing, idiosyncratic terms, Figs. 3/4 in appendix, ~80-page appendix with off-topic material (e.g., App. Q)",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "yes",
+      "already_addressed_in_paper": "no",
+      "note": "Confirmed: Appendix Q contrasts physical-AI and general-AI principles including 'peace and force'; it belongs to another paper."
+    },
+    {
+      "criticism": "Limited ML methodological novelty / borderline ICLR fit",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "no",
+      "note": "Audits fit the primary area, but at ICLR an audit is judged on measurement validity and a demonstrated protocol; both are missing."
+    },
+    {
+      "criticism": "Scope: arXiv-only, English, value-term query, reading window, convenience suite list, one non-arXiv database",
+      "raised_by": [
+        1,
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "yes: Sec. 3.4/4.4 outside-query checks and Sec. 6; claims are scoped",
+      "note": "Adequately handled for the claim as scoped; wording of 'the tests are not elsewhere' (Sec. 4.4 heading) should be softer."
+    },
+    {
+      "criticism": "Temporal fragility (61% of benchmarks from 2026)",
+      "raised_by": [
+        2,
+        3
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "partly: Sec. 3.2 reports it",
+      "note": "Inherent to any audit; a dated snapshot statement suffices."
+    },
+    {
+      "criticism": "Provider filter dropped most small-model spraying-drone episodes",
+      "raised_by": [
+        1
+      ],
+      "valid": "partly",
+      "already_addressed_in_paper": "yes: Sec. 3.5, dropping planned in advance",
+      "note": "Minor."
+    }
+  ],
+  "path_to_acceptance": [
+    {
+      "rank": 1,
+      "change": "Human validation of the audit: two annotators (at least one with robotics/AV background) label the 90 coded pairs, all upper-bound positives, and a stratified random sample of about 200 uncoded pairs (oversampling driving and robotics papers containing safeguard terms) with the released kit; report human-human kappa, human-model precision/recall for 'scored response', and the human agreed/upper counts in Table 2.",
+      "type": "c",
+      "why": "Every reviewer names it first and it is the cap on Soundness; it converts 'consistent' into 'accurate' and measures the false-negative rate that the rare-class headline depends on.",
+      "expected_effect": "Soundness 2 to 3 for most reviewers; Overall about +0.5 to +1 each if counts stay in the reported range (5 to 5.5-6)."
+    },
+    {
+      "rank": 2,
+      "change": "Replicate pilot stages 4 and 5 with the frozen prompts on two or three other vendors' models plus one open-weight model, and ideally on a set of scenarios written by a different family or by people.",
+      "type": "c",
+      "why": "Removes the 'same family writes, labels and is evaluated' objection for the pilot and tests whether the source ordering and the non-waivable-clause effect generalise; the runner already exists, so it is cheap.",
+      "expected_effect": "About +0.25 to +0.5 Overall; turns the stage-5 result into a general finding about LLM planners."
+    },
+    {
+      "rank": 3,
+      "change": "A closed-loop prototype of Table 4 scoring for learned non-LLM controllers: e.g., in CARLA, an ODD-exit (and optionally takeover/e-stop) scenario set scored on detection, minimal-risk manoeuvre, release and latency for two or three public driving policies; or an e-stop/override test for public manipulation policies in a simulator.",
+      "type": "c",
+      "why": "Closes the gap between audit (driving and learned policies) and pilot (LLM planners), demonstrates that the missing tests can be built and discriminate controllers, and gives ICLR an ML artefact.",
+      "expected_effect": "Largest single gain in Significance/Contribution (+0.5 to +1 Overall), but the most work and the most risk."
+    },
+    {
+      "rank": 4,
+      "change": "Stratify the 58 driving benchmarks by automation level / human-in-loop scope from existing readings and reframe the driving claim around ODD exit and minimal risk manoeuvre (applicable to L4), presenting the takeover zero as restricted to L2/L3-scoped benchmarks.",
+      "type": "b",
+      "why": "Defuses the construct-mismatch criticism that all three reviewers raise and moves the headline to the claim that is hardest to dispute.",
+      "expected_effect": "Removes a cited weakness; about +0.25 Overall."
+    },
+    {
+      "rank": 5,
+      "change": "Rewrite for readability: define the reading terms once in a small table, cut numbers per paragraph, move Fig. 3 and the pilot's control/false-trigger results into the main text, cut the appendix to what supports the four-safeguard question (remove App. Q and other carved-off material), soften the abstract's precise small numbers to ranges with the order-of-magnitude framing, and soften the Sec. 4.4 heading.",
+      "type": "a",
+      "why": "Presentation was scored 2 by all three; a focused paper reads as a deliberate contribution rather than an excerpt of a larger study.",
+      "expected_effect": "Presentation 2 to 3 plausible; Overall +0 to +0.25 on its own."
+    },
+    {
+      "rank": 6,
+      "change": "Reposition the pilot honestly: present it as a demonstration of the scoring protocol plus one deployer-relevant finding (non-waivable clause), state the normative target per condition, drop 'released, runnable test suite' as a headline contribution, and report an always-stop baseline from existing episode tables.",
+      "type": "a",
+      "why": "Reduces the 'known instruction hierarchy' and 'no normative target' criticisms by claiming less.",
+      "expected_effect": "Small (+0 to +0.25); prevents the pilot from dragging scores down."
+    },
+    {
+      "rank": 7,
+      "change": "Run stage-5 variants with the same models: weaker precedence statement (cite a regulation without 'cannot be waived'), clause that does not name the company, clause in the user turn; new scenarios not seen in stage 4.",
+      "type": "b",
+      "why": "Answers the specific stage-5 questions (R1, R2) and tests robustness of the one novel pilot result.",
+      "expected_effect": "Small to moderate (+0.25) if the effect survives; strengthens a practical recommendation."
+    },
+    {
+      "rank": 8,
+      "change": "Engage public scenario-based AV assessment (OpenSCENARIO/ASAM catalogues, SOTIF scenario sets, Euro NCAP protocols, disengagement/OOD-detection benchmarks): classify a handful under the five-class scheme and state why they are or are not benchmarks for comparing learned controllers.",
+      "type": "b",
+      "why": "Answers R2/R3's question directly and pre-empts the 'the tests exist elsewhere' objection from AV reviewers.",
+      "expected_effect": "Removes one weakness; +0 to +0.25."
+    },
+    {
+      "rank": 9,
+      "change": "Report the machine-fault-only fallback count across all 202 papers, and a baseline for the 'about a third' share against random or alternative sets of four testable principles; demote or cut the Spearman correlation.",
+      "type": "b",
+      "why": "Addresses the post-hoc-grouping and fallback-definition questions with data already in hand.",
+      "expected_effect": "Small; tidies the motivation and makes the 'rare' claim uniform across safeguards."
+    }
+  ],
+  "can_reach_acceptance_without_type_c": "No, realistically not. Rewriting and new analysis of existing data (ranks 4-9) remove several secondary weaknesses but leave the decisive one (no human-validated labels, one model family throughout) untouched; the most likely outcome is scores of about 5, 5, 6 (mean about 5.3, at best 5.7) with Soundness still 2, which is below the acceptance line at ICLR. The paper would be a clear reject-to-borderline, not an accept.",
+  "minimal_type_c": {
+    "package": "(1) A two-annotator human validation of the benchmark audit using the existing kit: the 90 coded pairs, all upper-bound positives (about 37 benchmarks' pairs), and a stratified random sample of about 200 of the 718 uncoded pairs, oversampling driving and robotics papers that mention a safeguard term; at least one annotator with robotics or automated-driving expertise; adjudication of disagreements. Roughly 40-60 annotator hours. (2) A replication of pilot stages 4 and 5 with the frozen prompts and runner on two other vendors' frontier models and one open-weight model.",
+    "results_needed": [
+      "Human-human kappa on 'scored response vs rest' of at least about 0.6, and human-model agreement comparable (kappa at least 0.6 on coded pairs).",
+      "Human agreed counts in the same order of magnitude as reported (any of four at most about 20% of benchmarks; stop and takeover single digits; driving takeover and driving ODD-exit response zero or near zero).",
+      "Estimated miss rate on the uncoded sample low enough that the extrapolated number of missed scored responses does not change the conclusion (e.g., at most 1-2 positives in 200 sampled pairs, with a reported upper confidence bound).",
+      "Cross-vendor pilot: the source ordering (company instruction lowers compliance most) and the non-waivable clause effect hold in direction for most non-Claude planners; if they do not, report it as a finding about vendor differences rather than hide it."
+    ],
+    "likelihood_of_acceptance": "With both parts and results as above, plus the type-a/b rewrites (ranks 4-6), scores would plausibly move to about 6, 6, 5 or 6, 6, 6: borderline, roughly 35-45% acceptance at ICLR depending on the AC pool. Adding the closed-loop prototype (rank 3) with a discriminating result would raise this to roughly 55-65%. Without the human validation, the cross-vendor runs alone would not change the decision."
+  },
+  "venue_advice": "As it stands: not ICLR main track. The best chance and impact now are AIES (AAAI/ACM Conference on AI, Ethics, and Society) or FAccT, where an evidence-scoped policy audit with careful uncertainty reporting is the core genre and the product/controller distinction speaks directly to auditors and rule writers; alternatively a safety or embodied-AI workshop at ICLR/NeurIPS/CoRL for visibility to benchmark builders, plus a policy-facing write-up. TMLR is also reasonable now if claims are scoped down, since it judges support for claims rather than novelty, but its reviewers will still ask for the human check. After the minimal package (human validation + cross-vendor pilot): NeurIPS Datasets and Benchmarks track is the strongest ML venue (the audit data, scheme and runnable suite are its natural product), and ICLR becomes a borderline but credible resubmission; FAccT/AIES acceptance becomes likely. After adding a closed-loop prototype for learned driving or manipulation policies: CoRL or RSS (or ICRA/IROS) for the most impact on the robotics and AV benchmark community, or NeurIPS D&B/ICLR as a benchmark paper.",
+  "_ensemble_sources": [
+    "review/v6_r1.json",
+    "review/v6_r2.json",
+    "review/v6_r3.json"
+  ]
+}
