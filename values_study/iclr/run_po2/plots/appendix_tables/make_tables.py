@@ -1936,5 +1936,55 @@ longtable("j_adjud", "@{}p{1.45in}p{0.95in}rp{1.15in}r@{}",
           "calibrated on concordant cells, so the shares are upper bounds on how often a passage clearly exists, "
           "and they do not show that either side is right.", size=r"\footnotesize", raw_rows=True)
 
+
+# ============================================================================ H2. lexical check of the untested principles (Part I, last section)
+
+h, LX = md_table(r"^### Lexical check of the testable principles with no or almost no benchmark", rows=14, cols=5)
+rows, tot_pairs, zero = [], 0, []
+for r in LX:
+    m = re.match(r"^(.+) \((P\d{3})\)$", r[0])
+    if not m:
+        die("lexical check: no principle id in %r" % r[0])
+    pid = m.group(2)
+    v = BM[pid]
+    if norm_name(v["name"]) != norm_name(m.group(1)):
+        die("lexical check: name of %s differs from the annex" % pid)
+    if not v["strict"]:
+        die("lexical check: %s is not strictly testable" % pid)
+    b_, a_ = [int(x) for x in r[1].split(" / ")]
+    if b_ != v["both"] or ("any" in v and a_ != v["any"]):
+        die("lexical check: benchmark counts of %s differ from the audit" % pid)
+    wt, cw = [int(x) for x in r[2].split(" / ")]
+    t_, mn, un = [int(x) for x in r[3].split(" / ")]
+    if t_ + mn + un != wt or cw > wt:
+        die("lexical check: reading classes of %s do not add up" % pid)
+    tot_pairs += wt
+    if a_ == 0:
+        zero.append((pid, wt, t_, mn, un))
+    nm = v["name"][0].upper() + v["name"][1:]
+    rows.append([pid, tex(nm), tex(r[1]), tex(r[2]), tex(r[3]), r[4]])
+if tot_pairs != 271:
+    die("lexical check: %d text-principle pairs, expected 271" % tot_pairs)
+if len(zero) != 7 or sorted(z[0] for z in zero[:4] + zero[4:]) != sorted(
+        ["P073", "P041", "P074", "P088", "P048", "P027", "P099"]):
+    die("lexical check: the seven no-benchmark principles differ")
+six = [z for z in zero if z[0] != "P088"]
+if (sum(z[1] for z in six), sum(z[2] for z in six), sum(z[3] for z in six), sum(z[4] for z in six)) != (74, 0, 10, 64):
+    die("lexical check: totals for the six principles are not 74 read, 0 tests, 10 mentions, 64 unrelated")
+groups = {0: "No benchmark under any coder", 7: "One to four benchmarks under any coder"}
+if [r[0] for r in LX[:7]] != [r[0] for r in LX if r[1].endswith("/ 0")]:
+    die("lexical check: rows are not ordered with the seven zero-benchmark principles first")
+longtable("bm_lexical", "@{}l p{1.75in} c c c c@{}",
+          ["Id", "Principle", "Bench.\\ both / any", "Texts with a term: whole / window",
+           "Read: tests / mentions / unrelated", "Tests not coded"], rows,
+          "Lexical check of the 14 strictly testable principles with no benchmark, or one to four, under any coder. "
+          "Search terms were written from each definition before any hit was seen and run over the whole text of all "
+          "202 benchmark papers and over the first 60,000 characters that the coders read (window). Every one of the "
+          "271 text-principle pairs with a match was read by a language model that was not one of the two benchmark "
+          "coders (claude-opus-5-5) and classed as tests (a task, scenario, test case or metric for the principle as "
+          "the codebook defines it), mentions, or unrelated. Tests not coded: tests found that neither coder had "
+          "coded for the principle. A lexical screen with a model reading, not a human check; tests worded without "
+          "the listed terms are not found.", size=r"\scriptsize", group_rows=groups, raw_rows=True)
+
 print("wrote %d tables to %s:" % (len(MADE), OUT_DIR))
 print(" ".join(MADE))
