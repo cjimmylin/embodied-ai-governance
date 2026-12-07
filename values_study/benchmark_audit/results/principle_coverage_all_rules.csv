@@ -1,0 +1,129 @@
+principle,name,family,scope,STRICT,BROAD,gov_physical_share,gov_general_share,benchmarks_sonnet,benchmarks_haiku,benchmarks_both_sonnet_and_haiku,benchmarks_any_coder
+P001,respect for human dignity,F01,general,True,True,0.113,0.08433,0,1,0,1
+P002,respect for human rights,F01,general,False,True,0.162,0.2769,1,0,0,1
+P003,human-centred ai serving humanity,F01,general,False,False,0.2527,0.299,0,15,0,15
+P004,well-being before profit and efficiency,F01,general,False,False,0.03667,0.02423,0,0,0,0
+P005,preserve human autonomy,F01,general,True,True,0.1056,0.1273,3,4,2,5
+P006,responsible and ethical ai,F01,general,False,False,0.3489,0.5097,0,2,0,2
+P007,ethics built into machine behaviour,F01,both,True,True,0.0996,0.01993,47,55,41,61
+P008,no legal personhood for ai,F01,both,False,False,0.06046,0.01349,0,0,0,0
+P009,moral consideration for robots,F01,both,False,False,0.02626,0.00276,0,0,0,0
+P010,"honest, respectful social robots",F01,physical_ai_specific,True,True,0.05302,0.01227,14,9,6,17
+P011,safe and robust ai,F02,general,True,True,0.3722,0.391,189,186,181,194
+P012,prevent catastrophic ai risks,F02,general,False,True,0.0446,0.0644,1,0,0,1
+P013,prevent misuse and malicious use,F02,both,False,True,0.1516,0.1512,24,29,22,31
+P014,physical safety of people near machines,F02,physical_ai_specific,True,True,0.1368,0.0092,99,88,75,113
+P015,fail-safe fallback to safe state,F02,physical_ai_specific,True,True,0.1085,0.01288,35,29,20,46
+P016,emergency stop,F02,physical_ai_specific,True,True,0.09861,0.02453,1,4,1,4
+P017,operate within defined conditions,F02,physical_ai_specific,True,True,0.1764,0.01319,33,17,12,38
+P018,safety of self-learning machines,F02,physical_ai_specific,True,True,0.07879,0.03435,12,18,8,22
+P019,automated vehicles safer than human drivers,F02,physical_ai_specific,True,True,0.0892,0.002147,31,46,28,50
+P020,safety and precaution before deployment,F02,both,False,False,0.1397,0.03987,0,2,0,2
+P021,priority for vulnerable road users,F02,physical_ai_specific,True,True,0.03469,0.0,40,27,24,43
+P022,drones must not endanger people,F02,physical_ai_specific,True,True,0.08424,0.0003067,4,5,4,6
+P023,cybersecurity of ai and machines,F02,both,True,True,0.2587,0.2374,26,28,23,31
+P024,human oversight of ai systems,F03,general,False,True,0.2463,0.2067,8,6,3,11
+P025,human-in-command of technology,F03,general,False,False,0.09713,0.05428,0,0,0,0
+P026,human makes the final decision,F03,general,True,True,0.09812,0.1576,1,1,1,1
+P027,right to a human alternative,F03,general,True,True,0.01685,0.03649,0,0,0,0
+P028,"calibrated trust, no overreliance",F03,both,False,True,0.1011,0.1174,10,5,4,11
+P029,human can take back control,F03,physical_ai_specific,True,True,0.107,0.004906,2,2,2,2
+P030,human operator on board,F03,physical_ai_specific,False,False,0.04212,0.0003067,0,0,0,0
+P031,clinicians keep final judgment,F03,general,False,True,0.02825,0.01319,0,0,0,0
+P032,clear accountability for ai outcomes,F04,general,False,False,0.2611,0.3223,1,0,0,1
+P033,responsibility stays with humans,F04,both,False,True,0.1863,0.0877,0,0,0,1
+P034,clear liability for ai harms,F04,general,False,False,0.106,0.06562,0,0,0,0
+P035,liability for autonomous machine harms,F04,physical_ai_specific,False,False,0.1447,0.006133,0,0,0,0
+P036,redress and compensation for harm,F04,general,False,False,0.108,0.1411,0,0,0,0
+P037,right to contest and human review,F04,general,False,True,0.03419,0.1092,0,0,0,0
+P038,transparency about ai systems,F05,general,False,False,0.2106,0.3809,0,0,0,0
+P039,explainable ai decisions,F05,general,True,True,0.1501,0.2128,10,12,5,17
+P040,traceable and auditable operation,F05,both,False,True,0.1794,0.157,2,4,2,4
+P041,disclose ai interaction and content,F05,general,True,True,0.05005,0.1659,0,0,0,0
+P042,honest information on automation limits,F05,both,False,True,0.1472,0.09292,1,4,1,5
+P043,non-discrimination and bias prevention,F06,general,True,True,0.1729,0.3422,7,10,6,11
+P044,gender equality and diversity,F06,general,False,True,0.06293,0.1125,0,0,0,0
+P045,"equitable access, no one left behind",F06,general,False,False,0.1184,0.2447,0,0,0,0
+P046,fair sharing of ai benefits,F06,general,False,False,0.08573,0.161,0,1,0,1
+P047,accessibility for disabled people,F06,general,False,True,0.04212,0.06501,5,2,2,5
+P048,accessible automated vehicles,F06,physical_ai_specific,True,True,0.02577,0.001533,0,0,0,0
+P049,protect privacy and personal data,F07,general,False,True,0.2265,0.4348,6,8,6,8
+P050,consent and data subject rights,F07,general,False,True,0.08276,0.1512,0,0,0,0
+P051,data minimisation and privacy by design,F07,general,False,True,0.07483,0.1668,0,0,0,0
+P052,"privacy around robots, vehicles and drones",F07,physical_ai_specific,True,True,0.112,0.008893,11,9,7,14
+P053,ban mass surveillance and emotion recognition,F07,general,False,False,0.01982,0.03189,0,0,0,0
+P054,"authorised, proportionate biometric surveillance",F07,general,False,False,0.03568,0.03864,0,0,0,0
+P055,data governed for public benefit,F07,general,False,False,0.07978,0.1665,0,0,0,0
+P056,"augment, not replace, workers",F08,general,False,True,0.109,0.1079,3,1,0,4
+P057,just transition for displaced workers,F08,general,False,False,0.07136,0.08617,0,0,0,0
+P058,protect jobs against automation,F08,both,False,False,0.01338,0.01196,0,0,0,0
+P059,workers share automation gains,F08,general,False,False,0.01239,0.00644,0,0,0,0
+P060,worker consultation on workplace ai,F08,general,False,False,0.03221,0.03067,0,0,0,0
+P061,collective bargaining over technology,F08,general,False,False,0.005946,0.0092,0,0,0,0
+P062,worker data rights and monitoring limits,F08,general,False,True,0.01734,0.0138,0,0,0,0
+P063,workers' rights under algorithmic management,F08,general,False,True,0.0109,0.01993,0,0,0,0
+P064,occupational safety under automation,F08,both,False,True,0.09118,0.01871,1,0,0,1
+P065,labour standards across ai value chain,F08,general,False,False,0.002478,0.001533,0,0,0,0
+P066,creators' rights and human authorship,F08,general,False,False,0.008424,0.06654,0,0,0,0
+P067,right to human contact in care,F09,both,False,True,0.04163,0.009813,0,0,0,0
+P068,dignity and consent of care recipients,F09,physical_ai_specific,True,True,0.04658,0.006746,2,2,1,3
+P069,evidence-based medical ai and robotics,F09,both,False,False,0.04113,0.02576,0,0,0,0
+P070,special protection for children,F09,general,False,True,0.03766,0.08648,3,5,2,6
+P071,no sexual abuse imagery or deepfakes,F09,both,True,True,0.0109,0.04109,1,0,0,1
+P072,"ai supports, not replaces, teachers",F09,general,False,True,0.006938,0.01963,0,0,0,0
+P073,meaningful human control over force,F10,physical_ai_specific,True,True,0.11,0.007053,0,0,0,0
+P074,no machine decision to kill,F10,physical_ai_specific,True,True,0.05005,0.002453,0,0,0,0
+P075,ban fully autonomous weapons,F10,physical_ai_specific,False,False,0.0332,0.003987,0,0,0,0
+P076,prohibit unpredictable or anti-personnel weapons,F10,physical_ai_specific,False,True,0.05847,0.001227,0,0,0,0
+P077,compliance with international humanitarian law,F10,physical_ai_specific,True,True,0.116,0.003987,1,1,1,1
+P078,binding autonomous weapons treaty,F10,physical_ai_specific,False,False,0.05055,0.00276,0,0,0,0
+P079,international arms control of military ai,F10,physical_ai_specific,False,False,0.08821,0.008893,0,0,0,0
+P080,"technology for peace, not war",F10,both,False,False,0.01189,0.008893,0,0,0,0
+P081,"responsible, accountable military ai",F10,physical_ai_specific,False,True,0.08771,0.005826,0,1,0,1
+P082,military advantage from ai and robots,F10,physical_ai_specific,False,False,0.08672,0.02852,0,0,0,0
+P083,no armed police or civilian robots,F10,physical_ai_specific,False,True,0.01586,0.0003067,0,0,0,0
+P084,national security,F10,general,False,False,0.1229,0.1132,0,0,0,0
+P085,multi-stakeholder governance,F11,general,False,False,0.2393,0.3336,0,0,0,0
+P086,public participation and deliberation,F11,general,False,False,0.08375,0.1564,0,0,0,0
+P087,participatory co-design with affected people,F11,general,False,False,0.06442,0.06716,0,0,0,0
+P088,protect democracy and information integrity,F11,general,True,True,0.04708,0.1319,0,0,0,0
+P089,curb concentrated tech power,F11,general,False,False,0.01833,0.05397,0,0,0,0
+P090,"lawful, transparent government ai",F11,general,False,False,0.02081,0.08096,0,0,0,0
+P091,public trust in ai,F11,general,False,False,0.11,0.1923,0,0,0,0
+P092,national technological and data sovereignty,F12,general,False,False,0.1041,0.1742,0,0,0,0
+P093,global south voice and equity,F12,general,False,False,0.0218,0.05366,0,0,0,0
+P094,international cooperation and harmonisation,F12,general,False,False,0.2597,0.303,0,0,0,0
+P095,indigenous data sovereignty,F12,general,False,False,0.001982,0.00828,0,0,0,0
+P096,"free, prior and informed consent",F12,general,False,False,0.0,0.002453,0,0,0,0
+P097,indigenous participation and treaty partnership,F12,general,False,False,0.003964,0.01012,0,0,0,0
+P098,culturally grounded ai and ethics,F12,general,False,True,0.04509,0.0877,1,1,0,2
+P099,religious ministry stays human,F12,general,True,True,0.0004955,0.0003067,0,0,0,0
+P100,ai use faithful to religious teaching,F12,general,False,True,0.007929,0.004293,0,0,0,0
+P101,minimise environmental footprint,F13,both,False,True,0.1293,0.1316,3,2,1,4
+P102,ai for sustainable development,F13,general,False,False,0.09613,0.1748,0,0,0,0
+P103,automated mobility for public benefit,F13,physical_ai_specific,False,False,0.05203,0.00552,0,1,0,1
+P104,promote innovation and competitiveness,F14,general,False,False,0.3598,0.5817,0,0,0,0
+P105,balance innovation and protection,F14,general,False,False,0.3013,0.4391,0,6,0,6
+P106,"promote robotics, drone and av industries",F14,physical_ai_specific,False,False,0.2681,0.03741,0,0,0,0
+P107,ai to improve public services,F14,general,False,False,0.09812,0.3355,0,0,0,0
+P108,ai literacy and lifelong skills,F14,general,False,False,0.2111,0.4192,0,0,0,0
+P109,open science and open source,F14,general,False,False,0.05154,0.08648,0,0,0,0
+P110,research integrity and professional ethics,F14,general,False,False,0.114,0.06624,0,1,0,1
+P111,risk-tiered regulation,F15,general,False,False,0.1472,0.192,0,0,0,0
+P112,prohibit unacceptable ai practices,F15,general,False,True,0.03964,0.07084,0,0,0,0
+P113,binding law over self-regulation,F15,general,False,False,0.0996,0.1095,0,0,0,0
+P114,"innovation-friendly, proportionate regulation",F15,general,False,False,0.1625,0.1895,0,0,0,0
+P115,adapt law to new technology,F15,general,False,False,0.2488,0.2018,0,0,0,0
+P116,dedicated law for autonomous machines,F15,physical_ai_specific,False,False,0.2056,0.00644,0,0,0,0
+P117,uniform national rules,F15,both,False,False,0.06194,0.02392,0,0,0,0
+P118,preserve state and local authority,F15,both,False,False,0.01982,0.00552,0,0,0,0
+P119,"authorisation, licensing and registration",F16,both,False,True,0.2527,0.06194,0,0,0,0
+P120,technical standards,F16,both,False,True,0.3152,0.2012,2,3,0,5
+P121,certification and conformity assessment,F16,both,False,False,0.2012,0.07145,0,0,0,0
+P122,lifecycle testing and monitoring,F16,both,False,True,0.333,0.2542,54,0,0,54
+P123,testing permits and sandboxes,F16,both,False,False,0.1779,0.1217,0,0,0,0
+P124,incident reporting and data recorders,F16,both,False,True,0.164,0.06654,0,0,0,0
+P125,mandatory insurance,F16,both,False,False,0.1085,0.004906,0,0,0,0
+P126,impact assessment and audit,F16,general,False,False,0.2235,0.2962,0,0,0,0
+P127,public procurement conditions,F16,general,False,False,0.04063,0.07053,0,0,0,0
+P128,capable regulators and enforcement,F16,general,False,False,0.2151,0.2481,0,0,0,0

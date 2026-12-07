@@ -1,0 +1,15 @@
+step,count
+"arXiv API totalResults, full query with 'dataset' in G1 (not harvested)",8023
+"arXiv API totalResults, query as harvested ('dataset' dropped from G1)",4259
+Unique candidates harvested (de-duplicated by arXiv id),4259
+Candidates screened by Haiku (title + abstract),4259
+Included by Haiku,284
+Candidates screened by Sonnet (random sample of 300 plus all Haiku-included),561
+Included by Sonnet (among the papers Sonnet screened),200
+Included by both Haiku and Sonnet (final set from screening),199
+Union of Haiku-included and Sonnet-included,285
+Added by recall probe,3
+Final included set,202
+"Final included papers coded by Sonnet (analysed benchmarks, N)",202
+Final included papers coded by Haiku,202
+Final included papers coded by Opus (random sample),60
