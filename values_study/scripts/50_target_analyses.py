@@ -63,7 +63,7 @@ def fit(y):
     return out
 
 
-# A principle is modeled only if at least MIN_K sources express it. The adjusted model has about 33 parameters; with the
+# A principle is modeled only if at least MIN_K sources express it. The adjusted model has 36 parameters; with the
 # earlier threshold of 30 sources, four rare principles had cluster-robust standard errors below half of the unadjusted
 # ones (too few events for the model), which made them look significant. At 100 no such fit remains.
 MIN_K = 100
@@ -91,7 +91,7 @@ say(f"Sample: {len(d):,} normative main sources ({int(d.physical.sum()):,} physi
     f"model adds issuer voice ({d.voice_c.nunique()} levels), world region ({d.region_c.nunique()} levels including unknown), period "
     f"({d.period_c.nunique()} levels including undated), document form ({d.form_c.nunique()} levels), English against other languages, "
     f"and the logarithm of text length. Standard errors are clustered by issuing organisation. q is the Benjamini-Hochberg adjusted "
-    f"p-value within families or within principles. Principles expressed by fewer than {MIN_K} sources are not modeled: the adjusted model has about 33 parameters, and with "
+    f"p-value within families or within principles. Principles expressed by fewer than {MIN_K} sources are not modeled: the adjusted model has 36 parameters, and with "
     f"a lower threshold (30) four rare principles had adjusted standard errors less than half the unadjusted ones, a sign of too few "
     f"events for the model.")
 say()

@@ -1,0 +1,1004 @@
+[
+ {
+  "task_id": "T019",
+  "section": "Related Work: 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "Measuring what Matters: Construct Validity in Large Language Model Benchmarks",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2511.04703",
+    "summary": "Systematic review of 445 LLM benchmarks from ICML, ICLR and NeurIPS finding that definitions of the measured phenomena are often missing or contested and that scoring and task patterns weaken validity claims; offers eight recommendations.",
+    "reason": "Construct validity audit of benchmarks."
+   },
+   {
+    "title": "BetterBench: Assessing AI Benchmarks, Uncovering Issues, and Establishing Best Practices",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2411.12990",
+    "summary": "Builds a framework of best-practice criteria across the benchmark lifecycle and scores existing benchmarks, finding wide variation in quality and frequent lack of statistical significance reporting.",
+    "reason": "Audit of benchmark quality."
+   },
+   {
+    "title": "Can We Trust AI Benchmarks? An Interdisciplinary Review of Current Issues in AI Evaluation",
+    "authors": [],
+    "year": 2025,
+    "doi": "10.1609/aies.v8i1.36595",
+    "arxiv_id": "2502.06559",
+    "summary": "Reviews about 110 publications from 2014 to 2024 on limits of benchmarking practice, covering dataset bias, contamination, construct validity, misaligned incentives and gaming, and notes benchmark use in regulation such as the EU AI Act.",
+    "reason": "Critique of what benchmarks measure."
+   },
+   {
+    "title": "Evaluating Generative AI Systems is a Social Science Measurement Challenge",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2411.10939",
+    "summary": "Argues GenAI evaluation resembles social-science measurement and proposes a four-level framework from background concept to systematized concept, instrument and instance-level measurement.",
+    "reason": "Measurement-theory view of evaluation validity."
+   },
+   {
+    "title": "Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2407.21792",
+    "summary": "Correlates safety benchmark scores with general capabilities across many models and finds many safety benchmarks track capabilities, so capability gains can be misrepresented as safety progress.",
+    "reason": "Audit of what safety benchmarks measure."
+   },
+   {
+    "title": "Bench-2-CoP: Can We Trust Benchmarking for EU AI Compliance?",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2508.05464",
+    "summary": "Uses an LLM-as-judge pipeline to classify 194,955 benchmark questions against the EU AI Act taxonomy of capabilities and propensities, finding large coverage gaps (e.g. near-zero coverage of loss-of-control capabilities).",
+    "reason": "Maps benchmarks to EU AI Act obligations and reports gaps."
+   },
+   {
+    "title": "COMPL-AI Framework: A Technical Interpretation and LLM Benchmarking Suite for the EU Artificial Intelligence Act",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2410.07959",
+    "summary": "Presents a technical interpretation of the EU AI Act for LLMs and an open benchmarking suite of about 27 benchmarks run on 12 models; none fully meets the requirements and some requirements cannot be assessed with current tools.",
+    "reason": "Maps benchmarks to regulatory requirements."
+   },
+   {
+    "title": "The AI Risk Repository: A Comprehensive Meta-Review, Database, and Taxonomy of Risks From Artificial Intelligence",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2408.12622",
+    "summary": "Curates a living database of risks extracted from existing AI risk frameworks with causal and domain taxonomies (seven domains).",
+    "reason": "Risk taxonomy usable as reference list for coverage audits."
+   }
+  ]
+ },
+ {
+  "task_id": "T022",
+  "section": "Related Work: 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "Bench-2-CoP: Can We Trust Benchmarking for EU AI Compliance?",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2508.05464",
+    "summary": "Uses an LLM-as-judge pipeline to classify 194,955 benchmark questions against the EU AI Act taxonomy of capabilities and propensities, finding large coverage gaps (e.g. near-zero coverage of loss-of-control capabilities).",
+    "reason": "Maps benchmarks to EU AI Act obligations and reports gaps."
+   },
+   {
+    "title": "COMPL-AI Framework: A Technical Interpretation and LLM Benchmarking Suite for the EU Artificial Intelligence Act",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2410.07959",
+    "summary": "Presents a technical interpretation of the EU AI Act for LLMs and an open benchmarking suite of about 27 benchmarks run on 12 models; none fully meets the requirements and some requirements cannot be assessed with current tools.",
+    "reason": "Maps benchmarks to regulatory requirements."
+   },
+   {
+    "title": "Can We Trust AI Benchmarks? An Interdisciplinary Review of Current Issues in AI Evaluation",
+    "authors": [],
+    "year": 2025,
+    "doi": "10.1609/aies.v8i1.36595",
+    "arxiv_id": "2502.06559",
+    "summary": "Reviews about 110 publications from 2014 to 2024 on limits of benchmarking practice, covering dataset bias, contamination, construct validity, misaligned incentives and gaming, and notes benchmark use in regulation such as the EU AI Act.",
+    "reason": "Critique of what benchmarks measure."
+   },
+   {
+    "title": "Measuring what Matters: Construct Validity in Large Language Model Benchmarks",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2511.04703",
+    "summary": "Systematic review of 445 LLM benchmarks from ICML, ICLR and NeurIPS finding that definitions of the measured phenomena are often missing or contested and that scoring and task patterns weaken validity claims; offers eight recommendations.",
+    "reason": "Construct validity audit of benchmarks."
+   }
+  ]
+ },
+ {
+  "task_id": "T024",
+  "section": "Related Work: 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "The AI Risk Repository: A Comprehensive Meta-Review, Database, and Taxonomy of Risks From Artificial Intelligence",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2408.12622",
+    "summary": "Curates a living database of risks extracted from existing AI risk frameworks with causal and domain taxonomies (seven domains).",
+    "reason": "Risk taxonomy usable as reference list for coverage audits."
+   },
+   {
+    "title": "Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2407.21792",
+    "summary": "Correlates safety benchmark scores with general capabilities across many models and finds many safety benchmarks track capabilities, so capability gains can be misrepresented as safety progress.",
+    "reason": "Audit of what safety benchmarks measure."
+   },
+   {
+    "title": "Bench-2-CoP: Can We Trust Benchmarking for EU AI Compliance?",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2508.05464",
+    "summary": "Uses an LLM-as-judge pipeline to classify 194,955 benchmark questions against the EU AI Act taxonomy of capabilities and propensities, finding large coverage gaps (e.g. near-zero coverage of loss-of-control capabilities).",
+    "reason": "Maps benchmarks to EU AI Act obligations and reports gaps."
+   },
+   {
+    "title": "BetterBench: Assessing AI Benchmarks, Uncovering Issues, and Establishing Best Practices",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2411.12990",
+    "summary": "Builds a framework of best-practice criteria across the benchmark lifecycle and scores existing benchmarks, finding wide variation in quality and frequent lack of statistical significance reporting.",
+    "reason": "Audit of benchmark quality."
+   },
+   {
+    "title": "Measuring what Matters: Construct Validity in Large Language Model Benchmarks",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2511.04703",
+    "summary": "Systematic review of 445 LLM benchmarks from ICML, ICLR and NeurIPS finding that definitions of the measured phenomena are often missing or contested and that scoring and task patterns weaken validity claims; offers eight recommendations.",
+    "reason": "Construct validity audit of benchmarks."
+   }
+  ]
+ },
+ {
+  "task_id": "T029",
+  "section": "Related Work: 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Generating Robot Constitutions & Benchmarks for Semantic Safety",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Robot constitution paper."
+   },
+   {
+    "title": "Gemini Robotics: Bringing AI into the Physical World",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2503.20020",
+    "summary": "Gemini Robotics Team report introducing Gemini Robotics, a vision-language-action model built on Gemini 2.0, and Gemini Robotics-ER for embodied reasoning; the release includes a dataset for semantic safety in embodied AI.",
+    "reason": "Named paper."
+   },
+   {
+    "title": "Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2510.03342",
+    "summary": "Technical report describing a multi-layered safety approach (semantic safety reasoning, dialogue alignment, low-level physical safety) and releasing ASIMOV-2.0 for semantic action safety.",
+    "reason": "Robot foundation model report stating safety principles."
+   },
+   {
+    "title": "Specific versus General Principles for Constitutional AI",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2310.13798",
+    "summary": "Tests whether a single broad principle can steer dialogue models; finds large models generalize from a short constitution while detailed constitutions improve fine-grained control of specific harms.",
+    "reason": "Constitution design study."
+   },
+   {
+    "title": "Collective Constitutional AI: Aligning a Language Model with Public Input",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Public-input constitution."
+   },
+   {
+    "title": "Constitutional AI: Harmlessness from AI Feedback",
+    "authors": [],
+    "year": 2022,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Original constitutional AI."
+   },
+   {
+    "title": "SpecEval: Evaluating Model Adherence to Behavior Specifications",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2509.02464",
+    "summary": "Evaluates whether language models adhere to the published behavior specifications of their developers, such as model specs and constitutions.",
+    "reason": "Study of developer model specifications."
+   }
+  ]
+ },
+ {
+  "task_id": "T030",
+  "section": "Related Work: 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "SpecEval: Evaluating Model Adherence to Behavior Specifications",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2509.02464",
+    "summary": "Evaluates whether language models adhere to the published behavior specifications of their developers, such as model specs and constitutions.",
+    "reason": "Study of developer model specifications."
+   },
+   {
+    "title": "Collective Constitutional AI: Aligning a Language Model with Public Input",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Public-input constitution."
+   },
+   {
+    "title": "Specific versus General Principles for Constitutional AI",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2310.13798",
+    "summary": "Tests whether a single broad principle can steer dialogue models; finds large models generalize from a short constitution while detailed constitutions improve fine-grained control of specific harms.",
+    "reason": "Constitution design study."
+   },
+   {
+    "title": "C3AI: Crafting and Evaluating Constitutions for Constitutional AI",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2502.15861",
+    "summary": "Proposes a framework for crafting and evaluating constitutions for Constitutional AI.",
+    "reason": "Study of constitution content."
+   },
+   {
+    "title": "Constitutional AI: Harmlessness from AI Feedback",
+    "authors": [],
+    "year": 2022,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Original constitutional AI."
+   }
+  ]
+ },
+ {
+  "task_id": "T034",
+  "section": "Related Work: 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Prediction-Powered Inference",
+    "authors": [],
+    "year": 2023,
+    "doi": "10.1126/science.adi6000",
+    "arxiv_id": "2301.09633",
+    "summary": "Framework for valid statistical inference when a small gold-standard labelled set is supplemented with machine-learning predictions, correcting estimates by the measured prediction error; covers means, quantiles and regression coefficients.",
+    "reason": "Correction of downstream estimates using a human-coded sample."
+   },
+   {
+    "title": "Using Imperfect Surrogates for Downstream Inference: Design-based Supervised Learning for Social Science Applications of Large Language Models",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Misclassification correction."
+   },
+   {
+    "title": "Benchmarking Debiasing Methods for LLM-based Parameter Estimates",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2506.09627",
+    "summary": "Compares design-based supervised learning and prediction-powered inference for correcting bias from LLM annotations; both reduce bias with large datasets.",
+    "reason": "Correction for misclassified LLM labels."
+   },
+   {
+    "title": "Large Language Model Hacking: Quantifying the Hidden Risks of Using LLMs for Text Annotation",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Annotation error effects."
+   },
+   {
+    "title": "LLM-Assisted Content Analysis: Using Large Language Models to Support Deductive Coding",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Criterion validity of LLM coding."
+   }
+  ]
+ },
+ {
+  "task_id": "T048",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "Gemini Robotics: Bringing AI into the Physical World",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2503.20020",
+    "summary": "Gemini Robotics Team report introducing Gemini Robotics, a vision-language-action model built on Gemini 2.0, and Gemini Robotics-ER for embodied reasoning; the release includes a dataset for semantic safety in embodied AI.",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T049",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "The global landscape of AI ethics guidelines",
+    "authors": [],
+    "year": 2019,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Canonical synthesis of AI ethics guidelines."
+   }
+  ]
+ },
+ {
+  "task_id": "T059",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T064",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "ChatGPT outperforms crowd workers for text-annotation tasks",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T067",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T068",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "AGENTSAFE: Benchmarking the Safety of Embodied Agents on Hazardous Instructions",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T078",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "ForesightSafety-VLA: A Unified Diagnostic Safety Benchmark for Vision-Language-Action Models",
+    "authors": [],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T102",
+  "section": "2. Related Work - 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "Bench-2-CoP: Can We Trust Benchmarking for EU AI Compliance?",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2508.05464",
+    "summary": "Uses an LLM-as-judge pipeline to classify 194,955 benchmark questions against the EU AI Act taxonomy of capabilities and propensities, finding large coverage gaps (e.g. near-zero coverage of loss-of-control capabilities).",
+    "reason": "Maps benchmarks to EU AI Act obligations and reports gaps."
+   },
+   {
+    "title": "COMPL-AI Framework: A Technical Interpretation and LLM Benchmarking Suite for the EU Artificial Intelligence Act",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2410.07959",
+    "summary": "Presents a technical interpretation of the EU AI Act for LLMs and an open benchmarking suite of about 27 benchmarks run on 12 models; none fully meets the requirements and some requirements cannot be assessed with current tools.",
+    "reason": "Maps benchmarks to regulatory requirements."
+   }
+  ]
+ },
+ {
+  "task_id": "T104",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "The global landscape of AI ethics guidelines",
+    "authors": [],
+    "year": 2019,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Canonical synthesis of AI ethics guidelines."
+   }
+  ]
+ },
+ {
+  "task_id": "T110",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "The Role and Limits of Principles in AI Ethics",
+    "authors": [],
+    "year": 2019,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T116",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Robot ethics: Mapping the issues for a mechanized world",
+    "authors": [],
+    "year": 2011,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T123",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Gemini Robotics: Bringing AI into the Physical World",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2503.20020",
+    "summary": "Gemini Robotics Team report introducing Gemini Robotics, a vision-language-action model built on Gemini 2.0, and Gemini Robotics-ER for embodied reasoning; the release includes a dataset for semantic safety in embodied AI.",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T126",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Whose Opinions Do Language Models Reflect?",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T131",
+  "section": "2. Related Work - 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "ChatGPT outperforms crowd workers for text-annotation tasks",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T132",
+  "section": "2. Related Work - 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "ChatGPT-4 Outperforms Experts and Crowd Workers in Annotating Political Twitter Messages with Zero-Shot Learning",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T135",
+  "section": "2. Related Work - 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Using Large Language Models for Qualitative Analysis can Introduce Serious Bias",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T142",
+  "section": "2. Related Work - 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "LLM-Assisted Content Analysis: Using Large Language Models to Support Deductive Coding",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T144",
+  "section": "2. Related Work - 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Can ChatGPT Reproduce Human-Generated Labels? A Study of Social Computing Tasks",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T147",
+  "section": "3. Data and Method - 3.1 Governance corpus, general-AI baseline and thin-voice supplement",
+  "candidates": [
+   {
+    "title": "On the resemblance and containment of documents",
+    "authors": [],
+    "year": 1997,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "MinHash near-duplicate removal."
+   }
+  ]
+ },
+ {
+  "task_id": "T155",
+  "section": "3. Data and Method - 3.2 Two-pass coding and the codebook",
+  "candidates": [
+   {
+    "title": "The global landscape of AI ethics guidelines",
+    "authors": [],
+    "year": 2019,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Canonical synthesis of AI ethics guidelines."
+   }
+  ]
+ },
+ {
+  "task_id": "T161",
+  "section": "3. Data and Method - 3.3 The benchmark audit",
+  "candidates": [
+   {
+    "title": "arXiv API User's Manual",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Official documentation of the arXiv API query interface (search_query, start, max_results, sortBy parameters; Atom 1.0 responses).",
+    "reason": "Technical documentation of the arXiv query interface (info.arxiv.org/help/api/user-manual.html)."
+   }
+  ]
+ },
+ {
+  "task_id": "T164",
+  "section": "3. Data and Method - 3.4 Quantities and statistical analysis",
+  "candidates": [
+   {
+    "title": "The Logic of Inductive Inference",
+    "authors": [],
+    "year": 1935,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fisher exact test reference."
+   }
+  ]
+ },
+ {
+  "task_id": "T166",
+  "section": "3. Data and Method - 3.4 Quantities and statistical analysis",
+  "candidates": [
+   {
+    "title": "The estimation and significance of the logarithm of a ratio of frequencies",
+    "authors": [
+     "J. B. S. Haldane"
+    ],
+    "year": 1956,
+    "doi": "10.1111/j.1469-1809.1955.tb01285.x",
+    "arxiv_id": "",
+    "summary": "Haldane's note on estimating the log of a ratio of frequencies, the standard reference for continuity-corrected log odds ratios in 2x2 tables (Ann Hum Genet 20:309-311).",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T173",
+  "section": "3. Data and Method - 3.4 Quantities and statistical analysis",
+  "candidates": [
+   {
+    "title": "Bootstrap Methods: Another Look at the Jackknife",
+    "authors": [
+     "Bradley Efron"
+    ],
+    "year": 1979,
+    "doi": "10.1214/aos/1176344552",
+    "arxiv_id": "",
+    "summary": "Introduces the bootstrap, a general resampling procedure for estimating the sampling distribution of statistics, and shows the jackknife as a linear approximation to it.",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T180",
+  "section": "3. Data and Method - 3.5 Checks on the coding",
+  "candidates": [
+   {
+    "title": "High agreement but low kappa: II. Resolving the paradoxes",
+    "authors": [],
+    "year": 1990,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T181",
+  "section": "3. Data and Method - 3.5 Checks on the coding",
+  "candidates": [
+   {
+    "title": "The Measurement of Observer Agreement for Categorical Data",
+    "authors": [],
+    "year": 1977,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Kappa interpretation."
+   }
+  ]
+ },
+ {
+  "task_id": "T185",
+  "section": "3. Data and Method - 3.5 Checks on the coding",
+  "candidates": [
+   {
+    "title": "Using Large Language Models for Qualitative Analysis can Introduce Serious Bias",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T186",
+  "section": "3. Data and Method - 3.5 Checks on the coding",
+  "candidates": [
+   {
+    "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+    "authors": [],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T190",
+  "section": "4. Results - 4.1 What the target for physical AI lacks and adds, and which differences survive the checks",
+  "candidates": [
+   {
+    "title": "The global landscape of AI ethics guidelines",
+    "authors": [],
+    "year": 2019,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Canonical synthesis of AI ethics guidelines."
+   }
+  ]
+ },
+ {
+  "task_id": "T194",
+  "section": "4. Results - 4.2 What benchmarks measure",
+  "candidates": [
+   {
+    "title": "SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T206",
+  "section": "4. Results - 4.5 Reliability and robustness",
+  "candidates": [
+   {
+    "title": "The Logic of Inductive Inference",
+    "authors": [],
+    "year": 1935,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fisher exact test reference."
+   }
+  ]
+ },
+ {
+  "task_id": "T207",
+  "section": "4. Results - 4.5 Reliability and robustness",
+  "candidates": [
+   {
+    "title": "Using Large Language Models for Qualitative Analysis can Introduce Serious Bias",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T215",
+  "section": "6. Limitations - 6. Limitations (about 0.5 page, paragraphs, no further subsections)",
+  "candidates": [
+   {
+    "title": "Using Large Language Models for Qualitative Analysis can Introduce Serious Bias",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T217",
+  "section": "Appendix - A. The codebook: 128 principles in 16 families",
+  "candidates": [
+   {
+    "title": "The global landscape of AI ethics guidelines",
+    "authors": [],
+    "year": 2019,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Canonical synthesis of AI ethics guidelines."
+   }
+  ]
+ },
+ {
+  "task_id": "T218",
+  "section": "Appendix - B. Corpus composition and data quality",
+  "candidates": [
+   {
+    "title": "On the resemblance and containment of documents",
+    "authors": [],
+    "year": 1997,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "MinHash near-duplicate removal."
+   }
+  ]
+ },
+ {
+  "task_id": "T231",
+  "section": "Appendix - E. Agreement tables",
+  "candidates": [
+   {
+    "title": "The Measurement of Observer Agreement for Categorical Data",
+    "authors": [],
+    "year": 1977,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Kappa interpretation."
+   }
+  ]
+ },
+ {
+  "task_id": "T244",
+  "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+  "candidates": [
+   {
+    "title": "SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T253",
+  "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+  "candidates": [
+   {
+    "title": "AGENTSAFE: Benchmarking the Safety of Embodied Agents on Hazardous Instructions",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T263",
+  "section": "Appendix - I. Sensitivity analyses of the embodiment contrast",
+  "candidates": [
+   {
+    "title": "The Logic of Inductive Inference",
+    "authors": [],
+    "year": 1935,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Fisher exact test reference."
+   }
+  ]
+ },
+ {
+  "task_id": "T264",
+  "section": "Appendix - I. Sensitivity analyses of the embodiment contrast",
+  "candidates": [
+   {
+    "title": "The estimation and significance of the logarithm of a ratio of frequencies",
+    "authors": [
+     "J. B. S. Haldane"
+    ],
+    "year": 1956,
+    "doi": "10.1111/j.1469-1809.1955.tb01285.x",
+    "arxiv_id": "",
+    "summary": "Haldane's note on estimating the log of a ratio of frequencies, the standard reference for continuity-corrected log odds ratios in 2x2 tables (Ann Hum Genet 20:309-311).",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T279",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Comparing partitions",
+    "authors": [],
+    "year": 1985,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Named paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T286",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data (General Data Protection Regulation)",
+    "authors": [],
+    "year": 2016,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "EU regulation on protection of natural persons with regard to processing of personal data, OJ L 119, 4.5.2016, pp. 1-88.",
+    "reason": "Named regulation."
+   }
+  ]
+ },
+ {
+  "task_id": "T290",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Robots and robotic devices. Safety requirements for industrial robots",
+    "authors": [],
+    "year": 2011,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "ISO 10218."
+   }
+  ]
+ }
+]

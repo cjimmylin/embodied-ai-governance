@@ -1,0 +1,1099 @@
+[
+ {
+  "task_id": "T004",
+  "section": "Introduction",
+  "candidates": [
+   {
+    "title": "Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?",
+    "authors": [
+     "Richard Ren",
+     "Steven Basart",
+     "Dan Hendrycks"
+    ],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2407.21792",
+    "summary": "Many AI safety benchmarks correlate highly with upstream model capabilities, so capability gains can be presented as safety progress ('safetywashing'). Authors recommend benchmarks that measure safety properties separable from capabilities.",
+    "reason": "Safety benchmarks can track capability rather than safety"
+   },
+   {
+    "title": "AI and the Everything in the Whole Wide World Benchmark",
+    "authors": [
+     "Inioluwa Deborah Raji",
+     "Emily M. Bender",
+     "Amandalynne Paullada",
+     "Emily Denton",
+     "Alex Hanna"
+    ],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "2111.15366",
+    "summary": "Critiques the treatment of a few influential benchmarks as general measures of AI progress, examining how they are designed, constructed and used, and their limits as 'general' measures.",
+    "reason": "Macro-level critique of benchmark framing"
+   },
+   {
+    "title": "The Benchmark Lottery",
+    "authors": [
+     "Mostafa Dehghani",
+     "Yi Tay",
+     "Alexey A. Gritsenko",
+     "Zhe Zhao",
+     "Neil Houlsby",
+     "Fernando Diaz",
+     "Donald Metzler",
+     "Oriol Vinyals"
+    ],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "2107.07002",
+    "summary": "Shows that algorithm rankings shift noticeably depending on which benchmark tasks are chosen, discussing task selection bias, community bias and the fragility of current evaluation practice.",
+    "reason": "Benchmarks shape what a field optimizes"
+   },
+   {
+    "title": "Reduced, Reused and Recycled: The Life of a Dataset in Machine Learning Research",
+    "authors": [
+     "Bernard Koch",
+     "Emily Denton",
+     "Alex Hanna",
+     "Jacob G. Foster"
+    ],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "2112.01716",
+    "summary": "Studies dataset usage in Papers With Code 2015-2020 and finds increasing concentration on fewer datasets within task communities and on datasets from a few elite institutions.",
+    "reason": "Benchmark concentration"
+   },
+   {
+    "title": "Sociotechnical Safety Evaluation of Generative AI Systems",
+    "authors": [
+     "Laura Weidinger"
+    ],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2310.11986",
+    "summary": "Proposes a three-layer framework (capability, human interaction, systemic impact) for safety evaluation of generative AI and a repository of existing evaluations revealing three evaluation gaps.",
+    "reason": "Evaluation gaps in safety evaluation"
+   }
+  ]
+ },
+ {
+  "task_id": "T007",
+  "section": "Related Work: 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "IS-Bench: Evaluating Interactive Safety of VLM-Driven Embodied Agents in Daily Household Tasks",
+    "authors": [
+     "Xiaoya Lu",
+     "Zeren Chen"
+    ],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2506.16402",
+    "summary": "Multimodal benchmark of 161 household scenarios with 388 safety risks in a simulator, using process-oriented checks of risk mitigation; tested models complete tasks safely under 40% of the time.",
+    "reason": "Embodied safety benchmark"
+   },
+   {
+    "title": "SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   },
+   {
+    "title": "Agent-SafetyBench: Evaluating the Safety of LLM Agents",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   },
+   {
+    "title": "AGENTSAFE: Benchmarking the Safety of Embodied Agents on Hazardous Instructions",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   },
+   {
+    "title": "HazardArena: Evaluating Semantic Safety in Vision-Language-Action Models",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   },
+   {
+    "title": "SafeMind: Benchmarking and Mitigating Safety Risks in Embodied LLM Agents",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T018",
+  "section": "Related Work: 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "Reduced, Reused and Recycled: The Life of a Dataset in Machine Learning Research",
+    "authors": [
+     "Bernard Koch",
+     "Emily Denton",
+     "Alex Hanna",
+     "Jacob G. Foster"
+    ],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "2112.01716",
+    "summary": "Studies dataset usage in Papers With Code 2015-2020 and finds increasing concentration on fewer datasets within task communities and on datasets from a few elite institutions.",
+    "reason": "Benchmark concentration"
+   },
+   {
+    "title": "AI and the Everything in the Whole Wide World Benchmark",
+    "authors": [
+     "Inioluwa Deborah Raji",
+     "Emily M. Bender",
+     "Amandalynne Paullada",
+     "Emily Denton",
+     "Alex Hanna"
+    ],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "2111.15366",
+    "summary": "Critiques the treatment of a few influential benchmarks as general measures of AI progress, examining how they are designed, constructed and used, and their limits as 'general' measures.",
+    "reason": "Macro-level critique of benchmark framing"
+   },
+   {
+    "title": "The Benchmark Lottery",
+    "authors": [
+     "Mostafa Dehghani",
+     "Yi Tay",
+     "Alexey A. Gritsenko",
+     "Zhe Zhao",
+     "Neil Houlsby",
+     "Fernando Diaz",
+     "Donald Metzler",
+     "Oriol Vinyals"
+    ],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "2107.07002",
+    "summary": "Shows that algorithm rankings shift noticeably depending on which benchmark tasks are chosen, discussing task selection bias, community bias and the fragility of current evaluation practice.",
+    "reason": "Benchmarks shape what a field optimizes"
+   },
+   {
+    "title": "Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?",
+    "authors": [
+     "Richard Ren",
+     "Steven Basart",
+     "Dan Hendrycks"
+    ],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2407.21792",
+    "summary": "Many AI safety benchmarks correlate highly with upstream model capabilities, so capability gains can be presented as safety progress ('safetywashing'). Authors recommend benchmarks that measure safety properties separable from capabilities.",
+    "reason": "Safety benchmarks can track capability rather than safety"
+   }
+  ]
+ },
+ {
+  "task_id": "T036",
+  "section": "Related Work: 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Using Imperfect Surrogates for Downstream Inference: Design-based Supervised Learning for Social Science Applications of Large Language Models",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   },
+   {
+    "title": "Large Language Model Hacking: Quantifying the Hidden Risks of Using LLMs for Text Annotation",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   },
+   {
+    "title": "Automated Annotation with Generative AI Requires Validation",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   },
+   {
+    "title": "Large Language Models: An Applied Econometric Framework",
+    "authors": [
+     "Jens Ludwig",
+     "Sendhil Mullainathan",
+     "Ashesh Rambachan"
+    ],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2412.07031",
+    "summary": "Argues a small human-labeled validation sample can be used to estimate and correct LLM label error in downstream regressions.",
+    "reason": "Validation and downstream inference with LLM labels"
+   },
+   {
+    "title": "What is a protest anyway? Codebook conceptualization is still a first-order concern in LLM-era classification",
+    "authors": [
+     "Andrew Halterman",
+     "Katherine A. Keith"
+    ],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2510.03541",
+    "summary": "Shows conceptualization errors from incomplete codebooks bias downstream estimates even after post-hoc corrections such as PPI or DSL.",
+    "reason": "LLM coding validity"
+   },
+   {
+    "title": "Measurement Error in Nonlinear Models: A Modern Perspective",
+    "authors": [
+     "Raymond J. Carroll",
+     "David Ruppert",
+     "Leonard A. Stefanski",
+     "Ciprian M. Crainiceanu"
+    ],
+    "year": 2006,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Book (2nd ed., Chapman & Hall) covering regression calibration, SIMEX, instrumental variables and other methods for measurement error in nonlinear models.",
+    "reason": "Carroll et al."
+   }
+  ]
+ },
+ {
+  "task_id": "T041",
+  "section": "Related Work: 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Using Imperfect Surrogates for Downstream Inference: Design-based Supervised Learning for Social Science Applications of Large Language Models",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   },
+   {
+    "title": "Large Language Models: An Applied Econometric Framework",
+    "authors": [
+     "Jens Ludwig",
+     "Sendhil Mullainathan",
+     "Ashesh Rambachan"
+    ],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2412.07031",
+    "summary": "Argues a small human-labeled validation sample can be used to estimate and correct LLM label error in downstream regressions.",
+    "reason": "Validation and downstream inference with LLM labels"
+   },
+   {
+    "title": "What is a protest anyway? Codebook conceptualization is still a first-order concern in LLM-era classification",
+    "authors": [
+     "Andrew Halterman",
+     "Katherine A. Keith"
+    ],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2510.03541",
+    "summary": "Shows conceptualization errors from incomplete codebooks bias downstream estimates even after post-hoc corrections such as PPI or DSL.",
+    "reason": "LLM coding validity"
+   },
+   {
+    "title": "Large Language Model Hacking: Quantifying the Hidden Risks of Using LLMs for Text Annotation",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T047",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "Deliberative Alignment: Reasoning Enables Safer Language Models",
+    "authors": [
+     "Melody Y. Guan"
+    ],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2412.16339",
+    "summary": "Trains models to recall and reason over written safety specifications before answering, improving policy adherence and jailbreak robustness with fewer overrefusals.",
+    "reason": "Guan et al."
+   }
+  ]
+ },
+ {
+  "task_id": "T061",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "A Roadmap to Pluralistic Alignment",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T069",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "EARBench: Towards Evaluating Physical Risk Awareness for Task Planning of Foundation Model-based Embodied AI Agents",
+    "authors": [
+     "Zihao Zhu",
+     "Bingzhe Wu",
+     "Zhengyou Zhang",
+     "Lei Han",
+     "Qingshan Liu",
+     "Baoyuan Wu"
+    ],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2408.04449",
+    "summary": "Automated framework assessing physical risk awareness of foundation-model planners for embodied agents; all evaluated models show high task risk rates (mean 95.75%).",
+    "reason": "Primary paper for EARBench"
+   }
+  ]
+ },
+ {
+  "task_id": "T074",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "SafeVLA: Towards Safety Alignment of Vision-Language-Action Model via Constrained Learning",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T077",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "HazardArena: Evaluating Semantic Safety in Vision-Language-Action Models",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T080",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "SafeMind: Benchmarking and Mitigating Safety Risks in Embodied LLM Agents",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T090",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "Advancing Embodied Agent Security: From Safety Benchmarks to Input Moderation",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T111",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "The uselessness of AI ethics",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T121",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Deliberative Alignment: Reasoning Enables Safer Language Models",
+    "authors": [
+     "Melody Y. Guan"
+    ],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2412.16339",
+    "summary": "Trains models to recall and reason over written safety specifications before answering, improving policy adherence and jailbreak robustness with fewer overrefusals.",
+    "reason": "Guan et al."
+   }
+  ]
+ },
+ {
+  "task_id": "T122",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Claude's Constitution",
+    "authors": [
+     "Anthropic"
+    ],
+    "year": 2026,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Anthropic's published description of its intentions for Claude's values and behavior, used in training Claude models.",
+    "reason": "Published model constitution"
+   },
+   {
+    "title": "Model Spec",
+    "authors": [
+     "OpenAI"
+    ],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "OpenAI's public, regularly updated document specifying intended model behavior, used with deliberative alignment.",
+    "reason": "Published model specification"
+   }
+  ]
+ },
+ {
+  "task_id": "T124",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "A Roadmap to Pluralistic Alignment",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T127",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "The PRISM Alignment Dataset: What Participatory, Representative and Individualised Human Feedback Reveals About the Subjective and Multicultural Alignment of Large Language Models",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T136",
+  "section": "2. Related Work - 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Large Language Model Hacking: Quantifying the Hidden Risks of Using LLMs for Text Annotation",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T141",
+  "section": "2. Related Work - 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Measurement Error in Nonlinear Models: A Modern Perspective",
+    "authors": [
+     "Raymond J. Carroll",
+     "David Ruppert",
+     "Leonard A. Stefanski",
+     "Ciprian M. Crainiceanu"
+    ],
+    "year": 2006,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Book (2nd ed., Chapman & Hall) covering regression calibration, SIMEX, instrumental variables and other methods for measurement error in nonlinear models.",
+    "reason": "Carroll et al."
+   }
+  ]
+ },
+ {
+  "task_id": "T146",
+  "section": "2. Related Work - 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "What is a protest anyway? Codebook conceptualization is still a first-order concern in LLM-era classification",
+    "authors": [
+     "Andrew Halterman",
+     "Katherine A. Keith"
+    ],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2510.03541",
+    "summary": "Shows conceptualization errors from incomplete codebooks bias downstream estimates even after post-hoc corrections such as PPI or DSL.",
+    "reason": "LLM coding validity"
+   },
+   {
+    "title": "Large Language Models: An Applied Econometric Framework",
+    "authors": [
+     "Jens Ludwig",
+     "Sendhil Mullainathan",
+     "Ashesh Rambachan"
+    ],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2412.07031",
+    "summary": "Argues a small human-labeled validation sample can be used to estimate and correct LLM label error in downstream regressions.",
+    "reason": "Validation and downstream inference with LLM labels"
+   },
+   {
+    "title": "LLM-Assisted Content Analysis: Using Large Language Models to Support Deductive Coding",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   },
+   {
+    "title": "Automated Annotation with Generative AI Requires Validation",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T158",
+  "section": "3. Data and Method - 3.3 The benchmark audit",
+  "candidates": [
+   {
+    "title": "Measuring nominal scale agreement among many raters",
+    "authors": [
+     "Joseph L. Fleiss"
+    ],
+    "year": 1971,
+    "doi": "10.1037/h0031619",
+    "arxiv_id": "",
+    "summary": "Generalizes the kappa agreement statistic to the case of many raters assigning subjects to nominal categories (Psychological Bulletin 76(5):378-382).",
+    "reason": "Fleiss kappa"
+   }
+  ]
+ },
+ {
+  "task_id": "T159",
+  "section": "3. Data and Method - 3.3 The benchmark audit",
+  "candidates": [
+   {
+    "title": "A Coefficient of Agreement for Nominal Scales",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T165",
+  "section": "3. Data and Method - 3.4 Quantities and statistical analysis",
+  "candidates": [
+   {
+    "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T167",
+  "section": "3. Data and Method - 3.4 Quantities and statistical analysis",
+  "candidates": [
+   {
+    "title": "The Regression Analysis of Binary Sequences",
+    "authors": [
+     "D. R. Cox"
+    ],
+    "year": 1958,
+    "doi": "10.1111/j.2517-6161.1958.tb00292.x",
+    "arxiv_id": "",
+    "summary": "Concerns regression of a 0/1 sequence outcome on independent variables, the foundational paper on logistic regression (JRSS B 20(2)).",
+    "reason": "Cox logistic regression"
+   }
+  ]
+ },
+ {
+  "task_id": "T170",
+  "section": "3. Data and Method - 3.4 Quantities and statistical analysis",
+  "candidates": [
+   {
+    "title": "Relaxing the rule of ten events per variable in logistic and Cox regression",
+    "authors": [
+     "Eric Vittinghoff",
+     "Charles E. McCulloch"
+    ],
+    "year": 2007,
+    "doi": "10.1093/aje/kwk052",
+    "arxiv_id": "",
+    "summary": "Simulation study finding coverage and bias acceptable with fewer than 10 events per variable in many circumstances, so the rule can be relaxed.",
+    "reason": "Events-per-variable"
+   }
+  ]
+ },
+ {
+  "task_id": "T175",
+  "section": "3. Data and Method - 3.4 Quantities and statistical analysis",
+  "candidates": [
+   {
+    "title": "Fightin' Words: Lexical Feature Selection and Evaluation for Identifying the Content of Political Conflict",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T176",
+  "section": "3. Data and Method - 3.5 Checks on the coding",
+  "candidates": [
+   {
+    "title": "A Coefficient of Agreement for Nominal Scales",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T182",
+  "section": "3. Data and Method - 3.5 Checks on the coding",
+  "candidates": [
+   {
+    "title": "Answering the Call for a Standard Reliability Measure for Coding Data",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T183",
+  "section": "3. Data and Method - 3.5 Checks on the coding",
+  "candidates": [
+   {
+    "title": "Measuring nominal scale agreement among many raters",
+    "authors": [
+     "Joseph L. Fleiss"
+    ],
+    "year": 1971,
+    "doi": "10.1037/h0031619",
+    "arxiv_id": "",
+    "summary": "Generalizes the kappa agreement statistic to the case of many raters assigning subjects to nominal categories (Psychological Bulletin 76(5):378-382).",
+    "reason": "Fleiss kappa"
+   }
+  ]
+ },
+ {
+  "task_id": "T188",
+  "section": "4. Results - 4.1 What the target for physical AI lacks and adds, and which differences survive the checks",
+  "candidates": [
+   {
+    "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T196",
+  "section": "4. Results - 4.3 Whose values a pooled target encodes",
+  "candidates": [
+   {
+    "title": "A Roadmap to Pluralistic Alignment",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T201",
+  "section": "4. Results - 4.4 A soft and contested target",
+  "candidates": [
+   {
+    "title": "A Coefficient of Agreement for Nominal Scales",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T204",
+  "section": "4. Results - 4.5 Reliability and robustness",
+  "candidates": [
+   {
+    "title": "Measurement Error in Nonlinear Models: A Modern Perspective",
+    "authors": [
+     "Raymond J. Carroll",
+     "David Ruppert",
+     "Leonard A. Stefanski",
+     "Ciprian M. Crainiceanu"
+    ],
+    "year": 2006,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Book (2nd ed., Chapman & Hall) covering regression calibration, SIMEX, instrumental variables and other methods for measurement error in nonlinear models.",
+    "reason": "Carroll et al."
+   }
+  ]
+ },
+ {
+  "task_id": "T213",
+  "section": "5. Implications for Specifying and Evaluating Physical AI - 5.2 For model specifications and pluralistic alignment of embodied systems",
+  "candidates": [
+   {
+    "title": "A Roadmap to Pluralistic Alignment",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T228",
+  "section": "Appendix - E. Agreement tables",
+  "candidates": [
+   {
+    "title": "A Coefficient of Agreement for Nominal Scales",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T233",
+  "section": "Appendix - F. Criterion check against published human coding",
+  "candidates": [
+   {
+    "title": "A Coefficient of Agreement for Nominal Scales",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T238",
+  "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+  "candidates": [
+   {
+    "title": "Measuring nominal scale agreement among many raters",
+    "authors": [
+     "Joseph L. Fleiss"
+    ],
+    "year": 1971,
+    "doi": "10.1037/h0031619",
+    "arxiv_id": "",
+    "summary": "Generalizes the kappa agreement statistic to the case of many raters assigning subjects to nominal categories (Psychological Bulletin 76(5):378-382).",
+    "reason": "Fleiss kappa"
+   }
+  ]
+ },
+ {
+  "task_id": "T239",
+  "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+  "candidates": [
+   {
+    "title": "A Coefficient of Agreement for Nominal Scales",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T246",
+  "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+  "candidates": [
+   {
+    "title": "EARBench: Towards Evaluating Physical Risk Awareness for Task Planning of Foundation Model-based Embodied AI Agents",
+    "authors": [
+     "Zihao Zhu",
+     "Bingzhe Wu",
+     "Zhengyou Zhang",
+     "Lei Han",
+     "Qingshan Liu",
+     "Baoyuan Wu"
+    ],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2408.04449",
+    "summary": "Automated framework assessing physical risk awareness of foundation-model planners for embodied agents; all evaluated models show high task risk rates (mean 95.75%).",
+    "reason": "Primary paper for EARBench"
+   }
+  ]
+ },
+ {
+  "task_id": "T254",
+  "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+  "candidates": [
+   {
+    "title": "SafeVLA: Towards Safety Alignment of Vision-Language-Action Model via Constrained Learning",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T260",
+  "section": "Appendix - I. Sensitivity analyses of the embodiment contrast",
+  "candidates": [
+   {
+    "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T265",
+  "section": "Appendix - J. Reliability of the mode labels and of the conflict classification",
+  "candidates": [
+   {
+    "title": "A Coefficient of Agreement for Nominal Scales",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T267",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Fightin' Words: Lexical Feature Selection and Evaluation for Identifying the Content of Political Conflict",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T274",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "A new method for non‐parametric multivariate analysis of variance",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T277",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Learning the parts of objects by non-negative matrix factorization",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T280",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Silhouettes: A graphical aid to the interpretation and validation of cluster analysis",
+    "authors": [],
+    "year": null,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "already verified library paper"
+   }
+  ]
+ },
+ {
+  "task_id": "T284",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "The Regression Analysis of Binary Sequences",
+    "authors": [
+     "D. R. Cox"
+    ],
+    "year": 1958,
+    "doi": "10.1111/j.2517-6161.1958.tb00292.x",
+    "arxiv_id": "",
+    "summary": "Concerns regression of a 0/1 sequence outcome on independent variables, the foundational paper on logistic regression (JRSS B 20(2)).",
+    "reason": "Cox logistic regression"
+   }
+  ]
+ },
+ {
+  "task_id": "T285",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Regulation (EU) 2024/1689 of the European Parliament and of the Council laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)",
+    "authors": [
+     "European Parliament",
+     "Council of the EU"
+    ],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "EU regulation of 13 June 2024 laying down harmonised rules on AI, published in the Official Journal 12 July 2024.",
+    "reason": "eu2024aiact"
+   }
+  ]
+ },
+ {
+  "task_id": "T289",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "UN Regulation No. 157 - Uniform provisions concerning the approval of vehicles with regard to Automated Lane Keeping Systems",
+    "authors": [
+     "UNECE"
+    ],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "UNECE regulation setting type-approval rules for SAE Level 3 Automated Lane Keeping Systems; adopted June 2020, in force January 2021.",
+    "reason": "unece2021r157"
+   }
+  ]
+ },
+ {
+  "task_id": "T296",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Rome Call for AI Ethics",
+    "authors": [
+     "Pontifical Academy for Life"
+    ],
+    "year": 2020,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Document of shared commitments signed 28 Feb 2020 by the Pontifical Academy for Life, Microsoft, IBM, FAO and the Italian government, setting six principles for AI.",
+    "reason": "romecall2020"
+   }
+  ]
+ }
+]

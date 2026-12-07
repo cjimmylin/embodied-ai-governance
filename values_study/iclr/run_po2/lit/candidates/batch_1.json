@@ -1,0 +1,1089 @@
+[
+ {
+  "task_id": "T003",
+  "section": "Introduction",
+  "candidates": [
+   {
+    "title": "The global landscape of AI ethics guidelines",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "Principled Artificial Intelligence: Mapping Consensus in Ethical and Rights-Based Approaches to Principles for AI",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "The Ethics of AI Ethics: An Evaluation of Guidelines",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "A Unified Framework of Five Principles for AI in Society",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "Principles alone cannot guarantee ethical AI",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T016",
+  "section": "Related Work: 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?",
+    "authors": [
+     "Richard Ren",
+     "Dan Hendrycks"
+    ],
+    "year": 2024,
+    "doi": "10.52202/079017-2190",
+    "arxiv_id": "2407.21792",
+    "summary": "Meta-analysis of AI safety benchmarks on dozens of language models finds many correlate highly with upstream capabilities, so capability gains can be misrepresented as safety progress.",
+    "reason": "Audit of what safety benchmarks measure."
+   },
+   {
+    "title": "Bench-2-CoP: Can We Trust Benchmarking for EU AI Compliance?",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2508.05464",
+    "summary": "Maps 194,955 benchmark questions to the EU AI Act taxonomy of capabilities and propensities; loss-of-control capabilities get zero coverage.",
+    "reason": "Compares benchmarks with regulatory requirements."
+   },
+   {
+    "title": "AIR-Bench 2024: A Safety Benchmark Based on Risk Categories from Regulations and Policies",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2407.17436",
+    "summary": "Maps HEx-PHI, HarmBench and SALAD-Bench to 45 risk categories derived from regulations and policies and finds significant coverage gaps.",
+    "reason": "Compares benchmarks with a regulation-derived risk list."
+   },
+   {
+    "title": "Measuring what Matters: Construct Validity in Large Language Model Benchmarks",
+    "authors": [
+     "Andrew M. Bean"
+    ],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2511.04703",
+    "summary": "Systematic review by 29 expert reviewers of 445 LLM benchmarks finds recurring construct validity problems in phenomena, tasks and metrics, with eight recommendations.",
+    "reason": "Construct validity audit of benchmarks."
+   },
+   {
+    "title": "AI and the Everything in the Whole Wide World Benchmark",
+    "authors": [
+     "Inioluwa Deborah Raji",
+     "Emily M. Bender",
+     "Amandalynne Paullada",
+     "Emily Denton",
+     "Alex Hanna"
+    ],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "2111.15366",
+    "summary": "Position paper arguing that general benchmarks such as GLUE and ImageNet are finite and contextual and so suffer construct validity problems.",
+    "reason": "Critique of benchmark construct validity."
+   },
+   {
+    "title": "Are We Learning Yet? A Meta Review of Evaluation Failures Across Machine Learning",
+    "authors": [
+     "Thomas Liao",
+     "Rohan Taori",
+     "Deborah Raji",
+     "Ludwig Schmidt"
+    ],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Reviews 107 survey papers across ML subfields and builds a taxonomy of internal and external validity failures in benchmarking.",
+    "reason": "Meta review of evaluation failures."
+   },
+   {
+    "title": "Measurement and Fairness",
+    "authors": [
+     "Abigail Z. Jacobs",
+     "Hanna Wallach"
+    ],
+    "year": 2021,
+    "doi": "10.1145/3442188.3445901",
+    "arxiv_id": "1912.05511",
+    "summary": "Proposes measurement modeling from the quantitative social sciences to analyze fairness, arguing that harms often stem from mismatches between constructs and their operationalization.",
+    "reason": "Primary paper for Jacobs (Measurement and Fairness)."
+   }
+  ]
+ },
+ {
+  "task_id": "T017",
+  "section": "Related Work: 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "AI and the Everything in the Whole Wide World Benchmark",
+    "authors": [
+     "Inioluwa Deborah Raji",
+     "Emily M. Bender",
+     "Amandalynne Paullada",
+     "Emily Denton",
+     "Alex Hanna"
+    ],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "2111.15366",
+    "summary": "Position paper arguing that general benchmarks such as GLUE and ImageNet are finite and contextual and so suffer construct validity problems.",
+    "reason": "Critique of benchmark construct validity."
+   },
+   {
+    "title": "Measuring what Matters: Construct Validity in Large Language Model Benchmarks",
+    "authors": [
+     "Andrew M. Bean"
+    ],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2511.04703",
+    "summary": "Systematic review by 29 expert reviewers of 445 LLM benchmarks finds recurring construct validity problems in phenomena, tasks and metrics, with eight recommendations.",
+    "reason": "Construct validity audit of benchmarks."
+   },
+   {
+    "title": "Measurement and Fairness",
+    "authors": [
+     "Abigail Z. Jacobs",
+     "Hanna Wallach"
+    ],
+    "year": 2021,
+    "doi": "10.1145/3442188.3445901",
+    "arxiv_id": "1912.05511",
+    "summary": "Proposes measurement modeling from the quantitative social sciences to analyze fairness, arguing that harms often stem from mismatches between constructs and their operationalization.",
+    "reason": "Primary paper for Jacobs (Measurement and Fairness)."
+   }
+  ]
+ },
+ {
+  "task_id": "T025",
+  "section": "Related Work: 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "Are We Learning Yet? A Meta Review of Evaluation Failures Across Machine Learning",
+    "authors": [
+     "Thomas Liao",
+     "Rohan Taori",
+     "Deborah Raji",
+     "Ludwig Schmidt"
+    ],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Reviews 107 survey papers across ML subfields and builds a taxonomy of internal and external validity failures in benchmarking.",
+    "reason": "Meta review of evaluation failures."
+   },
+   {
+    "title": "AI and the Everything in the Whole Wide World Benchmark",
+    "authors": [
+     "Inioluwa Deborah Raji",
+     "Emily M. Bender",
+     "Amandalynne Paullada",
+     "Emily Denton",
+     "Alex Hanna"
+    ],
+    "year": 2021,
+    "doi": "",
+    "arxiv_id": "2111.15366",
+    "summary": "Position paper arguing that general benchmarks such as GLUE and ImageNet are finite and contextual and so suffer construct validity problems.",
+    "reason": "Critique of benchmark construct validity."
+   }
+  ]
+ },
+ {
+  "task_id": "T028",
+  "section": "Related Work: 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Gemini Robotics: Bringing AI into the Physical World",
+    "authors": [
+     "Gemini Robotics Team"
+    ],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2503.20020",
+    "summary": "Technical report presenting Gemini Robotics, a vision-language-action model, and Gemini Robotics-ER; also releases a dataset for evaluating semantic safety in embodied AI.",
+    "reason": "Robot foundation model report stating safety approach."
+   },
+   {
+    "title": "Collective Constitutional AI: Aligning a Language Model with Public Input",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "Constitutional AI: Harmlessness from AI Feedback",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "Generating Robot Constitutions & Benchmarks for Semantic Safety",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "A Roadmap to Pluralistic Alignment",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "Social Choice Should Guide AI Alignment in Dealing with Diverse Human Feedback",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "Whose Opinions Do Language Models Reflect?",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "The PRISM Alignment Dataset: What Participatory, Representative and Individualised Human Feedback Reveals About the Subjective and Multicultural Alignment of Large Language Models",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "Artificial Intelligence, Values, and Alignment",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "The uselessness of AI ethics",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "Mapping AI ethics: a meso-scale analysis of its charters and manifestos",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T035",
+  "section": "Related Work: 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Estimating prevalence from the results of a screening test",
+    "authors": [
+     "Walter J. Rogan",
+     "Beth Gladen"
+    ],
+    "year": 1978,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Shows that the frequency of positive tests is a biased estimate of prevalence and gives the necessary adjustment from sensitivity and specificity.",
+    "reason": "Classic prevalence correction for misclassification."
+   },
+   {
+    "title": "Benchmarking Debiasing Methods for LLM-based Parameter Estimates",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2506.09627",
+    "summary": "Compares methods for debiasing parameter estimates that use LLM annotations, asking when debiased LLM annotation beats a finite expert-only dataset.",
+    "reason": "LLM-era correction for annotation error."
+   },
+   {
+    "title": "Using Imperfect Surrogates for Downstream Inference: Design-based Supervised Learning for Social Science Applications of Large Language Models",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "Large Language Model Hacking: Quantifying the Hidden Risks of Using LLMs for Text Annotation",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T040",
+  "section": "Related Work: 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Towards Human-Level Text Coding with LLMs: The Case of Fatherhood Roles in Public Policy Documents",
+    "authors": [
+     "Lorenzo Lupo"
+    ],
+    "year": 2023,
+    "doi": "",
+    "arxiv_id": "2311.11844",
+    "summary": "Compares several LLMs with three human coders on coding Swedish public policy documents; with exhaustive codebooks and examples some models perform on par with humans.",
+    "reason": "LLM coding of policy documents against human coders."
+   },
+   {
+    "title": "LLM-Assisted Content Analysis: Using Large Language Models to Support Deductive Coding",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "Scalable Qualitative Coding with LLMs: Chain-of-Thought Reasoning Matches Human Performance in Some Hermeneutic Tasks",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   },
+   {
+    "title": "Automated Annotation with Generative AI Requires Validation",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T044",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "Collective Constitutional AI: Aligning a Language Model with Public Input",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T051",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "The Ethics of AI Ethics: An Evaluation of Guidelines",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T052",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T054",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "A Survey on Vision-Language-Action Models for Embodied AI",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T055",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "Foundation Models in Robotics: Applications, Challenges, and the Future",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T056",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "Embodied AI: Emerging Risks and Opportunities for Policy Action",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T057",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "Jailbreaking LLM-Controlled Robots",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T060",
+  "section": "1. Introduction - 1. Introduction (about 1.1 pages, no subsections)",
+  "candidates": [
+   {
+    "title": "Vision-Language-Action Safety: Threats, Challenges, Evaluations, and Mechanisms",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T076",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "LIBERO-Safety: A Comprehensive Benchmark for Physical and Semantic Safety in Vision-Language-Action Models",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T079",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "CAPSafe: A Benchmark for Contextual Action and Plan Safety Reasoning in Embodied Agents",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T084",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "Jailbreaking LLM-Controlled Robots",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T088",
+  "section": "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+  "candidates": [
+   {
+    "title": "Exploring the Adversarial Vulnerabilities of Vision-Language-Action Models in Robotics",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T096",
+  "section": "2. Related Work - 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "Measurement and Fairness",
+    "authors": [
+     "Abigail Z. Jacobs",
+     "Hanna Wallach"
+    ],
+    "year": 2021,
+    "doi": "10.1145/3442188.3445901",
+    "arxiv_id": "1912.05511",
+    "summary": "Proposes measurement modeling from the quantitative social sciences to analyze fairness, arguing that harms often stem from mismatches between constructs and their operationalization.",
+    "reason": "Primary paper for Jacobs (Measurement and Fairness)."
+   }
+  ]
+ },
+ {
+  "task_id": "T103",
+  "section": "2. Related Work - 2.2 Auditing what benchmarks measure",
+  "candidates": [
+   {
+    "title": "Bench-2-CoP: Can We Trust Benchmarking for EU AI Compliance?",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "arxiv_id": "2508.05464",
+    "summary": "Maps 194,955 benchmark questions to the EU AI Act taxonomy of capabilities and propensities; loss-of-control capabilities get zero coverage.",
+    "reason": "Compares benchmarks with regulatory requirements."
+   },
+   {
+    "title": "AIR-Bench 2024: A Safety Benchmark Based on Risk Categories from Regulations and Policies",
+    "authors": [],
+    "year": 2024,
+    "doi": "",
+    "arxiv_id": "2407.17436",
+    "summary": "Maps HEx-PHI, HarmBench and SALAD-Bench to 45 risk categories derived from regulations and policies and finds significant coverage gaps.",
+    "reason": "Compares benchmarks with a regulation-derived risk list."
+   }
+  ]
+ },
+ {
+  "task_id": "T106",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "The Ethics of AI Ethics: An Evaluation of Guidelines",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T107",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Worldwide AI ethics: A review of 200 guidelines and recommendations for AI governance",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T115",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Principles of robotics: regulating robots in the real world",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T119",
+  "section": "2. Related Work - 2.3 Where value targets come from: principle syntheses, model specifications and pluralistic alignment",
+  "candidates": [
+   {
+    "title": "Collective Constitutional AI: Aligning a Language Model with Public Input",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T143",
+  "section": "2. Related Work - 2.4 Language models as coders: validation and downstream inference",
+  "candidates": [
+   {
+    "title": "Scalable Qualitative Coding with LLMs: Chain-of-Thought Reasoning Matches Human Performance in Some Hermeneutic Tasks",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T152",
+  "section": "3. Data and Method - 3.2 Two-pass coding and the codebook",
+  "candidates": [
+   {
+    "title": "Concept Induction: Analyzing Unstructured Text with High-Level Concepts Using LLooM",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T153",
+  "section": "3. Data and Method - 3.2 Two-pass coding and the codebook",
+  "candidates": [
+   {
+    "title": "C-Pack: Packed Resources For General Chinese Embeddings",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T157",
+  "section": "3. Data and Method - 3.2 Two-pass coding and the codebook",
+  "candidates": []
+ },
+ {
+  "task_id": "T169",
+  "section": "3. Data and Method - 3.4 Quantities and statistical analysis",
+  "candidates": [
+   {
+    "title": "A simulation study of the number of events per variable in logistic regression analysis",
+    "authors": [
+     "Peter Peduzzi",
+     "John Concato",
+     "Elizabeth Kemper",
+     "Theodore R. Holford",
+     "Alvan R. Feinstein"
+    ],
+    "year": 1996,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Monte Carlo study of events per variable in logistic regression; low EPV can lead to major problems, and 10 EPV became a widely used guideline.",
+    "reason": "Primary EPV paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T172",
+  "section": "3. Data and Method - 3.4 Quantities and statistical analysis",
+  "candidates": [
+   {
+    "title": "Note on regression and inheritance in the case of two parents",
+    "authors": [
+     "Karl Pearson"
+    ],
+    "year": 1895,
+    "doi": "10.1098/rspl.1895.0041",
+    "arxiv_id": "",
+    "summary": "Proceedings of the Royal Society of London 58:240-242; the 1895 note in which Pearson's product-moment correlation is developed.",
+    "reason": "Original Pearson correlation reference."
+   }
+  ]
+ },
+ {
+  "task_id": "T174",
+  "section": "3. Data and Method - 3.4 Quantities and statistical analysis",
+  "candidates": [
+   {
+    "title": "An Introduction to the Bootstrap",
+    "authors": [
+     "Bradley Efron",
+     "Robert Tibshirani"
+    ],
+    "year": 1993,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Book published by Chapman & Hall (Monographs on Statistics and Applied Probability 57), ISBN 9780412042317.",
+    "reason": "Primary bootstrap reference."
+   }
+  ]
+ },
+ {
+  "task_id": "T187",
+  "section": "3. Data and Method - 3.5 Checks on the coding",
+  "candidates": [
+   {
+    "title": "An Introduction to the Bootstrap",
+    "authors": [
+     "Bradley Efron",
+     "Robert Tibshirani"
+    ],
+    "year": 1993,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Book published by Chapman & Hall (Monographs on Statistics and Applied Probability 57), ISBN 9780412042317.",
+    "reason": "Primary bootstrap reference."
+   }
+  ]
+ },
+ {
+  "task_id": "T193",
+  "section": "4. Results - 4.2 What benchmarks measure",
+  "candidates": [
+   {
+    "title": "An Introduction to the Bootstrap",
+    "authors": [
+     "Bradley Efron",
+     "Robert Tibshirani"
+    ],
+    "year": 1993,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Book published by Chapman & Hall (Monographs on Statistics and Applied Probability 57), ISBN 9780412042317.",
+    "reason": "Primary bootstrap reference."
+   }
+  ]
+ },
+ {
+  "task_id": "T202",
+  "section": "4. Results - 4.4 A soft and contested target",
+  "candidates": [
+   {
+    "title": "An Introduction to the Bootstrap",
+    "authors": [
+     "Bradley Efron",
+     "Robert Tibshirani"
+    ],
+    "year": 1993,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Book published by Chapman & Hall (Monographs on Statistics and Applied Probability 57), ISBN 9780412042317.",
+    "reason": "Primary bootstrap reference."
+   }
+  ]
+ },
+ {
+  "task_id": "T205",
+  "section": "4. Results - 4.5 Reliability and robustness",
+  "candidates": [
+   {
+    "title": "An Introduction to the Bootstrap",
+    "authors": [
+     "Bradley Efron",
+     "Robert Tibshirani"
+    ],
+    "year": 1993,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Book published by Chapman & Hall (Monographs on Statistics and Applied Probability 57), ISBN 9780412042317.",
+    "reason": "Primary bootstrap reference."
+   }
+  ]
+ },
+ {
+  "task_id": "T214",
+  "section": "5. Implications for Specifying and Evaluating Physical AI - 5.2 For model specifications and pluralistic alignment of embodied systems",
+  "candidates": [
+   {
+    "title": "Collective Constitutional AI: Aligning a Language Model with Public Input",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T223",
+  "section": "Appendix - C. Models, prompts and run settings",
+  "candidates": []
+ },
+ {
+  "task_id": "T224",
+  "section": "Appendix - D. Codebook induction and its history",
+  "candidates": [
+   {
+    "title": "C-Pack: Packed Resources For General Chinese Embeddings",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T226",
+  "section": "Appendix - D. Codebook induction and its history",
+  "candidates": [
+   {
+    "title": "Concept Induction: Analyzing Unstructured Text with High-Level Concepts Using LLooM",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T241",
+  "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+  "candidates": [
+   {
+    "title": "An Introduction to the Bootstrap",
+    "authors": [
+     "Bradley Efron",
+     "Robert Tibshirani"
+    ],
+    "year": 1993,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Book published by Chapman & Hall (Monographs on Statistics and Applied Probability 57), ISBN 9780412042317.",
+    "reason": "Primary bootstrap reference."
+   }
+  ]
+ },
+ {
+  "task_id": "T243",
+  "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+  "candidates": [
+   {
+    "title": "Note on regression and inheritance in the case of two parents",
+    "authors": [
+     "Karl Pearson"
+    ],
+    "year": 1895,
+    "doi": "10.1098/rspl.1895.0041",
+    "arxiv_id": "",
+    "summary": "Proceedings of the Royal Society of London 58:240-242; the 1895 note in which Pearson's product-moment correlation is developed.",
+    "reason": "Original Pearson correlation reference."
+   }
+  ]
+ },
+ {
+  "task_id": "T249",
+  "section": "Appendix - H. Benchmark audit: search, screening, coding, testability classes and full coverage tables",
+  "candidates": [
+   {
+    "title": "Jailbreaking LLM-Controlled Robots",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T258",
+  "section": "Appendix - I. Sensitivity analyses of the embodiment contrast",
+  "candidates": [
+   {
+    "title": "A simulation study of the number of events per variable in logistic regression analysis",
+    "authors": [
+     "Peter Peduzzi",
+     "John Concato",
+     "Elizabeth Kemper",
+     "Theodore R. Holford",
+     "Alvan R. Feinstein"
+    ],
+    "year": 1996,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Monte Carlo study of events per variable in logistic regression; low EPV can lead to major problems, and 10 EPV became a widely used guideline.",
+    "reason": "Primary EPV paper."
+   }
+  ]
+ },
+ {
+  "task_id": "T261",
+  "section": "Appendix - I. Sensitivity analyses of the embodiment contrast",
+  "candidates": [
+   {
+    "title": "An Introduction to the Bootstrap",
+    "authors": [
+     "Bradley Efron",
+     "Robert Tibshirani"
+    ],
+    "year": 1993,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Book published by Chapman & Hall (Monographs on Statistics and Applied Probability 57), ISBN 9780412042317.",
+    "reason": "Primary bootstrap reference."
+   }
+  ]
+ },
+ {
+  "task_id": "T266",
+  "section": "Appendix - J. Reliability of the mode labels and of the conflict classification",
+  "candidates": [
+   {
+    "title": "An Introduction to the Bootstrap",
+    "authors": [
+     "Bradley Efron",
+     "Robert Tibshirani"
+    ],
+    "year": 1993,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "Book published by Chapman & Hall (Monographs on Statistics and Applied Probability 57), ISBN 9780412042317.",
+    "reason": "Primary bootstrap reference."
+   }
+  ]
+ },
+ {
+  "task_id": "T268",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Rarefaction and extrapolation with Hill numbers: a framework for sampling and estimation in species diversity studies",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T272",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "An Ordination of the Upland Forest Communities of Southern Wisconsin",
+    "authors": [],
+    "year": 0,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "",
+    "reason": "Verified library paper fitting this task."
+   }
+  ]
+ },
+ {
+  "task_id": "T291",
+  "section": "Appendix - K. Supporting results: embodiment, voice, robustness",
+  "candidates": [
+   {
+    "title": "Robots and robotic devices. Guide to the ethical design and application of robots and robotic systems",
+    "authors": [
+     "British Standards Institution"
+    ],
+    "year": 2016,
+    "doi": "",
+    "arxiv_id": "",
+    "summary": "BSI guide to identifying potential ethical harm and guidelines on design and operation of robots through their lifecycle; ethical hazards include psychological, social and environmental ones.",
+    "reason": "BS 8611:2016 itself."
+   }
+  ]
+ }
+]

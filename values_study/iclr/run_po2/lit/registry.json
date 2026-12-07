@@ -11,7 +11,9 @@
     "year": 2019,
     "abstract": "[Summary from web search, not the published abstract] Content analysis of 84 documents found 11 overarching principles, with convergence on five (transparency, justice and fairness, non-maleficence, responsibility, privacy) but wide divergence in how they are read and applied. The corpus is geographically skewed: in the arXiv preprint, USA 20 (23.8%) and UK 14 (16.7%) together account for over a third of documents.",
     "citation_count": 6049,
-    "sections": [],
+    "sections": [
+      "Introduction"
+    ],
     "reason": "reference of the earlier report",
     "journal": "Nature Machine Intelligence",
     "volume": "1",
@@ -37,7 +39,9 @@
     "year": 2020,
     "abstract": "[Summary from web search, not the published abstract] Compared 36 prominent principles documents and found consensus around eight themes (privacy, accountability, safety and security, transparency and explainability, fairness and non-discrimination, human control of technology, professional responsibility, promotion of human values), with more recent documents covering all eight.",
     "citation_count": 661,
-    "sections": [],
+    "sections": [
+      "Introduction"
+    ],
     "reason": "reference of the earlier report",
     "journal": "SSRN Electronic Journal",
     "volume": null,
@@ -60,7 +64,9 @@
     "year": 2019,
     "abstract": "[Summary from web search, not the published abstract] Analysed several of the highest-profile principle sets and reduced them to the four bioethics principles (beneficence, non-maleficence, autonomy, justice) plus a new one, explicability.",
     "citation_count": 1409,
-    "sections": [],
+    "sections": [
+      "Introduction"
+    ],
     "reason": "reference of the earlier report",
     "journal": "Harvard Data Science Review",
     "volume": "1",
@@ -82,7 +88,9 @@
     "year": 2020,
     "abstract": "Current advances in research, development and application of artificial intelligence (AI) systems have yielded a far-reaching discourse on AI ethics. In consequence, a number of ethics guidelines have been released in recent years. These guidelines comprise normative principles and recommendations aimed to harness the “disruptive” potentials of new AI technologies. Designed as a semi-systematic evaluation, this paper analyzes and compares 22 guidelines, highlighting overlaps but also omissions. As a result, I give a detailed overview of the field of AI ethics. Finally, I also examine to what extent the respective ethical principles and values are implemented in the practice of research, development and application of AI systems—and how the effectiveness in the demands of AI ethics can be improved.",
     "citation_count": 1770,
-    "sections": [],
+    "sections": [
+      "Introduction"
+    ],
     "reason": "reference of the earlier report",
     "journal": "Minds and Machines",
     "volume": "30",
@@ -114,7 +122,9 @@
     "year": 2023,
     "abstract": "[Summary from web search, not the published abstract] Meta-analysis of 200 documents that identified at least 17 recurring principles and released an open dataset. In the preprint (arXiv:2206.11922), 13 countries supply 77% of the sample, and South America, Africa and Oceania together supply under 4.5%.",
     "citation_count": 371,
-    "sections": [],
+    "sections": [
+      "Introduction"
+    ],
     "reason": "reference of the earlier report",
     "journal": "Patterns",
     "volume": "4",
@@ -184,7 +194,9 @@
     "year": 2019,
     "abstract": "[Summary from web search, not the published abstract] Notes that at least 84 public–private initiatives converge on principles resembling medical ethics, and argues that AI lacks medicine's shared aims, professional history, means of translation into practice and accountability.",
     "citation_count": 1862,
-    "sections": [],
+    "sections": [
+      "Introduction"
+    ],
     "reason": "reference of the earlier report",
     "journal": "Nature Machine Intelligence",
     "volume": "1",
@@ -4808,5 +4820,108 @@
     },
     "verified_by": "crossref_doi",
     "abstract_source": "web_summary"
+  },
+  "safetywashingdoaisafetybenchmarksactuallymeasuresafetyprogress": {
+    "citation_key": "Ren2024SafetywashingDo",
+    "title": "Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?",
+    "authors": [
+      "Richard Ren",
+      "Steven Basart",
+      "Adam Khoja",
+      "Alexander Pan",
+      "Alice Gatti",
+      "Long Phan",
+      "Xuwang Yin",
+      "Mantas Mazeika",
+      "Gabriel Mukobi",
+      "Ryan Kim",
+      "Stephen Fitz",
+      "Dan Hendrycks"
+    ],
+    "venue": "Advances in Neural Information Processing Systems 37",
+    "year": 2024,
+    "abstract": "[Summary from web search, not the published abstract] Meta-analysis of AI safety benchmarks on dozens of language models finds many correlate highly with upstream capabilities, so capability gains can be misrepresented as safety progress.",
+    "citation_count": 9,
+    "sections": [
+      "Related Work: 2.2 Auditing what benchmarks measure"
+    ],
+    "reason": "Audit of what safety benchmarks measure.",
+    "journal": null,
+    "volume": null,
+    "pages": null,
+    "publication_date": null,
+    "external_ids": {
+      "DOI": "10.52202/079017-2190"
+    },
+    "verified_by": "crossref_doi",
+    "abstract_source": "web_summary"
+  },
+  "measuringwhatmattersconstructvalidityinlargelanguagemodelbenchmarks": {
+    "citation_key": "Bean2025MeasuringWhat",
+    "title": "Measuring what Matters: Construct Validity in Large Language Model Benchmarks",
+    "authors": [
+      "Andrew M. Bean",
+      "R. Kearns",
+      "Angelika Romanou",
+      "Franziska Sofia Hafner",
+      "Harry Mayne",
+      "Jan Batzner",
+      "Negar Foroutan",
+      "C. Schmitz",
+      "Karolina Korgul",
+      "Hunar Batra",
+      "Oishi Deb",
+      "Emma Beharry",
+      "Cornelius Emde",
+      "T. Foster",
+      "Anna Gausen",
+      "María Grandury",
+      "Simeng Han",
+      "Valentin Hofmann",
+      "Lujain Ibrahim",
+      "Hazel H. Kim",
+      "Hannah Rose Kirk",
+      "Fangru Lin",
+      "G. K. Liu",
+      "Lennart Luettgau",
+      "Jabez Magomere",
+      "J. Rystrøm",
+      "A. Sotnikova",
+      "Yu-Shi Yang",
+      "Yilun Zhao",
+      "Adel Bibi",
+      "Antoine Bosselut",
+      "Ronald Clark",
+      "Arman Cohan",
+      "J. Foerster",
+      "Yarin Gal",
+      "Scott A. Hale",
+      "I. Raji",
+      "C. Summerfield",
+      "P. Torr",
+      "Cozmin Ududec",
+      "Luc Rocher",
+      "Adam Mahdi"
+    ],
+    "venue": "Neural Information Processing Systems",
+    "year": 2025,
+    "abstract": "Evaluating large language models (LLMs) is crucial for both assessing their capabilities and identifying safety or robustness issues prior to deployment. Reliably measuring abstract and complex phenomena such as'safety'and'robustness'requires strong construct validity, that is, having measures that represent what matters to the phenomenon. With a team of 29 expert reviewers, we conduct a systematic review of 445 LLM benchmarks from leading conferences in natural language processing and machine learning. Across the reviewed articles, we find patterns related to the measured phenomena, tasks, and scoring metrics which undermine the validity of the resulting claims. To address these shortcomings, we provide eight key recommendations and detailed actionable guidance to researchers and practitioners in developing LLM benchmarks.",
+    "citation_count": 187,
+    "sections": [
+      "Related Work: 2.2 Auditing what benchmarks measure"
+    ],
+    "reason": "Construct validity audit of benchmarks.",
+    "journal": "ArXiv",
+    "volume": "abs/2511.04703",
+    "pages": null,
+    "publication_date": "2025-11-03",
+    "external_ids": {
+      "DBLP": "conf/nips/BeanKRHMBESKBDB25",
+      "ArXiv": "2511.04703",
+      "DOI": "10.48550/arXiv.2511.04703",
+      "CorpusId": 282890354
+    },
+    "verified_by": "s2_match_110",
+    "abstract_source": "index"
   }
 }
