@@ -1,0 +1,29 @@
+labels,test,n_function,n_outcome,n_other,function,outcome,difference,p_permutation,lo,hi,mean_binding_share,median_central,median_measured
+majority of three models,median central_any: FUNCTION vs OUTCOME,9,15,5,2.0,1.0,1.0,1.0,,,,,
+majority of three models,median measured_any: FUNCTION vs OUTCOME,9,15,5,22.0,11.0,11.0,0.5659043409565905,,,,,
+majority of three models,median measured_both: FUNCTION vs OUTCOME,9,15,5,8.0,5.0,3.0,0.5483845161548384,,,,,
+majority of three models,"median central_any, binding share >= 5%: FUNCTION vs OUTCOME",7,11,1,2.0,3.0,-1.0,0.7039729602703972,,,,,
+majority of three models,"pooled central/measured, FUNCTION",9,15,5,44.0,216.0,0.2037037037037037,nan,0.07228915662650602,0.35975801102153276,0.16315466666666667,2.0,22.0
+majority of three models,"pooled central/measured, OUTCOME",9,15,5,232.0,463.0,0.5010799136069114,nan,0.24545315114333519,0.6369982984293194,0.13390813333333335,1.0,11.0
+majority of three models,"pooled central/measured, OTHER",9,15,5,0.0,2.0,0.0,nan,0.0,0.0,0.0201152,0.0,0.0
+small model only,median central_any: FUNCTION vs OUTCOME,9,14,6,2.0,2.0,0.0,1.0,,,,,
+small model only,median measured_any: FUNCTION vs OUTCOME,9,14,6,22.0,12.5,9.5,0.5471645283547164,,,,,
+small model only,median measured_both: FUNCTION vs OUTCOME,9,14,6,8.0,5.5,2.5,0.5712742872571275,,,,,
+small model only,"median central_any, binding share >= 5%: FUNCTION vs OUTCOME",7,11,1,2.0,3.0,-1.0,0.7053029469705303,,,,,
+small model only,"pooled central/measured, FUNCTION",9,14,6,44.0,216.0,0.2037037037037037,nan,0.07290826612903227,0.3597621951219511,0.16315466666666667,2.0,22.0
+small model only,"pooled central/measured, OUTCOME",9,14,6,232.0,462.0,0.5021645021645021,nan,0.25,0.6361411396887046,0.14142042857142859,2.0,12.5
+small model only,"pooled central/measured, OTHER",9,14,6,0.0,3.0,0.0,nan,0.0,0.0,0.021552,0.0,0.5
+mid model only,median central_any: FUNCTION vs OUTCOME,9,14,6,2.0,2.0,0.0,1.0,,,,,
+mid model only,median measured_any: FUNCTION vs OUTCOME,9,14,6,22.0,12.5,9.5,0.5488545114548854,,,,,
+mid model only,median measured_both: FUNCTION vs OUTCOME,9,14,6,8.0,5.5,2.5,0.5731542684573154,,,,,
+mid model only,"median central_any, binding share >= 5%: FUNCTION vs OUTCOME",7,10,2,2.0,4.0,-2.0,0.5176548234517655,,,,,
+mid model only,"pooled central/measured, FUNCTION",9,14,6,44.0,216.0,0.2037037037037037,nan,0.07344632768361582,0.35990271912106736,0.16315466666666667,2.0,22.0
+mid model only,"pooled central/measured, OUTCOME",9,14,6,232.0,462.0,0.5021645021645021,nan,0.24854542002447153,0.6345871891266629,0.13854685714285717,2.0,12.5
+mid model only,"pooled central/measured, OTHER",9,14,6,0.0,3.0,0.0,nan,0.0,0.0,0.028257,0.0,0.5
+largest model only,median central_any: FUNCTION vs OUTCOME,7,16,6,2.0,2.0,0.0,1.0,,,,,
+largest model only,median measured_any: FUNCTION vs OUTCOME,7,16,6,38.0,12.5,25.5,0.1080989190108099,,,,,
+largest model only,median measured_both: FUNCTION vs OUTCOME,7,16,6,12.0,5.5,6.5,0.1962480375196248,,,,,
+largest model only,"median central_any, binding share >= 5%: FUNCTION vs OUTCOME",6,12,1,1.5,4.0,-2.5,0.3442565574344257,,,,,
+largest model only,"pooled central/measured, FUNCTION",7,16,6,39.0,194.0,0.20103092783505155,nan,0.05813953488372093,0.3793103448275862,0.19047642857142857,2.0,38.0
+largest model only,"pooled central/measured, OUTCOME",7,16,6,237.0,485.0,0.488659793814433,nan,0.23976608187134502,0.6253447495653416,0.13397993749999998,2.0,12.5
+largest model only,"pooled central/measured, OTHER",7,16,6,0.0,2.0,0.0,nan,0.0,0.0,0.016762666666666665,0.0,0.0
