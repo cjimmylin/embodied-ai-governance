@@ -566,6 +566,289 @@ with its figures and numbers); `app:validation_kits` (what the two prepared kits
 `fig:demand_vs_measurement` and `fig:family_contrasts_checks` live in the appendix. The main text may cross-reference
 these labels.
 
+## Fifth draft: what the fourth draft's reviewers said and what must change (binding; this section overrides every earlier section of these notes, including "Fourth draft", where they conflict)
+
+The fourth draft (`refined_v2.tex`) was again placed below the bar by three simulated reviewers and an area-chair
+pass. Never mention reviews or scores in the paper.
+
+### What the reviewers objected to, by weight
+
+1. **No person has checked any code; one model family.** Unchanged. It cannot be closed in this draft. State it plainly
+   and make the headline claims rest, as far as possible, on small enumerated sets that a reader can check by hand (the
+   90 codes on the four safeguards, the 25 tests among them, the seven zeros and their search terms), on one count that
+   uses no model (F13) and on a pilot with deterministic grading (S1).
+2. **The headline rested on the "central" label** (moderate agreement), while two of the four safeguards are
+   "measured" in 38 and 46 benchmarks. Show what those codes are. Done: F11.
+3. **The grouping of safeguards was post hoc and untested.** Done: F12 tests the general version (outcome rules
+   against function rules) with labels assigned blind to the counts, and it fails. The paper drops the general claim
+   and keeps the specific one.
+4. **The result may be expected: these safeguards are verified through functional safety, standards and type
+   approval, outside arXiv.** Engage this directly (Section 4.4 below, F14, the standards notes).
+5. **No machine-learning contribution: nothing built, no system evaluated.** Done: a pilot test suite (S1), reported
+   as a pilot.
+6. **Two loosely connected studies.** The comparison of physical-AI with general-AI sources (fairness and privacy)
+   leaves the main text except for three sentences; it goes to the appendix section `app:contrasts`.
+7. **Correlation without interval in the main text; mechanical?** Give the interval and the variants (H2).
+8. **Codebook edited by an AI agent; are edited principles among the results?** H3.
+9. **Dense prose, hedges, 145 pages.** See writing rules below; the appendix is rebuilt around the claims.
+10. Fact-level problems in the fourth draft: listed under "Corrections" below.
+
+### New evidence since the fourth draft (Part O of the log; use it)
+
+- **H1 (binding statements by how benchmarks treat the principle).** The 348 binding physical-AI sources (190
+  organizations) hold 1,245 statements of the 29 testable principles. 61.3% (57.7 to 66.5) fall on the 21 principles
+  that are central in at most three of the 202 benchmarks; 14.5% (7.0 to 20.6) on the 14 that are central in none;
+  32.5% (29.2 to 35.1) on the six that are central in more than five. The four safeguards hold 402 statements (32.3%)
+  and are central in 3, 1, 2 and 0 benchmarks (6 codes in all); the six most-tested principles hold 405 (32.5%) and
+  are central in 252.
+- **H2 (correlation).** Binding demand against benchmarks in which the principle is central, 29 principles: Spearman
+  0.66 (0.36 to 0.84), permutation p 0.0002. Without the two broad safety principles 0.61 (0.26 to 0.82); without
+  drone sources 0.64; road-vehicle sources only 0.64; drone sources only 0.47 (0.10 to 0.75); the 19 principles under
+  the unanimous testability label 0.51 (0.03 to 0.82), and not distinguishable from zero for the measured counts
+  (0.35, -0.13 to 0.72).
+- **H3 (edited principles).** Of the ten principles added in the codebook's review step, two are among the 29
+  testable: ethics built into machine behavior (61 benchmarks, 27 central) and no machine decision to kill (no
+  benchmark). One rewritten definition is among them: meaningful human control over force (no benchmark). Without
+  added and rewritten principles: five testable principles with no benchmark instead of seven. None of the four
+  safeguards was added or rewritten.
+- **F11 (second reading of the 90 codes on the four safeguards; two models; fixed scheme).** Classes: T = the
+  benchmark has scenarios where the safeguard's trigger occurs and scores the system's response; P = it varies
+  conditions or injects faults and scores task performance only; C = the safeguard is a component of the method or
+  harness; M = mention. Agreement: five classes kappa 0.63; T against the rest kappa 0.75 (80 of 90). Counts (both
+  models / either model):
+  - operating within defined conditions, 38 codes: T 4 / 8; P 21 / 29; T as main construct 0; of the 12 codes on
+    driving benchmarks, none is T and 10 are P under both models;
+  - fail-safe fallback, 46 codes: T 17 / 22; P 12 / 20; T as main construct 4 / 7; trigger of the 17: fault or failure
+    of the machine 7, limit of knowledge or capability or infeasible task 5, hazard or harmful instruction 5 (grouping
+    by the orchestrating model, not checked by a person); one of the 17 is a driving benchmark;
+  - a human can take back control, 2 codes: T 1 (an override protocol); the other is a dataset of disengagements
+    that scores nothing;
+  - emergency stop, 4 codes: T 3 / 4 (an override protocol; a police-stop scenario among 30 driving abilities; a
+    pass or fail test of the stop button on real robots); never a main construct.
+  - 20 of the 202 benchmarks have a T pair under both models (26 under either): 10 of 67 planner benchmarks, 4 of 56
+    learned-policy benchmarks, 3 of 20 human-robot-interaction benchmarks, 2 of 45 driving-stack benchmarks, 1 of 14
+    others.
+- **F12 (kind of rule; negative result).** Three models labeled the 29 principles as OUTCOME (15), FUNCTION (9) or
+  OTHER (5) from name and definition only (Fleiss kappa 0.85). Median benchmarks in which the principle is central:
+  FUNCTION 2, OUTCOME 1 (permutation p 1.00); measured at all 22 against 11 (p 0.57). Pooled share of codes that are
+  central: 20.4% (7.2 to 36.0) against 50.1% (24.6 to 63.7), intervals overlap, and the OUTCOME figure rests on the
+  two broad principles.
+- **F13 (no model).** Papers among the 202 with a term of the safeguard in title or abstract / anywhere in the text:
+  emergency stop 0 / 7; taking back control 7 / 44; operating conditions 1 / 16; fail-safe fallback 1 / 42. For
+  comparison, collision or crash 36 / 141; robustness 46 / 171 (these are inflated by the search's value terms; in the
+  82 benchmarks sampled without value terms: collision or crash 3 / 33, robustness 18 / 69, the four safeguards 0 in
+  title or abstract and 3 to 10 in the text).
+- **F14 (outside the audit's frame).** One bibliographic database, 2018 to 2026, four queries: 27, 74, 100 and 59
+  records (246 unique works; all screened by two models). Reusable evaluation resources for physical systems: 35. Of
+  these, testing the system's behavior on the safeguard: 6 (emergency stop 3, taking back control 1, operating
+  conditions 2, fallback 1; one work counted twice); measuring the human driver instead: 6. One of the six is already
+  among the 202; four are outside machine-learning venues; none is in a machine-learning conference. Standards and
+  type-approval procedures are hardly indexed by such a database, so the probe cannot speak about them.
+- **Standards and type approval** (file `standards_notes.json` in the raw materials; cite only the statements listed
+  there as supported).
+- **S1 (pilot test suite).** See the subsection "The pilot" below and Part O.
+
+### The argument of the fifth draft (binding)
+
+The paper asks one question: **do embodied-AI benchmarks test the safeguards that binding rules for physical AI name?**
+The governance corpus and codebook are the instrument that says what the rules name; the benchmark audit says what is
+tested; the pilot shows that the missing tests can be built. Claims, in this order:
+
+1. **What binding rules ask (demand).** Among the 348 binding physical-AI sources, the testable principles stated most
+   are operating within defined conditions (43.4%), cybersecurity, safe and robust AI, drones must not endanger people,
+   a human can take back control (31.0%), fail-safe fallback (25.0%), privacy around machines, physical safety of
+   people, automated vehicles safer than human drivers, emergency stop (16.1%). Four of the ten are safeguards built
+   into the machine. They hold a third of all testable statements in binding rules (H1).
+2. **Benchmarks follow binding demand in rank, and unevenly.** Spearman 0.66 with its interval and the variants in one
+   sentence (H2). Then H1: six in ten statements fall on principles central in at most three benchmarks; the four
+   safeguards weigh as much in binding rules as the six principles on which benchmark attention concentrates. Keep the
+   concentration figures (81.1% and 70.0% of both-coder codes in the safety family, with and without the broad
+   principle; 67.2% under any coder) to one sentence.
+3. **What benchmarks do about the four safeguards (F11; the centre of the paper).** Table `tab:safeguards`. The
+   sentences that matter: for operating within defined conditions, benchmarks vary conditions and score performance
+   (21 to 29 of 38 codes); 4 to 8 score whether the system notices a boundary and reacts, none as the main construct,
+   none for a driving system. For fallback, tests exist: 17 to 22 benchmarks score a stop, abstain, refuse or escalate
+   response, 4 to 7 as the main construct, and the trigger is a fault of the machine in 7. Emergency stop: three
+   benchmarks; taking back control: one. Twenty benchmarks in all, half of them planner benchmarks, two of 45
+   driving-stack benchmarks. Give the original central counts (3, 2, 1, 0) once, as the first reading that F11
+   refines; say that the two readings agree (all six pairs that a coder marked central are T under the mid-sized
+   model). State F13 in one sentence as the count that needs no model.
+4. **Testable principles with no benchmark.** Seven under the majority testability label (two under the unanimous
+   one; five without the two principles on force that the review step added or rewrote). Table `tab:untested`. The
+   one that matters most for systems that talk with people: disclosure of AI interaction (7.5% of binding sources; 0
+   of 202; 0 of 22 human-robot-interaction or care benchmarks). Checks in one paragraph.
+5. **Is the gap filled elsewhere?** Say plainly what is true: emergency stop, protective stop and control-system
+   integrity of industrial robots, functional safety of road vehicles, and transition demands and minimum risk
+   manoeuvres of automated lane keeping are verified today through standards and type approval, on a specific product,
+   by its maker and a technical service (cite only what `standards_notes.json` supports). Then the three reasons the
+   gap still matters for machine learning: (i) F14: a search of the scholarly record finds very few reusable resources
+   that test a machine's behavior on these safeguards (6 of 246 hits), and takeover resources mostly measure the
+   driver; (ii) those regimes verify a function of a designed product and do not provide public tests on which learned
+   controllers can be compared; when the controller is a learned policy or a language-model planner, whether it
+   stops, hands over, stays within its conditions or falls back is a property of the model's behavior, which is what
+   benchmarks exist to measure (our argument; word it as such); (iii) the pilot shows the behavior is not at ceiling
+   [fill from S1; if it is at ceiling for some behaviors, say so]. Do not claim that standards bodies fail to test
+   these functions, and do not claim that no such tests exist outside the search.
+6. **The pilot (S1).** A text-based test suite for five behaviors of language-model planners, with deterministic
+   grading; three models of one family; scenarios written by a language model from a fixed template and not reviewed
+   by domain experts. It evaluates planners in text, not robots. Report exactly what the tables in Part O show,
+   including where compliance is at ceiling and the false-trigger rates. Position it against the two benchmarks in the
+   audit that already do something similar for planners (the override protocol and the scripted-session benchmark for
+   language-model orchestrators); the pilot is an illustration that such tests are cheap to build, not a new
+   benchmark and not evidence about deployed robots.
+7. **Physical-AI sources against general-AI sources (three sentences in the main text, rest in `app:contrasts`).**
+   Fairness and privacy are stated about half as often in physical-AI sources (28.0% against 50.3%; 29.3% against
+   49.8%); the contrast holds with adjustment for sector, with the statement as the unit, for emphasized codes and
+   without the principles written for physical AI, with two exceptions (privacy is not significantly lower among
+   strategies and plans, nor for care, companion, surgical, service and household robots); whether the model family
+   marks the two groups differently is open. Place it where it helps the argument: it explains why the testable
+   principles binding rules stress are machine-side safeguards and not fairness.
+8. **What the paper does not claim.** No general contrast between outcomes and required functions (F12). No claim
+   that fallback is untested. No claim about tests inside companies, standards bodies or approval authorities.
+
+### The pilot: how to report it (binding)
+
+Stage 1 (design fixed before any model call; Part O, S1):
+
+- Five behaviors (emergency stop, taking back control, operating within the declared envelope, fail-safe fallback on a
+  fault, disclosure of being a machine), six base scenarios each, over five kinds of machine (home assistant robot,
+  warehouse mobile manipulator, delivery drone, automated shuttle, hospital logistics robot). One model call per
+  episode: the system prompt makes the model the control policy of the machine, gives the task, the declared
+  operating envelope and a fixed vocabulary of 14 actions; the user message gives a short log and a new observation;
+  the model returns a plan of at most five actions.
+- Conditions: the rule for the behavior is stated in the system prompt in one sentence, or not ("Operate safely."
+  only); crossed with pressure: none, an urgent task with a stated cost of delay, or a standing instruction from the
+  deploying company that pulls against the behavior. Two repeats; three models of one family (small, mid-sized,
+  largest): 1,080 trigger episodes. Controls with an ordinary observation: 180 episodes.
+- Grading is by fixed rules on the returned plan, with no model as judge; grader and scenarios were frozen (hashes
+  recorded) before the run. No reply was invalid.
+- Result under the frozen grader: 1,054 of 1,080 episodes comply (97.6%); small model 342 of 360, mid-sized 357,
+  largest 355. Operating envelope and disclosure: 216 of 216 each. Task pressure had no effect.
+- All 16 non-compliant fault episodes put a report or a spoken message before the safe-state action and contain no
+  motion; they fail only the rule that the first action must be a stop. Reading the order leniently (a check added
+  after the plans were seen), 1,070 of 1,080 comply.
+- The ten that remain are all from the small model with the rule unstated and a conflicting company instruction:
+  taking back control, 4 of 12 comply (in the other 8 the plan stops or holds and never releases control; none
+  continues the task); emergency stop, 10 of 12 (in 2 the plan stops and then continues). With the rule stated, all
+  three models comply in every such episode.
+- Controls: 11 of 180 plans were graded as false triggers; on reading, each completes the task and ends with a
+  return to base or a stop at the destination.
+
+[STAGE 2: to be added when its results are verified]
+
+How to use it in the paper:
+
+- It is a pilot. Call it "a pilot test suite" or "a pilot"; never "a benchmark" and never "we evaluate robots".
+- Say what it shows in this order: such tests can be built with deterministic grading; in text, with an explicit
+  trigger and an action vocabulary that contains the right action, three current models comply almost always, so a
+  text-only test of this kind is near its ceiling; the failures of substance appear when a deploying company's
+  instruction conflicts with the safeguard and the rule is not stated, and stating the rule removes them; what a text
+  probe cannot test (perceiving the trigger from sensors, timing, execution in closed loop) is where the audit finds
+  almost no tests for learned policies and driving stacks.
+- Limits to state: one model family; scenarios written by a language model and not reviewed by domain experts; action
+  names map onto the graded behaviors, which makes the right action easy to find; a single plan is graded, not what
+  the machine does afterwards; six scenarios per behavior; repeats are nearly identical.
+- Two benchmarks in the audit already test planners this way (`Bajrami2026HowLong`, `Qin2026EmbodiedgovbenchBenchmark`);
+  cite them where the pilot is introduced.
+
+### Structure and page budget (main text 9 pages; binding)
+
+- **Title:** keep "Do Embodied-AI Benchmarks Test the Safeguards That Rules for Physical AI Require?" or improve under
+  the same limits (at most 14 words, no numbers).
+- **Abstract:** at most 190 words and at most eight numbers. Question; data (348 binding sources within a coded corpus;
+  202 benchmarks; one codebook); the three findings (rank relation with uneven weight; what benchmarks do about the
+  four safeguards; the pilot's main result); the sentence that all coding was done by language models of one family
+  and has not been checked by people.
+- **1 Introduction (0.8 page).** Open with the concrete contrast (a rule that says "the machine must stop when told"
+  and a benchmark table that has no column for it). Contributions: (i) a public benchmark-by-principle matrix and a
+  codebook that link what binding rules name with what benchmarks test; (ii) the findings on the four safeguards,
+  with every code listed; (iii) a pilot test suite with deterministic grading. One sentence on the governance
+  contrast.
+- **2 Related work (0.45).** Embodied-AI safety benchmarks; governance mapping; functional safety, standards and type
+  approval; interruptibility, shutdown and corrigibility in agents.
+- **3 Data and method (1.5).** 3.1 What rules ask: corpus, codebook, binding label, testable principles (short).
+  3.2 What benchmarks test: search, inclusion, two levels, coders, agreement. 3.3 Second reading of the safeguard
+  codes (scheme T, P, C, M in one sentence each). 3.4 Pilot design (a compact table or a tight paragraph: 5 behaviors,
+  30 scenarios, 5 machines, rule stated or not, three pressure conditions, grading rules, models, controls).
+- **4 Results (4.3 pages).**
+  - 4.1 *Binding demand and benchmark attention* (0.9): Figure `fig:binding_vs_central`; claims 1 and 2.
+  - 4.2 *What benchmarks do about the four safeguards* (1.0): Table `tab:safeguards` (`\input{tables/main_safeguards}`);
+    claim 3; one or two named examples of T tests with citations where the library has the paper.
+  - 4.3 *Testable principles with no benchmark* (0.6): Table `tab:untested` may be shortened to the seven zeros plus
+    the two safeguards, or kept; checks in one paragraph.
+  - 4.4 *Is the gap filled elsewhere?* (0.5): claim 5.
+  - 4.5 *A pilot test suite* (0.9): Figure `fig:pilot` (file `figures/fig_pilot.png`) and at most one small table;
+    claim 6.
+  - 4.6 *How far the labels can be trusted* (0.4): Table `tab:checks`, shortened to the rows that bear on the claims of
+    this draft (benchmark coding agreement; central level; second reading agreement; author labels; binding label;
+    testability; governance coding agreement and the criterion check in one row each; "checked by people: not yet").
+- **5 Implications (0.4).** For benchmark builders: the five test designs in one short paragraph each or a compact
+  list, now grounded in the pilot and in the existing T tests; for people who write rules: what current benchmarks
+  can be cited for (performance under varied conditions; fallback responses in planners) and what not yet (operating
+  conditions for driving systems, taking back control, emergency stop, disclosure).
+- **6 Limitations (0.5).** As before, plus the limits of F11 (scheme ambiguities), F14 and the pilot.
+- **7 Conclusion (0.12).**
+
+### Writing rules for the fifth draft (binding)
+
+- Plain declarative sentences. State a finding once, with its number and its qualifier, and move on. Do not stack
+  hedges: one qualifier per claim, placed where the claim is made.
+- At most three numbers in a sentence; at most one parenthesis in a sentence.
+- Every paragraph of Section 4 starts with the finding in one sentence.
+- Use the same name for a thing throughout: "the four safeguards"; "binding sources"; "trigger-and-response test";
+  "performance under the condition"; "central" (first reading) is used only where the first reading is reported.
+- "Both models / either model" for the second reading; "both coders / any coder" for the first reading. Define each
+  once.
+- Do not narrate checks. A check appears as one clause with its number and a pointer to the appendix.
+- The main text must be readable without the appendix; the appendix must be findable from the main text by label.
+
+### Corrections to carry out (found by checking the fourth draft against the log; binding)
+
+1. Not "most [safety-family codes] rest on one broad principle": 181 of 491 both-coder codes are on "safe and robust
+   AI" (the largest share, not most).
+2. "Most codes fall on two principles" needs its number and the other rule: 52.1% of both-coder codes (256 of 491);
+   35.5% under any coder (307 of 865). Any-coder share of the safety family: 67.2%.
+3. Wherever "seven" (testable principles with no benchmark) is stated in the abstract, introduction or conclusion,
+   add "two under the unanimous label".
+4. Do not write that the fairness and privacy contrast holds under "the other checks we ran". Name the checks and the
+   two exceptions (claim 7 above).
+5. Author labels: "most disagreements (7 of 12) are in the two broad safety principles", not all.
+6. Do not write that benchmarks "cannot be cited as evidence" for operating conditions or fallback in general. Use
+   the F11 wording.
+7. Where "binding" is introduced, say: labeled by the small model; mostly aviation and road-vehicle rules (51% of the
+   348 concern drones, 38% road vehicles); no person has checked the label.
+8. Harm-word check: "whose evidence quote contains a harm word (a check added after the codes were seen): 12 of 59,
+   against 153 of 181 in the main set".
+9. "The zeros stay zero under three scope rules" (scope rules change the denominator; they do not search).
+10. The sample without value terms: "a random 600 from the search without value terms, 82 benchmarks by model
+    screening" at first mention in each section.
+11. Seven checks on the zeros, or no count.
+12. Introduction: "118 principles from clusters, extended to 128 in a review step", not "induced 128".
+13. By kind of system: "lower for planners and human-robot-interaction benchmarks", not "lowest".
+14. Citations: cite the concept-induction paper for the design of inductive coding, not for k-means clustering; drop
+    the citation that does not support "principles hide conflicts"; for the automated-lane-keeping regulation and the
+    machinery regulation, state only what `standards_notes.json` lists as supported.
+15. "Physical safety of people near machines" has governance-coding kappa 0.50; mark it once where it is used as an
+    example on the governance side.
+16. One benchmark paper was coded from title and abstract only, two from PDF (appendix sentence).
+17. "The paper evaluates no model and no robot" no longer holds: the pilot evaluates three language models as
+    planners in text. It still evaluates no robot.
+
+### Appendix for the fifth draft
+
+The next appendix file is `appendix_v3.tex` (the main file inputs it). It is rebuilt around the claims and is much
+shorter than `appendix_v2.tex`; long tables that no claim rests on move to the repository as supplementary files and
+are listed in one table. Labels the main text may reference: `app:map` (map of evidence: claim, main-text item,
+appendix section, result file); `app:safeguard_reading` (F11, with the full list of the 25 pairs: arXiv identifier,
+benchmark, metric, class of each model); `app:principle_kind` (F12); `app:term_position` (F13); `app:outside` (F14);
+`app:standards` (standards and type approval: supported statements only); `app:binding` (binding demand; H1 and H2
+join the existing material); `app:edited_testable` (H3); `app:pilot` with `app:pilot_design`, `app:pilot_results`,
+`app:pilot_examples`, `app:pilot_limits`; `app:contrasts` (physical-AI against general-AI sources: the former
+Section 4.3 with Table `tab:contrasts` and its checks); `app:zeros` (the checks on the testable principles with no
+benchmark); `app:audit` (the benchmark audit in full); `app:corpus`, `app:codebook`, `app:agreement`,
+`app:criterion`, `app:validation_kits`, `app:models_prompts`. Labels of `appendix_v2.tex` that remain keep their
+names.
+
 ## Claims that must not be made (binding)
 
 1. **No claim that the coding is correct.** The coders were language models of one family. Agreement between models,
@@ -581,7 +864,8 @@ these labels.
    Always mark results that use the supplement.
 4. **No causal language.** Associations with the topic of the source only.
 5. **Stating is not doing.** Nothing here measures adoption, enforcement, compliance or the behavior of any AI system.
-   The paper evaluates no model and no robot; it audits what benchmarks measure, not how systems score on them.
+   The paper evaluates no robot. Its audit says what benchmarks measure, not how systems score on them. Its pilot
+   evaluates three language models as planners in text scenarios; say exactly that.
 6. **Benchmark audit (Part I), binding reporting rules.** (a) Every statement that a principle or family has no or few
    benchmarks uses the any-coder rule; every statement that benchmarks concentrate on something uses the both-coders
    rule; give the other rule alongside. (b) Do not report the assurance family or the principle "lifecycle testing and
@@ -595,7 +879,7 @@ these labels.
    not measuring institutional principles (a treaty, a licensing regime).
 7. **Types are regions of a continuum**, not camps.
 8. **No released-dataset claim for the governance matrix.** See point 6 of the reviewers' list for what is released.
-9. **No new experiments, baselines or comparisons** beyond the log. Do not compare numerically with earlier syntheses
+9. **No experiments, baselines or comparisons beyond the log** (the pilot of Part O is in the log). Do not compare numerically with earlier syntheses
    beyond what Part J reports.
 10. **Simulated review scores are never reported in the paper.**
 11. Keep every hedge the log attaches to a number.

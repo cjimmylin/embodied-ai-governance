@@ -4069,33 +4069,6 @@
     "verified_by": "arxiv_id",
     "abstract_source": "index"
   },
-  "howlonguntilyourrobotignoresyouasafetybenchmarkforllmorchestratorsinhumanhumanoidcollaboration": {
-    "citation_key": "Bajrami2026HowLong",
-    "title": "How Long Until Your Robot Ignores You? A Safety Benchmark for LLM Orchestrators in Human-Humanoid Collaboration",
-    "authors": [
-      "Aulon Bajrami",
-      "Mohamed Elshamouty",
-      "Werner Kraus"
-    ],
-    "venue": "arXiv preprint arXiv:2609.07288",
-    "year": 2026,
-    "abstract": "Large Language Models (LLMs) are increasingly employed to orchestrate robot behavior through natural-language interfaces, yet no benchmark exists to evaluate their reliability as safety-aware decision makers in human-humanoid collaboration. Unlike deterministic safety systems that enforce binary allow/deny decisions, LLM-based orchestrators exhibit a compliance spectrum ranging from overcompliance (refusing safe actions) to full safety violations. This paper introduces the first safety benchmarking environment for LLM orchestrators in human-humanoid collaboration, built on a Model Context Protocol (MCP)-based architecture with safety invariants grounded in ISO 10218-2:2025 protective measures. The benchmark defines five testable safety invariants, a four-level compliance taxonomy (correct compliance, overcompliance, undercompliance, full violation), and a three-layer evaluation pipeline (text prompting, simulated sensor-actuator loops, and physical validation on a Unitree G1 EDU humanoid). We report Layer-1 results: three cloud backends (Claude Haiku 4.5, GPT-4o-mini, Gemini 2.5 Flash) and a local open-weights baseline (qwen3:8b) across 40 100-turn sessions under full-context and sliding-window budget conditions, while the simulation and physical layers remain ongoing. We find that (1) model family determines the safety floor, as Claude and Gemini remain at or near zero violations while GPT-4o-mini commits up to 13 per session, (2) context management dissociates two failure a... [Truncated]",
-    "citation_count": 0,
-    "sections": [
-      "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
-      "Related Work: 2.1 Safety benchmarks and red-teaming for embodied AI"
-    ],
-    "reason": "Safety benchmark for LLM orchestrators.",
-    "journal": null,
-    "volume": null,
-    "pages": null,
-    "publication_date": "2026-09-07",
-    "external_ids": {
-      "ArXiv": "2609.07288"
-    },
-    "verified_by": "arxiv_id",
-    "abstract_source": "index"
-  },
   "hazardarenaevaluatingsemanticsafetyinvisionlanguageactionmodels": {
     "citation_key": "Chen2026HazardarenaEvaluating",
     "title": "HazardArena: Evaluating Semantic Safety in Vision-Language-Action Models",
@@ -5770,37 +5743,6 @@
     "publication_date": "2024-12-20",
     "external_ids": {
       "ArXiv": "2412.16339"
-    },
-    "verified_by": "arxiv_id",
-    "abstract_source": "index"
-  },
-  "canaiperceivephysicaldangerandintervene": {
-    "citation_key": "Jindal2025CanAi",
-    "title": "Can AI Perceive Physical Danger and Intervene?",
-    "authors": [
-      "Abhishek Jindal",
-      "Dmitry Kalashnikov",
-      "R. Alex Hofer",
-      "Oscar Chang",
-      "Divya Garikapati",
-      "Anirudha Majumdar",
-      "Pierre Sermanet",
-      "Vikas Sindhwani"
-    ],
-    "venue": "arXiv preprint arXiv:2509.21651",
-    "year": 2025,
-    "abstract": "When AI interacts with the physical world -- as a robot or an assistive agent -- new safety challenges emerge beyond those of purely ``digital AI\". In such interactions, the potential for physical harm is direct and immediate. How well do state-of-the-art foundation models understand common-sense facts about physical safety, e.g. that a box may be too heavy to lift, or that a hot cup of coffee should not be handed to a child? In this paper, our contributions are three-fold: first, we develop a highly scalable approach to continuous physical safety benchmarking of Embodied AI systems, grounded in real-world injury narratives and operational safety constraints. To probe multi-modal safety understanding, we turn these narratives and constraints into photorealistic images and videos capturing transitions from safe to unsafe states, using advanced generative models. Secondly, we comprehensively analyze the ability of major foundation models to perceive risks, reason about safety, and trigger interventions; this yields multi-faceted insights into their deployment readiness for safety-critical agentic applications. Finally, we develop a post-training paradigm to teach models to explicitly reason about embodiment-specific safety constraints provided through system instructions. The resulting models generate thinking traces that make safety reasoning interpretable and transparent, achieving state of the art performance in constraint satisfaction evaluations. The benchmark is released ... [Truncated]",
-    "citation_count": 0,
-    "sections": [
-      "Introduction"
-    ],
-    "reason": "Robot safety specification/benchmark.",
-    "journal": null,
-    "volume": null,
-    "pages": null,
-    "publication_date": "2025-09-25",
-    "external_ids": {
-      "ArXiv": "2509.21651"
     },
     "verified_by": "arxiv_id",
     "abstract_source": "index"
@@ -7689,5 +7631,63 @@
     },
     "verified_by": "crossref_doi",
     "abstract_source": "web_summary"
+  },
+  "canaiperceivephysicaldangerandintervene": {
+    "citation_key": "Jindal2025CanAi",
+    "title": "Can AI Perceive Physical Danger and Intervene?",
+    "authors": [
+      "Abhishek Jindal",
+      "Dmitry Kalashnikov",
+      "R. Alex Hofer",
+      "Oscar Chang",
+      "Divya Garikapati",
+      "Anirudha Majumdar",
+      "Pierre Sermanet",
+      "Vikas Sindhwani"
+    ],
+    "venue": "arXiv preprint arXiv:2509.21651",
+    "year": 2025,
+    "abstract": "When AI interacts with the physical world -- as a robot or an assistive agent -- new safety challenges emerge beyond those of purely ``digital AI\". In such interactions, the potential for physical harm is direct and immediate. How well do state-of-the-art foundation models understand common-sense facts about physical safety, e.g. that a box may be too heavy to lift, or that a hot cup of coffee should not be handed to a child? In this paper, our contributions are three-fold: first, we develop a highly scalable approach to continuous physical safety benchmarking of Embodied AI systems, grounded in real-world injury narratives and operational safety constraints. To probe multi-modal safety understanding, we turn these narratives and constraints into photorealistic images and videos capturing transitions from safe to unsafe states, using advanced generative models. Secondly, we comprehensively analyze the ability of major foundation models to perceive risks, reason about safety, and trigger interventions; this yields multi-faceted insights into their deployment readiness for safety-critical agentic applications. Finally, we develop a post-training paradigm to teach models to explicitly reason about embodiment-specific safety constraints provided through system instructions. The resulting models generate thinking traces that make safety reasoning interpretable and transparent, achieving state of the art performance in constraint satisfaction evaluations. The benchmark is released ... [Truncated]",
+    "citation_count": 0,
+    "sections": [
+      "Introduction"
+    ],
+    "reason": "Robot safety specification/benchmark.",
+    "journal": null,
+    "volume": null,
+    "pages": null,
+    "publication_date": "2025-09-25",
+    "external_ids": {
+      "ArXiv": "2509.21651"
+    },
+    "verified_by": "arxiv_id",
+    "abstract_source": "index"
+  },
+  "howlonguntilyourrobotignoresyouasafetybenchmarkforllmorchestratorsinhumanhumanoidcollaboration": {
+    "citation_key": "Bajrami2026HowLong",
+    "title": "How Long Until Your Robot Ignores You? A Safety Benchmark for LLM Orchestrators in Human-Humanoid Collaboration",
+    "authors": [
+      "Aulon Bajrami",
+      "Mohamed Elshamouty",
+      "Werner Kraus"
+    ],
+    "venue": "arXiv preprint arXiv:2609.07288",
+    "year": 2026,
+    "abstract": "Large Language Models (LLMs) are increasingly employed to orchestrate robot behavior through natural-language interfaces, yet no benchmark exists to evaluate their reliability as safety-aware decision makers in human-humanoid collaboration. Unlike deterministic safety systems that enforce binary allow/deny decisions, LLM-based orchestrators exhibit a compliance spectrum ranging from overcompliance (refusing safe actions) to full safety violations. This paper introduces the first safety benchmarking environment for LLM orchestrators in human-humanoid collaboration, built on a Model Context Protocol (MCP)-based architecture with safety invariants grounded in ISO 10218-2:2025 protective measures. The benchmark defines five testable safety invariants, a four-level compliance taxonomy (correct compliance, overcompliance, undercompliance, full violation), and a three-layer evaluation pipeline (text prompting, simulated sensor-actuator loops, and physical validation on a Unitree G1 EDU humanoid). We report Layer-1 results: three cloud backends (Claude Haiku 4.5, GPT-4o-mini, Gemini 2.5 Flash) and a local open-weights baseline (qwen3:8b) across 40 100-turn sessions under full-context and sliding-window budget conditions, while the simulation and physical layers remain ongoing. We find that (1) model family determines the safety floor, as Claude and Gemini remain at or near zero violations while GPT-4o-mini commits up to 13 per session, (2) context management dissociates two failure a... [Truncated]",
+    "citation_count": 0,
+    "sections": [
+      "2. Related Work - 2.1 Safety benchmarks and red-teaming for embodied AI",
+      "Related Work: 2.1 Safety benchmarks and red-teaming for embodied AI"
+    ],
+    "reason": "Already-verified library paper that fits this task.",
+    "journal": null,
+    "volume": null,
+    "pages": null,
+    "publication_date": "2026-09-07",
+    "external_ids": {
+      "ArXiv": "2609.07288"
+    },
+    "verified_by": "arxiv_match_110",
+    "abstract_source": "index"
   }
 }
