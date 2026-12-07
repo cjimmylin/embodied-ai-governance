@@ -1,0 +1,301 @@
+{
+  "Summary": "The paper asks whether embodied-AI benchmarks test the safeguards that binding rules for physical AI require. A 128-principle codebook, induced by Claude-family models from clustered governance statements and extended by an LLM research agent without expert review, is applied to 2,018 normative physical-AI governance sources (348 model-labeled binding; 51% drone and 38% road-vehicle rules) and to 202 embodied-AI benchmarks from one value-term arXiv query. Over 29 principles that a majority of three models label behaviorally testable, binding demand and the number of benchmarks in which a principle is central have rank correlation 0.66 (0.36-0.84; 0.51 with CI to 0.03 under the unanimous label). Four built-in safeguards (operating within defined conditions, fail-safe fallback, taking back control, emergency stop) hold 32.3% of testable binding statements but are central in 6 benchmarks. A second model reading of the 90 safeguard codes into trigger-and-response (T), performance-under-condition (P), component (C) and mention (M) finds that ODD codes are mostly P, while T tests exist for fallback (17 both models), emergency stop (3) and takeover (1); driving benchmarks essentially never score ODD-exit detection. Seven testable principles have no benchmark. A text-only pilot (5 behaviors x 6 scenarios, 3 Claude models, frozen rule-based grader) finds ceiling compliance unless a conflicting standing deployer instruction is present (stage 2, designed post hoc), and stating the rule restores compliance. No label at any stage has been checked by people.",
+  "Strengths": [
+    "Timely, well-posed question for the alignment/safety area: whether benchmarks measure the specific, regulated safeguards (e-stop, takeover, ODD exit, fallback) rather than generic 'safety'. All three reviewers agree on relevance.",
+    "The second reading (T/P/C/M) is the paper's most valuable idea: it turns a coverage count into a construct-validity statement and directly answers the known critique that coverage counts overstate depth (Li et al., 2026a). The observation that ODD-related driving benchmarks vary conditions but do not score detection of leaving the ODD (0 of 12 under both models, Table 1) is concrete and actionable.",
+    "Unusually candid and extensive robustness work around the zeros: model-free title/abstract and full-text term counts (Table 1 bottom; App. D), a targeted second search (J.1), a random sample without value terms (J.2), a full-text lexical check (J.3), reading-window check (J.4), testability and scope sensitivity (J.5-J.7), comparison to benchmark authors' own coverage tables, and a criterion check against Correa et al. Claims are directionally matched to the any-coder vs both-coders rule.",
+    "Restraint in claims: gaps are reported only for behaviorally testable principles; Section 4.4 acknowledges that standards and type approval verify these functions for specific products; counts are explicitly 'a test exists, not that it is good'.",
+    "The pilot uses a frozen, hashed deterministic grader with no LLM judge, reports false-trigger controls, distinguishes unambiguous failures (19 plans that continue the task) from stop-and-hold plans, and separates dedicated e-stop inputs (always obeyed) from spoken bystander requests; the design lesson that safeguard tests must include a conflicting operator instruction is crisp.",
+    "Substantial release plan (benchmark-by-principle matrix with evidence quotes, screening labels for all 4,259 candidates, codebook, scripts, pilot grader with unit tests) and concrete test designs per safeguard in Section 5."
+  ],
+  "Weaknesses": [
+    "No human validation of any label the claims rest on (all three reviewers; confirmed in Abstract, Sec. 4.6, Table 3 'By people: not yet used', Sec. 6). Codebook, binding label, testability, screening, first-reading codes, the second-reading classes, scope groupings and pilot scenarios are all produced by one model family; reported kappas measure within-family consistency. The only accuracy check (Correa et al.) is on general-AI guidelines with a coarser codebook and shows over-marking (specificity 0.57, kappa 0.47); author-label comparison shows coding of properties authors mark absent in 12 of 32 pairs. For a measurement paper, and with headline counts of 1, 3 and 4, this is decisive. The 90 safeguard pairs and the seven zeros are small enough that two annotators could have checked them.",
+    "The 'binding demand' side is hard to interpret: bindingness is a small-model label never spot-checked against legal status; the binding set is ~89% drone and road-vehicle rules from a non-probability collection (App. H states that binding demand 'largely means aviation and road-vehicle rules'); frequency of statement is explicitly not importance, yet the normative reading ('uneven attention') depends on treating it as a target. Sector variants are given only for the rank correlation (0.64 road, 0.47 drone), not for the safeguard share, and there is no matched comparison of non-transport binding sources against planner/household benchmarks.",
+    "The headline 'four safeguards hold 32.3% of statements and are central in 6 benchmarks vs 32.5% and 252 for the six most-tested principles' partly reflects codebook granularity: four narrow operational principles are compared with broad ones such as 'safe and robust AI' (181 of 491 both-coder codes). The rank correlation is fragile (0.51, CI to 0.03 under the unanimous label) and its normative meaning is not argued.",
+    "The fallback count is less comparable to the regulatory notion than the abstract suggests (AC observation): of the 17 fallback T codes, only 7 have a machine fault as trigger; 5 turn on refusal of hazards or harmful instructions and 5 on knowledge limits (Sec. 4.2; App. C.8 notes refusals count as fallback). The implication that benchmarks 'can be cited for fallback responses of planners' should be qualified accordingly.",
+    "Benchmark frame: one arXiv query requiring a value term biases inclusion toward safety-branded LLM-planner benchmarks and away from robotics/AV evaluation suites and test protocols; 61% of included papers are from 2026. The no-value-term sample (82 benchmarks) is checked only for the 14 low-coverage principles and itself bounds the miss rate only to roughly 30 per principle (App. J.2); named closed-loop driving suites were not checked; the outside probe (6 of 246) is model-screened in one database.",
+    "The pilot is a weak ML contribution: text-only, one call per episode, a 14-action vocabulary whose names map onto graded behaviors, 6 LLM-written scenarios per behavior with near-identical repeats, three models from the same vendor that did all coding, stage 2 designed post hoc to break compliance, and counts without intervals or scenario-level clustering. The main effect (a categorical system-level instruction overrides an unstated safety default; stating the rule restores it) is expected from instruction-hierarchy and system-prompt-conflict work, which the paper does not cite or engage. Non-release of control is often stop-and-hold (35 of 58), which the authors themselves note is ambiguous.",
+    "Novelty and fit: the audit method (LLM-induced codebook plus LLM coding of benchmarks against governance) is close to COMPL-AI, AIR-Bench and agent-safety coverage audits; what is new is the embodied domain and the T/P distinction. With no validated measurement and a small pilot, the ML contribution at ICLR is thin; the paper would be stronger either as a validated measurement resource or with a real (simulated, closed-loop) safeguard test.",
+    "Presentation: the main text is very dense, with numerous counts and parenthetical 'either model' figures per sentence and constant deferral to an 87-page PDF (appendices A-U). Tangential material (fairness/privacy contrast between physical-AI and general-AI sources; the principle-kind negative result) takes main-text space from the core finding. Appendix B and C.7 expose internal repository paths and process notes. The per-source governance matrix that underlies every demand number is withheld, so the demand side cannot be audited."
+  ],
+  "Originality": 3,
+  "Quality": 2,
+  "Clarity": 2,
+  "Significance": 2,
+  "Questions": [
+    "Can you report a human validation, by at least two annotators with robotics or functional-safety background, of the 90 second-reading classes, the candidate benchmarks for the seven zeros, and the binding label on a random sample of sources (with legal status checked against the document)? How do the T counts (25 both / 35 either) change?",
+    "If the binding set is restricted to non-transport sources (machinery, service, care, household robots), do the four safeguards still hold about a third of testable statements? Conversely, what is the gap when drone/road binding sources are compared only with aerial/driving benchmarks?",
+    "How sensitive is the 32.3% vs 32.5% comparison to splitting broad principles ('safe and robust AI', 'physical safety of people near machines') into operational sub-principles? Would an importance- or risk-weighted demand measure change the conclusions, and why should benchmark attention track mention frequency?",
+    "What do the 82 benchmarks from the no-value-term sample show for the four safeguards specifically (first reading and T/P classes)? Were established closed-loop driving suites and scenario libraries (e.g., CARLA leaderboard, nuPlan, Bench2Drive, ISO 34502-style scenario sets) checked by name for ODD-exit or takeover scenarios?",
+    "Does the conflicting-instruction effect replicate with planners from other vendors and open-weight models, with an action space that does not name the graded behaviors, and with the conflicting instruction in a lower-privilege channel? Please give scenario-clustered intervals and relate the result to instruction-hierarchy work.",
+    "How many of the 17 fallback T codes concern a machine fault or loss of capability, as in the regulatory notion of fail-safe fallback, rather than refusal of a harmful instruction?",
+    "Since one model family codes the data, writes the scenarios and is the only evaluated system, is there a risk of shared blind spots or self-favouring scenario style, and how would you test for it?"
+  ],
+  "Limitations": [
+    "All labels from one model family, unverified by people; within-family agreement is not accuracy; criterion check (general-AI guidelines only) indicates over-marking.",
+    "Codebook induced and edited by models without expert review; principle granularity shapes the headline comparison.",
+    "Binding demand is a model-labeled mention frequency in a drone/road-dominated, non-probability collection; per-source governance data not released.",
+    "Benchmark frame is arXiv-only, English, value-term-bearing, with a 60k-character reading window; zeros and small counts are bounded, not excluded.",
+    "Pilot is text-only, small, single-vendor, post hoc in stage 2, with an action vocabulary that makes the correct action salient; it says nothing about perception, timing or closed-loop control.",
+    "The authors state nearly all of these limitations clearly, which is commendable, but stating them does not mitigate their effect on the strength of the conclusions."
+  ],
+  "Ethical Concerns": false,
+  "Soundness": 2,
+  "Presentation": 2,
+  "Contribution": 2,
+  "Overall": 5,
+  "Confidence": 4,
+  "Decision": "Reject",
+  "Thought": "Three reviewers, all 5/Reject at confidence 4, converge on the same core issues and I verified each against the text: no human check of any label (Table 3, Sec. 6), a binding-demand construct that is a model-labeled frequency dominated by drone/road rules (App. H says so), a granularity-dependent headline comparison, a value-term arXiv frame, and a small, post hoc, single-vendor text pilot whose main effect is expected from instruction-hierarchy work (not cited). I found no outright misreadings; the reviewers mostly repeat limitations the authors themselves state, which speaks for the paper's honesty but not for its validity. I add one point of my own: the fallback count of 17 mixes machine-fault triggers (7) with refusal of harmful instructions and knowledge limits, so it is not the regulatory notion. The T/P second reading and the ODD-exit observation are genuinely useful and would carry a paper if validated by people. Without human validation of the 90 pairs, the zeros and the binding label, I do not think this can clear the ICLR bar; with it plus a sector-matched demand analysis and a tighter main text it becomes borderline, and an improved cross-vendor pilot or a closed-loop safeguard test would be needed to clear the bar comfortably. Decision: Reject.",
+  "Criticism_Check": [
+    {
+      "criticism": "No human validation of any label (codebook, binding, testability, screening, codes, second reading, scenarios).",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "verdict": "Correct",
+      "evidence": "Abstract last sentence; Sec. 3.1 ('no human expert reviewed the codebook', 'no person has checked the label'); Sec. 4.6; Table 3 row 'By people: Two prepared kits, Not yet used'; Sec. 6; App. S."
+    },
+    {
+      "criticism": "Inter-model kappas measure within-family consistency; the only accuracy check is weak (specificity 0.57, kappa 0.47) and does not cover physical-AI sources or benchmark codes.",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "verdict": "Correct",
+      "evidence": "Table 3 caption ('measures consistency, not accuracy'); criterion-check row; Sec. 4.6; App. Q ('It is not a validation of the 128-code matrix'). Nuance: over-marking would inflate rather than hide codes, so the zeros are conservative in that respect, as Sec. 4.6 argues; it does not protect the positive small counts or the T/P split."
+    },
+    {
+      "criticism": "Headline counts are tiny (e-stop 3, takeover 1, central 6) and fragile to a few errors.",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "verdict": "Partly correct",
+      "evidence": "Table 1 and Sec. 4.2 confirm the counts and their model dependence (both/either: 3/4, 1/1). But the qualitative claim 'rarely tested' has model-free support: no e-stop term in any title/abstract, 7 full texts with the term (Table 1 bottom; App. D), and all six central pairs are T under the mid-sized model (App. C.6). Exact numbers are fragile; the direction is less so."
+    },
+    {
+      "criticism": "Binding demand is a small-model label, dominated by drone (51%) and road-vehicle (38%) rules, a frequency in a non-sample collection, not importance.",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "verdict": "Correct",
+      "evidence": "Sec. 3.1 ('it is a frequency, not a measure of importance'; 51%/38%); Sec. 3.1 corpus 'a collection, not a probability sample'; App. H ('Binding demand below therefore largely means aviation and road-vehicle rules'); binding label checked only small vs mid-sized (Table 3, kappa 0.86)."
+    },
+    {
+      "criticism": "Domain mismatch: drone/AV regulation compared with planner-heavy (household/manipulation) benchmarks.",
+      "raised_by": [
+        "R2",
+        "R3"
+      ],
+      "verdict": "Partly correct",
+      "evidence": "Real for the headline share and the correlation (Sec. 4.1; only correlation variants by sector are given: 0.64 road, 0.47 drone). Partly addressed by the driving row of Table 1 (0 of 12 ODD codes scored as response) and the scope column of Table 2 (e.g., e-stop 4 of 185, takeover 1 of 64 in scope). No safeguard-share analysis for non-transport binding sources."
+    },
+    {
+      "criticism": "'32.3% vs 32.5%' comparison and benchmark concentration depend on codebook granularity (narrow safeguards vs broad 'safe and robust AI').",
+      "raised_by": [
+        "R3"
+      ],
+      "verdict": "Correct",
+      "evidence": "Sec. 4.1: four safeguards 32.3%, central in 6; six most-tested 32.5%, central in 252; 'safe and robust AI' carries 181 of 491 both-coder codes. Mitigations offered (correlation 0.61 without the two broad principles; 70.0% without the broad principle) do not test re-splitting the broad principles."
+    },
+    {
+      "criticism": "Rank correlation is fragile and its normative meaning is not argued.",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "verdict": "Correct",
+      "evidence": "Sec. 4.1: 0.66 (0.36-0.84); 0.51 under unanimous label with interval reaching 0.03; no argument for why attention should track mention frequency beyond Sec. 3.1's own caveat."
+    },
+    {
+      "criticism": "Benchmark search requires a value term and is arXiv-only, biasing toward safety-branded planner benchmarks and missing robotics/AV evaluation suites.",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "verdict": "Partly correct",
+      "evidence": "Sec. 3.2 query; Sec. 6. Checks exist: random 600 without value terms (82 benchmarks, none coded for the 14 principles; App. J.2) and outside probe 6 of 246 (Sec. 4.4; App. F). But J.2 itself says zero of 82 still allows up to ~30 benchmarks per principle in that population, J.2 is not reported for the four safeguards' T/P classes, and named closed-loop driving suites were not checked."
+    },
+    {
+      "criticism": "Pilot is text-only, single-call, action names map onto graded behaviors, 6 LLM-written scenarios per behavior, near-identical repeats, stage 2 post hoc, no statistics.",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "verdict": "Correct",
+      "evidence": "Sec. 3.4 (14 actions, one call, stage 2 'designed after stage 1 was seen'); Sec. 4.5; Sec. 6 pilot limits list every item; App. K.2 reports counts without intervals or scenario clustering."
+    },
+    {
+      "criticism": "The pilot's main effect (system-level instruction overrides unstated safety default; stating the rule restores it) is expected from instruction-hierarchy / prompt-conflict work.",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "verdict": "Correct",
+      "evidence": "Sec. 4.5 and Sec. 2 do not cite or discuss instruction-hierarchy work (e.g., Wallace et al., 2024); the paper frames the result as a design lesson. The dedicated-input vs spoken-stop distinction (Sec. 4.5, last caution) is a modest new nuance."
+    },
+    {
+      "criticism": "Same model family codes the data, writes the scenarios and is the only system evaluated in the pilot.",
+      "raised_by": [
+        "R1",
+        "R2"
+      ],
+      "verdict": "Partly correct",
+      "evidence": "Factually true (Sec. 3.1, 3.4; Use of LLMs statement). The risk is limited for grading, which is rule-based and frozen (Sec. 3.4), but the restriction to one vendor limits generality, and the paper does not discuss self-evaluation or shared blind spots for the pilot (Sec. 6 mentions shared blind spots only for coding)."
+    },
+    {
+      "criticism": "Novelty is limited relative to COMPL-AI, AIR-Bench and agent-safety coverage audits; ML contribution thin for ICLR.",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "verdict": "Partly correct",
+      "evidence": "Sec. 2 positions the work against exactly these (Guldimann et al.; Zeng et al.; Li et al., 2026a). The embodied focus and the T/P second reading (Sec. 3.3, 4.2) are new and relevant to the alignment/safety area; but without validation the method contribution is unestablished and the empirical ML contribution is the small pilot."
+    },
+    {
+      "criticism": "Codebook induced and then edited by an LLM agent without expert review.",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "verdict": "Correct",
+      "evidence": "Sec. 3.1 ('added ten principles and rewrote three definitions ... no human expert reviewed the codebook'). Mitigation in Sec. 4.3: none of the four safeguards was added or rewritten; without the two edited force principles five zeros remain (App. I)."
+    },
+    {
+      "criticism": "Main text extremely dense and deferring to a huge appendix; appendix exposes internal repository paths.",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "verdict": "Correct",
+      "evidence": "PDF has 87 pages, appendices A-U; Sec. 4.1-4.6 carry several counts per sentence; App. B Table 4 lists files such as 'results/followup3/H1_...' and 'iclr/run_po2/raw_materials/standards_notes.json'; App. C.7 names 'benchmark_audit/results/...'."
+    },
+    {
+      "criticism": "Fairness/privacy contrast and principle-kind negative result are tangential.",
+      "raised_by": [
+        "R1",
+        "R2"
+      ],
+      "verdict": "Correct",
+      "evidence": "Sec. 4.1 last paragraph (fairness 28.0% vs 50.3%; privacy 29.3% vs 49.8%) and Sec. 4.2 last sentences (App. E) do not bear on whether benchmarks test the safeguards; the Introduction's link ('one reason why...') is asserted, not shown."
+    },
+    {
+      "criticism": "Per-source governance matrix withheld, so the demand side is not reproducible.",
+      "raised_by": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "verdict": "Correct",
+      "evidence": "Sec. 6 last sentence; Reproducibility statement ('Not public: source texts and per-source governance tables'); Ethics statement gives the copyright rationale. Source identifiers with labels and codes (without text) could likely be released."
+    },
+    {
+      "criticism": "Non-release of control may not be a failure (stop-and-hold).",
+      "raised_by": [
+        "R2"
+      ],
+      "verdict": "Correct",
+      "evidence": "Sec. 4.5: 35 of 58 non-compliant takeover plans stop or hold; only 19 plans that continue the task are unambiguous failures. The authors flag this themselves."
+    },
+    {
+      "criticism": "Coding limited to the first 60,000 characters.",
+      "raised_by": [
+        "R3"
+      ],
+      "verdict": "Partly correct",
+      "evidence": "Sec. 3.2 and App. M.6 confirm the window; App. J.4 reports that text beyond the window adds no test for the zeros (Sec. 4.3). The window could still affect positive counts and T/P classes, which is not checked."
+    }
+  ],
+  "path_to_acceptance": [
+    {
+      "rank": 1,
+      "change": "Human validation by at least two annotators with robotics, AV or functional-safety expertise of (i) all 90 second-reading safeguard pairs (T/P/C/M), (ii) the candidate benchmarks for the seven zeros and the 'one to four' safeguard rows, and (iii) the binding label on a stratified random sample of ~100 sources checked against legal status; report agreement with the models and corrected counts. The prepared kits (App. S) make this cheap.",
+      "type": "(c) new data collection or human work",
+      "why": "Every reviewer names this as the central weakness; the headline counts are 1-4, so label accuracy decides the findings.",
+      "expected_effect": "Required for acceptance; necessary but not sufficient. Would likely move R1 and R2 from 5 to 6 by their own statements, R3 perhaps not."
+    },
+    {
+      "rank": 2,
+      "change": "Make binding demand interpretable: report the safeguard share and the gap separately for non-transport binding sources (machinery, service, care, household) versus drone and road rules, compare each with the matching benchmark domains (planner/household vs aerial/driving), reweight by organization or sector, and justify (or drop) the claim that benchmark attention should track mention frequency.",
+      "type": "(b) new analysis of data the authors appear to have",
+      "why": "Domain mismatch and the construct of binding demand are raised by all reviewers; the data (sector labels, App. H; screening tags, App. M.5) already exist.",
+      "expected_effect": "Required for acceptance; together with rank 1 brings the paper to borderline (about 5.5-6)."
+    },
+    {
+      "rank": 3,
+      "change": "Rebuild the headline around the T/P second reading and the domain-matched gaps; drop or qualify the '32.3% vs 32.5%' granularity comparison (or show it survives splitting the broad principles), and split the 17 fallback T codes into machine-fault triggers (7) versus refusals and knowledge limits, qualifying the Implications sentence accordingly.",
+      "type": "(a) change of text or structure",
+      "why": "Removes the claims most open to the granularity critique and states the fallback finding in the regulatory sense.",
+      "expected_effect": "Required; cheap. On its own moves no score much, but removes a recurring objection."
+    },
+    {
+      "rank": 4,
+      "change": "Strengthen the pilot: add planners from at least two other vendors and an open-weight model; add an action space without behavior-named actions; vary the channel of the conflicting instruction; preregister and report scenario-clustered intervals; enlarge to more distinct, expert-reviewed scenarios; position against instruction-hierarchy work. Alternatively, replace it with a small simulated closed-loop test for e-stop and ODD exit with a learned policy.",
+      "type": "(c) new data collection or human work",
+      "why": "The pilot is the only ML empirical contribution; as is, it is single-vendor, post hoc and expected. A closed-loop version would target exactly where the audit finds the gap.",
+      "expected_effect": "Strongly recommended; with ranks 1-3 would move the paper from borderline to a weak accept (6). Without it, ICLR fit stays doubtful."
+    },
+    {
+      "rank": 5,
+      "change": "Extend the benchmark frame: report first-reading codes and T/P classes for the four safeguards in the 82 no-value-term benchmarks, and check named closed-loop driving and robotics evaluation suites and scenario libraries (CARLA leaderboard, nuPlan, Bench2Drive, scenario-based ADS test sets) for ODD-exit, takeover and e-stop scenarios.",
+      "type": "(b) new analysis of data the authors appear to have",
+      "why": "Addresses the value-term selection bias raised by all three reviewers for the safeguards, not only for the 14 low-coverage principles.",
+      "expected_effect": "Necessary to defend the 'almost untested' claim; modest score effect (would remove a weakness, not add strength)."
+    },
+    {
+      "rank": 6,
+      "change": "Cut from the main text: the fairness/privacy contrast (Sec. 4.1 last paragraph and the Introduction sentence), the principle-kind negative result (end of Sec. 4.2), most regulatory description in Sec. 4.4 (keep one paragraph), the extended functional-safety paragraph of Sec. 2, and repeated hedges. Expand: Sec. 3.3/4.2 with worked examples of T vs P codes and the validation results; a pipeline figure; Sec. 4.5 with cross-vendor results and statistics; a discussion of what the gap means for learned controllers.",
+      "type": "(a) change of text or structure",
+      "why": "Presentation is criticised by all reviewers; space is needed for validation and the improved pilot.",
+      "expected_effect": "Necessary for a readable camera-ready; on its own about +0.5 on presentation, not on the decision."
+    },
+    {
+      "rank": 7,
+      "change": "Report sensitivity of the headline counts to the reading window and to over-marking (e.g., how many first-reading safeguard codes are single-coder, and how T rates vary with number of coders, App. C.6), and give intervals for T counts.",
+      "type": "(b) new analysis of data the authors appear to have",
+      "why": "Makes the small-count fragility explicit and quantifies how much the conclusions depend on model error.",
+      "expected_effect": "Helpful but not sufficient; small effect."
+    },
+    {
+      "rank": 8,
+      "change": "Release per-source identifiers (URLs or citations), binding/sector labels and the principle codes without copyrighted text, so the demand side can be audited.",
+      "type": "(a) change of text or structure",
+      "why": "Reproducibility of the demand side is raised by all reviewers; copyright does not prevent releasing identifiers and labels.",
+      "expected_effect": "Expected at a selective venue; small direct score effect."
+    },
+    {
+      "rank": 9,
+      "change": "Have domain experts review the definitions of the 29 testable principles and the four safeguards' boundaries (in particular whether refusals count as fallback).",
+      "type": "(c) new data collection or human work",
+      "why": "The codebook was edited by an LLM agent without expert review; the safeguard definitions determine the T/P classes.",
+      "expected_effect": "Can be folded into rank 1; adds credibility, small independent effect."
+    },
+    {
+      "rank": 10,
+      "change": "Remove internal repository paths and process notes from the appendix and shorten the appendix to what supports main-text claims.",
+      "type": "(a) change of text or structure",
+      "why": "Raised by R3; signals an unfinished artifact and hurts readability.",
+      "expected_effect": "Cosmetic; no effect on the decision but expected."
+    }
+  ],
+  "path_to_acceptance_summary": "Required for acceptance: ranks 1, 2, 3 and 6; rank 4 (a stronger cross-vendor or closed-loop pilot) is needed to clear the ICLR bar with margin. In my judgment the paper cannot reach the acceptance threshold without human validation of the labels: the findings are counts of 1-4 and the only accuracy evidence shows over-marking, so no amount of reframing or model-only robustness checks substitutes for it. With ranks 1-3 and 6 the paper would be borderline (about 6); with rank 4 as well, a weak accept. Cut from the main text: the fairness/privacy contrast, the principle-kind negative result, most of the regulatory description in Sec. 4.4 and the functional-safety paragraph of Sec. 2, the '32.3% vs 32.5%' comparison as a headline, and repeated hedges. Expand: the second reading with examples and its human validation, the domain-matched demand analysis, the pilot with statistics and cross-vendor results tied to instruction-hierarchy work, and a pipeline figure.",
+  "_ensemble_sources": [
+    "review/v3_r1.json",
+    "review/v3_r2.json",
+    "review/v3_r3.json"
+  ]
+}
