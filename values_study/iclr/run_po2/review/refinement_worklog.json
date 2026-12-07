@@ -1,88 +1,167 @@
 {
-  "v1": {
-    "round": 1,
-    "scores_before": {
-      "Originality": 3.0,
-      "Quality": 2.0,
-      "Clarity": 2.0,
-      "Significance": 3.0,
-      "Soundness": 2.0,
-      "Presentation": 2.0,
-      "Contribution": 3.0,
-      "Overall": 5.0,
-      "Confidence": 4.0
-    },
-    "scores_after": {
-      "Originality": 3.0,
-      "Quality": 2.0,
-      "Clarity": 2.0,
-      "Significance": 2.0,
-      "Soundness": 2.0,
-      "Presentation": 2.0,
-      "Contribution": 2.0,
-      "Overall": 5.0,
-      "Confidence": 4.0
-    },
-    "deltas": {
-      "Originality": 0.0,
-      "Quality": 0.0,
-      "Clarity": 0.0,
-      "Significance": -1.0,
-      "Soundness": 0.0,
-      "Presentation": 0.0,
-      "Contribution": -1.0
-    },
-    "total_gain": 0,
-    "total_drop": 2.0,
-    "outcome": "REJECTED_DEGRADATION",
-    "accept": false,
-    "continue": false,
-    "agent_plan": {
-      "addressed_weaknesses": [
-        "No human validation (all reviewers): cannot be fixed; stated plainly in abstract, introduction, method (codebook review by AI agent, no human expert review), Table 3 last row, limitations and conclusion ('has not yet been checked against human coders').",
-        "Benchmark zeros unverified / lexical screen low recall / reader not independent / 60k window: new 'Checks on the zeros' paragraph reports the targeted second search (F1), lexical check stated as model reading by the third coder (not independent, misses 1 of 4 e-stop), reading window (F5: 111 of 202 longer, main body 15.6% of unread characters), any-coder rule (F6); human check of benchmark codes acknowledged as not done.",
-        "Scope vs omission (all reviewers): Table untested (tab:untested) with scope and within-scope counts; text separates (a) within-domain gaps, (b) force principles as absence of public military evaluations (not omission; may exist non-publicly), (c) weak cases not used as examples; implications restricted to arXiv benchmarks and to case (a).",
-        "Testability labels are model judgments: count reported together with unanimous-label count (two of 19) and broad label (22 of 62); accessible automated vehicles marked with kappa 0.39.",
-        "Search terms lean to safety / screening recall: targeted second search (144 terms, 1,521 new candidates, 3 benchmarks, none measures the 14) with its limit (inclusion rule excludes performance-framed takeover datasets); recall probe outcome in limitations.",
-        "Differential document-type error / specificity 0.57: within-form (G2), within-length (G3), emphasized-only (G4) results in Table 2; G5 over-marking bound stated in results, Table 3 and limitations as not excluded by human data; G6 physical-AI label agreement.",
-        "'Narrow overlap' vs Spearman 0.54: phrase removed; demand and measurement described as positively related, with concentration and untested set as the finding; 'measured' vs 'central' defined and reported (F3).",
-        "Coverage selection in-sample: coverage reduced to two sentences with the G1 reading (demands spread over more principles; about four points due to the general-AI list; none at family level); 15.8 coverage figure removed from main text.",
-        "Corpus provenance: earlier collection described as far as Part A states (eight world regions, targeted physical-AI searches, government and regulator harvest, known sources; relevance filters run with other models).",
-        "Venue fit: benchmark audit moved first and is the largest results subsection; title, abstract, contributions, implications and conclusion rebuilt around it; voices/hardness/conflicts compressed into one short subsection.",
-        "Density: abstract has eight numbers; Terms paragraph added; sentences capped at three numbers; alternates moved into Tables 1-3 and captions; 'Measured is not measured well' removed; coverage-by-voice figure moved to appendix; family-contrasts figure moved to appendix (Table 2 carries the evidence).",
-        "Count bases (R2): voice counts name their base (6,765 main set for corpus description; 2,497/1,149 of 5,279 normative; 5,529 with supplement).",
-        "Reproducibility statement aligned with Part F (300-character quotes, lexical-check and follow-up materials public; criterion-check texts, model outputs and per-cell table not public)."
-      ],
-      "integrated_answers": [
-        "Domain stratification (Q): within-scope counts in Table 1 and text (0 of 22 HRI/care, 0 of 58 driving, 1 of 64 driving/aerial for takeover).",
-        "Did the search have any chance to find force evaluations (Q): no benchmark tagged military/security; one defense benchmark found in full text coded for humanitarian law only.",
-        "Truncation fraction (Q): 111 of 202; main body 15.6% of unread characters; no test beyond window in keyword check.",
-        "Any-coder rule and Opus independence (Q): no zero depends on the largest model; lexical reader was the third coder, not independent.",
-        "Testability sensitivity (Q): unanimous 19 -> 2 zeros; broad 62 -> 22.",
-        "Graded measurement (Q): central vs measured (14 of 29 central to no benchmark; fail-safe 46 vs 2).",
-        "Differential specificity and within-form contrasts (Q): G5 and G2 reported.",
-        "Group split agreement (Q): physical-AI label 90-92%, kappa 0.79-0.84 (Table 3).",
-        "Coverage selection (Q): G1 split-sample reading in two sentences, details in app:coverage."
-      ],
-      "actions_taken": [
-        "New title framing the paper as an audit of benchmarks against stated principles.",
-        "Results restructured: 4.1 benchmarks (Fig. demand vs measurement, Table tab:untested via \\input), 4.2 governance contrasts (Table tab:contrasts via \\input), 4.3 whose demands and how binding, 4.4 how far coding can be trusted (Table tab:checks extended with over-marking, physical-AI label, hardness and conflict rows).",
-        "fig:family_contrasts_checks moved from main text to the appendix area of refined_v1.tex just before the appendix input (label intact); fig_coverage_by_voice removed from main text (referenced as fig:coverage_by_voice in appendix_v1).",
-        "Appendix input changed to \\IfFileExists{appendix_v1.tex}{\\input{appendix_v1}}{\\input{appendix_v0}}.",
-        "Corrections 1-13 of the notes applied: per-family kappa statement replaced by 'agree less outside the safety family' with pointer to tab:bm_famkappa; 9,492 with text / 9,479 read; codebook review wording; named checks instead of 'every check'; any-coder counts first; 35.5% any-coder alternate in figure caption; 271 pairs cover all 14 principles and reader not independent; implications follow Table 1 and scope; 'all reading, coding and labeling in this study, and the screening of benchmarks'; reproducibility per Part F; conclusion wording; 15.8 coverage removed; corpus provenance and other-model filters stated.",
-        "Extended related work: weapons paragraph qualified (absence of public military evaluations).",
-        "Main text ends at the bottom of page 9; Ethics statement begins page 10."
-      ],
-      "ignored_requests": [
-        "Run the prepared human validation of governance codes (not done; acknowledged, not promised).",
-        "Human reading of the 14 low/no-coverage principles and of a random sample of positive benchmark codes (not done; acknowledged).",
-        "Human re-labeling of testability (not done).",
-        "Search of Semantic Scholar / venue proceedings and industry, standards or defense test regimes (not in log; scope limitation stated).",
-        "Estimate of screening recall beyond the existing miss-rate sample and recall probe; how the 12 probe benchmarks were chosen (not in log).",
-        "A null or target level for 'good alignment' between demand and measurement (no analysis in log; framing changed instead).",
-        "A human-coded physical-AI reference corpus (none exists in the materials).",
-        "Release of per-source governance matrix (not released per Part F)."
-      ]
-    }
+ "v1": {
+  "round": 1,
+  "scores_before": {
+   "Originality": 3.0,
+   "Quality": 2.0,
+   "Clarity": 2.0,
+   "Significance": 3.0,
+   "Soundness": 2.0,
+   "Presentation": 2.0,
+   "Contribution": 3.0,
+   "Overall": 5.0,
+   "Confidence": 4.0
+  },
+  "scores_after": {
+   "Originality": 3.0,
+   "Quality": 2.0,
+   "Clarity": 2.0,
+   "Significance": 2.0,
+   "Soundness": 2.0,
+   "Presentation": 2.0,
+   "Contribution": 2.0,
+   "Overall": 5.0,
+   "Confidence": 4.0
+  },
+  "deltas": {
+   "Originality": 0.0,
+   "Quality": 0.0,
+   "Clarity": 0.0,
+   "Significance": -1.0,
+   "Soundness": 0.0,
+   "Presentation": 0.0,
+   "Contribution": -1.0
+  },
+  "total_gain": 0,
+  "total_drop": 2.0,
+  "outcome": "REJECTED_DEGRADATION",
+  "accept": false,
+  "continue": false,
+  "agent_plan": {
+   "addressed_weaknesses": [
+    "No human validation (all reviewers): cannot be fixed; stated plainly in abstract, introduction, method (codebook review by AI agent, no human expert review), Table 3 last row, limitations and conclusion ('has not yet been checked against human coders').",
+    "Benchmark zeros unverified / lexical screen low recall / reader not independent / 60k window: new 'Checks on the zeros' paragraph reports the targeted second search (F1), lexical check stated as model reading by the third coder (not independent, misses 1 of 4 e-stop), reading window (F5: 111 of 202 longer, main body 15.6% of unread characters), any-coder rule (F6); human check of benchmark codes acknowledged as not done.",
+    "Scope vs omission (all reviewers): Table untested (tab:untested) with scope and within-scope counts; text separates (a) within-domain gaps, (b) force principles as absence of public military evaluations (not omission; may exist non-publicly), (c) weak cases not used as examples; implications restricted to arXiv benchmarks and to case (a).",
+    "Testability labels are model judgments: count reported together with unanimous-label count (two of 19) and broad label (22 of 62); accessible automated vehicles marked with kappa 0.39.",
+    "Search terms lean to safety / screening recall: targeted second search (144 terms, 1,521 new candidates, 3 benchmarks, none measures the 14) with its limit (inclusion rule excludes performance-framed takeover datasets); recall probe outcome in limitations.",
+    "Differential document-type error / specificity 0.57: within-form (G2), within-length (G3), emphasized-only (G4) results in Table 2; G5 over-marking bound stated in results, Table 3 and limitations as not excluded by human data; G6 physical-AI label agreement.",
+    "'Narrow overlap' vs Spearman 0.54: phrase removed; demand and measurement described as positively related, with concentration and untested set as the finding; 'measured' vs 'central' defined and reported (F3).",
+    "Coverage selection in-sample: coverage reduced to two sentences with the G1 reading (demands spread over more principles; about four points due to the general-AI list; none at family level); 15.8 coverage figure removed from main text.",
+    "Corpus provenance: earlier collection described as far as Part A states (eight world regions, targeted physical-AI searches, government and regulator harvest, known sources; relevance filters run with other models).",
+    "Venue fit: benchmark audit moved first and is the largest results subsection; title, abstract, contributions, implications and conclusion rebuilt around it; voices/hardness/conflicts compressed into one short subsection.",
+    "Density: abstract has eight numbers; Terms paragraph added; sentences capped at three numbers; alternates moved into Tables 1-3 and captions; 'Measured is not measured well' removed; coverage-by-voice figure moved to appendix; family-contrasts figure moved to appendix (Table 2 carries the evidence).",
+    "Count bases (R2): voice counts name their base (6,765 main set for corpus description; 2,497/1,149 of 5,279 normative; 5,529 with supplement).",
+    "Reproducibility statement aligned with Part F (300-character quotes, lexical-check and follow-up materials public; criterion-check texts, model outputs and per-cell table not public)."
+   ],
+   "integrated_answers": [
+    "Domain stratification (Q): within-scope counts in Table 1 and text (0 of 22 HRI/care, 0 of 58 driving, 1 of 64 driving/aerial for takeover).",
+    "Did the search have any chance to find force evaluations (Q): no benchmark tagged military/security; one defense benchmark found in full text coded for humanitarian law only.",
+    "Truncation fraction (Q): 111 of 202; main body 15.6% of unread characters; no test beyond window in keyword check.",
+    "Any-coder rule and Opus independence (Q): no zero depends on the largest model; lexical reader was the third coder, not independent.",
+    "Testability sensitivity (Q): unanimous 19 -> 2 zeros; broad 62 -> 22.",
+    "Graded measurement (Q): central vs measured (14 of 29 central to no benchmark; fail-safe 46 vs 2).",
+    "Differential specificity and within-form contrasts (Q): G5 and G2 reported.",
+    "Group split agreement (Q): physical-AI label 90-92%, kappa 0.79-0.84 (Table 3).",
+    "Coverage selection (Q): G1 split-sample reading in two sentences, details in app:coverage."
+   ],
+   "actions_taken": [
+    "New title framing the paper as an audit of benchmarks against stated principles.",
+    "Results restructured: 4.1 benchmarks (Fig. demand vs measurement, Table tab:untested via \\input), 4.2 governance contrasts (Table tab:contrasts via \\input), 4.3 whose demands and how binding, 4.4 how far coding can be trusted (Table tab:checks extended with over-marking, physical-AI label, hardness and conflict rows).",
+    "fig:family_contrasts_checks moved from main text to the appendix area of refined_v1.tex just before the appendix input (label intact); fig_coverage_by_voice removed from main text (referenced as fig:coverage_by_voice in appendix_v1).",
+    "Appendix input changed to \\IfFileExists{appendix_v1.tex}{\\input{appendix_v1}}{\\input{appendix_v0}}.",
+    "Corrections 1-13 of the notes applied: per-family kappa statement replaced by 'agree less outside the safety family' with pointer to tab:bm_famkappa; 9,492 with text / 9,479 read; codebook review wording; named checks instead of 'every check'; any-coder counts first; 35.5% any-coder alternate in figure caption; 271 pairs cover all 14 principles and reader not independent; implications follow Table 1 and scope; 'all reading, coding and labeling in this study, and the screening of benchmarks'; reproducibility per Part F; conclusion wording; 15.8 coverage removed; corpus provenance and other-model filters stated.",
+    "Extended related work: weapons paragraph qualified (absence of public military evaluations).",
+    "Main text ends at the bottom of page 9; Ethics statement begins page 10."
+   ],
+   "ignored_requests": [
+    "Run the prepared human validation of governance codes (not done; acknowledged, not promised).",
+    "Human reading of the 14 low/no-coverage principles and of a random sample of positive benchmark codes (not done; acknowledged).",
+    "Human re-labeling of testability (not done).",
+    "Search of Semantic Scholar / venue proceedings and industry, standards or defense test regimes (not in log; scope limitation stated).",
+    "Estimate of screening recall beyond the existing miss-rate sample and recall probe; how the 12 probe benchmarks were chosen (not in log).",
+    "A null or target level for 'good alignment' between demand and measurement (no analysis in log; framing changed instead).",
+    "A human-coded physical-AI reference corpus (none exists in the materials).",
+    "Release of per-source governance matrix (not released per Part F)."
+   ]
   }
+ },
+ "v2": {
+  "round": 2,
+  "scores_before": {
+   "Originality": 3.0,
+   "Quality": 2.0,
+   "Clarity": 2.0,
+   "Significance": 3.0,
+   "Soundness": 2.0,
+   "Presentation": 2.0,
+   "Contribution": 3.0,
+   "Overall": 5.0,
+   "Confidence": 4.0
+  },
+  "scores_after": {
+   "Originality": 3.0,
+   "Quality": 2.0,
+   "Clarity": 2.0,
+   "Significance": 2.0,
+   "Soundness": 2.0,
+   "Presentation": 2.0,
+   "Contribution": 2.0,
+   "Overall": 5.0,
+   "Confidence": 4.0
+  },
+  "deltas": {
+   "Originality": 0.0,
+   "Quality": 0.0,
+   "Clarity": 0.0,
+   "Significance": -1.0,
+   "Soundness": 0.0,
+   "Presentation": 0.0,
+   "Contribution": -1.0
+  },
+  "total_gain": 0,
+  "total_drop": 2.0,
+  "outcome": "REJECTED_DEGRADATION",
+  "accept": false,
+  "continue": false,
+  "agent_plan": {
+   "addressed_weaknesses": [
+    "Benchmark result looked expected: reframed around binding demand (Part N G8): positive rank relation (0.59; 0.66 central) stated early; headline is four safeguards named by binding rules that are central in at most three benchmarks (3,2,1,0; measured 38,46,2,4), new Figure fig:binding_vs_central.",
+    "Concentration as search artifact: added F7 (random 600 without value terms, 82 benchmarks, 4 or 5 pass value criterion, a quarter uncoded; 12 of 59 harm evidence vs 84.5%), F8 by system type, and safety share with/without safe and robust AI (81.1% / 70.0%) with the breadth of that principle stated.",
+    "Venue fit: new Section 5 'What a test would look like' with concrete test proposals for taking back control, emergency stop, operating within defined conditions, fail-safe fallback and disclosure, grounded in cited work; priority based on binding demand plus scope, not raw demand.",
+    "Density: voices, hardness, conflicts, kinds of machine and the pipeline figure removed from the main text; Terms paragraph adds binding source; definitions of inclusion criteria, measured/central, testability question and scope rule brought into the method; one number per claim, no sentence over three numbers; shorter title.",
+    "Governance contrasts: sector adjustment (G9), statement unit (G11), review-step edits (G12), emphasized 10.89 explained (G13); dignity no longer reported as a contrast; peace and force reported as weapons-and-defense effect.",
+    "Validation gap: stated in abstract, intro, 4.4 and limitations; G5 and G10 stated plainly; two prepared kits pointed to; F10 author labels added as bounded check, called 'labels published by benchmark authors'.",
+    "All 16 corrections of the notes carried out (force wording, 14 central-to-none split 7+7, no 'separate embodiment from over-marking', no 'every label', codebook origin 16,573/2,351 and 3 carved out, filters as Part A, real world only 13 and 38 combined, licensing removed, hardness-by-form removed, 55% removed, thin voices not used, kappa 0.39 'among principles assessed' and small/mid pair only, window claim limited to 14 principles, general-AI definition, table scope corrected by generator, count depends on label set)."
+   ],
+   "integrated_answers": [
+    "Scope sensitivity: narrow/medium/wide rules, every zero stays zero (app:altscopes).",
+    "Planner vs closed-loop: safety share about 95% for learned policies and driving stacks, lowest for planners and HRI (app:systemtype).",
+    "What drives emphasized-only 10.89: weapons and defense sources hold 276 of 294; without them 1.29 n.s.",
+    "Do results depend on the agent's ten added principles: no family contrast changes materially; two of the 14 gap principles (force) were touched (appendix).",
+    "Binding-obligation demand: G8 used as the demand base for the benchmark comparison, with binding-label agreement 97.4%, kappa 0.86.",
+    "Why a benchmark: Section 5 argues tests complement certification and user studies and sketches tasks."
+   ],
+   "actions_taken": [
+    "New title (13 words); abstract rewritten with 7 numbers.",
+    "Main text restructured: 4.1 binding vs central (figure at linewidth), 4.2 untested principles (tab:untested with new columns), 4.3 contrasts (tab:contrasts, nine columns, fits width at tabcolsep 3.5pt), 4.4 trust (tab:checks rewritten, adds binding label, three-level kappa, author labels F10, not-measured row, two kits).",
+    "Removed fig:pipeline, fig:demand_vs_measurement and fig:family_contrasts_checks from the main file; Extended Related Work appendix kept with force wording corrected and cross-references updated; file ends with IfFileExists appendix_v2 / appendix_v1.",
+    "Reproducibility statement updated with Part F items for F7 and the benchmark kit.",
+    "Compiled: main text ends on page 9; po.py check passes (no unknown keys, balanced environments)."
+   ],
+   "ignored_requests": [
+    "Run the human validation (governance kit, benchmark kit): not done, not promised; stated as prepared, not used.",
+    "Cross-family coder (open-weight model): not in the log; not claimed.",
+    "Group-specific false-positive rates from human coding and design-based correction: not possible without human-coded sample; stated as open.",
+    "Human expert review of testability labels and codebook: not done; stated.",
+    "Release of per-source governance matrix: not decided (Part F); stated as not released.",
+    "Re-run audit under the 118-principle codebook: not in the log; only G12 (family contrasts without the added principles) is reported."
+   ]
+  },
+  "orchestrator_note": "The mechanical rule returns REJECTED_DEGRADATION against draft_v0 (Significance and Contribution 3 to 2; individual overall scores 5, 4, 5 against 5, 5, 5). The orchestrator did not revert to draft_v0: draft_v0 contains statements that the fact-checks of rounds 0 and 1 showed to be inaccurate, and refined_v2 carries evidence that draft_v0 lacks (binding demand, sample without value terms, author labels). refined_v2 is kept as the base for round 3. This is a departure from the method's accept/revert rule, made for accuracy, and is reported to the user. The three reviews and the meta-review of round 2 name the same gates as round 0: no check of any code by a person, one model family, no built test or evaluated system, and a headline that rests on the 'central' label.",
+  "individual_overall": [
+   5,
+   4,
+   5
+  ]
+ }
 }

@@ -1,0 +1,201 @@
+{
+ "Summary": "The paper induces one codebook of 128 normative principles (16 families) from statements in governance sources, using Claude models, with a final edit by an AI research agent, and applies it with models of one family to 6,765 governance sources (3,128 physical AI, 3,637 general AI) and to 202 embodied-AI benchmarks from one arXiv search with LLM screening. Three models label 29 principles as behaviorally testable. Findings: (i) over these 29, binding demand and benchmark counts correlate in rank (Spearman 0.59 measured, 0.66 central); codes concentrate on the safety family (81.1% of both-coder codes), mostly on a broad 'safe and robust AI' principle (central in 137/202); (ii) four safeguards that binding rules state often (operating within defined conditions, fail-safe fallback, taking back control, emergency stop) are each central in at most three benchmarks (measured in 38, 46, 2 and 4), and seven testable principles have no benchmark, checked by a second search, a sample without value terms, a full-text keyword screen, the reading window and three scope rules; (iii) physical-AI governance sources state fairness and privacy less often than general-AI sources (adjusted OR 0.27 each). No code is checked against people; human-validation kits are prepared but unused. The only human-anchored check, against Correa et al. (2023) on 96 general-AI guidelines, gives sensitivity 0.93, specificity 0.57, kappa 0.47. The benchmark-by-principle matrix with evidence quotes is released; the per-source governance matrix is not. All three reviewers recommend reject (Overall 5, 4, 5; confidence 4).",
+ "Strengths": [
+  "A concrete, policy-relevant question for the safety and alignment community: do embodied-AI benchmarks test the named safeguards (e-stop, takeover, ODD compliance, fail-safe fallback) that binding physical-AI rules require? Figure 1 answers it clearly, setting binding and all-source demand beside central and any-level benchmark counts. (All reviewers.)",
+  "Separating 'measured at all' from 'central construct', and 'out of scope' from 'missing' through domain scope rules (e.g., no military benchmarks in the set versus HRI benchmarks that do not test disclosure), refines simple coverage counts, which are known to overstate depth. (All reviewers.)",
+  "The zero and near-zero findings are stress-tested more than is usual: a second arXiv search with principle-specific terms (1,521 new candidates, 3 included, none relevant), a sample of 600 candidates without value terms (82 benchmarks, which also shows that only 4 to 5 of them evaluate a value-relevant property), a full-text keyword screen, a reading-window check, strict and broad testability labels, three scope rules, and comparison with labels published by benchmark authors. (All reviewers; verified in Section 4.2 and Table 3.)",
+  "The paper is candid about its limits: model-to-model agreement is called consistency, not accuracy; it reports an unflattering criterion check; it quantifies the differential over-marking (about 20 points) that would produce the fairness and privacy contrasts; it discloses the unmemoed codebook edit by an AI agent and that the safeguard grouping and scope rules were fixed after the results; and it declines to interpret contrasts that do not survive checks (dignity, safety without physical-AI principles, peace and force within sector). (All reviewers.)",
+  "Section 5 gives concrete, buildable test sketches for takeover, emergency stop, ODD exit, fault-injected fallback and disclosure, tied to human-factors, interruptibility and regulatory literature, and cites one existing benchmark with an override protocol as an existence proof. (R1, R3.)",
+  "Useful released artifact: the benchmark-by-principle matrix with verbatim evidence quotes, screening labels for all 4,259 candidates, testability labels from three models, and a kit for a human check. (All reviewers.)"
+ ],
+ "Weaknesses": [
+  "[Central; all reviewers; verified] No human validation of any study-specific code. Screening, benchmark coding, testability labels, scope tags, sector and binding labels, the physical-AI label and the codebook are all produced by models of one family; both validation kits are 'prepared, not used' (Introduction, Table 3 last row, Section 6). The only external check is on a different population (general-AI guidelines), a coarser 17-category codebook with a single final human coder and no reported reliability, through a model-built crosswalk, and shows substantial over-marking (specificity 0.57, kappa 0.47 against kappa 0.86 between models). For a paper whose contribution is a measurement, this is a gap at the core; the kits are small (100 benchmark codes, 186 pairs; 640 governance codes) relative to the pipeline.",
+  "[All reviewers; verified] The headline safeguard gap is a gap in centrality more than in presence, and centrality is the least reliable code. Operating within defined conditions is measured in 38 benchmarks and fail-safe fallback in 46 (Section 4.1, Figure 1); only taking back control (2) and emergency stop (4) are thin under both levels. Three-level agreement is moderate (kappa 0.64). The paper's argument that the any-coder central count is an upper bound holds relative to each coder, not relative to the truth: if both coders systematically under-mark 'central' for secondary but genuine safeguard tests, the bound fails, and only human reading of the 84 measured-not-central codes can settle this. The abstract does say 'main construct', and that the last two are hardly tested at all, so the claim as worded is accurate; its weight rests on an unvalidated label.",
+  "[All reviewers; verified] The grouping of the four principles as 'safeguards built into the machine' was made after seeing the results and carries no test statistic (Section 4.1 and Section 6 state this). The underlying counts are single digits.",
+  "[All reviewers; largely correct] The gap may be partly expected and partly a property of the sampling frame. E-stop, fail-safe states, ODD compliance and takeover are conventionally verified at system or controller level through functional-safety and machinery standards, scenario-based type approval and human-factors studies, often outside arXiv and not framed with the search's value terms. The paper cites UNECE ALKS and the EU machinery regulation in Section 5 and says such tests complement certification, but does not audit standards test methods or scenario libraries, and the sentence 'a rule that wants such evidence has to specify the test' underweights existing test regimes. The abstract does say 'from an arXiv search', so the claim is not misstated, but title and conclusion read broader than 'arXiv ML benchmarks of learned systems'. Sequential screening (papers the small model rejects are mostly unseen by the second model) affects recall, which matters most for zero claims; the second search mitigates this but uses the same screeners.",
+  "[All reviewers; verified] The rank-correlation result is weak evidence as presented: 29 points, binding demand dominated by drone (51%) and road-vehicle rules, benchmark counts dominated by one broad principle; the paper itself concedes 'both concentrate on safety'. Section 3.3 says intervals are computed by resampling principles, but no interval appears in Section 4.1, and no sensitivity to removing 'safe and robust AI' or the drone principle is shown in the main text.",
+  "[All reviewers; verified] Codebook validity: clusters named by one model, consolidated by another, then an AI agent added ten principles (four citing no cluster), rewrote three definitions and rescoped one, with no rationale memo and no expert review (Section 3.1). Definitions were written for governance text; 'safe and robust AI' merges harm prevention with accuracy and robustness, so the 'concentration on outcomes' finding is partly a property of the codebook, which the paper concedes. The main text reports that removing the ten added principles changes no governance family contrast, but not whether any of them are among the 29 testable or 14 low-coverage principles (R2's question is open).",
+  "[All reviewers; correct] Two loosely connected contributions. The physical-AI versus general-AI governance contrast (Section 4.3, Table 2) is not used by the benchmark analysis, is of more interest to policy scholarship than to ICLR, is the part most exposed to differential over-marking that the paper says it cannot exclude, and rests on unreleased per-source data. It takes main-text space that validation and safeguard evidence need.",
+  "[R1, R2; correct, with a caveat] Limited ML contribution: no benchmark is built, no model evaluated, no method proposed (the paper says so in Section 2). Audits of what benchmarks measure are in scope for ICLR's alignment and safety area, so this is not disqualifying, but the bar for such a paper is a validated measurement with a sharp result, which the current version does not yet meet. A small prototype of one Section 5 test would help fit but is not essential.",
+  "[R1, R3; verified] Reproducibility is partial: the per-source governance matrix, source texts and per-item sensitivity files are withheld (Section 6, Reproducibility Statement), so the governance half and the binding-demand figures cannot be recomputed; the coders are proprietary models.",
+  "[All reviewers; verified] Presentation: the main text is dense and hedged clause by clause, with many terms of art (any-coder, both-coder, central, binding demand, testable, broad set, scope rules) introduced in one paragraph, and the PDF runs to 145 pages, with constant forward references to appendices A to S. Key numbers (Spearman intervals, the per-principle testability class) are not in the main text."
+ ],
+ "Originality": 3,
+ "Quality": 2,
+ "Clarity": 2,
+ "Significance": 2,
+ "Questions": [
+  "Can you run the prepared benchmark kit (100 codes, 186 pairs) with two human annotators, extended to all codes on the four safeguards and the 14 low-coverage principles, and report precision and recall of 'measured' and 'central' with inter-annotator agreement? Do the safeguard counts change?",
+  "For operating within defined conditions (38 measured, 3 central) and fail-safe fallback (46 measured, 2 central), what do the evidence quotes look like? Are they genuine out-of-ODD or fault-injection tests that are secondary, or loose matches to robustness metrics? A table of these codes would let readers judge.",
+  "What are the bootstrap intervals for the Spearman correlations (0.59, 0.66, 0.53), and how do they change when 'safe and robust AI' and the drone principle are removed, or when binding demand is recomputed without drone rules?",
+  "Would a grouping of safeguards fixed from an external taxonomy (e.g., machinery-regulation essential requirements or functional-safety categories) give the same pattern, and can you give a test (e.g., permutation of central counts among high-demand testable principles)?",
+  "How does the conclusion change if the scope includes standards test methods, scenario libraries and takeover or disengagement studies outside arXiv? What fraction of a hand-built list of such resources would pass your inclusion criteria? Should the title and conclusion say 'arXiv ML benchmarks'?",
+  "Are any of the ten principles added by the AI agent among the 29 testable or 14 low-coverage principles, and do the zero findings depend on them?",
+  "How many distinct legal instruments do the 348 binding sources represent, and is binding demand driven by near-duplicate drone regulations?",
+  "Why is the governance contrast in this paper, and what does it add to the benchmark question?"
+ ],
+ "Limitations": [
+  "All coding, screening and labeling by one model family with no human validation of the study's own codes; model agreement measures consistency only. The authors state this clearly.",
+  "The criterion check covers a different population (general-AI guidelines), a coarser codebook, a single final human coder and a model-built crosswalk.",
+  "The safeguard claim rests on the 'central' label (moderate agreement); the safeguard grouping and scope rules were fixed after results.",
+  "Benchmark frame is arXiv-only, English, self-described with value terms, screened sequentially; safeguard testing in standards, certification and human-factors practice is outside scope, which should be stated in title, abstract and conclusion.",
+  "Governance contrasts could be produced by about 20 points of differential over-marking; the per-source governance data are not released.",
+  "The limitations section is thorough and candid; the main unaddressed limitation is the unused human-validation kit."
+ ],
+ "Ethical Concerns": false,
+ "Soundness": 2,
+ "Presentation": 2,
+ "Contribution": 2,
+ "Overall": 5,
+ "Confidence": 4,
+ "Decision": "Reject",
+ "Criticism_Check": [
+  {
+   "criticism": "No human validation of study codes",
+   "raised_by": "R1, R2, R3",
+   "verdict": "Correct",
+   "evidence": "Introduction ('no person has checked the study's own codes; two kits ... prepared, not used'), Table 3 row 'Codes vs people', Section 6."
+  },
+  {
+   "criticism": "Criterion check weak and on a different population",
+   "raised_by": "R1, R2, R3",
+   "verdict": "Correct",
+   "evidence": "Section 4.4 and Table 3: 96 general-AI guidelines, 17 categories, model-built crosswalk, sensitivity 0.93, specificity 0.57, kappa 0.47; Section 6: single final coder, no reported agreement; text says it says nothing about benchmark codes or physical-AI sources."
+  },
+  {
+   "criticism": "Safeguard gap rests on 'central', the least reliable label; ODD and fail-safe are measured often",
+   "raised_by": "R1, R2, R3",
+   "verdict": "Correct",
+   "evidence": "Section 4.1 and Figure 1: ODD 3/38, fail-safe 2/46, takeover 1/2, e-stop 0/4; three-level kappa 0.64. The paper's 'upper bound' argument holds against each coder, not against truth. The abstract's wording ('main construct', 'last two hardly tested') is accurate."
+  },
+  {
+   "criticism": "Safeguard grouping post hoc, no test statistic",
+   "raised_by": "R1, R2, R3",
+   "verdict": "Correct (admitted by the paper)",
+   "evidence": "Section 4.1 ('not a category fixed in advance, and we give no test statistic'), Section 6."
+  },
+  {
+   "criticism": "Gap partly expected; safeguards verified via functional-safety and certification regimes outside arXiv; claim broader than frame",
+   "raised_by": "R1, R2, R3",
+   "verdict": "Largely correct",
+   "evidence": "Section 3.2 restricts to arXiv; Section 5 mentions UNECE ALKS, machinery regulation and 'complement certification' but no standards test methods or scenario libraries are audited. The abstract does name the arXiv search, so the claim is bounded in the abstract but less so in title and conclusion."
+  },
+  {
+   "criticism": "Spearman evidence weak; intervals not reported in main text",
+   "raised_by": "R1, R2, R3",
+   "verdict": "Correct",
+   "evidence": "Section 3.3 says intervals are computed; Section 4.1 reports 0.59, 0.66, 0.53 without intervals and concedes 'both concentrate on safety'; 51% of binding sources concern drones."
+  },
+  {
+   "criticism": "Codebook built and edited by models/AI agent without memo or expert review; 'safe and robust AI' too broad",
+   "raised_by": "R1, R2, R3",
+   "verdict": "Correct",
+   "evidence": "Section 3.1 (ten added, four cite no cluster, no rationale memo, no expert review); Section 4.1 (definition covers accuracy and robustness; central in 137 of 202)."
+  },
+  {
+   "criticism": "Governance contrast loosely connected and exposed to differential over-marking",
+   "raised_by": "R1, R2, R3",
+   "verdict": "Correct",
+   "evidence": "Section 4.3 is not used in 4.1-4.2 or Section 5; Section 4.4 'Differential over-marking stays open'."
+  },
+  {
+   "criticism": "Sampling frame and sequential screening limit recall of safeguard tests",
+   "raised_by": "R2, R3",
+   "verdict": "Correct as a risk; partly mitigated",
+   "evidence": "Table 3 'run in sequence, so papers the small model rejects are mostly unseen'; second search with 144 terms (Section 4.2) mitigates. R3's 9.3% figure is from Appendix L.1 and was not checked here."
+  },
+  {
+   "criticism": "Limited ML contribution / venue fit",
+   "raised_by": "R1, R2",
+   "verdict": "Partly correct",
+   "evidence": "Section 2: 'We propose no benchmark and evaluate no model.' Benchmark audits are within the primary area, so fit is not the deciding issue; validation is."
+  },
+  {
+   "criticism": "Per-source governance matrix withheld",
+   "raised_by": "R1, R2, R3",
+   "verdict": "Correct",
+   "evidence": "Section 6 last sentence; Reproducibility Statement 'Not public'."
+  },
+  {
+   "criticism": "Dense presentation, 145-page PDF",
+   "raised_by": "R1, R2, R3",
+   "verdict": "Correct",
+   "evidence": "PDF has 145 pages; main text ends on page 9; many terms defined in one paragraph of Section 3."
+  }
+ ],
+ "Thought": "All three reviewers converge (5, 4, 5; reject, confidence 4), and on checking the main text every major criticism is accurate; none rests on a misreading. The paper is honest and its zero findings are well checked for recall, but the result that would carry it, that named safeguards are rarely the main construct of embodied-AI benchmarks, rests on an LLM 'central' label with moderate agreement and no human check, while ODD and fail-safe are 'measured' in 38 and 46 benchmarks. The fix is cheap relative to the work done: the kits exist. Second-order issues are the post hoc grouping, unreported Spearman intervals, an arXiv-only frame against a verification practice that lives in standards and certification, and a governance contrast that dilutes the paper. I weigh the venue-fit concern lower than reviewers R1 and R2 do: a validated audit of benchmark coverage belongs in this area. Mean overall about 4.7; decision Reject, with a clear path to a borderline or accept score if human validation confirms the safeguard counts and the paper is refocused.",
+ "path_to_acceptance": [
+  {
+   "rank": 1,
+   "change": "Run the prepared benchmark validation kit with two human annotators, extended to every code on the four safeguards and the 14 low-coverage principles, and report precision, recall and inter-annotator agreement for 'measured' and 'central'.",
+   "type": "(c) new data collection or human work",
+   "why": "Every reviewer names the absence of human validation as the central flaw, and the headline rests on the least reliable label, so this single step most changes how far the counts can be trusted."
+  },
+  {
+   "rank": 2,
+   "change": "Add a main-text table of the measured-but-not-central codes for the four safeguards (about 84 for ODD and fail-safe, plus takeover and e-stop) with their evidence quotes, classified by what the test actually does (out-of-ODD episodes, fault injection, override, or loose robustness match).",
+   "type": "(b) new analysis of data the authors appear to have",
+   "why": "It shows directly whether the gap is real or a centrality-coding artifact, which is the question all three reviewers raise about 38/46 measured versus 3/2 central."
+  },
+  {
+   "rank": 3,
+   "change": "Narrow the claim in title, abstract, Section 5 and conclusion to arXiv ML benchmarks of learned embodied systems, and add related work and discussion on functional-safety, machinery and AV type-approval test regimes (standards test methods, scenario libraries, takeover studies), stating what they do and do not cover for learned policies.",
+   "type": "(a) change of text or structure",
+   "why": "It removes the 'expected result / wrong place to look' objection by placing the gap precisely: what learned-policy benchmarks miss even where certification exists."
+  },
+  {
+   "rank": 4,
+   "change": "Cut the physical-AI versus general-AI governance contrast to a short paragraph or move it to the appendix, and use the space for validation results, the safeguard evidence table and a glossary of terms.",
+   "type": "(a) change of text or structure",
+   "why": "All reviewers see it as a second, weakly linked study exposed to unresolved over-marking; removing it sharpens the paper around its one ICLR-relevant result."
+  },
+  {
+   "rank": 5,
+   "change": "Report bootstrap intervals for the Spearman correlations in Section 4.1, and their sensitivity to dropping 'safe and robust AI' and the drone principle, and to recomputing binding demand without drone rules or with distinct legal instruments as the unit.",
+   "type": "(b) new analysis of data the authors appear to have",
+   "why": "The correlation is currently a point estimate over 29 principles that reviewers suspect is mechanical; intervals and sensitivity show whether it says more than 'both concentrate on safety'."
+  },
+  {
+   "rank": 6,
+   "change": "Fix the safeguard set from an external taxonomy (e.g., machinery-regulation essential requirements or functional-safety categories) and test it, e.g., a permutation test of central counts among the high-demand testable principles.",
+   "type": "(b) new analysis of data the authors appear to have",
+   "why": "It answers the post hoc grouping criticism with a pre-specified definition and a test statistic."
+  },
+  {
+   "rank": 7,
+   "change": "State which of the ten agent-added principles fall among the 29 testable and 14 low-coverage principles, and rerun the benchmark-side results without them; split 'safe and robust AI' into harm-prevention and accuracy-robustness components for the concentration result.",
+   "type": "(b) new analysis of data the authors appear to have",
+   "why": "It shows that the zero findings and the concentration result do not depend on undocumented codebook edits or one overbroad construct."
+  },
+  {
+   "rank": 8,
+   "change": "Have one or two domain experts review the 29 testable principles' definitions and testability classes, with a written rationale for the agent's edits.",
+   "type": "(c) new data collection or human work",
+   "why": "It addresses the provenance and construct-validity concern about a codebook built and edited only by models."
+  },
+  {
+   "rank": 9,
+   "change": "Build a hand-made list of known safeguard evaluation resources (takeover datasets, ODD/scenario suites, fault-injection and e-stop test methods) and report how many the search and inclusion criteria capture.",
+   "type": "(c) new data collection or human work",
+   "why": "It measures the recall of the sampling frame for exactly the evaluations the zero claims concern."
+  },
+  {
+   "rank": 10,
+   "change": "Tighten prose and curate the appendix: define terms in a table, put key numbers (intervals, per-principle testability class) in the main text, and reduce the 136-page appendix to what supports main-text claims.",
+   "type": "(a) change of text or structure",
+   "why": "All reviewers found the paper hard to read and to verify; clarity is scored 2 by all three."
+  },
+  {
+   "rank": 11,
+   "change": "Release the per-source governance code matrix without source text (identifiers, codes, labels), if any governance result is kept in the main text.",
+   "type": "(a) change of text or structure (release decision; no new analysis)",
+   "why": "It makes the binding-demand figures recomputable, which the benchmark comparison depends on."
+  },
+  {
+   "rank": 12,
+   "change": "Optionally implement one Section 5 test (e.g., e-stop or takeover compliance for a VLA policy in simulation) as a small prototype.",
+   "type": "(c) new data collection or human work",
+   "why": "It would strengthen fit for an ML venue by showing the gap can be closed, but is less important than validation."
+  }
+ ]
+}
