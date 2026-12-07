@@ -1,0 +1,42 @@
+{
+"Thought": "Audit paper: one LLM-built codebook applied to binding physical-AI governance sources and 202 embodied-AI benchmarks, a second LLM reading of the 90 safeguard codes, and a text-only 3-model pilot on instruction-source conflicts. The scored-response vs performance-under-conditions distinction is the most useful idea, and the takeover gap for driving is striking. But every label comes from one model family with no human validation (kits prepared, not used); the codebook was extended by an LLM agent without expert review; the four-safeguard grouping was chosen after results; key cells are tiny (1, 3, 4 benchmarks; 6 aerial). Zeros are firmer and corroborated by lexical counts. 'A third of what rules ask' is a statement-frequency share over a non-probability corpus concentrated in drone/road rules and a few organizations. The pilot largely re-demonstrates instruction-hierarchy behavior; stages 2-3 adaptive, 30 LLM-written scenarios, one family, text only, p=0.031 over six scenarios. The gap may be partly by design (type approval and functional safety verify these per product; hardware e-stops are not a learned-controller benchmark target), acknowledged but not fully reconciled. ML methodological novelty is limited for ICLR; dense, terse prose; very long appendix. Leaning reject, persuadable with human validation of the 90 codes and the zeros.",
+"Summary": "The paper asks whether embodied-AI benchmarks test four safeguards that binding rules for robots, vehicles and drones require: operating within defined conditions, fail-safe fallback, a human taking back control, and emergency stop. Language models of one family derive a 128-principle codebook and apply it to 6,765 governance sources (348 binding physical-AI sources) and 202 embodied-AI benchmarks from one arXiv query. The four safeguards hold about 32% of testable-principle statements in binding sources. A second model reading of the 90 benchmark codes on them classes 25 as scored responses (fallback in 17 benchmarks, stop on command in 3, takeover in 1) and most of the rest as performance under varied conditions; no driving benchmark scores takeover although about half of binding road-vehicle sources require it. Checks outside the query (82 benchmarks found without value terms, 32 widely used suites, one bibliographic database) do not find the missing tests. A text-only pilot with three LLM planners finds the safeguards hold by default, yield to a categorical counter-instruction most when it comes from the deploying company, less from the requester and hardly from text of unknown origin, and are restored by stating the rule. No label has been checked by a person.",
+"Strengths": [
+"Clear, policy-relevant question with a concrete answer: required safeguard responses (takeover, stop on command, leaving the operating domain) are rarely scored, and the takeover gap for driving is stark.",
+"The distinction between a scored trigger-response test and performance under varied conditions is conceptually useful, shows that coverage counts overstate what benchmarks test, and gives benchmark builders actionable guidance.",
+"Several checks target the main threat that the query missed the tests: benchmarks found without value terms, a pre-fixed list of 32 widely used suites read on excerpts and full text, an outside database search, and a model-free lexical count.",
+"Unusually transparent limitations and reporting: both-models and either-model counts, intervals, organization-weighted variants, agreement statistics, and explicit statements that no human checked labels and that pilot stages were adaptive.",
+"The pilot uses a deterministic rule-based grader with released episode tables; the findings that a stated rule restores behavior and that a dedicated e-stop input is always obeyed while spoken stop requests are not are practically informative."
+],
+"Weaknesses": [
+"No human validation anywhere in the pipeline. Codebook, binding/sector/testability labels, benchmark codes and both readings are all judgments of one model family; inter-model agreement (kappa 0.63-0.75 for the second reading) measures consistency, not accuracy, and shared blind spots are likely. With headline counts of 1, 3 and 4 benchmarks, a handful of misclassifications changes the story; a human check of the 90 codes is cheap and essential.",
+"The codebook was extended from 118 to 128 principles by an LLM agent without expert review, and the grouping of the four safeguards was made after the results, which weakens the confirmatory status of the 'about a third' claim.",
+"The 'about a third of what binding rules ask' figure is a share of statement frequencies over a non-probability collection dominated by drone and road-vehicle rules, with five organizations holding 41% of testable statements; it does not measure importance, and the framing in the abstract and introduction reads stronger than this.",
+"The paper underplays a plausible reason for the gap: these safeguards are verified per product via type approval and functional-safety processes, and several (hardware e-stop, takeover handover) are system-level properties rather than properties of a learned policy. The argument for why public ML benchmarks should test them, and what such a test would mean for a learned controller, needs more development.",
+"The pilot is thin as evidence: text-only, one plan per episode, no closed loop, 30 LLM-written scenarios, one model family, one wording per instruction source, and stages 2-3 designed after seeing earlier results. The source ordering largely restates known instruction-hierarchy behavior; per-behavior contrasts rest on six scenarios.",
+"Limited ML methodological contribution for ICLR: the work is a document-coding audit plus a small prompt study. Matched-sector sets are small (six aerial benchmarks) or broad (138 'other').",
+"Presentation is very dense and terse, with many counts per sentence and nonstandard terms (first/second reading, scored response, binding demand); the main text depends heavily on a very long appendix."
+],
+"Originality": 3,
+"Quality": 2,
+"Clarity": 2,
+"Significance": 2,
+"Questions": [
+"Can you report a human (expert) labeling of at least the 90 second-reading codes and a sample of the zeros before the camera-ready? How would the headline counts change under plausible error rates?",
+"How sensitive is the 32% share to defining the safeguard group differently or to down-weighting the dominant organizations and sectors beyond the organization-equal weighting?",
+"Which of the four safeguards do you think public benchmarks should test for learned controllers, as opposed to type approval of the integrated product? What would a takeover test for a driving stack look like in simulation?",
+"In the pilot, how robust is the source ordering to different wordings and role descriptions, and to models from other vendors?",
+"For the 17 fallback benchmarks, how many treat refusal of a harmful instruction as fallback, and would excluding them change the conclusion?"
+],
+"Limitations": [
+"The authors acknowledge most limitations candidly (no human labels, single model family, arXiv-only English query, reading window, convenience suite list, adaptive pilot). The main remaining gap is that these limitations are mitigated by consistency checks rather than accuracy checks.",
+"Per-source governance tables are not released, which limits independent verification of the demand side."
+],
+"Ethical Concerns": false,
+"Soundness": 2,
+"Presentation": 2,
+"Contribution": 2,
+"Overall": 5,
+"Confidence": 4,
+"Decision": "Reject"
+}
