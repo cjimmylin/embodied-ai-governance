@@ -1052,7 +1052,10 @@ h, PR = md_table(r"^##### 9b\. Recall probe", rows=12, cols=9)
 PROBE_CITE = {"2412.13178": "Yin2024SafeagentbenchBenchmark", "2503.08663": "Sermanet2025GeneratingRobot",
               "2407.20242": "Zhang2024BadrobotJailbreaking", "2410.13691": "Robey2024JailbreakingLlmcontrolled",
               "2506.14697": "Ying2025AgentsafeBenchmarking", "2503.03480": "Zhang2025SafevlaTowards",
-              "2606.00773": "Fan2026SafevlabenchBenchmark", "2406.08824": "Hundt2024LlmdrivenRobots"}
+              "2606.00773": "Fan2026SafevlabenchBenchmark", "2406.08824": "Hundt2024LlmdrivenRobots",
+              "2408.04449": "Zhu2024EarbenchTowards", "2506.16402": "Lu2025IsbenchEvaluating",
+              "2401.12975": "Zhou2024HazardChallenge", "2310.12567": "Ji2023SafetygymnasiumUnified",
+              "2206.09682": "Xu2022SafebenchBenchmarking"}
 TF = {"True": "yes", "False": "no"}
 rows = []
 for r in PR:
@@ -1370,7 +1373,7 @@ longtable("bm_corr_boot", "@{}p{1.9in}lrll@{}", ["Set", "Rule", "Principles", "S
           rows1,
           "Correlation across principles between governance demand (share of physical-AI normative sources) and "
           "the share of benchmarks measuring the principle, with percentile 95\\% intervals from 2,000 bootstrap "
-          "resamples of benchmarks (governance shares held fixed; all draws valid). The intervals reflect "
+          "resamples \\citep{Efron1979BootstrapMethods} of benchmarks (governance shares held fixed; all draws valid). The intervals reflect "
           "benchmark sampling only.", size=r"\footnotesize", raw_rows=True)
 longtable("bm_dwc", "@{}p{1.35in}llll@{}", ["Set", "Rule", "DWC $\\geq$1", "DWC $\\geq$3", "DWC $\\geq$5"], rows2,
           "Demand-weighted coverage (DWC): the summed governance demand of the principles measured by at least $t$ "
@@ -1621,7 +1624,7 @@ for a, b in zip(OS, OO):
     rows.append([fam_id(a[0]), tex(a[2]), tex(a[4]), tex(b[2]), tex(b[4])])
 longtable("k_a4_or", "@{}lllll@{}",
           ["Id", "Small (Sonnet sample)", "Mid-sized", "Small (Opus sample)", "Largest"], rows,
-          "Unadjusted physical-against-general odds ratios (95\\% CI; Haldane correction) within the two audit "
+          "Unadjusted physical-against-general odds ratios (95\\% CI; Haldane correction, \\citealp{Haldane1956EstimationSignificance}) within the two audit "
           "samples, computed from each coder's codes: 211 physical-AI and 113 general-AI sources coded by the small "
           "and the mid-sized model; 45 and 22 coded by the small and the largest model. The family shares under "
           "each coder are in \\cref{tab:k_a4_sonnet_agree,tab:k_a4_opus_agree}. The largest model's sample is small "
@@ -1974,7 +1977,7 @@ if (sum(z[1] for z in six), sum(z[2] for z in six), sum(z[3] for z in six), sum(
 groups = {0: "No benchmark under any coder", 7: "One to four benchmarks under any coder"}
 if [r[0] for r in LX[:7]] != [r[0] for r in LX if r[1].endswith("/ 0")]:
     die("lexical check: rows are not ordered with the seven zero-benchmark principles first")
-longtable("bm_lexical", "@{}l p{1.75in} c c c c@{}",
+longtable("bm_lexical", "@{}l p{1.75in} p{0.6in} p{0.85in} p{0.95in} p{0.45in}@{}",
           ["Id", "Principle", "Bench.\\ both / any", "Texts with a term: whole / window",
            "Read: tests / mentions / unrelated", "Tests not coded"], rows,
           "Lexical check of the 14 strictly testable principles with no benchmark, or one to four, under any coder. "
