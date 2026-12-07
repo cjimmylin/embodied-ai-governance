@@ -71,8 +71,8 @@ h = ["# Part H. Further result tables and summaries (from the long report's Supp
      "Its 5,279 normative sources come from 3,108 organizations; the regressions of Part D and the organization-level "
      "rows of Table 15 use these 3,108 (the label 'organizations in the main set' in Table 15 means the normative main "
      "sources). (3) *How many principles differ between physical-AI and general-AI sources.* 109 of 128 by Fisher's exact "
-     "test with Benjamini-Hochberg control, treating sources as independent (Table 15); 99 of the 124 modeled principles "
-     "by unadjusted logistic regression with standard errors clustered by organization, and 101 of 124 after adjustment "
+     "test with Benjamini-Hochberg control, treating sources as independent (Table 15); 90 of the 108 modeled principles "
+     "by unadjusted logistic regression with standard errors clustered by organization, and 90 of 108 after adjustment "
      "(Part D). These are different tests of the same contrast; clustering makes the test more conservative.", ""]
 for t in ("t04_physical_contrast", "t05_voices", "s02_voice_by_family", "t08_time", "t09_diversity", "t11_words_and_force",
           "t12_tensions_gaps", "t15_robustness"):

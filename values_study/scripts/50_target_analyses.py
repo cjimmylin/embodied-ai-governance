@@ -63,6 +63,10 @@ def fit(y):
     return out
 
 
+# A principle is modeled only if at least MIN_K sources express it. The adjusted model has about 33 parameters; with the
+# earlier threshold of 30 sources, four rare principles had cluster-robust standard errors below half of the unadjusted
+# ones (too few events for the model), which made them look significant. At 100 no such fit remains.
+MIN_K = 100
 rows = []
 for f in fams:
     y = FY[f].astype(float); rows.append({"level": "family", "id": f, "name": S.fam_name[f], "k": int(y.sum()),
@@ -71,7 +75,7 @@ for i in ids:
     y = Y[i].astype(float)
     base = {"level": "principle", "id": i, "name": S.name[i], "k": int(y.sum()), "share_physical": y[d.physical].mean(),
             "share_general": y[~d.physical].mean()}
-    rows.append({**base, **(fit(y) if y.sum() >= 30 else {})})
+    rows.append({**base, **(fit(y) if y.sum() >= MIN_K else {})})
 A = pd.DataFrame(rows)
 for lvl in ("family", "principle"):
     m = A.level == lvl
@@ -87,7 +91,9 @@ say(f"Sample: {len(d):,} normative main sources ({int(d.physical.sum()):,} physi
     f"model adds issuer voice ({d.voice_c.nunique()} levels), world region ({d.region_c.nunique()} levels including unknown), period "
     f"({d.period_c.nunique()} levels including undated), document form ({d.form_c.nunique()} levels), English against other languages, "
     f"and the logarithm of text length. Standard errors are clustered by issuing organisation. q is the Benjamini-Hochberg adjusted "
-    f"p-value within families or within principles. Principles expressed by fewer than 30 sources are not modeled.")
+    f"p-value within families or within principles. Principles expressed by fewer than {MIN_K} sources are not modeled: the adjusted model has about 33 parameters, and with "
+    f"a lower threshold (30) four rare principles had adjusted standard errors less than half the unadjusted ones, a sign of too few "
+    f"events for the model.")
 say()
 F = A[A.level == "family"]
 say("| Family | Physical | General | Odds ratio, unadjusted (95% CI) | q unadjusted | Odds ratio, adjusted (95% CI) | q adjusted |"); say("|---|---|---|---|---|---|---|")

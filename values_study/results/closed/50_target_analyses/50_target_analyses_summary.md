@@ -2,7 +2,7 @@
 
 ## A. Physical-AI against general-AI sources, with and without adjustment
 
-Sample: 5,279 normative main sources (2,018 physical AI, 3,261 general AI) from 3,108 issuing organisations. Logistic regression of each family and principle on physical AI. The adjusted model adds issuer voice (6 levels), world region (10 levels including unknown), period (6 levels including undated), document form (14 levels), English against other languages, and the logarithm of text length. Standard errors are clustered by issuing organisation. q is the Benjamini-Hochberg adjusted p-value within families or within principles. Principles expressed by fewer than 30 sources are not modeled.
+Sample: 5,279 normative main sources (2,018 physical AI, 3,261 general AI) from 3,108 issuing organisations. Logistic regression of each family and principle on physical AI. The adjusted model adds issuer voice (6 levels), world region (10 levels including unknown), period (6 levels including undated), document form (14 levels), English against other languages, and the logarithm of text length. Standard errors are clustered by issuing organisation. q is the Benjamini-Hochberg adjusted p-value within families or within principles. Principles expressed by fewer than 100 sources are not modeled: the adjusted model has about 33 parameters, and with a lower threshold (30) four rare principles had adjusted standard errors less than half the unadjusted ones, a sign of too few events for the model.
 
 | Family | Physical | General | Odds ratio, unadjusted (95% CI) | q unadjusted | Odds ratio, adjusted (95% CI) | q adjusted |
 |---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@ Sample: 5,279 normative main sources (2,018 physical AI, 3,261 general AI) from 
 | Assurance and enforcement mechanisms | 62.6% | 55.2% | 1.36 (1.16 to 1.59) | 0.00019 | 1.52 (1.27 to 1.82) | 1.1e-05 |
 
 - Families: 12 of 16 differ before adjustment (q < 0.05) and 12 after; 10 differ both before and after in the same direction; 2 change direction (Accountability, liability and redress; Environment and sustainable development). Families that differ before adjustment and not after: Human control and oversight; Regulatory approach and legal frameworks. Families that differ only after adjustment: Accountability, liability and redress; Care, education and protected groups.
-- Principles: 124 of 128 modeled. 99 differ before adjustment (q < 0.05), 101 after, 89 both before and after in the same direction. 8 change direction, of which 0 differ significantly in both models. Pearson correlation of adjusted with unadjusted log odds ratios 0.980 (Spearman 0.974). Median absolute log odds ratio 0.79 unadjusted, 0.85 adjusted.
+- Principles: 108 of 128 modeled. 90 differ before adjustment (q < 0.05), 90 after, 81 both before and after in the same direction. 5 change direction, of which 0 differ significantly in both models. Pearson correlation of adjusted with unadjusted log odds ratios 0.983 (Spearman 0.976). Median absolute log odds ratio 0.75 unadjusted, 0.84 adjusted.
 
 ## B. How much of what each group expresses a short list of principles covers
 
