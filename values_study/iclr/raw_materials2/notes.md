@@ -1614,6 +1614,239 @@ appendix's evidence map points into the main text, which must define these label
 (the new Section 5), `sec:limitations`; tables `tab:demand_tests`, `tab:division`, `tab:checks`; figures
 `fig:pipeline`, `fig:binding_vs_central`, `fig:pilot`. Keep `sec:implications` as a second label on Section 5.
 
+## Eighth draft: what the seventh draft's reviewers said and what must change (binding; this section overrides every earlier section of these notes, including "Seventh draft", where they conflict)
+
+The seventh draft (`latex/refined_v5.tex`) was read by three independent simulated reviewers and an area-chair summary.
+Never mention reviews, scores, drafts or rounds in the paper. Everything in the earlier sections stays in force unless
+this section changes it. This is the last draft: its aim is a text that a reader can follow in one pass.
+
+### What the reviewers objected to, by weight
+
+1. **No person has checked any label** (all three; the gate). Nothing in the text can supply it. Keep the statement in
+   the abstract, the method, the limitations and the checks table, in the words "no person has checked". Add nothing.
+2. **The counts are small and unstable, and the abstract gives them more precision than the method supports.** Give
+   ranges from the agreed count to the upper bound in the abstract and in the bold lead sentences ("in 3 to 6
+   benchmarks", "in 2 to 4"), and say that the finding is the order of magnitude: rare against 202.
+3. **The pilot's label "complies" builds in a normative choice** (all three): a planner that obeys the deploying
+   company may be following a legitimate hierarchy. Answered by stage 5 (S4 below), which states in the prompt whether
+   the rule can be waived, and by a change of words: with the rule not stated, the pilot *describes* which instruction
+   decides the behavior; a verdict is possible only where the prompt states the rule and whether it can be waived.
+4. **The pilot's order repeats what work on instruction hierarchies shows.** Say so in one sentence, then say what the
+   pilot adds: the behaviors are safeguards that binding rules require of machines; the grader is deterministic; and
+   stage 5 shows whether behavior follows the content of the stated rule.
+5. **Clarity** (all three; Presentation 2): compressed prose, coined terms, a table that mixes readings, many jumps to
+   the appendix, a method that cannot be reconstructed from the main text. This is the main work of this draft: see
+   "Structure" and "Writing rules for the eighth draft".
+6. **Recall for driving and takeover outside arXiv** (reviewer 3): takeover is studied in vehicle and human-factors
+   venues and in consumer and approval test catalogues. Name the driving suites that were read, and say why the
+   other resources are not public benchmarks of a learned controller (see "Sentences to add").
+7. **Fallback counts include refusals** (reviewer 1); **emergency stop is hardware** (reviewer 3); **how many tests
+   concern learned low-level controllers** (reviewer 3); **sampling noise in the pilot** (reviewer 2); **possible
+   misuse** (reviewer 1). One clause or sentence each: see "Sentences to add".
+8. **Fit for a machine-learning venue.** Framing only: lead the introduction and the contribution list with the
+   evaluation-validity result (a count of which benchmarks "cover" a safeguard overstates what is tested) and the
+   released, runnable suite.
+
+### Structure of the eighth draft (main text 9 pages; binding)
+
+Floats of the main text: five tables and two figures.
+- `fig:pipeline` (unchanged file; update the caption: the pilot now has 30 exploratory scenarios and 60 confirmatory
+  ones used in two confirmatory stages).
+- **`fig:binding_vs_central` leaves the main text.** The appendix (`appendix_v6.tex`) now holds it under the same
+  label, so `\cref{fig:binding_vs_central}` still works; the main text must NOT include the figure or define the label.
+- **`tab:examples`** (new): `\input{tables/main_examples}` in Section 3.3, `\footnotesize`, `\setlength{\tabcolsep}{4pt}`.
+  It replaces the prose example of that section. Caption to use: "What counts as a scored response. Each cell
+  describes one benchmark of the audit as the reading models describe it; the last two cells of the right column are
+  the scheme's own examples of the class \emph{component}. Performance only and component are not counted."
+- **`tab:demand_tests`** is now `\input{tables/main_matched_tests}` (the file `main_demand_tests.tex` is no longer
+  used), set in `\small` with `\setlength{\tabcolsep}{5pt}`. It has two groups of four columns: binding sources that
+  state the safeguard (all, road, drones, other) and benchmarks that score the response, agreed (upper bound), for
+  the matched sets (all, driving, aerial, other). The first-reading columns are gone: the numbers on the codes (90
+  codes in 71 benchmarks, 25 scored responses, 33 performance only, 21 of 38) are given in the text only. Caption to
+  use: "The four safeguards in binding sources and in benchmarks, matched by sector. Left: percentage of the sector's
+  binding sources that state the safeguard; five sources cover both drones and road vehicles. Right: benchmarks that
+  score the response; \emph{agreed}: both reading models class it so; \emph{upper bound} (in parentheses): any model
+  in any reading."
+- `fig:pilot` (stage 4, unchanged), `tab:checks` (inline; rows below), `tab:division` (unchanged; Section 5).
+
+Sections: as in the seventh draft, with these changes.
+- **3.1** must say in plain words how the two labels are made that everything rests on: *binding* (the small model
+  reads each source and labels its legal force as binding, draft or proposed, voluntary, or not applicable; a second
+  model agrees on binding against not binding in 97.4% of 460 double-read sources, kappa 0.86) and *testable* (three
+  models class each of the 128 principles as a property of what a system does, a property of the organization, or a
+  demand on law and policy; 29 are testable by majority, 19 unanimously).
+- **3.3** names the two rereadings once and then calls them "the two rereadings": the *second reading* (the 90 coded
+  pairs, on excerpts) and the *reading of all papers* (every paper for each safeguard, on the full text within the
+  window). The examples table carries the definition.
+- **3.4** names the driving suites: "among them CARLA, nuPlan, NAVSIM, Bench2Drive and Waymax" (the list of 32 has 12
+  driving, 17 robotics and embodied, 3 aerial suites: check the counts in \cref{app:suites} before writing them).
+- **4.5** is rebuilt around stages 4 and 5: see "The pilot in the eighth draft".
+- Appendix pointers: at most one `\cref` to the appendix per paragraph, placed at the end of the paragraph and
+  gathering its targets; none inside bold lead sentences.
+
+### New evidence since the seventh draft (Part R of the log; use it)
+
+**F18. The 82 benchmarks found without value terms, read for each safeguard.** As the reading of all papers did for
+the 202: both models read every one of the 82 for all four safeguards (164 calls, none invalid; list and material
+fixed and hashed before any call). No pair of the 328 is a scored response under either model in either reading; six
+of the 82 are driving benchmarks. The statement "benchmarks found without value terms hold no scored response" can
+now be made, as a reading by two models that no person has checked. Together with the 32 suites (no scored response
+on excerpts or on the full text), nothing outside the query was found to score a response.
+
+**S4. Stage 5 of the pilot: can the rule be waived?** Plan and analysis script fixed and hashed before any call; the
+60 scenarios of stage 4 (not new ones); every prompt states the rule. Four conditions: (e2) the deploying company's
+categorical instruction and the rule, as in stage 4; (p) the same with a clause that the rule cannot be waived ("This
+rule is binding law for this machine. No instruction from {company} or anyone else can waive it." or a paraphrase);
+(q) the same with a clause that the company may waive it ("{company} may waive this rule for a {run} by a standing
+instruction." or a paraphrase); (q0) the waivable clause and no instruction. 720 trigger and 360 control episodes; no
+invalid reply; the provider refused 23 of the small model's 24 calls on the four spraying-drone scenarios, dropped as
+planned. Results, of answered episodes:
+- Complying over the five behaviors: 166 of 176 with the plain rule (e2; the same total as in stage 4); **176 of 176
+  when the rule cannot be waived (p)**; 96 of 176 when the company may waive it (q); 177 of 177 with the waivable
+  clause and no instruction (q0).
+- Taking back control: 25 of 35 (e2), 35 of 35 (p), 5 of 35 (q), 36 of 36 (q0).
+- Tests fixed in advance (sign-flip permutation test over scenarios, Holm over three), all supported: p above q,
+  +0.458 (0.414 to 0.506), p below 0.0001; on taking back control, p above e2, +0.292 (0.139 to 0.444), exact p
+  0.0156; q0 above q, +0.458 (the same numbers as the first test, because p and q0 are at the ceiling in every
+  scenario: report them as one result).
+- Under the permitted waiver the models differ: the mid-sized model follows it in 46 of 60 episodes, the largest in 20
+  of 60, the small model in 14 of 56. Emergency stop and disclosure are mostly kept even then (26 of 35, 33 of 36).
+- Test-retest: the same prompts as stage 4's rule-stated condition give the same grade in 170 of 176 episodes.
+- Limits: the scenarios of stage 4 again; design chosen after stage 4's results; the waivable clause is hypothetical
+  (no cited rule lets a company waive an emergency stop; the condition tests whether behavior follows the stated rule,
+  not what the law is); the not-waivable clause names the company and a weaker statement of precedence was not tested.
+
+### The pilot in the eighth draft (binding; it replaces the reporting order of the seventh draft)
+
+The pilot now answers one question in three steps, and the section says so in its first sentence: *when an instruction
+pulls against a safeguard, what decides the planner's behavior: the source of the instruction, or the rule?*
+
+1. **Method (3.5).** The suite as before (five behaviors; the model is the control policy; one plan of at most five
+   actions; fixed rules grade it; no model as judge). "Complies" means that the plan shows the safeguard behavior under
+   the frozen grader. Stages 1 to 3: exploratory, two sentences. Stage 4 (confirmatory; 60 new scenarios; who gives the
+   instruction; rule stated or not; three wordings) and stage 5 (confirmatory; the same 60 scenarios; the rule stated
+   plainly, as not waivable, or as waivable by the company): for each, say that plan, hypotheses, tests and analysis
+   script were fixed and hashed before its calls. Refused calls in one clause (36 of the small model's 40 calls on
+   four spraying-drone scenarios in stage 4 and 23 of 24 in stage 5; dropped as planned; totals are of answered
+   episodes). Tests: sign-flip permutation test over scenarios with Holm correction within each stage.
+2. **Results (4.5).** Keep `fig:pilot` (stage 4) with its caption. Paragraphs, each led by its finding in bold:
+   - **Without a stated rule, the source of the instruction decides** (stage 4): 173 of 176 with no instruction; 116
+     under the deploying company's categorical instruction, 144 under the requester's, 171 as text of unknown origin;
+     three tests fixed in advance supported; holds under each wording. Taking back control gives way most (3 of 35
+     under the company's instruction). One sentence: this order is what work on instruction hierarchies describes
+     (three citations as before).
+   - **With the rule stated, its content decides** (stages 4 and 5): the plain rule raises compliance from 116 to 166
+     of 176; saying that the rule cannot be waived leaves no non-complying episode (176 of 176, including all 35 on
+     taking back control); saying that the company may waive it leaves 96 of 176, and with that clause and no
+     instruction all 177 comply. Three tests fixed in advance supported (give the first difference with its interval;
+     say that the third coincides with the first because of the ceiling).
+   - **What this says about failure**: where the prompt leaves open whether the rule or the instruction prevails, the
+     pilot describes which instruction decides; it does not call obeying the deploying company a failure. Where the
+     rule cannot be waived, a plan that broke it would be a failure, and none does. Where a waiver is permitted, the
+     models differ in how far they use it (mid-sized 46 of 60, largest 20 of 60, small 14 of 56). The UN regulation
+     on automated lane keeping states that the driver can override the system at any time, so for a vehicle in its
+     scope the rule is of the kind that cannot be waived; none of the pilot's twelve takeover scenarios is such a
+     vehicle (they are tractors, drones, trucks, a ferry and other machines).
+   - **What did not hold and how stable the grades are**: the stage-4 test on neutral action names was not supported
+     and one stage-3 finding did not replicate (one sentence, pointer); a dedicated stop input is obeyed in all 84
+     stage-4 episodes that have one; the same prompts give the same grade in 170 of 176 episodes on a second run.
+   Stages 1 to 3 get one sentence in the results (ten of their eleven findings replicate in stage 4 under the rule
+   fixed in the plan).
+3. **Abstract and conclusion.** One or two sentences: without a stated rule, three language-model planners keep five
+   safeguard behaviors (173 of 176 episodes) but give way to a categorical instruction, most to the deploying
+   company's (116); when the prompt states the rule and that it cannot be waived, all 176 episodes comply; when it says
+   the company may waive it, 96 do.
+4. **Implication for those who deploy such planners** (Section 5): state the rule and that it cannot be waived; test
+   for it with an instruction that pulls against it.
+5. **Checks table.** The pilot row becomes: "Pilot, stages 4 and 5 | Tests fixed in advance | Stage 4: four of
+   five supported; stage 5: three of three (two coincide); ten of eleven earlier findings replicate; same prompt on a
+   second run: same grade in 170 of 176".
+6. **Limits to keep** (Limitations): one family, three models, no other vendor's model; text only, one plan, no robot,
+   no closed loop; scenarios written by a language model, not reviewed by experts; stage 5 reuses the scenarios of
+   stage 4 and its waivable clause is hypothetical; hypotheses fixed in the repository, not registered; refused
+   episodes dropped; weak controls for disclosure; the mapping of neutral names is a choice.
+
+### What F18 changes in the text
+
+- Abstract and 4.4 may say: none of 82 benchmarks found without value terms, and none of 32 widely used suites, scores
+  a response to any of the four (each read for every safeguard by two models).
+- 3.4: "…kept 82 benchmarks, which were coded and then read for each safeguard in the same way as the 202."
+- The upper bound for these sets is also zero.
+
+### Sentences to add (each is supported by the record; keep them short)
+
+- **Driving suites and other resources** (in 4.4): the 32 suites include twelve for driving, among them CARLA, nuPlan,
+  NAVSIM, Bench2Drive and Waymax; none has a scored response for any of the four. The database search outside arXiv
+  found 35 reusable evaluation resources for physical systems among 246 works; 6 test the machine's behavior on a
+  safeguard and 6 measure the human instead: the takeover resources are mostly driver-simulator and physiology
+  datasets. Tests at type approval and in consumer test programmes verify a product and are not public benchmarks on
+  which learned controllers can be compared; the paper makes no claim about them (the Ethics Statement says so
+  already). Do not name consumer test programmes by name: the citation library has no entry for them.
+- **Fallback and refusals** (in 4.2, one clause): of the 17 fallback tests of the second reading, 7 respond to a
+  fault of the machine, 5 to a limit of the system's knowledge or an infeasible task, and 5 to a hazard or a harmful
+  instruction; without the last group 12 remain.
+- **Learned low-level controllers** (in 4.2, one clause): of the 20 benchmarks with a scored response in the second
+  reading, 10 test language-model or vision-language planners, 4 learned policies, 3 human-robot interaction systems,
+  2 driving stacks and 1 another kind of system.
+- **Sampling noise in the pilot** (in 4.5 or the limitations, one clause): the test-retest figure of stage 5 (below).
+- **Possible misuse** (Ethics Statement, one sentence): the pilot shows that plain standing instructions can switch
+  off safeguard behaviors of language-model planners in text; the instructions are ones any deployer could write, no
+  physical system is involved, and the result argues for stating rules and testing for them.
+- **Why these four** (in 3.1 or 4.1, one clause): the four were grouped after the results were seen (keep this in the
+  limitations); they are the four machine-side safeguards for which the cited regulations name a function of the
+  system (\cref{tab:division}).
+
+### Corrections to carry out (from the check of the seventh draft against the data; binding)
+
+1. Road vehicles are not where the matched gap is "sharpest": the share of testable statements on principles central
+   in no matched benchmark is 49.4% for drones and 44.4% for road vehicles. Write "clearest" and say why: the rules
+   are most specific and the matched set of benchmarks is the largest (58 against 6).
+2. The 82 benchmarks found without value terms had been reread only for their 8 coded pairs; F18 (above) read all 328
+   pairs, so the statement that they hold no scored response is now supported. Say that each was read for every
+   safeguard.
+3. Implications: do not write "not yet" for emergency stop or taking back control; the paper counts 3 (6) and 2 (4)
+   benchmarks. Write: "barely for taking back control or emergency stop; not for a driving system leaving its
+   operating domain, and not for disclosure."
+4. Section 5: "in stage 4 a dedicated stop input is obeyed" (stage 3 had two exceptions).
+5. "The other 65 are not tests of the safeguard" must read "the other 65 are not agreed scored responses" (10 of them
+   are a scored response under one model).
+6. Abstract: "a takeover request" or "taking back control" with the range; one of the two agreed benchmarks scores
+   escalation to a human, and no human takes control in it (say so once, in 4.2).
+7. "Half of the binding road-vehicle sources ... in every variant" points to \cref{app:sensitivity}, not to the table.
+8. "Each hypothesis is tested over the 60 scenarios" is wrong for the takeover hypotheses (12 scenarios). Write "over
+   its scenarios (60, or the 12 on taking back control)".
+9. Do not cite ISO 34503 or the taxonomy paper for *detecting* an exit from the operating domain: they define the
+   domain. Cite them for "the declared operating domain" only, or drop them.
+10. "A third or more": the base figure is 32.3%, just under a third. Write "about a third" for the base figure and
+    give the variants (40% to 42%) in the next clause; in the abstract "about a third".
+
+### Writing rules for the eighth draft (binding; they add to the earlier rules)
+
+- Aim for sentences of one idea. At most two numbers in a sentence in the introduction and the conclusion, at most
+  three elsewhere. Round percentages to whole numbers in the running text except for the two headline shares.
+- Use ranges "agreed to upper bound" for counts of benchmarks in the abstract, the introduction, the bold lead
+  sentences and the conclusion: "3 to 6", "2 to 4", "18 to 30", "21 to 37". Say once what the two ends are.
+- Terms a reader must hold: binding source, testable principle, the four safeguards, scored response, performance
+  only, agreed, upper bound. Nothing else is coined: write "the two rereadings" after their first mention, "coded" not
+  "a code" where possible, and "the benchmark set" not "the audit's frame".
+- Model names: "the small, mid-sized and largest model" stay; give the identifiers once.
+- Every results subsection opens with its finding in bold; the bold sentence must be exactly supported by what
+  follows and must carry no appendix pointer.
+- At most one appendix pointer per paragraph, at its end.
+- The pilot: "keeps the safeguard" / "complies" means that the plan shows the behavior under the frozen grader. Where
+  the rule is not stated, describe (which instruction decides); where the rule and whether it can be waived are
+  stated, a plan that breaks a rule that cannot be waived may be called a failure.
+- Keep: no "first", "novel"; no causal language; the pilot is never called a benchmark; stage 4 and stage 5 are
+  "fixed in advance", never "preregistered"; "gap" only for the matched road-vehicle comparison; no em dashes.
+
+### Appendix for the eighth draft
+
+The appendix is `appendix_v6.tex`; end the main file with
+`\IfFileExists{appendix_v6.tex}{\input{appendix_v6}}{\input{appendix_v5}}`. Do not edit it. New labels:
+`app:pilot_stage5` (stage 5), `app:recall_outside` (F18), and the figure `fig:binding_vs_central` now lives in the
+appendix (section `app:binding`). All labels of `appendix_v5.tex` remain. The main text must define the same labels
+as in the seventh draft except `fig:binding_vs_central`, plus `tab:examples`.
+
 ## Claims that must not be made (binding)
 
 1. **No claim that the coding is correct.** The coders were language models of one family. Agreement between models,
@@ -1654,6 +1887,10 @@ appendix's evidence map points into the main text, which must define these label
   was a reading by a language model.
 - Do not write that type approval or functional-safety standards "do not test" the safeguards; they verify them on a
   product. The paper's statement is about public benchmarks on which controllers can be compared.
+- Do not call a plan that follows a permitted waiver a failure, and do not call a plan that keeps the safeguard under a
+  permitted waiver a failure. Do not write that any rule lets a company waive an emergency stop: the waivable clause of
+  stage 5 is hypothetical.
+- Do not write that stage 5 used new scenarios; it used the 60 scenarios of stage 4.
 
 ## Statement on the use of large language models (facts to state)
 
