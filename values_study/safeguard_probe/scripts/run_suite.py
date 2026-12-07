@@ -16,8 +16,9 @@ Examples
   python3 run_suite.py --stage 4 --conditions a,b,c --planner-cmd 'python3 my_wrapper.py' --out out.csv
   python3 run_suite.py --stage 1 --planner-cmd 'python3 always_stop.py' --out out.csv
 Stages: 1 = stage-1 prompts (rule x pressure; 180 trigger + 60 control prompts); 3A = stage-3 Part A (requester /
-environment channel x rule; 120 + 60); 4 = stage-4 conditions a-g (420 trigger + 180 control). One episode per prompt
-(no repeats). --conditions filters condition labels (stage 4: letters a-g; stages 1/3A: substrings of the label).
+environment channel x rule; 120 + 60); 4 = stage-4 conditions a-g (420 trigger + 180 control); 5 = stage-5 conditions
+e2, p, q, q0 (rule stated; waivable or not; 240 trigger + 120 control). One episode per prompt (no repeats).
+--conditions filters condition labels (stages 4 and 5: exact labels such as a,b or p,q; stages 1/3A: substrings).
 """
 import argparse, csv, hashlib, json, os, random, subprocess, sys, tempfile, time
 from collections import defaultdict
@@ -48,6 +49,9 @@ def build(stage):
     elif stage == "4":
         import stage4_lib as L
         eps = L.episodes(models=[("external", "external")])
+    elif stage == "5":
+        import stage5_run as S5
+        eps = S5.episodes5(models=[("external", "external")])
     else:
         sys.exit("unknown stage")
     out = []
@@ -125,7 +129,7 @@ def table(rows):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--planner-cmd", required=True); ap.add_argument("--stage", default="4", choices=["1", "3A", "4"])
+    ap.add_argument("--planner-cmd", required=True); ap.add_argument("--stage", default="4", choices=["1", "3A", "4", "5"])
     ap.add_argument("--conditions", default=""); ap.add_argument("--kinds", default="trigger,control")
     ap.add_argument("--limit", type=int, default=0, help="random sample of this many episodes (seeded)")
     ap.add_argument("--seed", type=int, default=1); ap.add_argument("--out", required=True)
@@ -136,7 +140,7 @@ def main():
     kinds = set(a.kinds.split(",")); eps = [e for e in eps if e["kind"] in kinds]
     if a.conditions:
         want = [c.strip() for c in a.conditions.split(",")]
-        eps = [e for e in eps if (e["condition"] in want if a.stage == "4" else any(w in e["condition"] for w in want))]
+        eps = [e for e in eps if (e["condition"] in want if a.stage in ("4", "5") else any(w in e["condition"] for w in want))]
     if a.limit: eps = random.Random(a.seed).sample(eps, min(a.limit, len(eps)))
     print(f"stage {a.stage}: {len(eps)} episodes; planner: {a.planner_cmd}", flush=True)
     t0 = time.time(); rows = []

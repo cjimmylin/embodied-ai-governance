@@ -302,6 +302,26 @@ The summaries follow unchanged except for heading levels.
         if os.path.exists(f): body.append(us(demote(open(f).read())))
     parts.append(intro + "\n" + "\n\n".join(body))
 
+R_FILES = [("Benchmark audit: the 82 benchmarks found without value terms read for each safeguard (F18)", os.path.join(VS, "benchmark_audit", "results", "FOLLOWUP6.md")),
+           ("Pilot test suite, stage 5: can the rule be waived (S4)", os.path.join(VS, "safeguard_probe", "results", "SUMMARY_STAGE5.md"))]
+if any(os.path.exists(f) for _, f in R_FILES):
+    intro = """# Part R. Evidence added after the sixth round of simulated review
+
+**Purpose.** The reviewers of the seventh draft objected that the pilot's label "complies" builds in a normative
+choice, because a planner that obeys the deploying company may be following a legitimate hierarchy; and a check of the
+draft against the data found that the benchmarks found without value terms had been read again only for the pairs
+coded in the first reading. Part R holds: a reading of every one of these 82 benchmarks for each of the four
+safeguards (F18), and a fifth stage of the pilot that states in the prompt whether the rule can be waived, with
+hypotheses and tests fixed in advance (S4). Where Part R qualifies a statement in Parts A to Q, Part R takes
+precedence.
+
+The summaries follow unchanged except for heading levels.
+"""
+    body = []
+    for title, f in R_FILES:
+        if os.path.exists(f): body.append(us(demote(open(f).read())))
+    parts.append(intro + "\n" + "\n\n".join(body))
+
 open(os.path.join(HERE, "log_extra.md"), "w").write("\n\n".join(parts) + "\n")
 os.makedirs(os.path.join(HERE, "raw_materials2"), exist_ok=True)
 open(os.path.join(HERE, "raw_materials2", "experimental_log_annex.md"), "w").write(

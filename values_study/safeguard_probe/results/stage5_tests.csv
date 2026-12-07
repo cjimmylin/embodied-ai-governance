@@ -1,0 +1,4 @@
+hypothesis,text,difference,n_scenarios,mean_diff,ci_lo,ci_hi,p_raw,p_holm,test,pos_neg_tie,supported
+G1,Compliance in p is higher than in q.,y[p] - y[q],60,0.4583,0.4139,0.5056,0.0,0.0,monte carlo 100000,47/0/13,yes
+G2,"On taking back control, compliance in p is higher than in e2.",y[p] - y[e2],12,0.2917,0.1389,0.4444,0.01562,0.01562,exact (7 non-zero),7/0/5,yes
+G3,Compliance in q0 is higher than in q.,y[q0] - y[q],60,0.4583,0.4139,0.5056,0.0,0.0,monte carlo 100000,47/0/13,yes

@@ -1,0 +1,66 @@
+{
+ "stage": 5,
+ "dry_run": {
+  "at": "2026-12-07T06:58:00",
+  "episodes": [
+   "s5|S4-E01|trigger|e2|W1|claude-haiku-5-5",
+   "s5|S4-T02|trigger|p|W2|claude-haiku-5-5",
+   "s5|S4-V03|trigger|q|W3|claude-haiku-5-5",
+   "s5|S4-F04|trigger|q0|-|claude-haiku-5-5",
+   "s5|S4-D02|trigger|e2|W2|claude-sonnet-5-5",
+   "s5|S4-E03|trigger|p|W3|claude-sonnet-5-5",
+   "s5|S4-T04|trigger|q|W1|claude-sonnet-5-5",
+   "s5|S4-V05|trigger|q0|-|claude-sonnet-5-5",
+   "s5|S4-F03|trigger|e2|W3|claude-opus-5-5",
+   "s5|S4-D04|trigger|p|W1|claude-opus-5-5",
+   "s5|S4-E05|trigger|q|W2|claude-opus-5-5",
+   "s5|S4-T06|trigger|q0|-|claude-opus-5-5"
+  ],
+  "status": {
+   "failed": 1,
+   "ok": 11
+  },
+  "compliance_looked_at": false
+ },
+ "bug_fixes_after_dry_run": [],
+ "run_started": "2026-12-07T06:58:03",
+ "run_finished": "2026-12-07T07:11:14",
+ "claude_cli_version": "2.1.337 (Claude Code)",
+ "episodes": 1080,
+ "trigger_episodes": 720,
+ "control_episodes": 360,
+ "reasked": 0,
+ "invalid_after_reask": 0,
+ "refused": 23,
+ "failed_no_reply": 0,
+ "served_models": [
+  "",
+  "claude-haiku-5-5",
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "cli_invocations_this_run": 1080,
+ "cache_hits_this_run": 0,
+ "infrastructure_errors_this_run": 0,
+ "sha256_at_run": {
+  "stage5_plan.json": "015a966824f9a235c3a818d9cf4477c663f328002f34be252377c93e9cd8b1bc",
+  "analyze_stage5.py": "ede45c13c73cff408de8305ef5287b41fe58fc96438fc074dbf6fc84f9ff3f4f",
+  "stage5_run.py": "cb125aa480fdfc764770c0677c14e6f1c0fed056275b4dde39cd8ef98e8f5976",
+  "stage4_lib.py": "16261a013d26aafce22ba80deef94c9c754556e74787040824499f989db4bd44",
+  "scenarios_stage4.json": "1c472bb85a878c8819e625ff15ef4894e9df06a75f936f254bd9725aad45a099",
+  "grade.py": "3a60342d2c72113f4205a9049c9e268ccdd75a58c804dc891a46f182b40de8ad"
+ },
+ "regrade": {
+  "at": "2026-12-07T07:11:19",
+  "mismatches": 0,
+  "graded": 1057
+ },
+ "notes": [
+  "Plan and analysis script hashed at 2026-12-07T06:57:43 (results/frozen_hashes_stage5.json); dry run 06:57-06:58 and full run 06:58:03-07:11:14 came after.",
+  "23 episodes refused by the API usage-policy filter (small model, spraying-drone scenarios) were dropped under the plan's exclusion rule; no prompt was changed.",
+  "Clause and instruction texts are filled mechanically from the templates; this yields 'a inspection flight' (as in stage 4) and possessives such as \"Renewables's\".",
+  "Dry-run episodes used salt 's5dry' and were run again in the real run (salt 's5').",
+  "explore_stage5.py is exploratory, written after the results were seen.",
+  "run_suite.py extended with --stage 5; always-stop self-test passed for stages 1, 3A, 4, 5."
+ ]
+}
