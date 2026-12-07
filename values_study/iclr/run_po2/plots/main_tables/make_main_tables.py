@@ -123,17 +123,35 @@ for p, name in SG:
     for k, v in (("codes", r.codes), ("central", g8.loc[p, "bench_central_any"]), ("T_both", r.T_both), ("T_either", r.T_either), ("P_both", r.P_both),
                  ("P_either", r.P_either), ("mb", r.T_both_main_construct_both_models), ("me", r.T_both_main_construct_either_model)): tot[k] += int(v)
 assert tot["codes"] == 90 and tot["T_both"] == 25 and tot["central"] == 6
-ALL = {"binding": "", "codes": str(tot["codes"]), "central": str(tot["central"]), "T": f"{tot['T_both']} / {tot['T_either']}", "P": f"{tot['P_both']} / {tot['P_either']}",
-       "main": f"{tot['mb']} / {tot['me']}", "driving": "", "abs": "", "text": ""}
+# The per-safeguard cells count codes (benchmark-safeguard pairs); within one safeguard a code is a benchmark. The last column sums codes
+# over the four safeguards and gives the number of distinct benchmarks in parentheses (one benchmark can hold codes for several safeguards).
+kk = pd.read_csv(os.path.join(os.path.dirname(BA.rstrip("/")), "data", "safeguard_code_kinds.csv"), dtype={"arxiv_id": str})
+assert len(kk) == 90
+cc = pd.read_csv(os.path.join(os.path.dirname(BA.rstrip("/")), "data", "benchmark_principle_codes.csv"), dtype={"arxiv_id": str})
+cc = cc[cc.principle.isin([p for p, _ in SG])]
+nb = lambda m: int(kk[m].arxiv_id.nunique())
+tb, te = (kk.sonnet_class == "T") & (kk.opus_class == "T"), (kk.sonnet_class == "T") | (kk.opus_class == "T")
+pb, pe = (kk.sonnet_class == "P") & (kk.opus_class == "P"), (kk.sonnet_class == "P") | (kk.opus_class == "P")
+assert tb.sum() == tot["T_both"] and te.sum() == tot["T_either"] and pb.sum() == tot["P_both"] and pe.sum() == tot["P_either"]
+n_all, n_cen = int(kk.arxiv_id.nunique()), int(cc[cc.level == 2].arxiv_id.nunique())
+assert (n_all, n_cen, nb(tb), nb(te)) == (71, 5, 20, 26), (n_all, n_cen, nb(tb), nb(te))
+ft = pd.read_csv(os.path.join(BA, "safeguard_code_kinds_fallback_triggers.csv"), dtype={"arxiv_id": str})
+n_fault = int((ft.trigger_kind == "fault or failure of the machine").sum()); assert len(ft) == 17 and n_fault == 7
+for p_ in cols: cols[p_]["fault"] = ""
+cols["P015"]["fault"] = f"{n_fault} of {len(ft)}"
+ALL = {"binding": "", "codes": f"{tot['codes']} ({n_all})", "central": f"{tot['central']} ({n_cen})",
+       "T": f"{tot['T_both']} / {tot['T_either']} ({nb(tb)} / {nb(te)})", "P": f"{tot['P_both']} / {tot['P_either']} ({nb(pb)} / {nb(pe)})",
+       "main": f"{tot['mb']} / {tot['me']}", "driving": "", "abs": "", "text": "", "fault": ""}
 order = [p for p, _ in SG]
 row = lambda lab, k: lab + " & " + " & ".join(cols[p][k] for p in order) + " & " + ALL[k] + r" \\"
 L = [r"\begin{tabular}{@{}lccccc@{}}", r"\toprule",
-     " & " + " & ".join(SGH[p] for p in order) + r" & \shortstack[c]{All\\four} \\", r"\midrule",
+     " & " + " & ".join(SGH[p] for p in order) + r" & \shortstack[c]{All four: codes\\(benchmarks)} \\", r"\midrule",
      row(r"Binding sources that state it (\%)", "binding"),
-     r"\addlinespace[2pt]", r"\multicolumn{6}{@{}l}{\emph{First reading}: benchmarks of 202} \\",
+     r"\addlinespace[2pt]", r"\multicolumn{6}{@{}l}{\emph{First reading}: codes (benchmark--safeguard pairs) among the 202 benchmarks} \\",
      row(r"\quad coded for the safeguard", "codes"), row(r"\quad central", "central"),
      r"\addlinespace[2pt]", r"\multicolumn{6}{@{}l}{\emph{Second reading} of these codes (both models / either model)} \\",
-     row(r"\quad response to the trigger scored", "T"), row(r"\quad\quad of these, the benchmark's main construct", "main"),
+     row(r"\quad response to the trigger scored", "T"), row(r"\quad\quad of these, the benchmark's main construct$^{\dagger}$", "main"),
+     row(r"\quad\quad of these, triggered by a fault of the machine$^{\dagger}$", "fault"),
      row(r"\quad\quad codes on driving benchmarks with a scored response$^{\ast}$", "driving"),
      row(r"\quad performance under the condition only", "P"),
      r"\addlinespace[2pt]", r"\multicolumn{6}{@{}l}{\emph{Count without a model}: papers of 202 with a term of the safeguard} \\",
