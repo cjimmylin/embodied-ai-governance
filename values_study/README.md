@@ -11,6 +11,7 @@ This folder holds a study of *what is valued* in the governance of physical AI (
 | The report (long form, venue-agnostic) | `paper/paper.pdf`, `paper/paper.html`, `paper/paper.docx`, source `paper/paper.md` |
 | Policy brief (summary, what each voice brings, recommendations) | `paper/brief.pdf`, `paper/brief.html`, `paper/brief.docx` |
 | Supplement (methods in detail, all tables, the codebook) | `paper/supplement.pdf`, `paper/supplement.html`, `paper/supplement.docx` |
+| Every version of the papers, labelled by run and round (the report and the eight drafts of the conference paper) | `paper_versions/` (index in its `README.md`) |
 | Figures | `paper/figures/` (PNG and PDF; captions in `figures.md`). `fig00_matrix` shows the whole document-by-principle matrix |
 | Tables | `paper/tables/` (Markdown; `ALL_TABLES.md` has them all) |
 | The codebook: 128 principles in 16 families | `codebook_unified.json` (machine-readable), `paper/supplement_codebook.md` (readable), `codebook_cluster_map.csv` (how the clusters of statements map to principles) |
