@@ -3,6 +3,9 @@
 
 Part I: the benchmark coverage audit (values_study/benchmark_audit/results/SUMMARY.md and COVERAGE_RULES.md).
 Part J: the criterion check against published human coding (values_study/criterion_check/results/SUMMARY.md), if present.
+Part K: sensitivity analyses on the existing data (values_study/results/sensitivity/SUMMARY.md), if present.
+Part L: second-coder agreement on mode labels and conflict classification
+        (values_study/results/reliability_modes_tensions/SUMMARY.md), if present.
 
 Numbers are never retyped here: the studies' summaries are included whole, with their headings moved down two levels.
 Run this, then make_log.py.
@@ -105,6 +108,34 @@ it is not a validation of the 128-code matrix, and the human validation planned 
 The study's own summary follows unchanged except for heading levels and spelling.
 """
     parts.append(intro + "\n" + us(demote(open(C).read())))
+
+K = os.path.join(VS, "results", "sensitivity", "SUMMARY.md")
+if os.path.exists(K):
+    intro = """# Part K. Sensitivity analyses asked for by reviewers of the first draft
+
+**Purpose.** These analyses use the existing data only. They test whether the contrast between physical-AI and
+general-AI sources is an artifact of (1) the 28 principles written specifically for physical AI, (2) weapons and
+vehicle documents, (3) noise in the model-assigned covariates, or (4) coding error that differs between the two groups;
+they compare the most-stated principles with the benchmark audit of Part I; and they record the history of the
+codebook. Results that weaken a claim made in Parts A to H are stated as such and take precedence over the earlier
+wording.
+
+The analyses' own summary follows unchanged except for heading levels and spelling.
+"""
+    parts.append(intro + "\n" + us(demote(open(K).read())))
+
+L = os.path.join(VS, "results", "reliability_modes_tensions", "SUMMARY.md")
+if os.path.exists(L):
+    intro = """# Part L. Second-coder agreement on the mode labels (hardness) and on the classification of named conflicts
+
+**Purpose.** The hardness figures (Parts C and H) rest on the mode label that the small model gave each extracted statement,
+and the conflict results (Parts C and H) on the small model's classification of each named tension. Neither had an agreement
+figure. Part L re-codes stratified samples with two larger models of the same family. Agreement between models of one
+family measures consistency, not accuracy.
+
+The study's own summary follows unchanged except for heading levels and spelling.
+"""
+    parts.append(intro + "\n" + us(demote(open(L).read())))
 
 open(os.path.join(HERE, "log_extra.md"), "w").write("\n\n".join(parts) + "\n")
 print("parts:", len(parts), "| words:", sum(len(p.split()) for p in parts))

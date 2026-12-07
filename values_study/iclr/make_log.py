@@ -108,5 +108,18 @@ for p in cb["principles"]:
                 f"{float(r['share']):.1%} | {float(r['physical_share']):.1%} | {float(r['general_share']):.1%} | {float(r['phys_vs_gen_diff_pp']):+.1f} | {float(r['phys_vs_gen_q']):.2g} |")
 parts.append("\n".join(rows))
 out = "\n\n".join(parts) + "\n"
-open(os.path.join(HERE, "raw_materials", "experimental_log.md"), "w", encoding="utf-8").write(out)
+if os.path.exists(extra):
+    a = "status. Part G is the master table of all 128 principles."
+    assert a in out
+    out = out.replace(a, a + """
+- Parts I to L were added for the second version of the conference paper. Part I is the audit of embodied-AI evaluation
+  benchmarks against the same 128 principles (Study B). Part J is the criterion check of the closed pass against
+  published human coding (Study C), when present. Part K holds sensitivity analyses that reviewers of the first draft
+  asked for (codebook granularity, kind of machine and military content, noise in covariate labels, differential coding
+  error, most-stated principles against benchmarks, the codebook's history). Part L is second-coder agreement on the
+  mode labels behind the hardness figures and on the classification of named conflicts. Where a later part qualifies a
+  statement in Parts A to H, the later part takes precedence.""", 1)
+# The first run used the log without the extra parts (raw_materials/); a log with extra parts goes to raw_materials2/.
+OUT = os.path.join(HERE, "raw_materials2" if os.path.exists(extra) else "raw_materials", "experimental_log.md")
+open(OUT, "w", encoding="utf-8").write(out)
 print(len(out.split()), "words;", out.count("[["), "unfilled markers;", len(re.findall(r"Ethical Intelligence|CEI\b|github\.com|claude\.ai", out)), "identifying strings")
