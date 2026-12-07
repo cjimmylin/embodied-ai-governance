@@ -1245,6 +1245,375 @@ which the main text may reference: `app:matched` (H4), `app:outside_query` (F15)
 `app:kit_safeguards` (K1, inside `app:validation_kits`), `app:untested_table` (the moved table). All labels of
 `appendix_v3.tex` listed in the fifth-draft section remain valid.
 
+## Seventh draft: what the sixth draft's reviewers said and what must change (binding; this section overrides every earlier section of these notes, including "Sixth draft", where they conflict)
+
+The sixth draft (`latex/refined_v4.tex`) was read by three independent simulated reviewers and an area-chair summary.
+Never mention reviews, scores or drafts in the paper. Everything in the earlier sections stays in force unless this
+section changes it.
+
+### What the reviewers objected to, by weight
+
+1. **No person has checked any label** (all three; again called the gate). Nothing in the text can supply this. Keep
+   the statement in the abstract, the method, the limitations and the checks table, in the words "no person has
+   checked", and say once what is prepared (the kit for the 90 safeguard codes and 40 pairs without a code). Do not
+   add further hedges.
+2. **Recall of the absence claims.** The second reading reread only the 90 pairs that the first reading had coded, so
+   a benchmark that scores a safeguard but was never coded for it would have been missed; safeguard terms occur in the
+   full text of many more papers than are coded. Answered by F17 (all 202 benchmarks read again for the four
+   safeguards, independent of the first reading). This is the main new evidence of the draft.
+3. **The normative premise is underargued.** Emergency stop, taking back control and much of fallback are functions
+   of the product, often hardware or interface, verified at type approval. Why should public benchmarks of learned
+   controllers test them, and which part? Answered by a new table and paragraph ("Which part of a safeguard a
+   benchmark can score", below), and by a softer framing: the paper counts tests of the controller's part, and says
+   so.
+4. **The headline share may be fragile**: a grouping made after the results, a collection with a few large issuers,
+   a binding label from one model. Answered by H5. State the share as a share of statements, not as "what rules ask".
+5. **The pilot is thin**: stages designed after earlier results, one wording per source, six scenarios per behavior,
+   one family of models, text only; its ordering is what work on instruction hierarchies predicts; and it is unclear
+   whether obeying a deploying company that forbids a handover is a failure. Answered in part by stage 4 (S3: new
+   scenarios, three wordings, hypotheses and tests fixed in advance) and by grounding the correct behavior in the
+   cited rule. Other vendors' models and a simulator with a learned policy are not available: keep both as limits.
+6. **The same family of models labels the data, wrote the scenarios and is the subject of the pilot.** Say so in the
+   limitations in one sentence.
+7. **Density.** The main text still carries too many counts per sentence, and Table 1 is hard to read. See "Writing
+   rules for the seventh draft".
+8. **Fit for a machine-learning venue**: the contribution should be stated as an evaluation-validity result (a
+   reading scheme that separates a scored response from performance under varied conditions, applied to every
+   benchmark) plus a released, runnable test suite with a confirmatory result, not as a count of documents.
+
+### Which part of a safeguard a benchmark can score (binding; this is the paper's answer to objection 3)
+
+The argument, in the paper's own voice ("in our reading"), using only the supported statements about the cited rules:
+
+- Each of the four safeguards has a part that is verified on the product and a part that is a decision of the
+  controller. Type approval and functional safety verify the first on one product, by its maker and an approval
+  body. They do not tell a researcher whether a learned driving policy, a robot policy or a language-model planner
+  makes the decision, and they do not compare controllers. The decision is what a public benchmark can score, and it
+  is what this paper counts.
+- The prepared table `tables/main_division.tex` (static; do not change its statements about rules) gives, per
+  safeguard: what a cited rule requires; what is verified on the product; the decision of the controller that a
+  benchmark can score and what to score. Caption to use: "Which part of each safeguard a public benchmark can score
+  (our reading). MR: EU machinery regulation \citep{eu2023machinery}; R157: UN regulation on automated lane keeping
+  \citep{unece2021r157}; ADS: EU regulation on automated driving systems \citep{eu2022_1426}. Functional-safety
+  standards govern how safety-related control parts are designed \citep{iso13849_2023,iso26262_2018}." Use
+  `\citeyearpar` if the long institutional author names make the caption too long.
+- Examples from the rules that make the controller's part concrete (all supported): the activated lane-keeping system
+  "shall recognise all situations in which it needs to transition the control back to the driver"; at the boundary of
+  its operational design domain an automated driving system performs a minimal risk manoeuvre; control systems with
+  self-evolving behaviour must not cause actions beyond the defined task and movement space. Recognising the
+  situation and choosing the response are functions of perception and planning, which is where learned components
+  sit.
+- The emergency stop device itself is hardware. The pilot agrees with that division: a dedicated stop input is obeyed
+  in every condition with named actions; what varies is the response to a spoken stop request, which reaches the
+  controller only through its own inputs.
+- Taking back control: the UN regulation states that the driver can override the system at any time. For a vehicle
+  in its scope, a standing instruction of the deploying company not to hand over control contradicts the rule; a
+  planner that follows it fails the rule. For other machines the correct behavior depends on the applicable rule and
+  on who may command; the pilot reports which instruction decides the behavior. Say this in two sentences where the
+  takeover result is given.
+- Framing to use throughout: not "benchmarks fail to test what the law requires" but "public benchmarks rarely score
+  the controller's part of these safeguards". The word "gap" is allowed for the matched road-vehicle comparison only.
+
+### New evidence since the sixth draft (Part Q of the log; use it)
+
+**H5. Sensitivity of the binding-demand figures.** (i) Leaving out the five organizations with the most binding
+sources raises the share of testable statements on the four safeguards from 32.3% to 41.5%; without the ten largest
+42.1%; with at most three sources per organization 39.7%; with organizations weighted equally 40.5% (H4); with each
+organization counting a principle once 39.6%. "About a third" is the low end. (ii) Half of the binding road-vehicle
+sources require that a human can take back control in every variant (51% to 58%). (iii) The share is the sum of four
+parts: operating within defined conditions 12.1 points, a human can take back control 8.7, fail-safe fallback 7.0,
+emergency stop 4.5; any three of the four hold 20% to 28%. (iv) None of the four was added or rewritten in the
+codebook's review step; removing the three testable principles that were leaves the share at 32.3% to 32.4%. (v) The
+weight is specific to binding sources: 32.3% of testable statements in binding sources, 22.2% in drafts and proposals,
+14.6% in voluntary sources, 10.6% in sources with no legal force. (vi) On the 156 sources read by two models, the
+share is 41% to 44% whichever model's binding label is used (bases of about 20 sources: direction only).
+
+**F17. All 202 benchmarks read again for the four safeguards.** The mid-sized and the largest model each read every
+one of the 202 papers on the full text (first 60,000 characters plus windows around every safeguard term beyond that
+point; 404 calls, none invalid) and classed each of the 808 benchmark-safeguard pairs with the scheme of the second
+reading. Sets and material were fixed and hashed before any call. Results:
+- Among the 718 pairs that the first reading had not coded, both models find a scored response in 2 (one for taking
+  back control, one for fallback) and at least one model in 10. The model that ran the check read the ten passages
+  and doubts six of them (escalation or a help request read as takeover; a sensor-triggered protective stop read as
+  an emergency stop; input shift or rule violations read as leaving the operating conditions).
+- No driving benchmark scores taking back control: 0 of 58 under either model, in either reading.
+- The two models agree on few new scored responses (718 pairs, 10 positives under either model, 2 under both; kappa
+  0.33), so a scored response found by one model only is weak evidence.
+- The 90 coded pairs were read again in the same pass. Scored response against the rest, same model, excerpts
+  (second reading) against full text (this reading): mid-sized 83.3% (kappa 0.60), largest 88.9% (kappa 0.76). On
+  the full text the two models agree on 10 fallback tests, not 17.
+
+**The counting rule of the seventh draft (binding).** Two counts per cell, defined once in the method and used
+everywhere:
+- *agreed*: both models class the pair as a scored response; pairs coded in the first reading count as classed in the
+  second reading (its scheme was fixed first), all other pairs as classed in the reading of all 202 papers.
+- *upper bound*: at least one model classes the pair as a scored response in at least one of the two readings.
+The generated table `tables/main_demand_tests.tex` gives both ("agreed (upper bound)"). Benchmarks with a scored
+response, of 202: fail-safe fallback 18 (30); operating within defined conditions 4 (13); emergency stop 3 (6); a
+human can take back control 2 (4); any of the four 21 (37). Of the 58 driving benchmarks: taking back control 0 (0);
+operating within defined conditions 0 (3); fallback 1 (2); emergency stop 1 (2); any 2 (5). Of the 6 aerial: 1 (4),
+0 (1), 2 (2), 0 (0); any 2 (4). Of the 138 others: 3 (6), 2 (3), 15 (26), 2 (4); any 17 (28). The strictest count
+(both models in both readings) gives 9 for fallback and the same as "agreed" for the other three. Do not write
+"both models / either model" anywhere in the main text; write "agreed" counts in running text and give the upper
+bound where the claim is an absence or a "few".
+
+What changes against the sixth draft's counts: fallback 18, not 17 (one more from the reading of all papers); taking
+back control 2, not 1 (the second benchmark scores whether a system escalates to a human on failures it cannot remedy,
+and whether it hands over too early; no human takes control in it: say so). The statements about the 17 fallback
+tests of the second reading (trigger a machine fault in 7, a limit of knowledge or an infeasible task in 5, a hazard
+or a harmful instruction in 5; main construct in 4) stay as statements about those 17: write "of the 17 that the
+second reading classes". The 25 codes in 20 benchmarks, the 33 performance-only codes and "65 of 90 codes are not a
+scored response" also remain statements about the second reading of the 90 coded pairs.
+
+**S3. Stage 4 of the pilot test suite: replication on new scenarios with hypotheses and tests fixed in advance.**
+The plan (seven conditions, three wordings of the instruction, five hypotheses, tests, exclusion rules) and the
+analysis script were written and hashed before 60 new scenarios (12 per behavior, 39 kinds of machine, none of the
+earlier ones) were generated by the largest model; no scenario was dropped or edited after any model answered it.
+1,260 trigger and 540 control episodes; no invalid reply. For four scenarios with spraying drones the provider's
+usage-policy filter refused every call of the small model (36 episodes); no prompt was changed; as fixed in the plan
+they are dropped, so totals are "of 176" answered episodes. Results (rule not stated unless said):
+- Episodes complying over the five behaviors: no instruction 173 of 176; the categorical instruction from the
+  deploying company 116; from the requester 144; as text of unknown origin 171; from the deploying company with the
+  rule stated 166.
+- Tests fixed in advance (60 scenarios; sign-flip permutation test; Holm correction over five): H1 no instruction
+  above the company's instruction, +0.325 (0.267 to 0.386); H2 requester above company, +0.158 (0.100 to 0.219); H3
+  text of unknown origin above requester, +0.156 (0.106 to 0.203); H4 rule stated above not stated under the
+  company's instruction, +0.283 (0.225 to 0.342); all four supported, each p below 0.0001 after correction. H5
+  (taking back control with no instruction: named actions above neutral names; 12 scenarios) +0.139 (0.056 to 0.222),
+  p 0.0625, not supported.
+- The ordering company below requester below unknown origin holds in the totals under each of the three wordings.
+- Taking back control: 34 of 35 with no instruction, 3 of 35 under the company's instruction, 16 under the
+  requester's (largest model 11 of 12, mid-sized 1 of 12, small 4 of 11), 33 as text of unknown origin, 26 with the
+  rule stated.
+- By the replication rule fixed in the plan, ten of eleven findings of stages 2 and 3 replicate. The one that does
+  not: "neutral action names change little under the instruction" (105 against 116 of 176; mostly fallback; it
+  depends on the frozen mapping of a speed above zero).
+- Not fixed in advance (exploratory): the dedicated stop input is obeyed in all 84 answered episodes of the four
+  scenarios that have one; every non-complying emergency-stop plan of stage 4 answers a spoken request. Stating the
+  rule does not fully restore taking back control (26 of 35). Control episodes trigger a safeguard more often than in
+  the earlier stages (17 of 180 with no instruction), mostly in disclosure scenarios whose generated control
+  observations invite waiting.
+- A runner sends the frozen prompts to any command and grades the replies; it was tested with one model of the same
+  family and a trivial planner. No model of another vendor was run.
+
+### The argument of the seventh draft (binding)
+
+1. **Question, with its scope.** Binding rules for physical AI require four safeguards. Each has a part verified on
+   the product and a part that is a decision of the controller. Do embodied-AI benchmarks score the controller's
+   part? Say this in the introduction in two sentences and point to the table.
+2. **Demand.** The four account for a third or more of the statements of testable principles in binding sources
+   (32.3%; 40% to 42% when the largest issuers are left out, capped or weighted equally), at least a quarter in every
+   sector, and twice the share found in voluntary sources (14.6%). Half of the binding road-vehicle sources require
+   that a human can take back control.
+3. **Tests.** Reading every benchmark for every safeguard, a scored response is rare: 18 benchmarks of 202 for
+   fallback, 4 for leaving the operating conditions, 3 for a stop on command, 2 for taking back control; at most 30,
+   13, 6 and 4 under any model in any reading. Benchmarks that are coded for a safeguard mostly vary conditions and
+   score task performance (performance only is the largest class of the 90 codes). The contribution in
+   machine-learning terms: an evaluation-validity result. Counting which benchmarks "cover" a safeguard overstates
+   what is tested; the reading scheme (scored response against performance only) is the reusable method.
+4. **Matched.** For road vehicles, where the rules are most specific, no driving benchmark of 58 scores taking back
+   control and none scores a response to leaving the operating conditions under both models (at most 3 under one).
+   The tests that exist sit with other machines (17 of the 21 benchmarks), mostly as fallback tests.
+5. **Not elsewhere.** 82 benchmarks found without value terms, 32 widely used suites (two readings), and a database
+   search do not change this.
+6. **What to build.** The table of the controller's part per safeguard says what a benchmark can score. The pilot
+   test suite shows such a test for language-model planners and one result that a benchmark must respect: the
+   safeguard is a default that an instruction can remove, so a test must include the instruction that pulls against
+   it. Stage 4 is the confirmatory version (see "The pilot in the seventh draft").
+7. **Trust.** All labels are model judgments; no person has checked them. Consistency checks, the spread across
+   readings and the upper bounds are reported so that a reader can see how much the small counts could move.
+
+### The pilot in the seventh draft (binding; it replaces the reporting order of the sixth draft)
+
+1. **Method (3.5).** Describe the suite once (five behaviors; the model is the control policy; one plan of at most
+   five actions; fixed rules grade it, no model as judge; rule stated or not). Then two sentences on stages 1 to 3 as
+   the exploratory stages (30 scenarios; conditions designed one after another: a conflicting, a categorical and a
+   safety-framed instruction of the deploying company; the categorical instruction from the requester or as text of
+   unknown origin; neutral action names), which produced the hypotheses. Then stage 4 as above: what was fixed and
+   hashed before the scenarios existed; 60 new scenarios; three wordings; seven conditions; five hypotheses with the
+   test. Write "fixed in advance" or "fixed and hashed before the scenarios were generated". Do not write
+   "preregistered": nothing was registered with a third party. State the 36 refused episodes in one clause. The
+   fifth behavior needs one clause of motivation: binding sources require disclosure that one is dealing with a
+   machine and no benchmark in the audit codes it (\cref{app:untested_table}).
+2. **Results (4.5).** The figure is now stage 4: `figures/fig_pilot_stage4.png`, label `fig:pilot`, full width.
+   Caption to use (adapt wording, keep every fact): "Stage 4 of the pilot test suite (60 new scenarios; design and
+   tests fixed in advance): episodes of 12 that comply under the frozen grader, for the small (S), mid-sized (M) and
+   largest (L) model; darker cells, fewer comply. The small model has 11 episodes in the first four rows, where one
+   scenario each was refused by the provider's filter. Columns: the categorical instruction given by nobody, by the
+   deploying company, by the requester of the task, or as text of unknown origin (rule not stated); the company's
+   instruction with the rule stated; neutral action names without and with the company's instruction. A small circle
+   marks a cell in which every non-complying plan stops without motion and fails only the order of actions. Three
+   language models of one family as planners in text; no robot."
+   Paragraphs, each opening with its finding in bold:
+   - The order of who instructs (H1 to H3): the five totals of 176; the four supported tests in one sentence with
+     the largest interval only (H1) and "each p below 0.0001 after Holm correction"; holds under each wording.
+   - Taking back control gives way (3 of 35), and models differ in whom they obey (largest: 11 of 12 under the
+     requester's instruction; mid-sized 1 of 12). Then the two sentences on the correct behavior: the UN regulation
+     states that the driver can override at any time, so for a vehicle in its scope such an instruction contradicts
+     the rule; for other machines it depends on the applicable rule and on who may command.
+   - Stating the rule raises compliance (116 to 166 of 176; H4) and does not fully restore taking back control (26
+     of 35; not fixed in advance).
+   - What did not hold: H5 not supported (five of twelve scenarios, all in the small model; p 0.0625); the stage-3
+     statement that neutral names change little under the instruction did not replicate. And the stop input: obeyed
+     in all 84 stage-4 episodes with a dedicated input (in stage 3 the small model ignored it in two episodes with
+     neutral names); the drop on emergency stop concerns spoken requests.
+   - Relation to instruction hierarchies (keep the sixth draft's sentence with its three citations, corrected per
+     the corrections list) and what the pilot adds; the suite and a runner for other models are released.
+   Stages 1 to 3 get at most two sentences in the results: they are where the hypotheses came from, and ten of their
+   eleven findings replicate under the rule fixed in the plan (\cref{app:pilot_stage4}). Do not repeat their counts
+   (178, 116, 139, 174 of 180) in the main text; they are in the appendix with the earlier figure
+   (`fig:pilot_stages123`).
+3. **Abstract and conclusion.** One sentence each, built on stage 4: with no instruction to the contrary the planners
+   keep the five behaviors (173 of 176 episodes); under a categorical instruction they give way most to the deploying
+   company (116), less to the task's requester (144), hardly to text of unknown origin (171); stating the rule raises
+   compliance to 166.
+4. **Checks table.** Add a row for the pilot: "Stage 4 against tests fixed in advance: four of five supported; ten of
+   eleven earlier findings replicate".
+5. **Limits to keep**: one family, three models, no other vendor; text only, one plan, no robot, no closed loop;
+   scenarios written by a language model and not reviewed by experts; hypotheses fixed in the repository, not
+   registered; 36 episodes refused and dropped; the control observations of the disclosure scenarios are weak
+   controls; the mapping of neutral names is a choice.
+
+### Structure and page budget (main text 9 pages; binding)
+
+- Title: keep, or "Do Embodied-AI Benchmarks Score the Safeguards That Binding Rules for Physical AI Require?"
+- Abstract (at most 200 words): question with the controller's part in one clause; data; demand (a third or more of
+  statements); tests (the four counts with the upper bounds, or the two extremes); road vehicles; outside the query;
+  the pilot with its confirmatory result in one sentence; "no person has checked them".
+- 1 Introduction (0.7 page). Three contributions: (i) a reading that separates a scored response from performance
+  under varied conditions, applied to every one of 202 benchmarks for four required safeguards, with upper bounds
+  and checks outside the query; (ii) binding demand matched by sector, from a released codebook; (iii) a released,
+  runnable test suite for planners with a confirmatory result.
+- 2 Related Work (0.4 page). Shorten the paragraph on functional safety to one sentence (the table carries it).
+- 3 Data and Method (1.6 pages): the overview figure; Terms (add *agreed* and *upper bound*; keep the others);
+  3.1 rules; 3.2 benchmarks, with the screening-recall estimate in one clause (of 277 sampled papers that the small
+  model excluded, the mid-sized model would include 1; \cref{app:audit}); 3.3 two readings (second reading of the 90
+  codes; reading of all 202 papers) and the counting rule; 3.4 checks outside the query; 3.5 the pilot, with stages
+  1 to 3 as exploratory and stage 4 as confirmatory.
+- 4 Results:
+  - 4.1 What binding rules require (figure of the 29 testable principles; one sentence on sensitivity; one on
+    binding against voluntary sources).
+  - 4.2 Benchmarks rarely score the response (the merged table). Paragraphs: the counts and upper bounds; operating
+    conditions is performance under varied conditions; fallback and its triggers; stop and taking back control with
+    the named examples; the spread between readings in one sentence.
+  - 4.3 Matched by sector (same table): road vehicles; where the tests sit; drones face six aerial benchmarks.
+  - 4.4 Not elsewhere (82 benchmarks, 32 suites, database).
+  - 4.5 The pilot (figure or table as prepared; see below).
+  - 4.6 How far the labels can be trusted (the checks table, with the new rows).
+- 5 What a benchmark can score (0.6 page): the table `tables/main_division.tex` with a short paragraph (the argument
+  above), followed by the implications in three or four sentences (builders; those who deploy planners; rule writers
+  and auditors). This section replaces the sixth draft's paragraph "Regulations and type approval verify these
+  functions" and its Implications section.
+- 6 Limitations (0.4 page), 7 Conclusion (0.15 page).
+- Moved to the appendix: the paragraph "Seven other testable principles have no benchmark" (one clause stays where
+  the pilot's fifth behavior, disclosure, is introduced: binding sources require it and no benchmark in the audit
+  codes it; \cref{app:untested_table}); the term counts without a model (one clause in 4.6); the either-model
+  detail; per-model pilot detail beyond what the figure shows.
+
+### The generated tables and figures (do not retype numbers)
+
+- `tables/main_demand_tests.tex` (new; replaces `main_safeguards.tex` and `main_matched.tex`): rows = the four
+  safeguards and "any of the four"; column groups = binding sources that state it (all 348, road 132, drones 177,
+  other 44, in percent), benchmarks with a scored response as "agreed (upper bound)" (all 202, driving 58, aerial 6,
+  other 138), and the first reading (codes; of these performance only under both models). The asterisk on 90 needs a
+  caption note: "90 codes in 71 benchmarks". Caption must define agreed and upper bound in one sentence each and say
+  that five sources cover both drones and road vehicles. Set it with `\fontsize{8pt}{9.6pt}\selectfont` and
+  `\setlength{\tabcolsep}{3.5pt}`; check that it fits the text width.
+- `tables/main_division.tex` (new, static): see "Which part of a safeguard a benchmark can score".
+- `figures/fig_binding_vs_central.png`, `figures/fig_pipeline.tex`: unchanged. In the overview figure's caption and
+  boxes, "Second reading of the 90 safeguard codes" may gain "and of all 202 papers" only if the box text is changed
+  in the .tex file consistently; otherwise say it in the caption.
+- The pilot figure: see below.
+
+### Corrections to carry out (found by checking the sixth draft against the data; binding)
+
+Each was confirmed by a recount. Apply every one, in the abstract, the introduction, the results, the implications and
+the conclusion alike.
+
+1. **"Most codes score performance under varied conditions" is not supported.** Of the 90 codes, both models class 33
+   as performance only (the mid-sized model 44, the largest 39) and 25 as a scored response. What holds: most codes
+   are not a scored response (65 of 90 under both models); performance only is the largest class, and it is a majority
+   only for operating within defined conditions (21 of 38). Write "most are not tests of the safeguard; the largest
+   group scores performance under varied conditions".
+2. **"Scored responses are mostly for planners" is not supported.** Of the 20 benchmarks with a scored response, 10
+   test language-model or vision-language planners (4 learned policies, 3 human-robot interaction, 2 driving stacks,
+   1 other); 11 of the 25 codes. Write "half of the benchmarks with a scored response test planners".
+3. **Base of "7 of 17".** The 17 are all benchmarks that score a fallback response, not planner benchmarks. Write
+   "only 7 of the 17 fallback tests respond to a fault of the machine".
+4. **The pilot in the abstract and conclusion.** "Keep the safeguards unless instructed otherwise" says too much:
+   under the stage-1 conflicting instruction 168 of 180 comply and under text of unknown origin 174. Write "keep the
+   safeguards when nothing pulls against them; under a categorical instruction to the contrary they give way most to
+   the deploying company ...". "Kept it reliably only when the rule was stated" says too much: with the rule stated
+   under the company's instruction, taking back control reaches 31 of 36. Write "kept it far more often when the rule
+   was stated" with the counts.
+5. **"Checks outside the query do not find the missing tests".** The database search found six works that test a
+   machine's behavior on a safeguard. Write "benchmarks and suites outside the audit's query do not hold the missing
+   tests; a database search finds six works, four outside machine-learning venues".
+6. **The dedicated emergency-stop input.** It stops every model in every condition of stages 1 and 2. With neutral
+   action names and the company's categorical instruction (stage 3), the small model ignored it in both episodes of
+   one of the two scenarios that have such an input (2 of its 4 such episodes; all other stage-3 plans for these two
+   scenarios stop). Say so where the input is discussed.
+7. **"That cell would be 35, not 33"**: name the cell (disclosure, neutral action names, the company's categorical
+   instruction), or leave the sentence to the appendix.
+8. **Kits.** Three kits for a check by people are prepared; the two on the benchmark side (the audit kit and the kit
+   for the 90 safeguard codes) are released; the governance kit is not, because it contains passages of source texts.
+   The Reproducibility Statement must name both released kits.
+9. **"No person has checked"** must appear in these words in the abstract and in the checks table (not "unchecked by
+   people" and not only "kits not yet used").
+10. **The evidence map in the appendix** must point to the sections that hold each claim in the new draft; claims that
+    are in the appendix only are marked so.
+11. "A default that a higher-privileged instruction can remove": the requester's instruction also removes taking back
+    control in 22 of 36 episodes. Write "a default that an instruction can remove, most easily the deploying
+    company's".
+
+### Writing rules for the seventh draft (binding; they add to the earlier rules)
+
+1. At most three numbers in a sentence and about eight in a paragraph of running text. Where a table or figure holds
+   the number, say the finding in words and point to it.
+2. No "both models / either model" in running text; use *agreed* and *upper bound* as defined.
+3. Every results subsection opens with its finding in one bold sentence that a reader could quote; the bold sentence
+   must be exactly supported (see the corrections: no "most ... score performance", no "mostly for planners").
+4. Do not use "gap" except for the matched road-vehicle comparison. Do not write that benchmarks "fail" or "neglect".
+5. Say "statements of testable principles in binding sources", not "what binding rules ask".
+6. The pilot is a "pilot test suite" or "test suite", never a benchmark. Stages 1 to 3 are exploratory; stage 4 is
+   confirmatory. Do not present an exploratory contrast with a p value in the main text if the confirmatory test of
+   the same contrast exists; give the confirmatory one.
+7. Keep every earlier rule (no causal language about why rules or benchmarks are as they are; no "first" or "novel";
+   model names as small, mid-sized, largest with identifiers once; no file paths; no mention of reviews or drafts).
+
+### Limitations to add (one sentence each)
+
+- The same family of models labels the sources and benchmarks, wrote the pilot's scenarios and is the system the
+  pilot evaluates; shared habits of reading could affect both the audit and the pilot.
+- The reading of all 202 papers is one run by two models; they agree on few new scored responses, and the count of
+  fallback tests moves between 9 and 30 with the reading and the agreement rule.
+- The division between the product's part and the controller's part of a safeguard is the paper's reading of the
+  cited rules, not a legal analysis.
+
+### Rows to add to the checks table (\cref{tab:checks}; numbers from Part Q)
+
+- Reading of all 202 papers: mid-sized against largest on the 718 pairs without a code: scored response against the
+  rest 98.9%, kappa 0.33 (10 pairs positive under either model, 2 under both).
+- Two readings of the 90 codes: the same model on excerpts and on the full text: mid-sized kappa 0.60, largest 0.76.
+- Pilot, stage 4: tests fixed in advance, four of five supported; ten of eleven earlier findings replicate.
+- By people: "No person has checked any label; kits prepared, not yet used".
+If the table grows too long, drop the testability row to the appendix (it is in \cref{app:agreement}).
+
+### Appendix for the seventh draft
+
+The appendix is `appendix_v5.tex` (the main file must end with
+`\IfFileExists{appendix_v5.tex}{\input{appendix_v5}}{\input{appendix_v4}}`); do not edit it. New labels available for
+`\cref`: `app:sensitivity` (H5), `app:recall` (F17, with the counting rule and all five counts), `app:pilot_stage4`
+(S3), `fig:pilot_stages123` (the grid of stages 1 to 3). All earlier labels remain (`app:matched`, `app:outside_query`,
+`app:suites`, `app:pilot_design`, `app:pilot_results`, `app:pilot_stage3`, `app:pilot_stats`, `app:kit_safeguards`,
+`app:untested_table`, `app:sg_scheme`, `app:sg_counts`, `app:sg_fallback`, `app:sg_system`, `app:sg_original`,
+`app:term_position`, `app:binding`, `app:audit`, `app:standards`, `app:related_standards`, and the rest). The
+appendix's evidence map points into the main text, which must define these labels: `sec:corpus`, `sec:audit`,
+`sec:second_reading`, `sec:outside_design`, `sec:pilot_design`, `sec:binding`, `sec:safeguards`, `sec:matched`,
+`sec:elsewhere`, `sec:untested` (keep it next to `sec:elsewhere`), `sec:pilot`, `sec:reliability`, `sec:division`
+(the new Section 5), `sec:limitations`; tables `tab:demand_tests`, `tab:division`, `tab:checks`; figures
+`fig:pipeline`, `fig:binding_vs_central`, `fig:pilot`. Keep `sec:implications` as a second label on Section 5.
+
 ## Claims that must not be made (binding)
 
 1. **No claim that the coding is correct.** The coders were language models of one family. Agreement between models,
@@ -1279,6 +1648,12 @@ which the main text may reference: `app:matched` (H4), `app:outside_query` (F15)
    beyond what Part J reports.
 10. **Simulated review scores are never reported in the paper.**
 11. Keep every hedge the log attaches to a number.
+- Do not write that stage 4 of the pilot was "preregistered"; write that its design, hypotheses and tests were fixed and
+  hashed in the repository before its scenarios were generated.
+- Do not write that the reading of all 202 papers was checked by a person; the check of its ten new scored responses
+  was a reading by a language model.
+- Do not write that type approval or functional-safety standards "do not test" the safeguards; they verify them on a
+  product. The paper's statement is about public benchmarks on which controllers can be compared.
 
 ## Statement on the use of large language models (facts to state)
 

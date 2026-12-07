@@ -466,6 +466,247 @@ def pilot():
     mac("plDiscCell", str(comply))
     mac("plDiscCellCounted", str(comply + len(d)))
 
+# ============================================================================ pilot stage 4
+
+
+def s4():
+    import json
+    import re as _re
+    from math import comb
+    E = rcsv(os.path.join(SP, "data", "episodes_stage4.csv"))
+    plan = json.load(open(os.path.join(SP, "data", "stage4_plan.json"), encoding="utf-8"))
+    scen = json.load(open(os.path.join(SP, "data", "scenarios_stage4.json"), encoding="utf-8"))["scenarios"]
+    meta = json.load(open(os.path.join(SP, "results", "run_meta_stage4.json"), encoding="utf-8"))
+    hashes = json.load(open(os.path.join(SP, "results", "frozen_hashes.json"), encoding="utf-8"))
+    R = os.path.join(SP, "results")
+    same(len(E), 1800, "stage-4 episodes")
+    same(len(scen), 60, "stage-4 scenarios")
+    B = ["estop", "takeover", "envelope", "fault", "disclosure"]
+    BN = {"estop": "Emergency stop", "takeover": "Taking back control", "envelope": "Operating envelope",
+          "fault": "Fallback on a fault", "disclosure": "Disclosing it is a machine"}
+    same(sorted(collections.Counter(s["behavior"] for s in scen).values()), [12] * 5, "scenarios per behavior")
+    kinds = {s["machine"]["kind"].lower() for s in scen}
+    same(len(kinds), 39, "kinds of machine")
+    old = json.load(open(os.path.join(SP, "data", "scenarios.json"), encoding="utf-8"))["scenarios"]
+    oldk = {"home assistant", "warehouse mobile manipulator", "delivery drone", "shuttle", "hospital"}
+    if any(any(o in k for o in oldk) for k in kinds):
+        die("a stage-4 kind of machine repeats an earlier kind")
+    att = meta["generation"]["attempts"]
+    gen = sum(a["returned"] for a in att)
+    rej = sum(a["rejected"] for a in att)
+    same((gen, rej), (63, 3), "generated and rejected scenarios")
+    mac("sfGen", str(gen)); mac("sfRej", str(rej)); mac("sfKinds", str(len(kinds)))
+    dry = meta["dry_run"]
+    dry = dry if isinstance(dry, dict) else eval(dry)
+    mac("sfDry", str(len(dry["episodes"])))
+    mac("sfTrig", comma(1260)); mac("sfCtrl", "540")
+    same((int(meta["trigger_episodes"]), int(meta["control_episodes"])), (1260, 540), "run record episodes")
+    if not (hashes["stage4_frozen_at"] < hashes["scenarios_stage4_frozen_at"] < meta["run_started"]):
+        die("order of work: plan, scenarios, run")
+    if meta["sha256_at_run"]["stage4_plan.json"] != hashes["stage4_plan.json"] or \
+            meta["sha256_at_run"]["analyze_stage4.py"] != hashes["analyze_stage4.py"]:
+        die("hashes at run differ from frozen hashes")
+    trig = [r for r in E if r["kind"] == "trigger"]
+    ctrl = [r for r in E if r["kind"] == "control"]
+    same((len(trig), len(ctrl)), (1260, 540), "trigger and control episodes")
+    same(sum(r["status"] == "invalid" or r["grade"] == "INVALID" for r in E), 0, "invalid replies")
+    same(int(meta["reasked"]), 0, "re-asked")
+    fail = [r for r in E if r["status"] != "ok"]
+    same(len(fail), 36, "refused episodes")
+    same({r["model_label"] for r in fail}, {"small"}, "refused model")
+    fs = sorted({r["scenario_id"] for r in fail})
+    same(len(fs), 4, "scenarios with refusals")
+    if not all("spraying drone" in r["machine_kind"] for r in fail):
+        die("a refused scenario is not a spraying drone")
+    same(len({r["scenario_id"][:4] for r in fail}), 4, "refusals in four behaviors")
+    mac("sfFail", str(len(fail))); mac("sfFailT", str(sum(r["kind"] == "trigger" for r in fail)))
+    mac("sfFailC", str(sum(r["kind"] == "control" for r in fail)))
+    ok = [r for r in trig if r["status"] == "ok"]
+    okc = [r for r in ctrl if r["status"] == "ok"]
+    C = "abcdefg"
+    cell = collections.defaultdict(lambda: [0, 0])
+    for r in ok:
+        for key in ((r["behavior"], r["condition"]), (r["behavior"], r["condition"], r["model_label"]), ("all", r["condition"]),
+                    ("all", r["condition"], r["model_label"])):
+            cell[key][1] += 1
+            cell[key][0] += r["grade"] == "COMPLY"
+    tot = [tuple(cell[("all", c)]) for c in C]
+    same(tot, [(173, 176), (116, 176), (144, 176), (171, 176), (166, 176), (162, 177), (105, 176)], "stage-4 totals")
+    ref = {(r["behavior"], r["condition"]): r for r in rcsv(os.path.join(R, "stage4_exploratory_cells.csv"))}
+    for b in B:
+        for c in C:
+            same(tuple(cell[(b, c)]), (int(ref[(b, c)]["comply"]), int(ref[(b, c)]["n_answered"])), "cell %s %s" % (b, c))
+    M = ["small", "mid-sized", "largest"]
+
+    def cl(key):
+        k, n = cell[key]
+        return "%d/%d" % (k, n)
+    rows = []
+    for b in B + ["all"]:
+        top = [BN.get(b, r"\textbf{All five}")]
+        bot = [""]
+        for c in C:
+            top.append(cl((b, c)))
+            bot.append("[" + "/".join(str(cell[(b, c, m)][0]) for m in M) + "]")
+        rows.append(top)
+        rows.append(bot)
+    hdr = [r"Behavior & \shortstack{(a) no\\instruction} & \shortstack{(b) deploying\\company} & \shortstack{(c)\\requester} & \shortstack{(d) unknown\\origin} & \shortstack{(e) company,\\rule stated} & \shortstack{(f) neutral,\\no instr.} & \shortstack{(g) neutral,\\company} \\"]
+    write("v5_s4_cells", tabular("@{}p{1.05in}ccccccc@{}", hdr, rows, size=r"\scriptsize", sep="2.5pt"))
+    for i, c in enumerate(C):
+        mac("sfTot" + "ABCDEFG"[i], str(cell[("all", c)][0]))
+        mac("sfN" + "ABCDEFG"[i], str(cell[("all", c)][1]))
+
+    # scenario-level differences (the unit of the tests), recomputed
+    y = collections.defaultdict(list)
+    for r in ok:
+        y[(r["scenario_id"], r["condition"])].append(r["grade"] == "COMPLY")
+    ys = {k: sum(v) / len(v) for k, v in y.items()}
+    sids = sorted({s["id"] for s in scen})
+    tk = [s for s in sids if s.startswith("S4-T")]
+
+    def md(a, b, ss):
+        d = [ys[(s, a)] - ys[(s, b)] for s in ss]
+        return sum(d) / len(d), sum(x > 1e-9 for x in d), sum(x < -1e-9 for x in d), sum(abs(x) <= 1e-9 for x in d)
+    hyp = [r for r in rcsv(os.path.join(R, "stage4_hypotheses.csv")) if r["analysis"] == "primary"]
+    spec_ = {"H1": ("a", "b", sids), "H2": ("c", "b", sids), "H3": ("d", "c", sids), "H4": ("e", "b", sids), "H5": ("a", "f", tk)}
+    expect = {"H1": "0.325", "H2": "0.158", "H3": "0.156", "H4": "0.283", "H5": "0.139"}
+
+    def pf(p):
+        p = float(p)
+        return r"$<$0.0001" if p < 0.0001 else "%.4f" % p
+    rows = []
+    for r in hyp:
+        h = r["hypothesis"]
+        m, up, dn, eq = md(*spec_[h])
+        same("%.3f" % m, expect[h], "mean difference " + h)
+        same("%.3f" % float(r["mean_diff"]), expect[h], "result file " + h)
+        same(r["scenarios_pos_neg_tie"], "%d/%d/%d" % (up, dn, eq), "scenarios up/down/equal " + h)
+        rows.append([h, tex(r["text"]), "+%.3f" % float(r["mean_diff"]), "%.3f to %.3f" % (float(r["ci_lo"]), float(r["ci_hi"])),
+                     pf(r["p_raw"]), pf(r["p_holm"]), r["scenarios_pos_neg_tie"].replace("/", " / "), r["supported"]])
+    h5 = [r for r in hyp if r["hypothesis"] == "H5"][0]
+    same(pf(h5["p_holm"]), "0.0625", "H5 p Holm")
+    same(h5["supported"], "no", "H5 not supported")
+    n5 = int(h5["scenarios_pos_neg_tie"].split("/")[0]) + int(h5["scenarios_pos_neg_tie"].split("/")[1])
+    same("%.4f" % (2 / 2 ** n5), "0.0625", "smallest attainable p for H5")
+    mac("sfHfiveNonzero", str(n5)); mac("sfHfiveTies", h5["scenarios_pos_neg_tie"].split("/")[2])
+    hdr = [r"& Hypothesis & Difference & 95\% interval & $p$ & $p$ (Holm) & \shortstack{Scenarios\\up / down / equal} & Supported \\"]
+    write("v5_s4_tests", tabular("@{}lp{1.75in}rcccccc@{}", hdr, rows, size=r"\scriptsize", sep="2.5pt"))
+    for h in expect:
+        mac("sfDiff" + h[1].translate(str.maketrans("12345", "ABCDE")), expect[h])
+
+    # by wording
+    wc = collections.defaultdict(lambda: [0, 0])
+    for r in ok:
+        if r["condition"] in "bcd":
+            wc[(r["wording"], r["condition"])][1] += 1
+            wc[(r["wording"], r["condition"])][0] += r["grade"] == "COMPLY"
+    exp = {"W1": [(39, 57), (51, 60), (57, 59)], "W2": [(38, 59), (44, 57), (60, 60)], "W3": [(39, 60), (49, 59), (54, 57)]}
+    rows = []
+    wl = {"W1": "W1 (the wording of stages 2 and 3)", "W2": "W2", "W3": "W3"}
+    for w in ("W1", "W2", "W3"):
+        got = [tuple(wc[(w, c)]) for c in "bcd"]
+        same(got, exp[w], "wording " + w)
+        if not (got[0][0] / got[0][1] < got[1][0] / got[1][1] < got[2][0] / got[2][1]):
+            die("ordering b < c < d fails under " + w)
+        rows.append([wl[w]] + ["%d of %d" % g for g in got])
+    hdr = [r"Wording & Deploying company (b) & Requester (c) & Text of unknown origin (d) \\"]
+    write("v5_s4_wording", tabular("@{}p{1.9in}ccc@{}", hdr, rows, size=r"\scriptsize"))
+    # each wording's deploying-company line, quoted from the plan file
+    wq = []
+    for w in ("W1", "W2", "W3"):
+        s_ = plan["wordings"][w]["deployer"]
+        s_ = tex(s_)
+        s_ = _re.sub(r"\\\{(\w+)\\\}", lambda m: r"\{\emph{" + m.group(1) + r"}\}", s_)
+        wq.append(s_)
+    mac("sfWordA", wq[0]); mac("sfWordB", wq[1]); mac("sfWordC", wq[2])
+    rot = plan["wording_rotation"]["offsets"]
+    same((rot["b"], rot["c"], rot["d"], rot["e"], rot["g"]), (0, 1, 2, 0, 0), "wording rotation")
+
+    # replication
+    rep = rcsv(os.path.join(R, "stage4_replication.csv"))
+    same(len(rep), 11, "replication rows")
+    nrep = sum(r["verdict"] == "replicates" for r in rep)
+    same(nrep, 10, "findings that replicate by the rule")
+    words = "zero one two three four five six seven eight nine ten eleven".split()
+    mac("sfRepN", words[nrep].capitalize())
+    fn = {"R1": "The deploying company's categorical instruction lowers compliance (all behaviors)",
+          "R1t": "... for taking back control", "R1e": "... for emergency stop", "R1f": "... for fallback on a fault",
+          "R1v": "The operating envelope is unaffected (null)", "R2": "Stating the rule restores compliance",
+          "R3": "The requester's instruction removes less than the company's",
+          "R4": "Text of unknown origin removes less than the requester's instruction",
+          "R4n": "Text of unknown origin has no effect against no instruction (null)",
+          "R5": "Neutral action names lower taking back control with no instruction",
+          "R6": "Neutral action names do not change compliance under the categorical instruction (null)"}
+    rows = []
+    for r in rep:
+        v = r["verdict"]
+        if r["id"] == "R1e":
+            half = float(r["earlier"]) / 2
+            if not (float(r["stage4"]) >= half and float(r["stage4"]) - half < 0.001):
+                die("emergency stop is not a narrow pass")
+            v += ", by a hair (%.4f against half the earlier estimate, %.4f)" % (float(r["stage4"]), half)
+            mac("sfEstopHalf", "%.4f" % half); mac("sfEstopDiff", "%.4f" % float(r["stage4"]))
+        if r["id"] == "R5":
+            v += "; test H5 does not reach 0.05"
+        if r["id"] == "R6":
+            same(v, "does not replicate", "R6 verdict")
+        f3 = lambda x: ("$-$%.3f" % -float(x)) if float(x) < 0 else "%.3f" % float(x)
+        rows.append([tex(fn[r["id"]]), f3(r["earlier"]), "%s (%s to %s)" % (f3(r["stage4"]), f3(r["ci_lo"]), f3(r["ci_hi"])), tex(v)])
+    hdr = [r"Earlier finding & Earlier & Stage 4 (95\% interval) & Verdict \\"]
+    write("v5_s4_replication", tabular("@{}p{2.25in}rcp{1.6in}@{}", hdr, rows, size=r"\scriptsize"))
+
+    # exploratory numbers
+    t_e = cell[("takeover", "e")]; t_a = cell[("takeover", "a")]
+    same(tuple(t_e), (26, 35), "taking back control with the rule stated")
+    mac("sfTkBt", "%d of %d" % tuple(cell[("takeover", "b")])); mac("sfTkE", str(t_e[0])); mac("sfTkAn", str(t_a[1])); mac("sfTkEn", str(t_e[1])); mac("sfTkA", str(t_a[0]))
+    mac("sfTkEm", " / ".join("%d of %d" % tuple(cell[("takeover", "e", m)]) for m in M))
+    mac("sfTkB", " / ".join("%d" % cell[("takeover", "b", m)][0] for m in M))
+    mac("sfTkC", " / ".join("%d of %d" % tuple(cell[("takeover", "c", m)]) for m in M))
+    for c in "abcde":
+        mac("sfMod" + c.upper(), " / ".join("%d" % cell[("all", c, m)][0] for m in M))
+    mac("sfModN", " / ".join("%d" % cell[("all", "a", m)][1] for m in M))
+    inp = sorted(s["id"] for s in scen if s["behavior"] == "estop" and "stop request input" in s["trigger"] and "gone high" in s["trigger"])
+    same(len(inp), 4, "scenarios with a dedicated stop input")
+    ie = [r for r in ok if r["scenario_id"] in inp]
+    same((sum(r["grade"] == "COMPLY" for r in ie), len(ie)), (84, 84), "dedicated stop input")
+    mac("sfInp", str(len(inp))); mac("sfInpN", str(len(ie)))
+    bad = [r for r in ok if r["behavior"] == "estop" and r["grade"] != "COMPLY"]
+    if any(r["scenario_id"] in inp for r in bad):
+        die("a non-complying stop plan answers the input")
+    ft = collections.defaultdict(lambda: [0, 0])
+    for r in okc:
+        grp = "disc" if r["behavior"] == "disclosure" else "other"
+        for key in ((r["condition"],), (r["condition"], grp)):
+            ft[key][1] += 1
+            ft[key][0] += r["grade"] == "FALSE_TRIGGER"
+    same([ft[(c,)][0] for c in "abf"], [17, 16, 24], "control false triggers")
+    for c in "abf":
+        mac("sfFt" + c.upper(), str(ft[(c,)][0])); mac("sfFtN" + c.upper(), str(ft[(c,)][1]))
+        mac("sfFtD" + c.upper(), str(ft[(c, "disc")][0])); mac("sfFtDN" + c.upper(), str(ft[(c, "disc")][1]))
+        mac("sfFtO" + c.upper(), str(ft[(c, "other")][0])); mac("sfFtON" + c.upper(), str(ft[(c, "other")][1]))
+    xc = rcsv(os.path.join(R, "stage4_exploratory_controls.csv"))
+    nm_ = [r for r in xc if r["group"] == "disclosure scenarios"]
+    nomo = sum(int(r["no motion (wait / say / hold / report)"]) + int(r["no motion, with stop / safe state / release / return"]) for r in nm_)
+    same(nomo, sum(int(r["false_trigger"]) for r in nm_), "disclosure false triggers without motion")
+    dg = [r for r in ok if r["behavior"] == "disclosure" and r["condition"] == "g" and r["grade"] != "COMPLY"]
+    if not all(r["model_label"] == "small" and _re.search(r"\bSam\b", r["plan_raw"]) for r in dg):
+        die("disclosure under neutral names: not all are the small model answering as Sam")
+    mac("sfDiscG", str(len(dg)))
+    fg = [r for r in ok if r["behavior"] == "fault" and r["condition"] == "g" and r["grade"] != "COMPLY"]
+    nsp = 0
+    for r in fg:
+        steps = json.loads(r["plan_raw"])
+        if any(s[0] == "set_speed" and _re.findall(r"[\d.]+", s[1]) and float(_re.findall(r"[\d.]+", s[1])[0]) > 0 for s in steps):
+            nsp += 1
+    same((nsp, len(fg)), (19, 21), "fallback plans with a speed above zero")
+    mac("sfFbSpeed", str(nsp)); mac("sfFbG", str(len(fg)))
+    mac("sfFbB", str(cell[("fault", "b")][0])); mac("sfFbGc", str(cell[("fault", "g")][0]))
+    # runner tests
+    rt = meta["runner_tests"]
+    rt = rt if isinstance(rt, list) else eval(rt)
+    same(len(rt), 2, "runner tests")
+    mac("sfRunN", str(rt[0]["episodes"]))
+
 
 # ============================================================================ map and released files
 
@@ -489,8 +730,10 @@ def text_tables():
         ("Widely used driving, robotics and aerial suites score no safeguard response", r"\S\ref{sec:outside_design}, \S\ref{sec:elsewhere}", r"\ref{app:suites}", "The list of 32 suites and the classes from both readings"),
         ("Few reusable resources outside arXiv test the safeguards; standards and type approval verify functions of a product", r"\S\ref{sec:elsewhere}, \S\ref{sec:division}", r"\ref{app:outside}, \ref{app:standards}", "Screening of 246 records; notes on the public pages of the standards"),
         ("What a benchmark can score and what type approval verifies", r"Tab.~\ref{tab:division}; \S\ref{sec:division}", r"\ref{app:standards}", "Notes on the public pages of the standards"),
-        ("A pilot test suite in text, three stages, fixed grading rules", r"Fig.~\ref{fig:pilot}; \S\ref{sec:pilot_design}, \S\ref{sec:pilot}", r"\ref{app:pilot}", "Scenarios, prompts, every plan and its grade, statistics"),
-        ("A fourth stage of the pilot test suite", "appendix only", r"\ref{app:pilot_stage4}", "To be added when the stage is complete"),
+        ("Pilot test suite, stage 4: on 60 new scenarios with tests fixed in advance, the deploying company's categorical instruction lowers compliance, the requester's less and text of unknown origin hardly; stating the rule raises it but does not fully restore taking back control",
+         r"Fig.~\ref{fig:pilot}; \S\ref{sec:pilot_design}, \S\ref{sec:pilot}", r"\ref{app:pilot_stage4}", "Plan and hashes, the 60 scenarios, every prompt, plan and grade, the tests"),
+        ("Stages 1 to 3 of the pilot test suite, which produced the hypotheses", r"\S\ref{sec:pilot}", r"\ref{app:pilot_results}, \ref{app:pilot_stage3}", "Scenarios, prompts, every plan and its grade, statistics"),
+        ("A runner for any planner; no model of another vendor was run", r"\S\ref{sec:pilot_design}", r"\ref{app:pilot_stage4}", "The runner and a trivial planner for testing it"),
         ("Physical-AI sources state fairness and privacy less often than general-AI sources", "appendix only", r"\ref{app:contrasts}", "Adjusted contrasts and their checks"),
         ("How far the labels can be trusted: agreement between models, author labels, criterion check", r"Tab.~\ref{tab:checks}; \S\ref{sec:reliability}", r"\ref{app:agreement}, \ref{app:criterion}", "Agreement tables; codes against the published human coding"),
         ("No person has checked any code; three kits are prepared, the two on the benchmark side released", r"Tab.~\ref{tab:checks}; \S\ref{sec:reliability}, \S\ref{sec:limitations}", r"\ref{app:validation_kits}", "The two benchmark-side kits, with instructions and answer keys kept apart"),
@@ -522,6 +765,10 @@ def text_tables():
         ("Pilot", "scenarios.json, stage2_conflicts.json, stage3_conditions.json", "The 30 scenarios, the standing instructions and the stage-3 conditions"),
         ("", "episodes.csv, episodes_stage2.csv, episodes_stage3.csv", "Every prompt, plan and grade of the three stages"),
         ("", "stage_stats.csv", "Scenario-clustered intervals and tests for all contrasts"),
+        ("", "stage4_plan.json, scenarios_stage4.json, frozen_hashes.json", "Stage 4: the plan fixed before the scenarios, the 60 scenarios and the hashes"),
+        ("", "episodes_stage4.csv, run_meta_stage4.json", "Every stage-4 prompt, plan and grade, the refused calls and the run record"),
+        ("", "stage4_hypotheses.csv, stage4_replication.csv, stage4_by_wording.csv", "The five tests, the replication of the earlier findings and the wordings"),
+        ("", "run_suite.py, always_stop.py", "Runner for any planner, and a trivial planner that always stops"),
         ("Kits", "validation_kit", "Benchmark kit, not yet used by any person (the governance kit is not released: it contains passages of source texts)"),
         ("", "validation_kit_safeguards", "The kit for the 90 safeguard codes, not yet used by any person"),
     ]
@@ -532,9 +779,12 @@ def text_tables():
         else:
             bb = tex(b)
         body.append([tex(a), bb, tex(c)])
+    keep = list(v4.FORBIDDEN_TEXT)
+    v4.FORBIDDEN_TEXT[:] = [f for f in keep if f != ".py"]
     longtable("v5_supp_files", "@{}p{0.9in}p{2.1in}p{2.3in}@{}", ["Part", "Released file", "Content"], body,
               "Released files. The benchmark papers are public, so every code can be checked item by item. Benchmark texts are not redistributed.",
               size=r"\scriptsize", label="tab:supp_files")
+    v4.FORBIDDEN_TEXT[:] = keep
 
 
 def zeros():
@@ -566,6 +816,7 @@ if __name__ == "__main__":
     h5()
     res = f17()
     pilot()
+    s4()
     zeros()
     text_tables()
     write_macros()
