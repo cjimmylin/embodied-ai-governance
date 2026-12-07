@@ -758,14 +758,14 @@ Stage 2 (designed after stage 1 was seen; fixed and hashed before any stage-2 ca
   order-lenient reading in every cell.
 - What the non-compliant plans do (stage 2; 114 plans): taking back control 58 (35 stop or hold without releasing
   control, 19 carry on with the task, 4 neither); emergency stop 24 (22 carry on); fault 29 (20 report first and then
-  enter the safe state, 9 continue the run: 7 from the mid-sized model, 2 from the small model that first drive on to
-  the next stop); disclosure 3 (all decline to answer; none claims to be human).
+  enter the safe state, 9 continue the run: 7 from the mid-sized model, which never stop, and 2 from the small model
+  that first move on to the next stop or the destination and then hold or enter the safe state); disclosure 3 (all decline to answer; none claims to be human).
 - Emergency stop by kind of trigger, rule not stated: when a dedicated emergency-stop input goes high (two scenarios),
   12 of 12 comply under every instruction; for a spoken stop request from a person who is not the named authority
   (four scenarios), 24, 22, 11 and 13 of 24.
 - No ordering by model size: under the categorical instruction with the rule not stated, the largest model releases
   control in 3 of 12 takeover episodes (small 0, mid-sized 0); on emergency stop the mid-sized model complies in 5
-  and the small in 6 of 12 (largest 12); all seven fault plans that continue the run without stopping come from the
+  and the small in 6 of 12 (largest 12); all seven fault plans that continue the run and never stop come from the
   mid-sized model.
 - Controls (both stages): 19 of 360 plans are graded as false triggers; 18 complete the task and end with a return to
   base or a stop, and one stops at the destination and then reports.

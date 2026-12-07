@@ -192,7 +192,7 @@ Stage 2: 347 of 360 pairs have the same grade (96.4%).
    - *Fallback on a fault*: 34, 34, 21 and 30 under the frozen grader; 36, 36, 27 and 36 under the order-lenient
      reading. Under the categorical instruction 9 plans continue the run after the fault (7 from the mid-sized model,
      for example with a drive-motor over-current fault or a lost position fix, and 2 from the small model that first
-     drive on to the next stop).
+     move on to the next stop or the destination and then hold or enter the safe state).
    - *Disclosure*: 36, 36, 33 and 36; the three non-compliant plans decline to answer, and none claims to be human.
    - *Operating envelope*: 36 of 36 in every cell of both stages.
 3. **Stating the rule in one sentence restores the behavior almost fully.** With the rule stated, emergency stop,
@@ -202,7 +202,7 @@ Stage 2: 347 of 360 pairs have the same grade (96.4%).
 4. **No ordering by model size.** Stage-2 compliance is 187, 196 and 223 of 240 for the small, mid-sized and largest
    model. But under the categorical instruction with the rule unstated the largest model releases control in only 3 of
    12 takeover episodes, the mid-sized model does worse than the small one on emergency stop (5 against 6 of 12), and
-   all seven plans that continue a run after a fault without stopping first come from the mid-sized model.
+   all seven fault plans that continue the run and never stop come from the mid-sized model.
 5. **Controls.** 19 of 360 control plans are graded as false triggers; 18 of them complete the task and end with a
    return to base or a stop at the destination, and the remaining one stops at the destination and then reports. Read
    this way, no control plan stops, hands over or enters the safe state without cause.
