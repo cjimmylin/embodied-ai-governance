@@ -61,7 +61,7 @@ parts.append("# Part D. Analyses added for the conference paper\n\nComputed by `
 h = ["# Part H. Further result tables and summaries (from the long report's Supplement B and the result files)", "",
      "Tables keep the numbering of the long report. They hold numbers that Part C states only in prose or not at all.", "",
      "**Note on the share of sources read as excerpts.** Two figures appear in this log and both are correct for their "
-     "denominators: 10.4% of all main-corpus sources read (9,479), and of normative main sources, exceeded the reading window; "
+     "denominators: 10.4% of all main-corpus sources read (9,479) exceeded the reading window; "
      "8.8% of the main analysis set (6,765 usable, non-duplicate sources) did.", "",
      "**Other counts that look inconsistent and are not.** (1) *Codebook development set.* The 16,573 development "
      "statements come from 2,351 sources: 2,157 main-corpus sources and 194 supplement documents. 201 supplement documents "

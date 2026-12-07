@@ -806,7 +806,7 @@ def t15(C, d):
             if len(H) >= k:
                 rows.append([f"Share of the {k} largest", pct(H.cumulative_share.iloc[k - 1])])
         d.add("Table 15e. Concentration of sources", pd.DataFrame(rows, columns=["Measure", "Value"]),
-              "Main set, organization by web host as in the robustness analysis; organizations are not named.")
+              "Main set, organization as in the robustness analysis (the first issuer named; the web host when none is named); organizations are not named.")
     d.part(conc)
 
 

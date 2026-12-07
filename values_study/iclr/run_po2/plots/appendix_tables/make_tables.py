@@ -150,6 +150,7 @@ def longtable(name, colspec, header, rows, caption, size=r"\footnotesize",
     """header: list of LaTeX strings; rows: list of lists of raw log strings (escaped here)."""
     ncol = len(header)
     out = []
+    colspec = re.sub(r"(?<!arraybackslash\})(?<![a-z])p\{", r">{\\raggedright\\arraybackslash}p{", colspec)
     out.append("{%s\n\\setlength{\\tabcolsep}{3pt}\n\\begin{longtable}{%s}\n" % (size, colspec))
     out.append("\\caption{%s}\\label{tab:%s}\\\\\n\\toprule\n" % (caption, name))
     head = " & ".join(header) + " \\\\\n\\midrule\n"
@@ -1063,7 +1064,8 @@ for r in PR:
     def yn(x):
         return "; ".join(TF.get(y, y) for y in x.split(";"))
     rows.append([name, tex(", ".join(idl)), yn(found), tex(hi.replace(";", "; ")),
-                 tex(si.replace("probe:", "").replace(";", "; ")) + ("$^{p}$" if "probe:" in si else ""),
+                 "; ".join(tex(x.replace("probe:", "")) + ("$^{p}$" if x.startswith("probe:") else "")
+                           for x in si.split(";")),
                  yn(fin), yn(added)])
 longtable("bm_probe", "@{}p{2.0in}p{0.95in}ccccc@{}",
           ["Known benchmark or red-teaming paper", "arXiv id", "In harvest", "Small", "Mid-sized", "In final set",

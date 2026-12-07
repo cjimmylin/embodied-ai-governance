@@ -875,7 +875,7 @@ Set: main corpus plus supplement, normative sources (5,529). Pooled share: share
 
 Tables keep the numbering of the long report. They hold numbers that Part C states only in prose or not at all.
 
-**Note on the share of sources read as excerpts.** Two figures appear in this log and both are correct for their denominators: 10.4% of all main-corpus sources read (9,479), and of normative main sources, exceeded the reading window; 8.8% of the main analysis set (6,765 usable, non-duplicate sources) did.
+**Note on the share of sources read as excerpts.** Two figures appear in this log and both are correct for their denominators: 10.4% of all main-corpus sources read (9,479) exceeded the reading window; 8.8% of the main analysis set (6,765 usable, non-duplicate sources) did.
 
 **Other counts that look inconsistent and are not.** (1) *Codebook development set.* The 16,573 development statements come from 2,351 sources: 2,157 main-corpus sources and 194 supplement documents. 201 supplement documents had been read when codebook construction began; 7 of them yielded no statement. Where Part A says the 2,351 sources 'plus 201 supplement documents', read it as 2,351 sources in total, of which 194 are supplement documents. (2) *Organizations.* The main analysis set of 6,765 sources has 3,815 issuing organizations (first issuer named). Its 5,279 normative sources come from 3,108 organizations; the regressions of Part D and the organization-level rows of Table 15 use these 3,108 (the label 'organizations in the main set' in Table 15 means the normative main sources). (3) *How many principles differ between physical-AI and general-AI sources.* 109 of 128 by Fisher's exact test with Benjamini-Hochberg control, treating sources as independent (Table 15); 90 of the 108 modeled principles by unadjusted logistic regression with standard errors clustered by organization, and 90 of 108 after adjustment (Part D). These are different tests of the same contrast; clustering makes the test more conservative.
 
@@ -1454,7 +1454,7 @@ Sources coded in both layers (n = 6,765). Across all 128 principles the shares c
 | Share of the 10 largest | 11% |
 | Share of the 15 largest | 12% |
 
-Main set, organization by web host as in the robustness analysis; organizations are not named.
+Main set, organization as in the robustness analysis (the first issuer named; the web host when none is named); organizations are not named.
 
 ## Tensions and gaps: summary of the result file
 

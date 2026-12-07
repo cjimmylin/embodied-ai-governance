@@ -1052,7 +1052,7 @@ Sources coded in both layers (n = 6,765). Across all 128 principles the shares c
 | Share of the 10 largest | 11% |
 | Share of the 15 largest | 12% |
 
-Main set, organization by web host as in the robustness analysis; organizations are not named.
+Main set, organization as in the robustness analysis (the first issuer named; the web host when none is named); organizations are not named.
 
 ## t16_voice_blocks.md
 
