@@ -185,3 +185,62 @@ assert tot_chk == 25, tot_chk
 M += ["\\bottomrule", "\\end{tabular}"]
 open(os.path.join(OUT, "main_matched.tex"), "w").write("\n".join(M) + "\n")
 print("\n".join(M))
+
+# ---------------------------------------------------------------- Table (seventh draft): demand and tests in one table
+# Rules: share of binding sources that state the safeguard, all and by sector (H4a). Benchmarks with a scored response:
+# "agreed" = both models; pairs coded in the first reading as classed in the second reading (F11), all other pairs as
+# classed in the reading of all 202 papers (F17). "Upper bound" = any model in any of the two readings.
+h4a = rd(os.path.join(VS, "results", "followup4", "H4a_sector_groups.csv")).set_index("group")
+rk = rd(os.path.join(VS, "benchmark_audit", "data", "uncoded_recall_kinds.csv"), dtype={"arxiv_id": str})
+f11 = rd(os.path.join(VS, "benchmark_audit", "data", "safeguard_code_kinds.csv"), dtype={"arxiv_id": str}).set_index(["arxiv_id", "principle"])
+assert len(rk) == 808 and len(f11) == 90
+rk["grp"] = rk.domain.map(lambda d: "driving" if d == "driving" else ("aerial" if d == "aerial" else "other"))
+def _row(x):
+    k = (x.arxiv_id, x.principle)
+    b17 = x.class_mid == "T" and x.class_largest == "T"; e17 = x.class_mid == "T" or x.class_largest == "T"
+    if k in f11.index:
+        b11 = f11.loc[k, "sonnet_class"] == "T" and f11.loc[k, "opus_class"] == "T"
+        e11 = f11.loc[k, "sonnet_class"] == "T" or f11.loc[k, "opus_class"] == "T"
+        p11 = f11.loc[k, "sonnet_class"] == "P" and f11.loc[k, "opus_class"] == "P"
+        return pd.Series({"coded": 1, "agreed": int(b11), "upper": int(e11 or e17), "perf": int(p11)})
+    return pd.Series({"coded": 0, "agreed": int(b17), "upper": int(e17), "perf": 0})
+rk = pd.concat([rk, rk.apply(_row, axis=1)], axis=1)
+assert int(rk.coded.sum()) == 90
+SGS = [("P017", "Operating within defined conditions"), ("P029", "A human can take back control"),
+       ("P015", "Fail-safe fallback"), ("P016", "Emergency stop")]
+RG = [("all 348 binding", None), ("road vehicle", "driving"), ("drone", "aerial"), ("other machines", "other")]
+NB = {None: 202, "driving": 58, "aerial": 6, "other": 138}
+for g, d in RG:
+    sub = rk if d is None else rk[rk.grp == d]
+    assert sub.arxiv_id.nunique() == NB[d], (g, sub.arxiv_id.nunique())
+def cell(sub, p=None):
+    s = sub if p is None else sub[sub.principle == p]
+    if p is None:
+        a = s[s.agreed == 1].arxiv_id.nunique(); u = s[s.upper == 1].arxiv_id.nunique()
+    else:
+        a = int(s.agreed.sum()); u = int(s.upper.sum())
+    return a, u
+D = ["\\begin{tabular}{@{}l cccc cccc cc@{}}", "\\toprule",
+     " & \\multicolumn{4}{c}{Binding sources that state it (\\%)} & \\multicolumn{4}{c}{Benchmarks with a scored response} & \\multicolumn{2}{c}{First reading} \\\\",
+     "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}\\cmidrule(l){10-11}",
+     " & \\shortstack[c]{all\\\\348} & \\shortstack[c]{road\\\\132} & \\shortstack[c]{drones\\\\177} & \\shortstack[c]{other\\\\44} & "
+     "\\shortstack[c]{all\\\\202} & \\shortstack[c]{driving\\\\58} & \\shortstack[c]{aerial\\\\6} & \\shortstack[c]{other\\\\138} & "
+     "\\shortstack[c]{coded} & \\shortstack[c]{perf.\\\\only} \\\\", "\\midrule"]
+chk = {}
+for p, name in SGS:
+    cells = [f"{h4a.loc[g, 'pct_sources_' + p]:.0f}" for g, _ in RG]
+    for g, d in RG:
+        a, u = cell(rk if d is None else rk[rk.grp == d], p); cells.append(f"{a} ({u})"); chk[(p, d)] = (a, u)
+    cells += [str(int(rk[(rk.principle == p)].coded.sum())), str(int(rk[(rk.principle == p)].perf.sum()))]
+    D.append(name + " & " + " & ".join(cells) + " \\\\")
+cells = [f"{h4a.loc[g, 'pct_sources_any_of_four']:.0f}" for g, _ in RG]
+for g, d in RG:
+    a, u = cell(rk if d is None else rk[rk.grp == d]); cells.append(f"{a} ({u})"); chk[("any", d)] = (a, u)
+cells += [f"{int(rk.coded.sum())}$^{{\\ast}}$", str(int(rk.perf.sum()))]
+D += ["\\addlinespace[2pt]", "Any of the four & " + " & ".join(cells) + " \\\\", "\\bottomrule", "\\end{tabular}"]
+# checks against the independent recount
+assert chk[("P017", None)] == (4, 13) and chk[("P029", None)] == (2, 4) and chk[("P015", None)] == (18, 30) and chk[("P016", None)] == (3, 6)
+assert chk[("P029", "driving")] == (0, 0) and chk[("P017", "driving")] == (0, 3) and chk[("any", None)] == (21, 37) and chk[("any", "driving")] == (2, 5)
+assert int(rk.perf.sum()) == 33 and rk[rk.coded == 1].arxiv_id.nunique() == 71
+open(os.path.join(OUT, "main_demand_tests.tex"), "w").write("\n".join(D) + "\n")
+print("\n".join(D))
