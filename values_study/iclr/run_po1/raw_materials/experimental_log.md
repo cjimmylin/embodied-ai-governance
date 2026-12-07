@@ -860,6 +860,642 @@ Set: main corpus plus supplement, normative sources (5,529). Pooled share: share
 - The voice-balanced ranking gives the same weight to voices represented by 19 documents as to voices represented by thousands; it is a sensitivity analysis of the aggregation rule, not an estimate of what any population wants.
 - Coverage counts expressions, so sources that express many principles weigh more.
 
+# Part H. Further result tables and summaries (from the long report's Supplement B and the result files)
+
+Tables keep the numbering of the long report. They hold numbers that Part C states only in prose or not at all.
+
+**Note on the share of sources read as excerpts.** Two figures appear in this log and both are correct for their denominators: 10.4% of all main-corpus sources read (9,479), and of normative main sources, exceeded the reading window; 8.8% of the main analysis set (6,765 usable, non-duplicate sources) did.
+
+**Table 4a. General principles most over-represented in physical-AI sources**
+
+| Principle | Family | Physical AI | General AI | Difference | q < 0.05 |
+|---|---|---|---|---|---|
+| Authorization, licensing and registration | Assurance and enforcement mechanisms | 25% | 6.2% | +19 | yes |
+| Certification and conformity assessment | Assurance and enforcement mechanisms | 20% | 7.1% | +13 | yes |
+| Technical standards | Assurance and enforcement mechanisms | 32% | 20% | +11 | yes |
+| Mandatory insurance | Assurance and enforcement mechanisms | 11% | 0.5% | +10 | yes |
+| Safety and precaution before deployment | Safety of people and reliability of machines | 14% | 4.0% | +10 | yes |
+| Responsibility stays with humans | Accountability, liability and redress | 19% | 8.8% | +9.9 | yes |
+| Incident reporting and data recorders | Assurance and enforcement mechanisms | 16% | 6.7% | +9.7 | yes |
+| Ethics built into machine behavior | Human dignity, ethics and the human-machine relationship | 10% | 2.0% | +8.0 | yes |
+| Lifecycle testing and monitoring | Assurance and enforcement mechanisms | 33% | 25% | +7.9 | yes |
+| Occupational safety under automation | Work and economic justice | 9.1% | 1.9% | +7.2 | yes |
+| Testing permits and sandboxes | Assurance and enforcement mechanisms | 18% | 12% | +5.6 | yes |
+| Honest information on automation limits | Transparency and explainability | 15% | 9.3% | +5.4 | yes |
+
+Share of normative sources (n = 5,279; physical AI 2,018, general AI 3,261). Difference in points, physical minus general AI. q < 0.05: the difference passes a Fisher test with Benjamini-Hochberg adjustment across principles. Principles of scope general or both.
+
+**Table 4b. General principles most under-represented in physical-AI sources**
+
+| Principle | Family | Physical AI | General AI | Difference | q < 0.05 |
+|---|---|---|---|---|---|
+| AI to improve public services | Innovation, knowledge, skills and public goals | 9.8% | 34% | −24 | yes |
+| Promote innovation and competitiveness | Innovation, knowledge, skills and public goals | 36% | 58% | −22 | yes |
+| Protect privacy and personal data | Privacy, data and surveillance | 23% | 43% | −21 | yes |
+| AI literacy and lifelong skills | Innovation, knowledge, skills and public goals | 21% | 42% | −21 | yes |
+| Transparency about AI systems | Transparency and explainability | 21% | 38% | −17 | yes |
+| Non-discrimination and bias prevention | Fairness, inclusion and non-discrimination | 17% | 34% | −17 | yes |
+| Responsible and ethical AI | Human dignity, ethics and the human-machine relationship | 35% | 51% | −16 | yes |
+| Balance innovation and protection | Innovation, knowledge, skills and public goals | 30% | 44% | −14 | yes |
+| Equitable access, no one left behind | Fairness, inclusion and non-discrimination | 12% | 24% | −13 | yes |
+| Disclose AI interaction and content | Transparency and explainability | 5.0% | 17% | −12 | yes |
+| Respect for human rights | Human dignity, ethics and the human-machine relationship | 16% | 28% | −11 | yes |
+| Multi-stakeholder governance | Democracy, participation and who decides | 24% | 33% | −9.4 | yes |
+
+Share of normative sources (n = 5,279; physical AI 2,018, general AI 3,261). Difference in points, physical minus general AI. q < 0.05: the difference passes a Fisher test with Benjamini-Hochberg adjustment across principles. Principles of scope general or both.
+
+**Table 4c. The most common principles specific to physical AI**
+
+| Principle | Family | Physical AI | General AI | Difference | q < 0.05 |
+|---|---|---|---|---|---|
+| Promote robotics, drone and AV industries | Innovation, knowledge, skills and public goals | 27% | 3.7% | +23 | yes |
+| Dedicated law for autonomous machines | Regulatory approach and legal frameworks | 21% | 0.6% | +20 | yes |
+| Operate within defined conditions | Safety of people and reliability of machines | 18% | 1.3% | +16 | yes |
+| Liability for autonomous machine harms | Accountability, liability and redress | 14% | 0.6% | +14 | yes |
+| Physical safety of people near machines | Safety of people and reliability of machines | 14% | 0.9% | +13 | yes |
+| Compliance with international humanitarian law | Peace, security and the use of force | 12% | 0.4% | +11 | yes |
+| Privacy around robots, vehicles and drones | Privacy, data and surveillance | 11% | 0.9% | +10 | yes |
+| Meaningful human control over force | Peace, security and the use of force | 11% | 0.7% | +10 | yes |
+| Fail-safe fallback to safe state | Safety of people and reliability of machines | 11% | 1.3% | +9.6 | yes |
+| Human can take back control | Human control and oversight | 11% | 0.5% | +10 | yes |
+| Emergency stop | Safety of people and reliability of machines | 9.9% | 2.5% | +7.4 | yes |
+| Automated vehicles safer than human drivers | Safety of people and reliability of machines | 8.9% | 0.2% | +8.7 | yes |
+| International arms control of military AI | Peace, security and the use of force | 8.8% | 0.9% | +7.9 | yes |
+| Responsible, accountable military AI | Peace, security and the use of force | 8.8% | 0.6% | +8.2 | yes |
+| Military advantage from AI and robots | Peace, security and the use of force | 8.7% | 2.9% | +5.8 | yes |
+
+Share of normative sources (n = 5,279; physical AI 2,018, general AI 3,261). Difference in points, physical minus general AI. q < 0.05: the difference passes a Fisher test with Benjamini-Hochberg adjustment across principles. * fewer than 5 sources.
+
+**Table 5a. Voices: what each states most, compared with the rest**
+
+| Voice | n | Supplementary | Mean principles | Most distinctive principles (share vs rest) |
+|---|---|---|---|---|
+| Government | 2,499 | 0.1% | 13.5 | Promote innovation and competitiveness (60% vs 38%); AI to improve public services (34% vs 16%); National security (17% vs 6.8%); National technological and data sovereignty (19% vs 11%) |
+| Regulator | 483 | 0% | 10.0 | Authorization, licensing and registration (28% vs 12%); Drones must not endanger people (13% vs 2.1%); Operate within defined conditions (17% vs 6.6%); Impact assessment and audit (36% vs 27%) |
+| Intergovernmental | 727 | 1.4% | 18.1 | Respect for human rights (46% vs 21%); International cooperation and harmonization (48% vs 25%); Promote innovation and competitiveness (65% vs 46%); AI for sustainable development (31% vs 12%) |
+| Standards body | 29 | 0% | 15.2 | Technical standards (83% vs 24%); Lifecycle testing and monitoring (69% vs 28%); Safe and robust AI (66% vs 38%); Honest information on automation limits (38% vs 11%) |
+| Industry | 136 | 0% | 11.4 | Non-discrimination and bias prevention (54% vs 28%); Lifecycle testing and monitoring (49% vs 28%); Transparency about AI systems (49% vs 32%); Clear accountability for AI outcomes (46% vs 30%) |
+| Academia | 1,152 | 0.3% | 11.6 | Ethics built into machine behavior (16% vs 2.0%); Responsible and ethical AI (55% vs 42%); Research integrity and professional ethics (17% vs 6.1%); Liability for autonomous machine harms (14% vs 3.6%) |
+| Think tank | 87 | 4.6% | 21.5 | International cooperation and harmonization (62% vs 28%); AI literacy and lifelong skills (66% vs 34%); Multi-stakeholder governance (57% vs 30%); Public participation and deliberation (40% vs 13%) |
+| Professional body | 24 | 62% | 22.8 | Clear accountability for AI outcomes (71% vs 30%); Calibrated trust, no overreliance (50% vs 11%); Lifecycle testing and monitoring (67% vs 28%); AI literacy and lifelong skills (71% vs 34%) |
+| Civil society | 117 | 67% | 18.6 | Binding law over self-regulation (53% vs 11%); Respect for human rights (60% vs 23%); Impact assessment and audit (53% vs 27%); Respect for human dignity (34% vs 10%) |
+| Labor | 81 | 100% | 19.0 | Worker consultation on workplace AI (79% vs 3.1%); Collective bargaining over technology (60% vs 0.8%); Worker data rights and monitoring limits (54% vs 1.5%); Protect jobs against automation (53% vs 1.3%) |
+| Faith | 43 | 98% | 15.7 | AI use faithful to religious teaching (67% vs 0.5%); Respect for human dignity (77% vs 10%); Human-centered AI serving humanity (67% vs 29%); Well-being before profit and efficiency (40% vs 3.9%) |
+| Indigenous | 19 | 100% | 15.4 | Indigenous data sovereignty (89% vs 0.6%); Free, prior and informed consent (84% vs 0.2%); Indigenous participation and treaty partnership (84% vs 0.8%); Culturally grounded AI and ethics (58% vs 7.3%) |
+| Multistakeholder | 40 | 5.0% | 28.7 | Multi-stakeholder governance (75% vs 30%); Human-centered AI serving humanity (72% vs 29%); AI literacy and lifelong skills (75% vs 34%); Public trust in AI (55% vs 16%) |
+| News media | 48 | 0% | 7.4 | none notable |
+| Other | 44 | 2.3% | 12.1 | Culturally grounded AI and ethics (18% vs 7.4%) |
+
+Normative sources of the main corpus plus supplementary documents; groups with at least 15 normative sources (n). Supplementary: share of the group's sources that are supplementary documents. Distinctive: largest positive differences against all other groups among differences that are notable (BH q < 0.05 and at least 5 points or an odds ratio beyond 1.5/0.67). * fewer than 5 sources.
+
+**Table 5b. Voices: what each states least, compared with the rest**
+
+| Voice | n | Least stated compared with the rest (share vs rest) |
+|---|---|---|
+| Government | 2,499 | Respect for human rights (20% vs 28%); Responsible and ethical AI (40% vs 48%); Non-discrimination and bias prevention (25% vs 32%); Preserve human autonomy (8.5% vs 16%) |
+| Regulator | 483 | Human-centered AI serving humanity (7.7% vs 31%); Promote innovation and competitiveness (28% vs 50%); Responsible and ethical AI (25% vs 47%); AI literacy and lifelong skills (15% vs 36%) |
+| Intergovernmental | 727 | Responsibility stays with humans (8.1% vs 14%); Augment, not replace, workers (7.0% vs 12%); Ethics built into machine behavior (1.2% vs 5.5%); Liability for autonomous machine harms (2.2% vs 6.4%) |
+| Standards body | 29 | AI to improve public services (0% vs 24%); Adapt law to new technology (3.4%* vs 22%); National technological and data sovereignty (0% vs 15%) |
+| Industry | 136 | Multi-stakeholder governance (17% vs 30%); Human-centered AI serving humanity (16% vs 29%); Respect for human rights (12% vs 24%); Capable regulators and enforcement (12% vs 24%) |
+| Academia | 1,152 | Promote innovation and competitiveness (25% vs 54%); AI to improve public services (8.6% vs 28%); International cooperation and harmonization (16% vs 31%); Capable regulators and enforcement (13% vs 27%) |
+| Think tank | 87 | none notable |
+| Professional body | 24 | none notable |
+| Civil society | 117 | Promote innovation and competitiveness (18% vs 49%); AI to improve public services (3.4%* vs 24%); Innovation-friendly, proportionate regulation (5.1% vs 17%); AI for sustainable development (3.4%* vs 14%) |
+| Labor | 81 | Promote innovation and competitiveness (17% vs 49%); Responsible and ethical AI (28% vs 45%); Innovation-friendly, proportionate regulation (1.2%* vs 17%); AI to improve public services (8.6% vs 24%) |
+| Faith | 43 | Promote innovation and competitiveness (12% vs 48%); Lifecycle testing and monitoring (2.3%* vs 28%); Technical standards (0% vs 24%); AI to improve public services (2.3%* vs 24%) |
+| Indigenous | 19 | none notable |
+| Multistakeholder | 40 | none notable |
+| News media | 48 | Safe and robust AI (10% vs 38%); Lifecycle testing and monitoring (10% vs 28%); Clear accountability for AI outcomes (12% vs 30%); Protect privacy and personal data (19% vs 36%) |
+| Other | 44 | none notable |
+
+Normative sources of the main corpus plus supplementary documents; groups with at least 15 normative sources (n). Supplementary: share of the group's sources that are supplementary documents. Distinctive: most negative differences against all other groups among differences that are notable (BH q < 0.05 and at least 5 points or an odds ratio beyond 1.5/0.67). * fewer than 5 sources.
+
+**Table S2. Families by voice**
+
+| Family | Government (2,499) | Regulator (483) | Intergovernmental (727) | Standards body (29) | Industry (136) | Academia (1,152) | Think tank (87) | Professional body (24) | Civil society (117) | Labor (81) | Faith (43) | Indigenous (19) | Multistakeholder (40) | News media (48) | Other (44) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Human dignity, ethics and the human-machine relationship | 52% | 35% | 71% | 59% | 46% | 74% | 69% | 88% | 81% | 78% | 98% | 79% | 88% | 42% | 73% |
+| Safety of people and reliability of machines | 56% | 60% | 58% | 90% | 62% | 55% | 61% | 79% | 68% | 46% | 37% | 42% | 82% | 27% | 52% |
+| Human control and oversight | 31% | 34% | 33% | 45% | 31% | 40% | 41% | 71% | 47% | 58% | 44% | 16%* | 55% | 15% | 36% |
+| Accountability, liability and redress | 37% | 40% | 40% | 48% | 50% | 45% | 60% | 79% | 68% | 41% | 65% | 58% | 62% | 19% | 50% |
+| Transparency and explainability | 40% | 44% | 50% | 59% | 61% | 44% | 62% | 79% | 67% | 47% | 44% | 47% | 70% | 21% | 45% |
+| Fairness, inclusion and non-discrimination | 40% | 24% | 58% | 41% | 59% | 39% | 61% | 79% | 65% | 63% | 63% | 84% | 72% | 29% | 48% |
+| Privacy, data and surveillance | 42% | 42% | 50% | 41% | 35% | 35% | 56% | 75% | 59% | 57% | 37% | 42% | 72% | 29% | 39% |
+| Work and economic justice | 22% | 10% | 24% | 28% | 23% | 23% | 37% | 58% | 18% | 98% | 40% | 32% | 62% | 10% | 27% |
+| Care, education and protected groups | 12% | 14% | 19% | 6.9%* | 7.4% | 17% | 6.9% | 38% | 20% | 14% | 21% | 0% | 35% | 12% | 14% |
+| Peace, security and the use of force | 25% | 5.4% | 20% | 6.9%* | 6.6% | 11% | 34% | 8.3%* | 31% | 9.9% | 53% | 5.3%* | 25% | 12% | 11% |
+| Democracy, participation and who decides | 45% | 30% | 60% | 41% | 34% | 34% | 72% | 71% | 68% | 65% | 49% | 74% | 92% | 23% | 48% |
+| Sovereignty, global justice and plural worldviews | 40% | 17% | 58% | 31% | 24% | 26% | 80% | 29% | 38% | 22% | 79% | 95% | 65% | 46% | 39% |
+| Environment and sustainable development | 24% | 7.2% | 40% | 14%* | 12% | 12% | 41% | 25% | 22% | 19% | 42% | 58% | 60% | 15% | 18% |
+| Innovation, knowledge, skills and public goals | 79% | 55% | 80% | 76% | 57% | 61% | 85% | 92% | 49% | 58% | 58% | 42% | 98% | 75% | 64% |
+| Regulatory approach and legal frameworks | 41% | 40% | 57% | 31% | 26% | 40% | 67% | 38% | 74% | 53% | 26% | 42% | 70% | 31% | 41% |
+| Assurance and enforcement mechanisms | 56% | 73% | 65% | 93% | 72% | 47% | 71% | 75% | 69% | 58% | 19% | 58% | 72% | 42% | 52% |
+
+Share of the voice's normative sources (main corpus plus supplementary documents; n in the column head) expressing at least one principle of the family; computed from the document-by-principle matrix. Families in rows so the table fits the page. * fewer than 5 sources.
+
+**Table 8a. Sources by period**
+
+| Period | Main set | Physical AI | Normative | Normative, physical AI |
+|---|---|---|---|---|
+| to 2016 | 134 | 119 | 109 | 95 |
+| 2017 to 2019 | 542 | 389 | 408 | 281 |
+| 2020 to 2022 | 1,033 | 603 | 743 | 384 |
+| 2023 to 2024 | 1,320 | 603 | 1,039 | 392 |
+| 2025 to 2026 | 2,322 | 1,024 | 1,717 | 536 |
+| Undated | 1,414 | 390 | 1,263 | 330 |
+
+Main set, n = 6,765; period from the year of issue.
+
+**Table 8b. Principles rising fastest, normative physical-AI sources**
+
+| Principle | Odds ratio per year (95% CI) | q | Share to 2016 | Share 2025 to 2026 |
+|---|---|---|---|---|
+| Prohibit unacceptable AI practices | 1.20 (1.07–1.34) | 0.013 | 0% | 3.9% |
+| Public procurement conditions | 1.18 (1.06–1.30) | 0.015 | 1.1%* | 6.5% |
+| Culturally grounded AI and ethics | 1.15 (1.05–1.24) | 0.013 | 0% | 7.8% |
+| Prohibit unpredictable or anti-personnel weapons | 1.11 (1.04–1.19) | 0.026 | 5.3% | 3.4% |
+| National security | 1.11 (1.05–1.17) | 0.004 | 7.4% | 16% |
+
+Dated normative physical-AI sources (n = 1,658); logistic trend on year of issue from 2015, with controls for kind of voice (and physical-AI focus where both kinds of source are pooled). Only notable trends (BH q < 0.05 and odds ratio per year beyond the notability threshold of the analysis). Shares in the first and last period with at least 30 normative sources (n = 95 and 536). The fitted trend can differ in direction from the change between these two periods when a principle peaked in the periods between or when the first period holds sources older than 2015. * fewer than 5 sources.
+
+**Table 8c. Principles falling fastest, normative physical-AI sources**
+
+| Principle | Odds ratio per year (95% CI) | q | Share to 2016 | Share 2025 to 2026 |
+|---|---|---|---|---|
+| Moral consideration for robots | 0.83 (0.76–0.91) | 0.003 | 1.1%* | 1.5% |
+| Automated vehicles safer than human drivers | 0.86 (0.80–0.92) | 0.003 | 15% | 4.3% |
+| Just transition for displaced workers | 0.88 (0.83–0.94) | 0.004 | 3.2%* | 6.5% |
+| Uniform national rules | 0.89 (0.82–0.95) | 0.009 | 8.4% | 2.4% |
+| Mandatory insurance | 0.90 (0.85–0.95) | 0.003 | 19% | 7.6% |
+| Privacy around robots, vehicles and drones | 0.91 (0.85–0.97) | 0.026 | 18% | 9.5% |
+| Ethics built into machine behavior | 0.91 (0.86–0.96) | 0.009 | 5.3% | 8.8% |
+| Dedicated law for autonomous machines | 0.91 (0.87–0.95) | 0.003 | 27% | 17% |
+
+Dated normative physical-AI sources (n = 1,658); logistic trend on year of issue from 2015, with controls for kind of voice (and physical-AI focus where both kinds of source are pooled). Only notable trends (BH q < 0.05 and odds ratio per year beyond the notability threshold of the analysis). Shares in the first and last period with at least 30 normative sources (n = 95 and 536). The fitted trend can differ in direction from the change between these two periods when a principle peaked in the periods between or when the first period holds sources older than 2015. * fewer than 5 sources.
+
+**Table 8d. Principles rising fastest, all normative sources**
+
+| Principle | Odds ratio per year (95% CI) | q | Share to 2016 | Share 2025 to 2026 |
+|---|---|---|---|---|
+| No sexual abuse imagery or deepfakes | 1.29 (1.12–1.49) | 0.002 | 0% | 5.1% |
+| Creators' rights and human authorship | 1.13 (1.04–1.23) | 0.014 | 0.9%* | 5.8% |
+| Calibrated trust, no overreliance | 1.11 (1.06–1.17) | <0.001 | 5.5% | 13% |
+| Prohibit unpredictable or anti-personnel weapons | 1.10 (1.02–1.18) | 0.038 | 4.6% | 1.1% |
+
+Dated all normative sources (n = 3,984); logistic trend on year of issue from 2015, with controls for kind of voice (and physical-AI focus where both kinds of source are pooled). Only notable trends (BH q < 0.05 and odds ratio per year beyond the notability threshold of the analysis). Shares in the first and last period with at least 30 normative sources (n = 109 and 1,717). The fitted trend can differ in direction from the change between these two periods when a principle peaked in the periods between or when the first period holds sources older than 2015. * fewer than 5 sources.
+
+**Table 8e. Principles falling fastest, all normative sources**
+
+| Principle | Odds ratio per year (95% CI) | q | Share to 2016 | Share 2025 to 2026 |
+|---|---|---|---|---|
+| Moral consideration for robots | 0.83 (0.76–0.91) | <0.001 | 0.9%* | 0.6% |
+| Automated vehicles safer than human drivers | 0.85 (0.79–0.92) | <0.001 | 13% | 1.5% |
+| Right to contest and human review | 0.87 (0.83–0.92) | <0.001 | 9.2% | 6.5% |
+| Authorized, proportionate biometric surveillance | 0.88 (0.82–0.94) | <0.001 | 12% | 2.3% |
+| Automated mobility for public benefit | 0.88 (0.82–0.94) | 0.001 | 4.6% | 1.3% |
+| Ethics built into machine behavior | 0.89 (0.84–0.94) | <0.001 | 4.6% | 3.7% |
+| Privacy around robots, vehicles and drones | 0.89 (0.84–0.95) | 0.002 | 17% | 3.4% |
+| Uniform national rules | 0.89 (0.85–0.94) | <0.001 | 11% | 2.4% |
+| Curb concentrated tech power | 0.90 (0.85–0.94) | <0.001 | 0.9%* | 4.0% |
+| Data governed for public benefit | 0.90 (0.86–0.94) | <0.001 | 5.5% | 14% |
+
+Dated all normative sources (n = 3,984); logistic trend on year of issue from 2015, with controls for kind of voice (and physical-AI focus where both kinds of source are pooled). Only notable trends (BH q < 0.05 and odds ratio per year beyond the notability threshold of the analysis). Shares in the first and last period with at least 30 normative sources (n = 109 and 1,717). The fitted trend can differ in direction from the change between these two periods when a principle peaked in the periods between or when the first period holds sources older than 2015. * fewer than 5 sources.
+
+**Table 9a. Diversity of principles by voice**
+
+| Voice | n | Richness | Hill 1 | Hill 2 | Hill 1 at 50 sources (95% interval) | Mean principles |
+|---|---|---|---|---|---|---|
+| Government | 2,499 | 126 | 81 | 63 | 75 (66–83) | 13.5 |
+| Regulator | 483 | 110 | 65 | 51 | 59 (54–65) | 10.0 |
+| Intergovernmental | 727 | 126 | 81 | 64 | 77 (70–83) | 18.1 |
+| Standards body | 29 | 81 | 57 | 45 | n < 50 | 15.2 |
+| Industry | 136 | 106 | 62 | 45 | 59 (50–66) | 11.4 |
+| Academia | 1,152 | 128 | 80 | 61 | 72 (66–79) | 11.6 |
+| Think tank | 87 | 121 | 82 | 65 | 80 (75–85) | 21.5 |
+| Professional body | 24 | 95 | 68 | 56 | n < 50 | 22.8 |
+| Civil society | 117 | 121 | 83 | 67 | 81 (76–85) | 18.6 |
+| Labor | 81 | 111 | 69 | 55 | 68 (64–71) | 19.0 |
+| Faith | 43 | 93 | 61 | 47 | n < 50 | 15.7 |
+| Indigenous | 19 | 65 | 46 | 36 | n < 50 | 15.4 |
+| Multistakeholder | 40 | 111 | 81 | 68 | n < 50 | 28.7 |
+| News media | 48 | 86 | 60 | 43 | n < 50 | 7.4 |
+| Other | 44 | 106 | 71 | 55 | n < 50 | 12.1 |
+
+Normative sources of the main corpus plus supplementary documents, voices with at least 15. Richness: principles stated by at least one source; Hill 1 and Hill 2: effective numbers of principles (exponential Shannon, inverse Simpson). Rarefied: expected Hill 1 in random draws of 50 sources. Mean principles: per normative source.
+
+**Table 9b. How much of the variation in principles each factor accounts for (PERMANOVA)**
+
+| Factor | Within | Sources | Groups | R² | p | Dispersion test p |
+|---|---|---|---|---|---|---|
+| Voice | All | 2,500 | 10 | 0.027 | 0.003 | <0.001 |
+| World Bank region | All | 2,500 | 9 | 0.020 | 0.003 | <0.001 |
+| Period | All | 2,500 | 5 | 0.007 | 0.003 | 0.639 |
+| Physical or general AI | All | 2,500 | 2 | 0.022 | 0.003 | <0.001 |
+| Voice | Physical or general AI | 1,937 | 6 | 0.051 | 0.003 | <0.001 |
+
+Random subsample of normative sources (Jaccard distances; 300 permutations). R²: share of variation between groups. A small dispersion p means the groups also differ in spread, so R² mixes location and spread.
+
+**Table 9c. Principles that depend on one voice**
+
+| Voice removed | n | Share of sources | Principles losing over half their sources | Which (up to six) |
+|---|---|---|---|---|
+| Government | 2,499 | 45% | 28 | Prevent catastrophic AI risks; Prevent misuse and malicious use; Automated vehicles safer than human drivers; Priority for vulnerable road users; Human operator on board; Accessible automated vehicles; and 22 more |
+| Regulator | 483 | 8.7% | 0 | – |
+| Intergovernmental | 727 | 13% | 0 | – |
+| Standards body | 29 | 0.5% | 0 | – |
+| Industry | 136 | 2.5% | 0 | – |
+| Academia | 1,152 | 21% | 7 | Ethics built into machine behavior; No legal personhood for AI; Moral consideration for robots; Honest, respectful social robots; Liability for autonomous machine harms; Right to human contact in care; and 1 more |
+| Think tank | 87 | 1.6% | 0 | – |
+| Professional body | 24 | 0.4% | 0 | – |
+| Civil society | 117 | 2.1% | 0 | – |
+| Labor | 81 | 1.5% | 1 | Collective bargaining over technology |
+| Faith | 43 | 0.8% | 1 | Religious ministry stays human |
+| Indigenous | 19 | 0.3% | 1 | Free, prior and informed consent |
+| Multistakeholder | 40 | 0.7% | 0 | – |
+| News media | 48 | 0.9% | 0 | – |
+| Other | 44 | 0.8% | 0 | – |
+
+Normative sources of the main corpus plus supplementary documents. For each voice: how many principles would lose more than half of the sources stating them if the voice were removed.
+
+**Table 9d. Pairs of voices closest**
+
+| Voice | n | Other voice | n  | Bray-Curtis distance |
+|---|---|---|---|---|
+| Intergovernmental | 727 | Think tank | 87 | 0.16 |
+| Government | 2,499 | Intergovernmental | 727 | 0.18 |
+| Government | 2,499 | Other | 44 | 0.22 |
+| Think tank | 87 | Multistakeholder | 40 | 0.23 |
+| Regulator | 483 | Industry | 136 | 0.23 |
+| Academia | 1,152 | Other | 44 | 0.23 |
+
+Distance between the voices' principle profiles (shares of normative sources stating each principle); 0 identical, 1 nothing in common. Voices with at least 15 normative sources.
+
+**Table 9e. Pairs of voices farthest apart**
+
+| Voice | n | Other voice | n  | Bray-Curtis distance |
+|---|---|---|---|---|
+| Multistakeholder | 40 | News media | 48 | 0.61 |
+| Regulator | 483 | Faith | 43 | 0.59 |
+| Labor | 81 | News media | 48 | 0.57 |
+| Faith | 43 | News media | 48 | 0.57 |
+| Civil society | 117 | News media | 48 | 0.54 |
+| Industry | 136 | Faith | 43 | 0.52 |
+
+Distance between the voices' principle profiles (shares of normative sources stating each principle); 0 identical, 1 nothing in common. Voices with at least 15 normative sources.
+
+**Table 11a. Values best backed by mechanisms**
+
+| Value | Sources | Prevalence | With any mechanism | Sources without the value | Adjusted odds ratio | q |
+|---|---|---|---|---|---|---|
+| Human operator on board | 86 | 1.6% | 97% | 57% | 15.59 | <0.001 |
+| Fail-safe fallback to safe state | 261 | 4.9% | 96% | 56% | 12.33 | <0.001 |
+| Priority for vulnerable road users | 70 | 1.3% | 96% | 57% | 8.46 | <0.001 |
+| Right to contest and human review | 425 | 8.1% | 95% | 55% | 5.27 | <0.001 |
+| Human can take back control | 232 | 4.4% | 95% | 56% | 8.10 | <0.001 |
+| Collective bargaining over technology | 42 | 0.8% | 95% | 58% | 3.33 | 0.020 |
+| Emergency stop | 279 | 5.3% | 95% | 56% | 6.03 | <0.001 |
+| Operate within defined conditions | 399 | 7.6% | 94% | 55% | 12.23 | <0.001 |
+| Safety of self-learning machines | 271 | 5.1% | 94% | 56% | 6.98 | <0.001 |
+| Traceable and auditable operation | 874 | 17% | 94% | 51% | 6.49 | <0.001 |
+| Ban mass surveillance and emotion recognition | 144 | 2.7% | 94% | 57% | 2.90 | 0.004 |
+| Automated vehicles safer than human drivers | 187 | 3.5% | 93% | 57% | 7.39 | <0.001 |
+
+Values stated by at least 40 normative sources of the main corpus. With any mechanism: share of the sources stating the value that also state at least one assurance or enforcement mechanism; compared with normative sources that do not state the value. Prevalence: share of the main set. Adjusted odds ratio: logistic model adjusted for the number of principles, standard errors clustered by organization; q across values.
+
+**Table 11b. Values least backed by mechanisms**
+
+| Value | Sources | Prevalence | With any mechanism | Sources without the value | Adjusted odds ratio | q |
+|---|---|---|---|---|---|---|
+| Moral consideration for robots | 62 | 1.2% | 24% | 58% | 0.22 | <0.001 |
+| Binding autonomous weapons treaty | 111 | 2.1% | 37% | 58% | 0.19 | <0.001 |
+| No machine decision to kill | 109 | 2.1% | 42% | 58% | 0.20 | <0.001 |
+| Ban fully autonomous weapons | 80 | 1.5% | 51% | 58% | 0.32 | <0.001 |
+| International arms control of military AI | 207 | 3.9% | 52% | 58% | 0.38 | <0.001 |
+| Prohibit unpredictable or anti-personnel weapons | 122 | 2.3% | 52% | 58% | 0.35 | <0.001 |
+| Compliance with international humanitarian law | 247 | 4.7% | 53% | 58% | 0.40 | <0.001 |
+| Meaningful human control over force | 245 | 4.6% | 53% | 58% | 0.37 | <0.001 |
+| Honest, respectful social robots | 147 | 2.8% | 55% | 58% | 0.47 | <0.001 |
+| No legal personhood for AI | 166 | 3.1% | 59% | 58% | 0.62 | 0.011 |
+| Responsible, accountable military AI | 196 | 3.7% | 60% | 58% | 0.42 | <0.001 |
+| Technology for peace, not war | 53 | 1.0% | 60% | 58% | 0.30 | <0.001 |
+
+Values stated by at least 40 normative sources of the main corpus. With any mechanism: share of the sources stating the value that also state at least one assurance or enforcement mechanism; compared with normative sources that do not state the value. Prevalence: share of the main set. Adjusted odds ratio: logistic model adjusted for the number of principles, standard errors clustered by organization; q across values.
+
+**Table 11c. Hardness by voice**
+
+| Voice | n | Any mechanism | Statements with a mode | Binding |
+|---|---|---|---|---|
+| Government | 2,499 | 56% | 14,641 | 20% |
+| Regulator | 483 | 73% | 2,774 | 30% |
+| Intergovernmental | 727 | 65% | 4,357 | 19% |
+| Standards body | 29 | 93% | 169 | 5.9% |
+| Industry | 136 | 72% | 632 | 2.4% |
+| Academia | 1,152 | 47% | 6,009 | 0.6% |
+| Think tank | 87 | 71% | 604 | 0% |
+| Professional body | 24 | 75% | 213 | 2.3% |
+| Civil society | 117 | 69% | 962 | 1.8% |
+| Labor | 81 | 58% | 682 | 0.4% |
+| Faith | 43 | 19% | 320 | 0% |
+| Indigenous | 19 | 58% | 159 | 7.5% |
+| Multistakeholder | 40 | 72% | 328 | 0.3% |
+| News media | 48 | 42% | 87 | 0% |
+| Other | 44 | 52% | 237 | 11% |
+
+Normative sources of the main corpus plus supplementary documents. Any mechanism: share of sources stating at least one mechanism. Binding: share of the voice's principle statements phrased as binding obligations.
+
+**Table 11d. Hardness by family**
+
+| Family | Statements | Binding, all | Physical AI | General AI |
+|---|---|---|---|---|
+| Human dignity, ethics and the human-machine relationship | 3,160 | 3.6% | 0.6% | 5.5% |
+| Safety of people and reliability of machines | 3,394 | 27% | 37% | 9.3% |
+| Human control and oversight | 1,721 | 19% | 30% | 12% |
+| Accountability, liability and redress | 1,512 | 21% | 20% | 22% |
+| Transparency and explainability | 1,838 | 22% | 12% | 26% |
+| Fairness, inclusion and non-discrimination | 1,727 | 8.3% | 5.2% | 9.2% |
+| Privacy, data and surveillance | 2,036 | 21% | 34% | 16% |
+| Work and economic justice | 1,171 | 6.6% | 3.9% | 8.3% |
+| Care, education and protected groups | 847 | 21% | 4.4% | 31% |
+| Peace, security and the use of force | 1,926 | 7.6% | 6.9% | 13% |
+| Democracy, participation and who decides | 1,422 | 9.1% | 6.3% | 10% |
+| Sovereignty, global justice and plural worldviews | 1,165 | 2.8% | 4.4% | 2.4% |
+| Environment and sustainable development | 425 | 7.5% | 14% | 3.7% |
+| Innovation, knowledge, skills and public goals | 3,000 | 4.0% | 4.2% | 3.8% |
+| Regulatory approach and legal frameworks | 1,473 | 16% | 21% | 13% |
+| Assurance and enforcement mechanisms | 3,262 | 35% | 48% | 16% |
+
+Principle statements of the first reading in main-corpus sources, pooled over the family's principles. Binding: share phrased as binding obligations. * fewer than 5 sources.
+
+**Table 11e. Who is asked to act**
+
+| Duty-bearer | Share of statements |
+|---|---|
+| Governments or regulators | 39% |
+| Developers or manufacturers | 24% |
+| Deployers or operators | 20% |
+| Everyone or society | 7.2% |
+| Users | 2.3% |
+| Not specified | 2.0% |
+| Researchers | 2.0% |
+| International community | 1.6% |
+| Employers | 1.6% |
+
+Principle statements of the first reading (n = 35,960), by the duty-bearer the statement names. The result files give no physical versus general split.
+
+**Table 11f. Values each mechanism most often accompanies**
+
+| Mechanism | Values most often stated with it (sources; lift) |
+|---|---|
+| Authorization, licensing and registration | Safe and robust AI (370; lift 1.4); Clear accountability for AI outcomes (362; lift 1.7); Promote innovation and competitiveness (341; lift 1.0) |
+| Capable regulators and enforcement | Promote innovation and competitiveness (767; lift 1.2); Balance innovation and protection (753; lift 1.6); Protect privacy and personal data (724; lift 1.6) |
+| Certification and conformity assessment | Safe and robust AI (463; lift 1.9); Promote innovation and competitiveness (400; lift 1.3); Cybersecurity of AI and machines (382; lift 2.4) |
+| Impact assessment and audit | Safe and robust AI (1,023; lift 1.9); Transparency about AI systems (980; lift 2.2); Clear accountability for AI outcomes (956; lift 2.3) |
+| Incident reporting and data recorders | Safe and robust AI (373; lift 1.8); Clear accountability for AI outcomes (368; lift 2.2); Traceable and auditable operation (337; lift 3.7) |
+| Lifecycle testing and monitoring | Safe and robust AI (1,185; lift 2.1); Transparency about AI systems (866; lift 1.8); Balance innovation and protection (849; lift 1.5) |
+| Mandatory insurance | Liability for autonomous machine harms (141; lift 10.2); Clear accountability for AI outcomes (136; lift 1.9); Safe and robust AI (112; lift 1.2) |
+| Public procurement conditions | Safe and robust AI (238; lift 2.0); Responsible and ethical AI (235; lift 1.7); Protect privacy and personal data (229; lift 2.1) |
+| Technical standards | Promote innovation and competitiveness (906; lift 1.4); Safe and robust AI (833; lift 1.7); Balance innovation and protection (792; lift 1.6) |
+| Testing permits and sandboxes | Promote innovation and competitiveness (631; lift 1.7); Balance innovation and protection (497; lift 1.7); Safe and robust AI (454; lift 1.6) |
+
+Normative sources of the main corpus stating both the mechanism and the value; lift: joint share over the product of the two shares.
+
+**Table 12a. Principles most often in tension**
+
+| First | Second | Sources | Tensions | First prevails | Second prevails | Balanced | Left open |
+|---|---|---|---|---|---|---|---|
+| Safe and robust AI | Promote innovation and competitiveness | 331 | 332 | 3.3% | 4.5% | 83% | 8.7% |
+| Respect for human rights | Promote innovation and competitiveness | 327 | 330 | 13% | – | 80% | 6.1% |
+| Responsible and ethical AI | Promote innovation and competitiveness | 210 | 211 | 12% | 3.3% | 73% | 12% |
+| Protect privacy and personal data | Data governed for public benefit | 134 | 137 | 9.5% | – | 74% | 15% |
+| Protect privacy and personal data | Promote innovation and competitiveness | 120 | 120 | 14% | – | 72% | 11% |
+| Safety and precaution before deployment | Promote innovation and competitiveness | 114 | 114 | 34% | 6.1% | 47% | 12% |
+| Promote innovation and competitiveness | Balance innovation and protection | 102 | 102 | 6.9% | – | 84% | 6.9% |
+| National technological and data sovereignty | International cooperation and harmonization | 101 | 101 | 11% | 5.9% | 73% | 9.9% |
+| Compliance with international humanitarian law | Military advantage from AI and robots | 87 | 90 | 37% | – | 51% | 10% |
+| Promote innovation and competitiveness | Risk-tiered regulation | 76 | 76 | 12% | 0% | 78% | 11% |
+| Protect jobs against automation | Promote innovation and competitiveness | 72 | 74 | 16% | 12% | 43% | 28% |
+| Just transition for displaced workers | Promote innovation and competitiveness | 62 | 62 | – | 15% | 66% | 13% |
+
+Value conflicts named in main-corpus sources and classified afterwards; shares of the pair's tensions. Pairs with fewer than 5 sources are suppressed in the result file.
+
+**Table 12b. Families most often in tension**
+
+| First | Second | Sources | Tensions | First prevails | Second prevails | Balanced | Left open |
+|---|---|---|---|---|---|---|---|
+| Safety of people and reliability of machines | Innovation, knowledge, skills and public goals | 702 | 729 | 12% | 4.4% | 73% | 9.9% |
+| Human dignity, ethics and the human-machine relationship | Innovation, knowledge, skills and public goals | 625 | 642 | 14% | 2.5% | 74% | 9.5% |
+| Peace, security and the use of force | Peace, security and the use of force | 212 | 275 | 0% | 0% | 39% | 18% |
+| Work and economic justice | Innovation, knowledge, skills and public goals | 250 | 269 | 15% | 11% | 52% | 22% |
+| Innovation, knowledge, skills and public goals | Regulatory approach and legal frameworks | 192 | 195 | 11% | 11% | 67% | 11% |
+| Privacy, data and surveillance | Privacy, data and surveillance | 178 | 183 | 0% | 0% | 73% | 13% |
+| Privacy, data and surveillance | Innovation, knowledge, skills and public goals | 167 | 169 | 15% | – | 73% | 10% |
+| Regulatory approach and legal frameworks | Regulatory approach and legal frameworks | 132 | 132 | 0% | 0% | 47% | 6.8% |
+| Innovation, knowledge, skills and public goals | Innovation, knowledge, skills and public goals | 130 | 130 | 0% | 0% | 81% | 6.9% |
+| Human control and oversight | Innovation, knowledge, skills and public goals | 114 | 115 | 42% | – | 50% | 7.0% |
+
+Value conflicts named in main-corpus sources and classified afterwards; shares of the pair's tensions. Pairs with fewer than 5 sources are suppressed in the result file.
+
+**Table 12c. Principles that most often prevail**
+
+| Principle | Tensions | Settled | Wins | Losses | Win share |
+|---|---|---|---|---|---|
+| Minimize environmental footprint | 77 | 9 | 9 | 0 | 100% |
+| Drones must not endanger people | 71 | 10 | 10 | 0 | 100% |
+| Human makes the final decision | 64 | 30 | 29 | <5 | 97% |
+| Right to human contact in care | 41 | 17 | 16 | <5 | 94% |
+| Meaningful human control over force | 64 | 29 | 27 | <5 | 93% |
+| Uniform national rules | 49 | 26 | 24 | <5 | 92% |
+| Compliance with international humanitarian law | 121 | 45 | 41 | <5 | 91% |
+| Redress and compensation for harm | 41 | 9 | 8 | <5 | 89% |
+
+Principles involved in at least 30 classified tensions; win share: share of settled tensions in which it prevails.
+
+**Table 12d. Principles that most often yield**
+
+| Principle | Tensions | Settled | Wins | Losses | Win share |
+|---|---|---|---|---|---|
+| Preserve state and local authority | 66 | 32 | 0 | 32 | 0% |
+| Authorized, proportionate biometric surveillance | 43 | 6 | 0 | 6 | 0% |
+| AI to improve public services | 253 | 78 | <5 | 76 | 2.6% |
+| Military advantage from AI and robots | 269 | 113 | 14 | 99 | 12% |
+| Well-being before profit and efficiency | 55 | 30 | <5 | 26 | 13% |
+| Moral consideration for robots | 64 | 27 | <5 | 23 | 15% |
+| Balance innovation and protection | 118 | 12 | <5 | 10 | 17% |
+| Data governed for public benefit | 182 | 23 | <5 | 19 | 17% |
+
+Principles involved in at least 30 classified tensions; win share: share of settled tensions in which it prevails.
+
+**Table 12e. Kinds of governance gap named**
+
+| Gap type | All (n = 3,051) | General AI (n = 1,756) | Physical AI (n = 1,295) |
+|---|---|---|---|
+| Law or regulation missing or unclear | 56% | 55% | 56% |
+| Evidence or research on impacts | 19% | 18% | 21% |
+| Skills funding or infrastructure | 17% | 23% | 9.3% |
+| Standards or test methods | 16% | 14% | 19% |
+| Liability or accountability | 15% | 9.8% | 23% |
+| Enforcement or institutional capacity | 14% | 18% | 7.6% |
+| Other | 12% | 14% | 11% |
+| International coordination | 11% | 7.8% | 16% |
+| Participation or representation | 4.9% | 5.6% | 3.9% |
+| Technical capability | 0.2% | <5 | <5 |
+
+Share of main-corpus sources naming at least one governance gap that name a gap of this kind (sources: All 3,051, General AI 1,756, Physical AI 1,295; groups under 15 sources not shown). <5: fewer than 5 sources, suppressed in the result file.
+
+**Table 12f. Principles with the most gaps**
+
+| Principle | Sources naming a gap | Sources expressing it | Gaps per 100 |
+|---|---|---|---|
+| Binding autonomous weapons treaty | 83 | 102 | 81.4 |
+| Binding autonomous weapons treaty | 84 | 111 | 75.7 |
+| Clear liability for AI harms | 107 | 214 | 50.0 |
+| Clear liability for AI harms | 207 | 428 | 48.4 |
+| Liability for autonomous machine harms | 139 | 292 | 47.6 |
+| Liability for autonomous machine harms | 144 | 312 | 46.2 |
+| Dedicated law for autonomous machines | 191 | 415 | 46.0 |
+| Dedicated law for autonomous machines | 200 | 436 | 45.9 |
+| Evidence-based medical AI and robotics | 37 | 83 | 44.6 |
+| Adapt law to new technology | 456 | 1,160 | 39.3 |
+| Responsible, accountable military AI | 69 | 177 | 39.0 |
+| Responsible, accountable military AI | 76 | 196 | 38.8 |
+| Creators' rights and human authorship | 86 | 234 | 36.8 |
+| International arms control of military AI | 76 | 207 | 36.7 |
+| International arms control of military AI | 65 | 178 | 36.5 |
+
+Main-corpus sources naming a gap that concerns the principle, per 100 sources expressing it. From the top-20 file.
+
+**Table 15a. Prevalence in alternative analysis sets**
+
+| Set | Sources | Rank correlation with default | Principles moving over 15 ranks |
+|---|---|---|---|
+| Main (default) | 5,279 | – | – |
+| Main all | 6,384 | 0.997 | 0 |
+| Both sets | 4,601 | 0.999 | 0 |
+| Governance | 1,740 | 0.975 | 8 |
+| Full documents | 4,620 | 0.997 | 0 |
+| English | 3,928 | 0.996 | 1 |
+| Other languages | 1,351 | 0.980 | 6 |
+| Untruncated texts | 4,729 | 0.997 | 0 |
+| Organization level | 3,108 | 0.994 | 1 |
+| Hosts capped at 20 | 4,795 | 0.998 | 0 |
+| Physical (default) | 2,018 | – | – |
+| Physical3 | 1,822 | 0.990 | 1 |
+
+Spearman correlation of principle prevalence in each set with the default main set (physical sets: with the default physical set).
+
+**Table 15b. Principles whose rank moves most**
+
+| Set | Principle | Rank change |
+|---|---|---|
+| Other languages | Ban mass surveillance and emotion recognition | −26 |
+| Governance | Ethics built into machine behavior | +23 |
+| Other languages | Calibrated trust, no overreliance | +20 |
+| Physical3 | Respect for human dignity | +20 |
+| Other languages | Public trust in AI | +18 |
+| Other languages | Prohibit unacceptable AI practices | −18 |
+| Governance | Drones must not endanger people | −17 |
+| English | Prohibit unacceptable AI practices | +17 |
+| Governance | Liability for autonomous machine harms | +17 |
+| Organization level | Uniform national rules | +17 |
+
+Change in prevalence rank against the default set; positive: higher (more common) in the alternative set.
+
+**Table 15c. The physical-versus-general contrast under alternative definitions**
+
+| Check | Value |
+|---|---|
+| Principles differing between physical and general AI (q < 0.05) | 109 |
+| of which same sign and q < 0.05 with physical by all three readers | 104 |
+| Sign changes with physical by all three readers (all principles) | 5 |
+| Correlation of log odds ratios with physical by all three readers | 0.991 |
+| of which same sign and q < 0.05 with organization level | 100 |
+| Sign changes with organization level (all principles) | 9 |
+| Correlation of log odds ratios with organization level | 0.996 |
+
+Log odds ratios of each principle, physical against general AI sources, 128 principles.
+
+**Table 15d. Open and closed layers: principles that differ most**
+
+| Principle | Open | Closed | Closed minus open | Kappa |
+|---|---|---|---|---|
+| Promote innovation and competitiveness | 15% | 39% | +24 | 0.40 |
+| Balance innovation and protection | 8.6% | 30% | +22 | 0.31 |
+| Multi-stakeholder governance | 7.2% | 23% | +16 | 0.33 |
+| Responsible and ethical AI | 20% | 35% | +15 | 0.56 |
+| AI to improve public services | 5.0% | 19% | +14 | 0.31 |
+| International cooperation and harmonization | 8.4% | 22% | +14 | 0.40 |
+| AI literacy and lifelong skills | 13% | 27% | +13 | 0.51 |
+| Clear accountability for AI outcomes | 11% | 23% | +12 | 0.48 |
+| Technical standards | 6.8% | 19% | +12 | 0.38 |
+| Lifecycle testing and monitoring | 10% | 22% | +12 | 0.46 |
+
+Sources coded in both layers (n = 6,765). Across all 128 principles the shares correlate at Pearson r = 0.908 (Spearman 0.930); median kappa 0.55. * fewer than 5 sources.
+
+**Table 15e. Concentration of sources**
+
+| Measure | Value |
+|---|---|
+| Organizations in the main set | 3,108 |
+| Share of the largest organization | 3.5% |
+| Share of the 5 largest | 8.3% |
+| Share of the 10 largest | 11% |
+| Share of the 15 largest | 12% |
+
+Main set, organization by web host as in the robustness analysis; organizations are not named.
+
+## Tensions and gaps: summary of the result file
+
+Classified inputs: tensions.jsonl, gaps.jsonl (files named trial_* hold a 50-row development sample).
+
+#### Tensions
+
+Main-corpus sources with at least one classified tension: 4163; tensions: 6907. Sources by kind of tension: value conflict 3755, engineering tradeoff 446, other 186. Value conflicts with both sides mapped to a principle: 4860 in 3272 sources (1368 value conflicts have a side outside the codebook).
+
+Resolution of all value conflicts: first prevails 6%, balanced or conditional 63%, left open 14%, second prevails 18%.
+
+Value conflicts within one family: 1012 of 4860; most frequent: F10 Peace, security and the use of force (212 sources); F07 Privacy, data and surveillance (178 sources); F15 Regulatory approach and legal frameworks (132 sources); F14 Innovation, knowledge, skills and public goals (130 sources); F12 Sovereignty, global justice and plural worldviews (108 sources).
+
+Most frequent pairs of different families (sources; left prevails / right prevails / balanced / left open, as % of tensions):
+
+- F02 Safety of people and reliability of machines | F14 Innovation, knowledge, skills and public goals: 702 sources; 12% / 4% / 73% / 10%
+- F01 Human dignity, ethics and the human-machine relationship | F14 Innovation, knowledge, skills and public goals: 625 sources; 14% / 2% / 74% / 10%
+- F08 Work and economic justice | F14 Innovation, knowledge, skills and public goals: 250 sources; 15% / 11% / 52% / 22%
+- F14 Innovation, knowledge, skills and public goals | F15 Regulatory approach and legal frameworks: 192 sources; 11% / 11% / 67% / 11%
+- F07 Privacy, data and surveillance | F14 Innovation, knowledge, skills and public goals: 167 sources; 15% / 2% / 73% / 10%
+- F03 Human control and oversight | F14 Innovation, knowledge, skills and public goals: 114 sources; 42% / 2% / 50% / 7%
+- F06 Fairness, inclusion and non-discrimination | F14 Innovation, knowledge, skills and public goals: 96 sources; 27% / 1% / 56% / 16%
+- F04 Accountability, liability and redress | F14 Innovation, knowledge, skills and public goals: 94 sources; 16% / 5% / 69% / 9%
+- F10 Peace, security and the use of force | F14 Innovation, knowledge, skills and public goals: 82 sources; 22% / 11% / 65% / 2%
+- F11 Democracy, participation and who decides | F14 Innovation, knowledge, skills and public goals: 75 sources; 17% / 1% / 59% / 23%
+
+Most frequent pairs of different principles: Safe and robust AI | Promote innovation and competitiveness (331 sources); Respect for human rights | Promote innovation and competitiveness (327 sources); Responsible and ethical AI | Promote innovation and competitiveness (210 sources); Protect privacy and personal data | Data governed for public benefit (134 sources); Protect privacy and personal data | Promote innovation and competitiveness (120 sources); Safety and precaution before deployment | Promote innovation and competitiveness (114 sources); Promote innovation and competitiveness | Balance innovation and protection (102 sources); National technological and data sovereignty | International cooperation and harmonization (101 sources); Compliance with international humanitarian law | Military advantage from AI and robots (87 sources); Promote innovation and competitiveness | Risk-tiered regulation (76 sources).
+
+Among principles in at least 15 settled tensions, most often prevailing: Human makes the final decision 29/30 (97%); Right to human contact in care 16/17 (94%); Meaningful human control over force 27/29 (93%); Uniform national rules 24/26 (92%); Compliance with international humanitarian law 41/45 (91%).
+Most often giving way: Preserve state and local authority 32/32 (100%); AI to improve public services 76/78 (97%); Military advantage from AI and robots 99/113 (88%); Well-being before profit and efficiency 26/30 (87%); Moral consideration for robots 23/27 (85%).
+
+Settlement in the 15 most frequent family pairs, physical versus general: general AI: balanced 70%, left open 11%, one side prevails 19% (n = 2009 tensions); physical AI: balanced 58%, left open 13%, one side prevails 29% (n = 1295 tensions).
+
+#### Gaps
+
+Main-corpus sources with at least one classified gap: 3671; with at least one governance gap: 3051 (6359 of 8069 gaps are governance gaps).
+
+Governance gaps by type (share of sources naming a governance gap): law or regulation missing or unclear 56%, evidence or research on impacts 19%, skills funding or infrastructure 17%, standards or test methods 16%, liability or accountability 15%, enforcement or institutional capacity 14%, international coordination 11%, other 12%, participation or representation 5%, technical capability 0%.
+
+Physical versus general: enforcement or institutional capacity 8% vs 18%, evidence or research on impacts 21% vs 18%, international coordination 16% vs 8%, law or regulation missing or unclear 56% vs 55%, liability or accountability 23% vs 10%, other 11% vs 14%, participation or representation 4% vs 6%, skills funding or infrastructure 9% vs 23%, standards or test methods 19% vs 14%, technical capability fewer than 5 vs fewer than 5.
+
+Gap intensity by family (physical / general, sources naming a gap per 100 sources expressing the family): Accountability, liability and redress 34.5 / 16.9; Assurance and enforcement mechanisms 23.2 / 23.5; Care, education and protected groups 29.3 / 18.6; Democracy, participation and who decides 11.1 / 10.1; Environment and sustainable development 4.2 / 3.8; Fairness, inclusion and non-discrimination 8.3 / 11.0; Human control and oversight 4.5 / 2.0; Human dignity, ethics and the human-machine relationship 18.1 / 7.8; Innovation, knowledge, skills and public goals 9.0 / 12.4; Peace, security and the use of force 40.9 / 6.0; Privacy, data and surveillance 16.2 / 15.2; Regulatory approach and legal frameworks 38.7 / 31.6; Safety of people and reliability of machines 9.0 / 6.0; Sovereignty, global justice and plural worldviews 15.8 / 16.3; Transparency and explainability 5.0 / 7.5; Work and economic justice 17.1 / 20.8.
+
+Highest gap intensity (all, principles with at least 30 gap-naming sources): Binding autonomous weapons treaty 75.7 (84 of 111); Clear liability for AI harms 48.4 (207 of 428); Liability for autonomous machine harms 46.2 (144 of 312); Dedicated law for autonomous machines 45.9 (200 of 436); Adapt law to new technology 39.3 (456 of 1160); Responsible, accountable military AI 38.8 (76 of 196); Creators' rights and human authorship 36.8 (86 of 234); International arms control of military AI 36.7 (76 of 207); Evidence-based medical AI and robotics 35.3 (59 of 167); Global South voice and equity 31.5 (69 of 219).
+
+Highest gap intensity (physical AI, principles with at least 30 gap-naming sources): Binding autonomous weapons treaty 81.4 (83 of 102); Clear liability for AI harms 50.0 (107 of 214); Liability for autonomous machine harms 47.6 (139 of 292); Dedicated law for autonomous machines 46.0 (191 of 415); Evidence-based medical AI and robotics 44.6 (37 of 83); Responsible, accountable military AI 39.0 (69 of 177); International arms control of military AI 36.5 (65 of 178); Adapt law to new technology 31.7 (159 of 502); No legal personhood for AI 28.7 (35 of 122); Compliance with international humanitarian law 25.6 (60 of 234).
+
+#### Caveats
+
+- Tensions and gaps are free text from the first-pass reading, classified afterwards; a source's list is the reader's selection, not exhaustive.
+- 'Left' and 'right' in a pair follow codebook order; which side prevails is the classifier's reading of how the source settles it.
+- Gap intensity divides by sources expressing the principle in this layer; a principle that is rarely expressed but often missed can exceed 100.
+- Counts describe this corpus, not governance at large.
+
 # Part E. Limitations (all must be carried into the paper)
 
 

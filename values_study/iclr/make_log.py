@@ -58,6 +58,17 @@ parts.append("# Part C. Results\n\n" + clean(section(P, "# 4 Findings", ["# 5 Wh
 d = open(os.path.join(STUDY, "results", "closed", "50_target_analyses", "50_target_analyses_summary.md"), encoding="utf-8").read()
 parts.append("# Part D. Analyses added for the conference paper\n\nComputed by `values_study/scripts/50_target_analyses.py` from the same closed-layer "
              "matrix.\n\n" + clean(d.split("\n", 1)[1].strip(), 1))
+h = ["# Part H. Further result tables and summaries (from the long report's Supplement B and the result files)", "",
+     "Tables keep the numbering of the long report. They hold numbers that Part C states only in prose or not at all.", "",
+     "**Note on the share of sources read as excerpts.** Two figures appear in this log and both are correct for their "
+     "denominators: 10.4% of all main-corpus sources read (9,479), and of normative main sources, exceeded the reading window; "
+     "8.8% of the main analysis set (6,765 usable, non-duplicate sources) did.", ""]
+for t in ("t04_physical_contrast", "t05_voices", "s02_voice_by_family", "t08_time", "t09_diversity", "t11_words_and_force",
+          "t12_tensions_gaps", "t15_robustness"):
+    h.append(open(os.path.join(STUDY, "paper", "tables", t + ".md"), encoding="utf-8").read().strip()); h.append("")
+tg = open(os.path.join(STUDY, "results", "closed", "34_tensions_gaps", "34_tensions_gaps_summary.md"), encoding="utf-8").read()
+h.append("## Tensions and gaps: summary of the result file\n\n" + clean(tg.split("\n", 1)[1].strip(), 2))
+parts.append("\n".join(h))
 extra = os.path.join(HERE, "log_extra.md")
 if os.path.exists(extra): parts.append(open(extra, encoding="utf-8").read().strip())
 parts.append("# Part E. Limitations (all must be carried into the paper)\n\n" + clean(section(P, "# 8 Limitations", ["# 9 Conclusion"]).split("\n", 1)[1]))
