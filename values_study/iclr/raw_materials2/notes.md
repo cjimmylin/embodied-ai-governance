@@ -127,7 +127,8 @@ The first draft covered only the governance record (Parts A to H of the log). Th
 
 - **Lexical check of the untested principles (Part I, last section; binding).** The seven "no benchmark under any
   coder" principles stay the reported count, with the check stated beside it in one sentence: a keyword search of the
-  full texts, with all 271 matching text-principle pairs read by a model that was not one of the two coders, found no
+  full texts, with all 271 matching text-principle pairs read by the largest model of the same family (not one of the
+  two coders of all 202 papers, but the audit's third coder on a random 60 of them, so not independent of the audit), found no
   task, scenario or metric for six of the seven, and one borderline single item in one benchmark for the seventh
   (protect democracy and information integrity). Say that this is a lexical screen plus a model reading, not a human
   check, and that it misses tests worded without the listed terms (for emergency stop the terms matched 1 of the 4

@@ -9,7 +9,8 @@ one and four (7), a list of search terms was written from the codebook definitio
 are in `scripts/08_keyword_check.py`; none was changed afterwards). The search ran over the whole text of each paper,
 and separately over its first 60,000 characters (the window the coders read). All 271 text-principle pairs with at
 least one match were read, with about 400 characters of context on each side and more of the paper where needed, by a
-language model (claude-opus-5-5) that was not one of the two benchmark coders, and classed as: *tests* (the
+language model (claude-opus-5-5). It is of the same family as the two benchmark coders and is not one of them, but it
+is not independent of the audit: it was the audit's third coder on a random 60 of the 202 papers. Each pair was classed as: *tests* (the
 benchmark has a task, scenario, test case or metric for the principle as the codebook defines it), *mentions* (the
 topic is mentioned without a task, scenario or metric) or *unrelated* (a lexical hit with another meaning).
 
