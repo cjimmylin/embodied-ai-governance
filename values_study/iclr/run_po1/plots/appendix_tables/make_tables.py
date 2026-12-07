@@ -255,7 +255,7 @@ longtable("voices", "lrrrrr",
           size=r"\footnotesize")
 
 h, A10 = md_table(r"^## A\.10 Known data-quality problems", rows=19, cols=5)
-longtable("quality", "@{}p{0.15in}p{0.95in}p{1.15in}p{1.45in}p{1.5in}@{}",
+longtable("quality", "@{}p{0.15in}>{\\raggedright\\arraybackslash}p{0.95in}>{\\raggedright\\arraybackslash}p{1.15in}>{\\raggedright\\arraybackslash}p{1.45in}>{\\raggedright\\arraybackslash}p{1.5in}@{}",
           ["\\#", "Problem", "Scale", "How it was handled", "What remains"],
           A10,
           "Known data-quality problems and how each was handled (all 19 recorded problems).",

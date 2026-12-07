@@ -62,7 +62,18 @@ h = ["# Part H. Further result tables and summaries (from the long report's Supp
      "Tables keep the numbering of the long report. They hold numbers that Part C states only in prose or not at all.", "",
      "**Note on the share of sources read as excerpts.** Two figures appear in this log and both are correct for their "
      "denominators: 10.4% of all main-corpus sources read (9,479), and of normative main sources, exceeded the reading window; "
-     "8.8% of the main analysis set (6,765 usable, non-duplicate sources) did.", ""]
+     "8.8% of the main analysis set (6,765 usable, non-duplicate sources) did.", "",
+     "**Other counts that look inconsistent and are not.** (1) *Codebook development set.* The 16,573 development "
+     "statements come from 2,351 sources: 2,157 main-corpus sources and 194 supplement documents. 201 supplement documents "
+     "had been read when codebook construction began; 7 of them yielded no statement. Where Part A says the 2,351 sources "
+     "'plus 201 supplement documents', read it as 2,351 sources in total, of which 194 are supplement documents. "
+     "(2) *Organizations.* The main analysis set of 6,765 sources has 3,815 issuing organizations (first issuer named). "
+     "Its 5,279 normative sources come from 3,108 organizations; the regressions of Part D and the organization-level "
+     "rows of Table 15 use these 3,108 (the label 'organizations in the main set' in Table 15 means the normative main "
+     "sources). (3) *How many principles differ between physical-AI and general-AI sources.* 109 of 128 by Fisher's exact "
+     "test with Benjamini-Hochberg control, treating sources as independent (Table 15); 99 of the 124 modeled principles "
+     "by unadjusted logistic regression with standard errors clustered by organization, and 101 of 124 after adjustment "
+     "(Part D). These are different tests of the same contrast; clustering makes the test more conservative.", ""]
 for t in ("t04_physical_contrast", "t05_voices", "s02_voice_by_family", "t08_time", "t09_diversity", "t11_words_and_force",
           "t12_tensions_gaps", "t15_robustness"):
     h.append(open(os.path.join(STUDY, "paper", "tables", t + ".md"), encoding="utf-8").read().strip()); h.append("")
