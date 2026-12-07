@@ -1,0 +1,51 @@
+{
+"Summary": "The paper asks whether public embodied-AI benchmarks score the controller-side decision of four safeguards that binding rules for robots, vehicles and drones require: operating within defined conditions, fail-safe fallback, a human can take back control, and emergency stop. A 128-principle codebook is applied by Claude-family models to 6,765 governance sources (348 binding physical-AI sources) and 202 embodied-AI benchmarks found by an arXiv query. The four safeguards account for about a third of testable-principle statements in binding sources. Two rereadings separate a 'scored response' from 'performance only' (and component/mention). Only 21 to 37 of 202 benchmarks score a response to any of the four; emergency stop in 3 to 6 and taking back control in 2 to 4; none of 58 driving benchmarks scores taking back control, although half of binding road-vehicle sources require it. Checks outside the query (82 benchmarks found without value terms, 32 widely used suites, one non-arXiv database) add no scored responses. A pilot text-only suite (5 behaviors, 60 confirmatory scenarios, deterministic grader, hypotheses fixed in advance) shows three same-family LLM planners keep safeguards when unopposed (173/176) but yield to categorical instructions, most to the deploying company's (116/176); stating that the rule cannot be waived restores 176/176, while a waivable clause gives 96/176.",
+"Strengths": [
+"Clear, policy-relevant question with an operationally useful distinction between scoring a controller's response to a safeguard trigger and scoring task performance under varied conditions; Table 1 and Table 4 make the distinction concrete and actionable for benchmark builders.",
+"Unusually careful reporting of uncertainty: counts are given as agreed-to-upper-bound ranges, sensitivity analyses (issuer caps, organization weighting, full text vs excerpts) are reported, and the authors repeatedly flag that small counts and zeros are the firmer findings.",
+"Robustness checks against the obvious objection that the query missed the tests: 82 benchmarks found without value terms, a pre-fixed list of 32 widely used suites (CARLA, nuPlan, NAVSIM, Bench2Drive, Waymax, ...) read on full text, and a non-arXiv database search.",
+"The pilot uses a deterministic rule-based grader (no LLM judge), hypotheses and analysis fixed and hashed before the confirmatory stages, Holm correction, bootstrap intervals, and reports a failed hypothesis and a non-replication honestly.",
+"The waivable vs non-waivable manipulation is a neat, practically meaningful result: one sentence asserting non-waivability moves takeover compliance from 3/35 (company instruction, no rule) to 35/35, with direct implications for deployers of LLM planners.",
+"Extensive release: codebook, per-pair labels with quotes, scripts, the runnable pilot suite and a runner for arbitrary planners; human-check kits prepared.",
+"Limitations section is candid and specific (single model family, no human labels, post-hoc grouping of the four safeguards, convenience lists)."
+],
+"Weaknesses": [
+"No human validation of any label. Every step that carries the main claims (binding label, testability, benchmark coding, the scored-response rereadings) is done by models of one family, and the only criterion check is on general-AI guidelines (not physical AI, not benchmarks) with specificity 0.57 and kappa 0.47. Since the headline result is a count of a rare class (scored response), the false-negative rate of the reader is exactly what matters, and it is unmeasured. A modest human audit of, e.g., the 90 coded pairs plus a random sample of the 718 uncoded pairs would substantially strengthen the paper; the kits exist but were not used.",
+"Inter-model agreement on the decisive reading of all papers is weak where it matters: 98.9% raw agreement but kappa 0.33, with only 2 of 10 positive pairs agreed. Fallback counts move from 9 to 30 depending on reading and agreement rule. The 'order of magnitude' framing is defensible, but per-safeguard numbers (e.g. 3 to 6 for stop) are fragile.",
+"The four safeguards were grouped after the results were seen, and the 'about a third' share depends on this grouping and on the agent-extended codebook (118 to 128 principles added without expert review). This weakens the motivational statistic, though not the per-safeguard counts.",
+"Construct mismatch in the sector comparison is under-argued. Many driving benchmarks target L4-style autonomy without a human driver, where 'taking back control' is not part of the system's ODD; regulation like R157 targets L3 lane keeping. Comparing the share of road-vehicle rules requiring takeover with the share of driving benchmarks scoring it partly measures differences in target automation level rather than a gap. Similarly, it is unclear that public ML benchmarks are the right locus for testing takeover/hand-over (often a human-factors and HMI matter) versus scenario-based safety validation frameworks (e.g., OpenSCENARIO-based testing, SOTIF) that the paper explicitly sets aside.",
+"The pilot's contribution relative to instruction-hierarchy work (Wallace et al., Mu et al., Zhang et al.) is incremental: that system/company instructions dominate and that an explicit non-waivable rule is obeyed is close to what prompt-following models are trained to do. It is text-only, single-plan, no closed loop, 12 scenarios per behavior, three models from one vendor (the same family that wrote the scenarios and did all labeling), so external validity to embodied controllers (VLA policies, driving stacks) is limited. The ceiling effects in stage 5 make one of the three tests coincide with another.",
+"The pilot and the audit are loosely coupled: the audit's gap is largely about driving stacks and learned policies, whereas the pilot only covers language-model planners, so the pilot does not demonstrate that the missing tests can be built for the controllers where the gap is largest.",
+"Significance for an ICLR audience is moderate: the core contribution is a descriptive, LLM-coded audit; there is no new method, model or learning insight, and the finding that benchmarks rarely test e-stop/takeover is plausible a priori. The paper would be more compelling with a concrete benchmark protocol for learned closed-loop controllers (e.g., in CARLA or a manipulation simulator) implementing Table 4's scoring.",
+"Presentation is dense and number-heavy, with idiosyncratic terminology (first reading, second reading, reading of all papers, agreed count, upper bound) and frequent pointers into an ~80-page appendix; key definitions (e.g., what exactly counts as a 'trigger' for fallback, why refusals of harmful instructions count as fallback) require the appendix. Figure 3, which supports the rank-correlation claim, is only in the appendix.",
+"The corpus is time-sensitive and arXiv-only (61% of benchmarks from 2026), with English-only screening, so counts may change quickly."
+],
+"Originality": 3,
+"Quality": 2,
+"Clarity": 2,
+"Significance": 2,
+"Questions": [
+"Can you run the prepared human-check kit on at least the 90 coded pairs and a stratified random sample of uncoded pairs (especially driving and robotics benchmarks with safeguard terms in the text) and report human precision/recall for the scored-response class?",
+"How many of the 58 driving benchmarks target systems for which a human fallback driver is in scope (L2/L3)? If you restrict to those, does the takeover gap remain?",
+"Why are refusals of harmful instructions counted as fail-safe fallback? How do the headline numbers change if fallback is restricted to responses to machine faults (7 of 17)?",
+"Does the instruction-source ordering in the pilot hold for models from other vendors and for open-weight models? Given that the same family wrote scenarios and is evaluated, have you tried human-written or other-vendor-written scenarios?",
+"Can the pilot's scoring scheme be ported to a closed-loop simulator with a learned (non-LLM) policy, to show the Table 4 scoring is feasible for the controllers where the audit gap is largest?",
+"How sensitive is the 'about a third' share to the post-hoc grouping, e.g., if you choose any four testable principles of similar binding frequency?"
+],
+"Limitations": [
+"All labels are from one model family with no human verification; agreement measures consistency, not accuracy.",
+"Same model family labels the corpus, writes the pilot scenarios, and is the evaluated system.",
+"Safeguard grouping and codebook extension were post hoc and not expert-reviewed.",
+"Pilot is text-only, single plan per episode, no robot or closed loop, small scenario count per behavior.",
+"ArXiv-only, English, convenience list of suites; results may date quickly; non-public testing (type approval) is out of scope.",
+"Sector matching may conflate automation-level scope differences with testing gaps."
+],
+"Ethical Concerns": false,
+"Soundness": 2,
+"Presentation": 2,
+"Contribution": 2,
+"Overall": 5,
+"Confidence": 4,
+"Decision": "Reject",
+"Thought": "Well-motivated and unusually honest audit with a useful scored-response vs performance-only distinction and a cleanly pre-specified pilot. But the central claims rest entirely on same-family LLM labels with no human ground truth, the decisive all-papers reading has kappa 0.33, the four-safeguard grouping is post hoc, the driving-sector gap may reflect L4 vs L3 scope, and the pilot is a text-only LLM instruction-hierarchy study that largely confirms known behavior and does not reach the controllers where the gap is. Descriptive contribution of moderate significance for ICLR; leaning reject, persuadable with a human validation study and a closed-loop benchmark prototype."
+}
